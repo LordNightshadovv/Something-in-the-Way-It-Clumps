@@ -1,0 +1,72 @@
+==== glimpse_higal_bulk.tbl
+   \ dl (arcsec) -> \ ___ error in Galactic longitude
+   \ db (arcsec) -> \ ___ error in Galactic latitude
+   \ ra (deg) -> \ ___ Right ascension J2000
+   \ dec (deg) -> \ ___ Declination J2000
+   \ dra (arcsec) -> \ ___ error in Right ascension
+   \ ddec (arcsec) -> \ ___ error in Declination
+  column dra: type=double unit='arcsec'
+  column ddec: type=double unit='arcsec'
+  column dl: type=double unit='arcsec'
+  column db: type=double unit='arcsec'
+  column ra: type=double unit='deg'
+  column dec: type=double unit='deg'
+==== allwise_higal_bulk.tbl
+   \ ra (deg) -> \ ___ right ascension (J2000)
+   \ dec (deg) -> \ ___ declination (J2000)
+   \ sigra (arcsec) -> \ ___ uncertainty in RA
+   \ sigdec (arcsec) -> \ ___ uncertainty in DEC
+   \ sigradec (arcsec) -> \ ___ cross-term of RA and Dec uncertainties
+  column sigra: type=double unit='arcsec'
+  column sigdec: type=double unit='arcsec'
+  column sigradec: type=double unit='arcsec'
+  column ra: type=double unit='deg'
+  column dec: type=double unit='deg'
+GLIMPSE rows used: 540395 of 2701972
+       r_dra_onsky  r_dra_coord
+count  540395.0000  540395.0000
+mean        1.0000       0.9797
+std         0.0000       0.0189
+min         1.0000       0.9156
+5%          1.0000       0.9443
+25%         1.0000       0.9659
+50%         1.0000       0.9854
+75%         1.0000       0.9963
+95%         1.0001       0.9999
+max         1.0002       1.0002
+                 n  cosdec  ratio_if_dra_onsky  ratio_if_dra_is_coordinate_err
+decbin                                                                        
+(-35, -20]    6279  0.9386                 1.0                          0.9405
+(-20, -10]  191069  0.9659                 1.0                          0.9665
+(-10, 0]    180282  0.9955                 1.0                          0.9955
+(0, 10]      94356  0.9974                 1.0                          0.9974
+(10, 20]     57128  0.9680                 1.0                          0.9685
+(20, 30]     11281  0.9273                 1.0                          0.9300
+median dra/ddec: 1.0 median dl/db: 1.0
+
+AllWISE unique sources: 375689
+                n  cosdec  ...  median_sigra  median_sigdec
+decbin                     ...                             
+(-35, -20]   3247  0.9385  ...        0.0711         0.0742
+(-20, -10]  94688  0.9664  ...        0.0737         0.0770
+(-10, 0]    99672  0.9958  ...        0.0763         0.0797
+(0, 10]     83481  0.9965  ...        0.0749         0.0776
+(10, 20]    73891  0.9660  ...        0.0733         0.0754
+(20, 30]    20710  0.9268  ...        0.0689         0.0700
+
+[6 rows x 5 columns]
+AllWISE sigradec/(sigra*sigdec) |co-sigma| summary:
+count    375689.0000
+mean         -0.0160
+std           0.0259
+min          -0.5688
+25%          -0.0239
+50%          -0.0129
+75%          -0.0059
+max           0.5750
+Name: sigradec, dtype: float64
+
+parent sample pmw_dec range: -20.666 .. 24.262 deg; cos(dec) min/median/max = 0.9117 / 0.9841 / 1.0000
+1/cos^2 inflation of chi2 RA-term (min/median/max): 1.0000 / 1.0326 / 1.2031
+fraction of parents with cos(dec)<0.95: 0.134 ; <0.90: 0.000
+PYTHONDONTWRITEBYTECODE=1 python3 -B t4c_uncertainty_units.py  14.51s user 20.77s system 25% cpu 2:20.49 total

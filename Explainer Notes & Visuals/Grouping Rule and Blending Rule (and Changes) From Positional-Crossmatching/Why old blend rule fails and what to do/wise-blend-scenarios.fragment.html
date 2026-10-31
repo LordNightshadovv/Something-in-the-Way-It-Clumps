@@ -1,0 +1,64 @@
+<h2 class="sr-only">The same patch of sky seen by UKIDSS, GLIMPSE and WISE in three scenarios, comparing the current star-count blend rule with brightness-based rules.</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">
+  <button id="b0" onclick="show(0)">1. Faint UKIDSS neighbours</button>
+  <button id="b1" onclick="show(1)">2. Real blend</button>
+  <button id="b2" onclick="show(2)">3. Dusty young star</button>
+</div>
+<svg width="100%" viewBox="0 0 680 270" role="img"><title>Three survey views</title><desc>UKIDSS, GLIMPSE and WISE views of the same 12 arcsecond field with a dashed 5 arcsecond circle.</desc>
+  <g id="panels"></g>
+</svg>
+<div style="font-size:13px;color:var(--text-secondary);margin:4px 0 12px">Dashed circle = the 5″ blend circle. Teal ring = our star. Dot size = brightness in that survey's band.</div>
+<div id="out" style="display:grid;grid-template-columns:minmax(0,1fr);gap:8px"></div>
+<script>
+const S=[
+ {stars:[{x:0,y:0,k:10,f:10,t:1},{x:3,y:1.5,k:.4,f:.15},{x:-2.5,y:-3,k:.3,f:.1},{x:1,y:-4,k:.25,f:.1}]},
+ {stars:[{x:0,y:0,k:6,f:6,t:1},{x:3,y:-1.5,k:5,f:7},{x:-3,y:3.5,k:.3,f:.1}]},
+ {stars:[{x:0,y:0,k:1,f:12,t:1},{x:3.5,y:1,k:6,f:2}]}
+];
+const sc=15, W=200, gap=20, x0=20, cy=130, GL=1;
+function panel(i,label,sub,stars,mode){
+  const cx=x0+i*(W+gap)+W/2; let s='';
+  s+=`<rect x="${cx-W/2}" y="30" width="${W}" height="${W}" rx="6" fill="var(--surface-1)" stroke="var(--border)" stroke-width="0.5"/>`;
+  s+=`<text class="th" x="${cx}" y="18" text-anchor="middle">${label}</text>`;
+  s+=`<text class="ts" x="${cx}" y="252" text-anchor="middle">${sub}</text>`;
+  if(mode==='w'){
+    let tot=0,mx=0,my=0; stars.forEach(o=>{if(Math.hypot(o.x,o.y)<=5){tot+=o.f;mx+=o.x*o.f;my+=o.y*o.f}});
+    mx/=tot;my/=tot;
+    s+=`<circle cx="${cx+mx*sc}" cy="${cy-my*sc}" r="${3.2*sc}" fill="#EF9F27" opacity="0.55"/>`;
+    s+=`<circle cx="${cx+mx*sc}" cy="${cy-my*sc}" r="${1.8*sc}" fill="#EF9F27" opacity="0.6"/>`;
+  } else {
+    stars.forEach(o=>{
+      const v=mode==='u'?o.k:o.f;
+      if(mode==='g'&&v<GL) return;
+      const r=mode==='u'?Math.max(2.5,2.2*Math.sqrt(v)):Math.max(6,4*Math.sqrt(v));
+      s+=`<circle cx="${cx+o.x*sc}" cy="${cy-o.y*sc}" r="${r}" fill="#EF9F27" opacity="${mode==='u'?0.95:0.7}"/>`;
+    });
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="${5*sc}" fill="none" stroke="var(--text-secondary)" stroke-width="0.8" stroke-dasharray="4 4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="#1D9E75" stroke-width="1.5"/>`;
+  return s;
+}
+function row(name,val,ok,note){
+  const c=ok?'var(--text-success)':'var(--text-danger)';
+  return `<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:14px"><span>${name}<br><span style="font-size:12px;color:var(--text-secondary)">${note}</span></span><span style="color:${c};font-weight:500;white-space:nowrap">${val}</span></div>`;
+}
+function show(n){
+  for(let i=0;i<3;i++) document.getElementById('b'+i).style.borderColor=i===n?'var(--border-accent)':'';
+  const st=S[n].stars.filter(o=>Math.hypot(o.x,o.y)<=5), t=st.find(o=>o.t);
+  document.getElementById('panels').innerHTML=
+    panel(0,'UKIDSS (2 μm, sharp, deep)','sees every star',st,'u')+
+    panel(1,'GLIMPSE (3.6 μm, medium)','sees only stars bright at 3.6 μm',st,'g')+
+    panel(2,'WISE (3.4 μm, blurry)','one blob of mixed light',st,'w');
+  const nU=st.length;
+  const kS=t.k/st.reduce((a,o)=>a+o.k,0);
+  const gv=st.filter(o=>o.f>=GL), gS=t.f/gv.reduce((a,o)=>a+o.f,0);
+  const tS=t.f/st.reduce((a,o)=>a+o.f,0);
+  const p=v=>Math.round(v*100)+'%';
+  document.getElementById('out').innerHTML=
+    row('Current rule: count UKIDSS stars in circle', nU+' stars → '+(nU>=2?'blend, reject':'clean'), nU<2, 'Ignores brightness completely')+
+    row('Brightness rule using UKIDSS (2 μm)', 'our star = '+p(kS)+' → '+(kS>=0.5?'keep':'reject'), kS>=0.5, 'Measures light at the wrong wavelength')+
+    row('Brightness rule using GLIMPSE (3.6 μm)', 'our star = '+p(gS)+' → '+(gS>=0.5?'keep':'reject'), gS>=0.5, 'Measures light at WISE\'s wavelength')+
+    `<div style="font-size:13px;color:var(--text-secondary);padding:4px 2px">True share of the WISE light from our star: <span style="color:var(--text-primary);font-weight:500">${p(tS)}</span></div>`;
+}
+show(0);
+</script>

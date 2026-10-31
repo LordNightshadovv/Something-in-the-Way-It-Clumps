@@ -1,0 +1,28 @@
+Elia (2021) + Molinari (2016) preprocessing run
+Elia rows before filtering: 94,604
+Elia rows inside footprint: 22,824
+Unique exact 350 um matches: 677
+Unmatched or ambiguous footprint rows: 22,147
+Ambiguous matched identifiers: 0
+Invalid Elia equatorial coordinates in footprint: 0
+Invalid PMW coordinates among unique matches: 0
+Invalid ellipse geometries among matches: 0
+Suspicious ellipse geometries among matches: 9
+FWHMA < FWHMB among matches (preserved raw): 245
+Half-longer-axis > 65 arcsec among matches: 0
+Primary matched-only Gator rows: 677
+All-Elia position aid rows (not ellipse-ready): 22,824
+
+Primary Gator IPAC table: first 5 rows
+clump_id,ra,dec (PMW J2000 degrees)
+21997,285.8842900000,7.2654330000
+21998,286.4558000000,6.9784720000
+23341,288.8021300000,9.6571060000
+23359,287.9197500000,10.1573880000
+22564,286.1990600000,8.6534440000
+
+IPAC read-back: passed with astropy.io.ascii IPAC parser.
+Gator upload columns: ra and dec, decimal degrees; clump_id is retained as an extra identifier.
+No radius column is present; set the circular preselection radius to 65 arcsec in Gator.
+The source catalog definition identifies RAJ2000/DEJ2000 as J2000 coordinates.
+No remote Gator upload was attempted.

@@ -1,0 +1,208 @@
+data_root: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research
+  & Brainstormed Topics/Astro x AI/Maps & Catalog
+output_dir: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic
+  Research & Brainstormed Topics/Astro x AI/Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch
+parent_geometry_path: Data Exploration and Visualization Scripts/Elia 2021 Molinari
+  2016 accepted parent clump table/higal_parent_clumps_v1.csv
+parent_ra: pmw_ra
+parent_dec: pmw_dec
+retrieval_radius_arcsec: 65.0
+blend_neighbor_radius_arcsec: 5.0
+crowding_radius_arcsec: 5.0
+thresholds_arcsec:
+- 0.3
+- 0.5
+- 1.0
+- 1.2
+- 2.0
+- 3.0
+- 5.0
+control_shift_arcsec: 45.0
+control_shifts_arcsec:
+- - 30.0
+  - 0.0
+- - -30.0
+  - 0.0
+- - 0.0
+  - 30.0
+- - 0.0
+  - -30.0
+- - 45.0
+  - 0.0
+- - 0.0
+  - 45.0
+ukidss_original_65_path: Data Exploration and Visualization Scripts/Elia 2021 Molinari
+  2016 accepted parent clump table/ukidss_gps_dr8_wsa_crossid/ukidss_gps_dr8_all_pairings.parquet
+surveys:
+  GLIMPSE I:
+    slug: glimpse
+    id: designation
+    clump: clump_id
+    ra: ra
+    dec: dec
+    filtered_path: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic
+      Research & Brainstormed Topics/Astro x AI/Runs/2026-10-20_g3_v1/ellipse_full/glimpse_ellipse_filtered.parquet
+    original_65_path: Catalogs/glimpse_higal_bulk.tbl
+    boundary_columns:
+    - designation
+    - ra
+    - dec
+    - mag_j
+    - dj_m
+    - mag_h
+    - dh_m
+    - mag_ks
+    - dks_m
+    - mag3_6
+    - d3_6m
+    - mag4_5
+    - d4_5m
+    - mag5_8
+    - d5_8m
+    - mag8_0
+    - d8_0m
+    - f_j
+    - df_j
+    - f_h
+    - df_h
+    - f_ks
+    - df_ks
+    - f3_6
+    - df3_6
+    - f4_5
+    - df4_5
+    - f5_8
+    - df5_8
+    - f8_0
+    - df8_0
+    - sqf_j
+    - sqf_h
+    - sqf_ks
+    - sqf_3_6
+    - sqf_4_5
+    - sqf_5_8
+    - sqf_8_0
+    - csf
+    - tmass_designation
+    - tmass_cntr
+    expected_unique: 283213
+    position_metadata: ra,dec in degrees; IRSA metadata says EQUINOX=J2000; dra,ddec
+      are documented equatorial RA/Dec positional errors in arcsec; no cross term
+      is supplied.
+    uncertainty:
+      east_sigma: dra
+      north_sigma: ddec
+      correlation: null
+  AllWISE:
+    slug: allwise
+    id: designation
+    clump: clump_id
+    ra: ra
+    dec: dec
+    filtered_path: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic
+      Research & Brainstormed Topics/Astro x AI/Runs/2026-10-20_g3_v1/ellipse_full/allwise_ellipse_filtered.parquet
+    original_65_path: Catalogs/allwise_higal_bulk.tbl
+    boundary_columns:
+    - designation
+    - ra
+    - dec
+    - sigra
+    - sigdec
+    - sigradec
+    - ra_pm
+    - dec_pm
+    - pmra
+    - pmdec
+    - w1mpro
+    - w1sigmpro
+    - w1snr
+    - w2mpro
+    - w2sigmpro
+    - w2snr
+    - w3mpro
+    - w3sigmpro
+    - w3snr
+    - w4mpro
+    - w4sigmpro
+    - w4snr
+    - cc_flags
+    - ext_flg
+    - var_flg
+    - ph_qual
+    - det_bit
+    - nb
+    - na
+    - w1sat
+    - w2sat
+    - w3sat
+    - w4sat
+    expected_unique: 45801
+    position_metadata: ra,dec in degrees; IRSA metadata says EQUINOX=J2000. AllWISE
+      has ra_pm,dec_pm and pm fields; this run uses catalog ra,dec at delivered epoch.
+      sigra/sigdec in arcsec and sigradec describe the RA/Dec cross term.
+    uncertainty:
+      east_sigma: sigra
+      north_sigma: sigdec
+      correlation: sigradec
+      covariance_rule: sigradec_signed_square
+  UKIDSS GPS DR8:
+    slug: ukidss
+    id: sourceID
+    clump: clump_id
+    ra: RA
+    dec: Dec
+    filtered_path: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic
+      Research & Brainstormed Topics/Astro x AI/Runs/2026-10-20_g3_v1/ellipse_full/ukidss_ellipse_filtered.parquet
+    original_65_path: Data Exploration and Visualization Scripts/Elia 2021 Molinari
+      2016 accepted parent clump table/ukidss_gps_dr8_wsa_crossid/ukidss_gps_dr8_all_pairings.parquet
+    boundary_columns:
+    - sourceID
+    - RA
+    - Dec
+    - mergedClass
+    - priOrSec
+    - JAperMag3
+    - JAperMag3Err
+    - HAperMag3
+    - HAperMag3Err
+    - K_1AperMag3
+    - K_1AperMag3Err
+    - K_2AperMag3
+    - K_2AperMag3Err
+    - H2AperMag3
+    - H2AperMag3Err
+    - mergedClassStat
+    - jErrBits
+    - hErrBits
+    - k_1ErrBits
+    - k_2ErrBits
+    expected_unique: 2048652
+    position_metadata: RA,Dec in degrees; the saved WSA pairings do not provide per-source
+      positional uncertainty or a resolved epoch propagation model.
+pairs:
+- - GLIMPSE I
+  - UKIDSS GPS DR8
+- - GLIMPSE I
+  - AllWISE
+- - UKIDSS GPS DR8
+  - AllWISE
+proposed_pair_policy:
+  GLIMPSE I__UKIDSS GPS DR8:
+    radius_arcsec: 1.0
+    rule: mutual nearest; one candidate in both directions at threshold; no blending
+      evidence
+    evidence_note: Historical provisional radius held fixed to isolate G3. Reassess
+      using this run's diagnostics; no new radius optimization performed.
+  GLIMPSE I__AllWISE:
+    radius_arcsec: 2.0
+    rule: mutual nearest; one candidate in both directions at threshold; no WISE competing-counterpart
+      flag
+    evidence_note: Historical provisional radius held fixed to isolate G3. Reassess
+      using this run's diagnostics; no new radius optimization performed.
+  UKIDSS GPS DR8__AllWISE:
+    radius_arcsec: 1.2
+    rule: mutual nearest; one candidate in both directions at threshold; no WISE competing-counterpart
+      flag
+    evidence_note: Historical provisional radius held fixed to isolate G3. Reassess
+      using this run's diagnostics; no new radius optimization performed.
+geometry_convention: G3

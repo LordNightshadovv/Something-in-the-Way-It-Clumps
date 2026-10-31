@@ -1,0 +1,50 @@
+GLIMPSE I unique ids in unique_survey_detections: 284309
+AllWISE unique ids in unique_survey_detections: 45911
+UKIDSS GPS DR8 unique ids in unique_survey_detections: 2059419
+GLIMPSE I unique in ellipse-filtered parquet 284309 identical to unique_survey_detections: True
+AllWISE unique in ellipse-filtered parquet 45911 identical to unique_survey_detections: True
+UKIDSS GPS DR8 unique in ellipse-filtered parquet 2059419 identical to unique_survey_detections: True
+mw rows 233931 status: {'provisional_unambiguous': 233931} survey_count: {2: 233487, 3: 444} member_count: {2: 233487, 3: 444}
+unresolved rows 17479 {'missing_pairwise_support': 17479} survey_count: {3: 17479} member_count: {3: 17479}
+unmatched rows 1868896 {('AllWISE', 'ambiguous_candidate_only'): 22191, ('AllWISE', 'no_accepted_counterpart_in_covered_downloaded_search'): 2886, ('GLIMPSE I', 'ambiguous_candidate_only'): 26417, ('GLIMPSE I', 'no_accepted_counterpart_in_covered_downloaded_search'): 6493, ('UKIDSS GPS DR8', 'ambiguous_candidate_only'): 219972, ('UKIDSS GPS DR8', 'no_accepted_counterpart_in_covered_downloaded_search'): 1590937}
+coverage_limited rows 0
+accepted links 269777 {'GLIMPSE I__UKIDSS GPS DR8': 248492, 'GLIMPSE I__AllWISE': 20803, 'UKIDSS GPS DR8__AllWISE': 482} {'provisionally_accepted': 269777}
+
+GLIMPSE I: unique=284,309; in no bucket=0; in >1 bucket=0; bucket ids not in unique list=0
+ sum of bucket memberships: 284309
+
+AllWISE: unique=45,911; in no bucket=0; in >1 bucket=0; bucket ids not in unique list=0
+ sum of bucket memberships: 45911
+
+UKIDSS GPS DR8: unique=2,059,419; in no bucket=0; in >1 bucket=0; bucket ids not in unique list=0
+ sum of bucket memberships: 2059419
+survey                                                          AllWISE  GLIMPSE I  UKIDSS GPS DR8
+bucket                                                                                            
+multiwavelength|provisional_unambiguous|survey_count=2             2911     233476          230587
+multiwavelength|provisional_unambiguous|survey_count=3              444        444             444
+unmatched|ambiguous_candidate_only                                22191      26417          219972
+unmatched|no_accepted_counterpart_in_covered_downloaded_search     2886       6493         1590937
+unresolved|missing_pairwise_support|survey_count=3                17479      17479           17479
+TOTAL (sum of buckets)                                            45911     284309         2059419
+                   unique     in_mw  not_in_mw  frac_not_in_mw
+GLIMPSE I        284309.0  233920.0    50389.0         0.17723
+AllWISE           45911.0    3355.0    42556.0         0.92692
+UKIDSS GPS DR8  2059419.0  231031.0  1828388.0         0.88782
+survey_count==1 rows in mw: 0  member_count==1 rows: 0
+
+Accepted links by pair and the status of the group they belong to:
+pair                                         GLIMPSE I__AllWISE  GLIMPSE I__UKIDSS GPS DR8  UKIDSS GPS DR8__AllWISE
+group_status                                                                                                       
+missing_pairwise_support (missing edge: GA)                   0                         20                       20
+missing_pairwise_support (missing edge: GU)                   7                          0                        7
+missing_pairwise_support (missing edge: UA)               17452                      17452                        0
+provisional_unambiguous                                    3344                     231020                      455
+TOTAL accepted links                                      20803                     248492                      482
+
+group (status, survey_count, member_count) -> n groups:
+   ('missing_pairwise_support', 3, 3) 17479
+   ('provisional_unambiguous', 2, 2) 233487
+   ('provisional_unambiguous', 3, 3) 444
+composition of provisional_unambiguous groups: {'G+U': 230576, 'A+G+U': 444, 'A+G': 2900, 'A+U': 11}
+composition of unresolved groups: {('missing_pairwise_support', 'A+G+U'): 17479}
+PYTHONDONTWRITEBYTECODE=1 python3 -B t3_group_accounting.py  37.81s user 56.76s system 46% cpu 3:22.76 total

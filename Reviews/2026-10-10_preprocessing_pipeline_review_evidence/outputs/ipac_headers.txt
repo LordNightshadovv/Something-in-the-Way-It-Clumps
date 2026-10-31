@@ -1,0 +1,376 @@
+=== allwise_higal_bulk.tbl
+0 \                                                                               
+1 \fixlen = T
+2 \RowsRetrieved =            419366
+3 \ORIGIN  = 'IPAC Infrared Science Archive (IRSA), Caltech/JPL'
+4 \SIMULATED_TABLE  = 'n'
+5 \DATETIME= '2026-10-03 08:55:08'
+6 \DATABASE= 'AllWISE Source Catalog (allwise_p3as_psd)'
+7 \EQUINOX = 'J2000'
+8 \NOTE    = 'Column names with suffix _01 are from the input file gator_parent_centers_v1.tbl_1602336344.'
+9 \NOTE    = 'Column cntr_01 is a sequential counter added to ID each row in the user input file gator_parent_centers_v1.tbl_1602336344.'
+10 \NOTE    = 'dist_x is the distance in arcsec between each input source and its potential match in the AllWISE Source Catalog.'
+11 \NOTE    = 'pang_x is position angle, measured eastward from north, between the input source and potential match in the AllWISE Source Catalog. 
+12 \NOTE    = 'Output rows are ordered by increasing cntr_01, and for each cntr_01 by increasing dist_x.'
+13 \StatusFile = '/workspace/TMP_Xr1MHm_1615112/Gator/irsa/3157105/log.3157105.html'
+14 \SQL     = 'WHERE  (A.cntr_01 = B.cntr_x) and (((B.x-A.x_01)*(B.x-A.x_01)+(B.y-A.y_01)*(B.y-A.y_01)+(B.z-A.z_01)*(B.z-A.z_01)) '
+15 \ Cont.  = '<= 9.93062182058781202e-08d) ' 
+16 \SQL     = 'SELECT (85 column names follow in next row.)'
+17 \Upload   = 'file=gator_parent_centers_v1.tbl_1602336344 radius=65 unit=arcsec'
+18 \ 
+19 \ cntr_01 
+20 \ ___ entry counter (key) number (unique within table)
+21 \ designation 
+22 \ ___ WISE source designation
+23 \ ra (deg) 
+24 \ ___ right ascension (J2000)
+25 \ dec (deg) 
+26 \ ___ declination (J2000)
+27 \ sigra (arcsec) 
+28 \ ___ uncertainty in RA
+29 \ sigdec (arcsec) 
+30 \ ___ uncertainty in DEC
+31 \ sigradec (arcsec) 
+32 \ ___ cross-term of RA and Dec uncertainties
+33 \ glon (deg) 
+34 \ ___ galactic longitude
+35 \ glat (deg) 
+36 \ ___ galactic latitude
+37 \ elon (deg) 
+38 \ ___ ecliptic longitude
+39 \ elat (deg) 
+40 \ ___ ecliptic latitude
+41 \ wx (pix) 
+42 \ ___ x-pixel coordinate, all bands
+43 \ wy (pix) 
+44 \ ___ y-pixel coordinate, all bands
+45 \ w1mpro (mag) 
+46 \ ___ instrumental profile-fit photometry magnitude, band 1
+47 \ w1sigmpro (mag) 
+48 \ ___ instrumental profile-fit photometry flux uncertainty in mag units, band 1
+49 \ w1snr 
+50 \ ___ instrumental profile-fit photometry S/N ratio, band 1
+51 \ w1rchi2 
+52 \ ___ instrumental profile-fit photometry reduced chi^2, band 1
+53 \ w2mpro (mag) 
+54 \ ___ instrumental profile-fit photometry magnitude, band 2
+55 \ w2sigmpro (mag) 
+56 \ ___ instrumental profile-fit photometry flux uncertainty in mag units, band 2
+57 \ w2snr 
+58 \ ___ instrumental profile-fit photometry S/N ratio, band 2
+59 \ w2rchi2 
+60 \ ___ instrumental profile-fit photometry reduced chi^2, band 2
+61 \ w3mpro (mag) 
+62 \ ___ instrumental profile-fit photometry magnitude, band 3
+63 \ w3sigmpro (mag) 
+64 \ ___ instrumental profile-fit photometry flux uncertainty in mag units, band 3
+65 \ w3snr 
+66 \ ___ instrumental profile-fit photometry S/N ratio, band 3
+67 \ w3rchi2 
+68 \ ___ instrumental profile-fit photometry reduced chi^2, band 3
+69 \ w4mpro (mag) 
+70 \ ___ instrumental profile-fit photometry magnitude, band 4
+71 \ w4sigmpro (mag) 
+72 \ ___ instrumental profile-fit photometry flux uncertainty in mag units, band 4
+73 \ w4snr 
+74 \ ___ instrumental profile-fit photometry S/N ratio, band 4
+75 \ w4rchi2 
+76 \ ___ instrumental profile-fit photometry reduced chi^2, band 4
+77 \ rchi2 
+78 \ ___ instrumental profile-fit photometry reduced chi squared, total
+79 \ nb 
+80 \ ___ number of blend components used in each fit
+81 \ na 
+82 \ ___ active deblend flag (=1 if actively deblended)
+83 \ w1sat 
+84 \ ___ fraction of pixels affected by saturation, band 1
+85 \ w2sat 
+86 \ ___ fraction of pixels affected by saturation, band 2
+87 \ w3sat 
+88 \ ___ fraction of pixels affected by saturation, band 3
+89 \ w4sat 
+90 \ ___ fraction of pixels affected by saturation, band 4
+91 \ satnum 
+92 \ ___ minimum sample at which saturation occurs in frame stack, 1 char per band
+93 \ ra_pm (deg) 
+94 \ ___ Right ascension at epoch MJD=55400.0 (2010.5589) from pff model incl. motion
+95 \ dec_pm (deg) 
+96 \ ___ Declination at epoch MJD=55400.0 (2010.5589) from pff model incl. motion
+97 \ sigra_pm (arcsec) 
+98 \ ___ One-sigma uncertainty in RA from pff model incl. motion
+99 \ sigdec_pm (arcsec) 
+100 \ ___ One-sigma uncertainty in DEC  from pff model incl. motion
+101 \ sigradec_pm (arcsec) 
+102 \ ___ The co-sigma of the equatorial position uncertainties from ppf model incl motion
+103 \ pmra (mas/yr) 
+104 \ ___ Apparent motion in RA
+105 \ sigpmra (mas/yr) 
+106 \ ___ Uncertainty in the RA motion estimate
+107 \ pmdec (mas/yr) 
+108 \ ___ Apparent motion in Dec
+109 \ sigpmdec (mas/yr) 
+110 \ ___ Uncertainty in the Dec  motion estimate
+111 \ w1rchi2_pm 
+112 \ ___ Reduced chi^2 of the W1 profile-fit photometry measurement including motion est
+113 \ w2rchi2_pm 
+114 \ ___ Reduced chi^2 of the W2 profile-fit photometry measurement including motion est
+115 \ w3rchi2_pm 
+116 \ ___ Reduced chi^2 of the W3 profile-fit photometry measurement including motion est
+117 \ w4rchi2_pm 
+118 \ ___ Reduced chi^2 of the W4 profile-fit photometry measurement including motion est
+119 \ rchi2_pm 
+120 \ ___ Combined Reduced chi^2 in all bands for the pff photometry includes src motion
+121 \ pmcode 
+122 \ ___ Motion estimate quality code
+123 \ cc_flags 
+124 \ ___ prioritized artifacts affecting the source in each band
+125 \ ext_flg 
+126 \ ___ probability that source morphology is not consistent with single PSF
+127 \ var_flg 
+128 \ ___ probability that flux varied in any band greater than amount expected from unc.s
+129 \ ph_qual 
+130 \ ___ photometric quality of each band (A=highest, U=upper limit)
+131 \ det_bit 
+132 \ ___ bit-encoded integer indicating detection for each band
+133 \ moon_lev 
+134 \ ___ level of moon contamination in coadd (ceiling(#frmmoon/#frames*10)), 1 per band
+135 \ w1nm 
+136 \ ___ number of profile-fit flux measurements for source with SNR >= 3, band 1
+137 \ w1m 
+138 \ ___ number of profile-fit flux measurements for source, band 1
+139 \ w2nm 
+140 \ ___ number of profile-fit flux measurements for source with SNR >= 3, band 2
+141 \ w2m 
+142 \ ___ number of profile-fit flux measurements for source, band 2
+143 \ w3nm 
+144 \ ___ number of profile-fit flux measurements for source with SNR >= 3, band 3
+145 \ w3m 
+146 \ ___ number of profile-fit flux measurements for source, band 3
+147 \ w4nm 
+148 \ ___ number of profile-fit flux measurements for source with SNR >= 3, band 4
+149 \ w4m 
+150 \ ___ number of profile-fit flux measurements for source, band 4
+151 \ w1cov 
+152 \ ___ mean coverage depth, band 1
+153 \ w2cov 
+154 \ ___ mean coverage depth, band 2
+155 \ w3cov 
+156 \ ___ mean coverage depth, band 3
+157 \ w4cov 
+158 \ ___ mean coverage depth, band 4
+159 \ tmass_key 
+160 \ ___ closest associated 2MASS All-Sky Release PSC key
+161 \ r_2mass (arcsec) 
+162 \ ___ radial offset between WISE src and associated 2MASS src
+163 \ pa_2mass (deg) 
+164 \ ___ position angle (E of N) of vector from WISE src to associated 2MASS src
+165 \ n_2mass 
+166 \ ___ number of 2MASS All-Sky PSC entries found within search radius of WISE src
+167 \ j_m_2mass (mag) 
+168 \ ___ J magnitude entry of the associated 2MASS All-Sky PSC source
+169 \ j_msig_2mass (mag) 
+170 \ ___ J photometric uncertainty of the associated 2MASS All-Sky PSC source
+171 \ h_m_2mass (mag) 
+172 \ ___ H magnitude entry of the associated 2MASS All-Sky PSC source
+173 \ h_msig_2mass (mag) 
+174 \ ___ H photometric uncertainty of the associated 2MASS All-Sky PSC source
+175 \ k_m_2mass (mag) 
+176 \ ___ Ks magnitude entry of the associated 2MASS All-Sky PSC source
+177 \ k_msig_2mass (mag) 
+178 \ ___ Ks photometric uncertainty of the associated 2MASS All-Sky PSC source
+179 \ 
+180 916 '|      cntr_01|        dist_x|        pang_x| clump_id_01|               ra_01|              dec_01|          designation|          ra|         dec|    sigra|   sigdec|  sigradec|        glon|        glat|        elon|        elat|       wx|       wy|  w1mpro| w1sigmpro|    w1snr|   w1rchi2|  w2mpro'
+181 916 '|         long|        double|        double|        char|              double|              double|                 char|      double|      double|   double|   double|    double|      double|      double|      double|      double|   double|   double|  double|    double|   double|    double|  double'
+182 916 '|             |        arcsec|           deg|            |                 deg|                 deg|                     |         deg|         deg|   arcsec|   arcsec|    arcsec|         deg|         deg|         deg|         deg|      pix|      pix|     mag|       mag|         |          |     mag'
+183 916 '|         null|          null|          null|        null|                null|                null|                 null|        null|        null|     null|     null|      null|        null|        null|        null|        null|     null|     null|    null|      null|     null|      null|    null'
+first data line index 184 len 916 '             1      12.260716     139.256083         5036     2.7264509000e+02    -2.0654761000e+01   J181035.39-203926.4  272.6474656  -20.6573413    0.0712    0.0746    -0.0174    9.9993458   -0.757'
+=== glimpse_higal_bulk.tbl
+0 \                                                                               
+1 \fixlen = T
+2 \RowsRetrieved =           2701972
+3 \ORIGIN  = 'IPAC Infrared Science Archive (IRSA), Caltech/JPL'
+4 \SIMULATED_TABLE  = 'n'
+5 \DATETIME= '2026-10-03 08:54:54'
+6 \DATABASE= 'GLIMPSE I Spring '07 Catalog (<a href='/data/SPITZER/GLIMPSE/gator_docs/GLIMPSE_colDescriptions.html' target='doc'>highly reliable</a>) (glimpse_s07)'
+7 \EQUINOX = 'J2000'
+8 \NOTE    = 'Column names with suffix _01 are from the input file gator_parent_centers_v1.tbl_481183756.'
+9 \NOTE    = 'Column cntr_01 is a sequential counter added to ID each row in the user input file gator_parent_centers_v1.tbl_481183756.'
+10 \NOTE    = 'dist_x is the distance in arcsec between each input source and its potential match in the GLIMPSE I Spring '07 Catalog (<a href='/data/SPITZER/GLIMPSE/gator_docs/GLIMPSE_colDescriptions.ht
+11 \NOTE    = 'pang_x is position angle, measured eastward from north, between the input source and potential match in the GLIMPSE I Spring '07 Catalog (<a href='/data/SPITZER/GLIMPSE/gator_docs/GLIMPSE_
+12 \NOTE    = 'Output rows are ordered by increasing cntr_01, and for each cntr_01 by increasing dist_x.'
+13 \StatusFile = '/workspace/TMP_Xr1MHm_1615112/Gator/irsa/3155583/log.3155583.html'
+14 \SQL     = 'WHERE  (A.cntr_01 = B.cntr_x) and (((B.x-A.x_01)*(B.x-A.x_01)+(B.y-A.y_01)*(B.y-A.y_01)+(B.z-A.z_01)*(B.z-A.z_01)) '
+15 \ Cont.  = '<= 9.93062182058781202e-08d) ' 
+16 \SQL     = 'SELECT (84 column names follow in next row.)'
+17 \Upload   = 'file=gator_parent_centers_v1.tbl_481183756 radius=65 unit=arcsec'
+18 \ 
+19 \ cntr_01 
+20 \ ___ entry counter (key) number (unique within table)
+21 \ designation 
+22 \ ___ GLIMPSEI source designation name
+23 \ tmass_designation 
+24 \ ___ Source name (designation) from 2MASS All-Sky point source catalog (PSC)
+25 \ tmass_cntr 
+26 \ ___ Unique id number for the 2MASS source from the 2MASS All-Sky PSC
+27 \ l (deg) 
+28 \ ___ Galactic longitude
+29 \ b (deg) 
+30 \ ___ Galactic latitude
+31 \ dl (arcsec) 
+32 \ ___ error in Galactic longitude
+33 \ db (arcsec) 
+34 \ ___ error in Galactic latitude
+35 \ ra (deg) 
+36 \ ___ Right ascension J2000
+37 \ dec (deg) 
+38 \ ___ Declination J2000
+39 \ dra (arcsec) 
+40 \ ___ error in Right ascension
+41 \ ddec (arcsec) 
+42 \ ___ error in Declination
+43 \ csf 
+44 \ ___ close source flag
+45 \ mag_j (mag) 
+46 \ ___ 2MASS All-Sky PSC J Band magnitude
+47 \ dj_m (mag) 
+48 \ ___ 2MASS All-Sky PSC J Band 1 sigma error
+49 \ mag_h (mag) 
+50 \ ___ 2MASS All-Sky PSC H Band magnitude
+51 \ dh_m (mag) 
+52 \ ___ 2MASS All-Sky PSC H Band 1 sigma error
+53 \ mag_ks (mag) 
+54 \ ___ 2MASS All-Sky PSC Ks Band magnitude
+55 \ dks_m (mag) 
+56 \ ___ 2MASS All-Sky PSC Ks Band 1 sigma error
+57 \ mag3_6 (mag) 
+58 \ ___ 3.6um IRAC (Band 1) magnitude
+59 \ d3_6m (mag) 
+60 \ ___ 3.6um IRAC (Band 1) 1 sigma error
+61 \ mag4_5 (mag) 
+62 \ ___ 4.5um IRAC (Band 2) magnitude
+63 \ d4_5m (mag) 
+64 \ ___ 4.5um IRAC (Band 2) 1 sigma error
+65 \ mag5_8 (mag) 
+66 \ ___ 5.8um IRAC (Band 3) magnitude
+67 \ d5_8m (mag) 
+68 \ ___ 5.8um IRAC (Band 3) 1 sigma error
+69 \ mag8_0 (mag) 
+70 \ ___ 8.0um IRAC (Band 4) magnitude
+71 \ d8_0m (mag) 
+72 \ ___ 8.0um IRAC (Band 4) 1 sigma error
+73 \ f_j (mJy) 
+74 \ ___ 2MASS All-Sky PSC J Band flux
+75 \ df_j (mJy) 
+76 \ ___ 2MASS All-Sky PSC J Band 1 sigma error
+77 \ f_h (mJy) 
+78 \ ___ 2MASS All-Sky PSC H Band flux
+79 \ df_h (mJy) 
+80 \ ___ 2MASS All-Sky PSC H Band 1 sigma error
+81 \ f_ks (mJy) 
+82 \ ___ 2MASS All-Sky PSC Ks Band flux
+83 \ df_ks (mJy) 
+84 \ ___ 2MASS All-Sky PSC Ks Band 1 sigma error
+85 \ f3_6 (mJy) 
+86 \ ___ 3.6um IRAC (Band 1) flux
+87 \ df3_6 (mJy) 
+88 \ ___ 3.6um IRAC (Band 1) 1 sigma error
+89 \ f4_5 (mJy) 
+90 \ ___ 4.5um IRAC (Band 2) flux
+91 \ df4_5 (mJy) 
+92 \ ___ 4.5um IRAC (Band 2) 1 sigma error
+93 \ f5_8 (mJy) 
+94 \ ___ 5.8um IRAC (Band 3) flux
+95 \ df5_8 (mJy) 
+96 \ ___ 5.8um IRAC (Band 3) 1 sigma error
+97 \ f8_0 (mJy) 
+98 \ ___ 8.0um IRAC (Band 4) flux
+99 \ df8_0 (mJy) 
+100 \ ___ 8.0um IRAC (Band 4) 1 sigma error
+101 \ rms_f3_6 (mJy) 
+102 \ ___ rms deviation of the individual detections from the final flux for 3.6um IRAC
+103 \ rms_f4_5 (mJy) 
+104 \ ___ rms deviation of the individual detections from the final flux for 4.5um IRAC
+105 \ rms_f5_8 (mJy) 
+106 \ ___ rms deviation of the individual detections from the final flux for 5.8um IRAC
+107 \ rms_f8_0 (mJy) 
+108 \ ___ rms deviation of the individual detections from the final flux for 8.0um IRAC
+109 \ sky_3_6 (MJy/sr) 
+110 \ ___ Local sky background for 3.6um IRAC  (Band 1)
+111 \ sky_4_5 (MJy/sr) 
+112 \ ___ Local sky background for 4.5um IRAC  (Band 2)
+113 \ sky_5_8 (MJy/sr) 
+114 \ ___ Local sky background for 5.8um IRAC  (Band 3)
+115 \ sky_8_0 (MJy/sr) 
+116 \ ___ Local sky background for 8.0um IRAC  (Band 4)
+117 \ sn_j 
+118 \ ___ 2MASS All-Sky PSC J Band Signal/Noise
+119 \ sn_h 
+120 \ ___ 2MASS All-Sky PSC H Band Signal/Noise
+121 \ sn_ks 
+122 \ ___ 2MASS All-Sky PSC Ks Band Signal/Noise
+123 \ sn_3_6 
+124 \ ___ 3.6um IRAC (Band 1) Signal/Noise
+125 \ sn_4_5 
+126 \ ___ 4.5um IRAC (Band 2) Signal/Noise
+127 \ sn_5_8 
+128 \ ___ 5.8um IRAC (Band 3) Signal/Noise
+129 \ sn_8_0 
+130 \ ___ 8.0um IRAC (Band 4) Signal/Noise
+131 \ dens_3_6 (count/arcmin**2) 
+132 \ ___ Local source density for 3.6um IRAC (Band 1)
+133 \ dens_4_5 (count/arcmin**2) 
+134 \ ___ Local source density for 4.5um IRAC (Band 2)
+135 \ dens_5_8 (count/arcmin**2) 
+136 \ ___ Local source density for 5.8um IRAC (Band 3)
+137 \ dens_8_0 (count/arcmin**2) 
+138 \ ___ Local source density for 8.0um IRAC (Band 4)
+139 \ m3_6 
+140 \ ___ Number of detections for 3.6um IRAC (Band 1)
+141 \ m4_5 
+142 \ ___ Number of detections for 4.5um IRAC (Band 2)
+143 \ m5_8 
+144 \ ___ Number of detections for 5.8um IRAC (Band 3)
+145 \ m8_0 
+146 \ ___ Number of detections for 8.0um IRAC (Band 4)
+147 \ n3_6 
+148 \ ___ Number of possible detections for 3.6um IRAC (Band 1)
+149 \ n4_5 
+150 \ ___ Number of possible detections for 4.5um IRAC (Band 2)
+151 \ n5_8 
+152 \ ___ Number of possible detections for 5.8um IRAC (Band 3)
+153 \ n8_0 
+154 \ ___ Number of possible detections for 8.0um IRAC (Band 4)
+155 \ sqf_j 
+156 \ ___ 2MASS All-Sky PSC J Band Source Quality Flag
+157 \ sqf_h 
+158 \ ___ 2MASS All-Sky PSC H Band Source Quality Flag
+159 \ sqf_ks 
+160 \ ___ 2MASS All-Sky PSC Ks Band Source Quality Flag
+161 \ sqf_3_6 
+162 \ ___ Source Quality Flag for 3.6um IRAC (Band 1)
+163 \ sqf_4_5 
+164 \ ___ Source Quality Flag for 4.5um IRAC (Band 2)
+165 \ sqf_5_8 
+166 \ ___ Source Quality Flag for 5.8um IRAC (Band 3)
+167 \ sqf_8_0 
+168 \ ___ Source Quality Flag for 8.0um IRAC (Band 4)
+169 \ mf3_6 
+170 \ ___ Flux calculation method flag 3.6um IRAC (Band 1)
+171 \ mf4_5 
+172 \ ___ Flux calculation method flag 4.5um IRAC (Band 2)
+173 \ mf5_8 
+174 \ ___ Flux calculation method flag 5.8um IRAC (Band 3)
+175 \ mf8_0 
+176 \ ___ Flux calculation method flag 8.0um IRAC (Band 4)
+177 \ 
+178 \ color36_45 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+179 \ color36_58 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+180 \ color36_80 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+181 \ color45_58 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+182 \ color45_80 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+183 \ color58_80 ->  Reference:    Input column(s): mag3_6, mag4_5, mag5_8, mag8_0
+184 1668 '|      cntr_01|        dist_x|        pang_x| clump_id_01|               ra_01|              dec_01|                designation| tmass_designation|   tmass_cntr|                   l|                   b|                  dl|                  db|                  ra|                 dec|             '
+185 1668 '|         long|        double|        double|        char|              double|              double|                       char|              char|          int|              double|              double|              double|              double|              double|              double|             '
+186 1668 '|             |        arcsec|           deg|            |                 deg|                 deg|                           |                  |             |                 deg|                 deg|              arcsec|              arcsec|                 deg|                 deg|             '
+187 1668 '|         null|          null|          null|        null|                null|                null|                       null|              null|         null|                null|                null|                null|                null|                null|                null|             '
+first data line index 188 len 1668 '             1       6.523830       7.894626         5036     2.7264509000e+02    -2.0654761000e+01   SSTGLMC G010.0022-00.7535   18103487-2039105      45456584            10.002276            -0.7535'

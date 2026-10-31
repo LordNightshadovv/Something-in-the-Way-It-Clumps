@@ -1,0 +1,220 @@
+{
+  "run_mode": "full",
+  "parent_table": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/higal_parent_clumps_v1.csv",
+  "parent_clumps": 17596,
+  "valid_parent_geometries": 17596,
+  "invalid_parent_geometries": {},
+  "pa_convention": "degrees north through east; PA is along Molinari axis a/FWHMA; preserve axis labels",
+  "offset_method": "Astropy SkyCoord.spherical_offsets_to and SkyCoord.separation (ICRS), units arcsec",
+  "ellipse_transform": "x_A=E*sin(PA)+N*cos(PA); y_B=E*cos(PA)-N*sin(PA); q=(x_A/(FWHMA/2))^2+(y_B/(FWHMB/2))^2",
+  "synthetic_geometry_validation": {
+    "pass": true,
+    "rotated_45_degree_cases": [
+      {
+        "case": "A_boundary",
+        "ellipse_q": 1.0,
+        "inside": true
+      },
+      {
+        "case": "B_boundary",
+        "ellipse_q": 1.0,
+        "inside": true
+      },
+      {
+        "case": "A_outside",
+        "ellipse_q": 1.0200999999920413,
+        "inside": false
+      },
+      {
+        "case": "B_outside",
+        "ellipse_q": 1.0201000001289942,
+        "inside": false
+      }
+    ],
+    "pa_zero_checks": {
+      "north_axis_q": 1.0,
+      "east_axis_q": 1.0
+    },
+    "pa_90_a_smaller_than_b_checks": {
+      "east_axis_a_q": 1.0,
+      "north_axis_b_q": 1.0,
+      "dimensions_kept_as_a_1_b_2_arcsec": true
+    },
+    "ra_wrap_center_deg": 359.999
+  },
+  "association_index_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/ellipse_footprint_filter/outputs/full/combined_association_index.parquet",
+  "association_index_expected_rows": 23039524,
+  "association_index_readback_rows": 23039524,
+  "ukidss_batch_provenance": {
+    "batch_count": 18,
+    "batch_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "input_pairings": 19918186
+  },
+  "surveys": [
+    {
+      "survey": "GLIMPSE I",
+      "input_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Catalogs/glimpse_higal_bulk.tbl",
+      "input_pairings": 2701972,
+      "retained_inside": 285544,
+      "rejected_outside": 2416428,
+      "invalid_or_unmatched": 0,
+      "retention_percent_of_all_pairings": 10.567985160467984,
+      "clumps_with_retained_sources": 17537,
+      "clumps_with_zero_retained_sources": 59,
+      "shared_sources_across_multiple_retained_clumps": 1235,
+      "status_counts": {
+        "outside_ellipse": 2416428,
+        "inside_ellipse": 285544
+      },
+      "reported_separation_crosscheck": {
+        "checked": 32,
+        "pass": true,
+        "comparison": "IRSA dist_x versus source ra/dec and uploaded ra_01/dec_01",
+        "reported_distance_unit": "arcsec",
+        "unit_evidence": "IPAC metadata declares dist_x in arcsec",
+        "max_absolute_difference_arcsec": 4.790048766523114e-07
+      },
+      "observed_ukidss_batch_ids": null,
+      "filtered_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/ellipse_footprint_filter/outputs/full/glimpse_ellipse_filtered.parquet",
+      "invalid_rows_path": null,
+      "input_rows_processed": 2701972,
+      "filtered_parquet_readback_rows": 285544
+    },
+    {
+      "survey": "AllWISE",
+      "input_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Catalogs/allwise_higal_bulk.tbl",
+      "input_pairings": 419366,
+      "retained_inside": 46150,
+      "rejected_outside": 373216,
+      "invalid_or_unmatched": 0,
+      "retention_percent_of_all_pairings": 11.004707105487809,
+      "clumps_with_retained_sources": 16264,
+      "clumps_with_zero_retained_sources": 1332,
+      "shared_sources_across_multiple_retained_clumps": 239,
+      "status_counts": {
+        "outside_ellipse": 373216,
+        "inside_ellipse": 46150
+      },
+      "reported_separation_crosscheck": {
+        "checked": 32,
+        "pass": true,
+        "comparison": "IRSA dist_x versus source ra/dec and uploaded ra_01/dec_01",
+        "reported_distance_unit": "arcsec",
+        "unit_evidence": "IPAC metadata declares dist_x in arcsec",
+        "max_absolute_difference_arcsec": 4.910057143092672e-07
+      },
+      "observed_ukidss_batch_ids": null,
+      "filtered_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/ellipse_footprint_filter/outputs/full/allwise_ellipse_filtered.parquet",
+      "invalid_rows_path": null,
+      "input_rows_processed": 419366,
+      "filtered_parquet_readback_rows": 46150
+    },
+    {
+      "survey": "UKIDSS GPS DR8",
+      "input_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/ukidss_gps_dr8_wsa_crossid/ukidss_gps_dr8_all_pairings.parquet",
+      "input_pairings": 19918186,
+      "retained_inside": 2068488,
+      "rejected_outside": 17849698,
+      "invalid_or_unmatched": 0,
+      "retention_percent_of_all_pairings": 10.384921598784146,
+      "clumps_with_retained_sources": 17561,
+      "clumps_with_zero_retained_sources": 35,
+      "shared_sources_across_multiple_retained_clumps": 9068,
+      "status_counts": {
+        "outside_ellipse": 17849698,
+        "inside_ellipse": 2068488
+      },
+      "reported_separation_crosscheck": {
+        "checked": 32,
+        "pass": true,
+        "comparison": "UKIDSS distance versus source RA/Dec and upload_RA/upload_Dec",
+        "reported_distance_unit": "arcsec",
+        "unit_evidence": "Parquet/FITS VOTable did not declare a unit; values match Astropy angular separations in arcsec",
+        "max_absolute_difference_arcsec": 1.9237944570704713e-10
+      },
+      "observed_ukidss_batch_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "filtered_path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/ellipse_footprint_filter/outputs/full/ukidss_ellipse_filtered.parquet",
+      "invalid_rows_path": null,
+      "input_rows_processed": 19918186,
+      "filtered_parquet_readback_rows": 2068488
+    }
+  ],
+  "counts_reconcile": true,
+  "source_identity_caveat": "The parent table documents 16,919 positional_strong Molinari matches whose source identity/geometry transfer is not independently established; filtered rows retain clump_id, which can be joined to the parent table to recover match_method and other provenance fields.",
+  "independent_output_readback": {
+    "filtered_datasets": {
+      "GLIMPSE I": {
+        "readback_rows": 285544,
+        "input_columns_preserved": 90,
+        "missing_input_columns": [],
+        "ellipse_q_min": 8.809124581440276e-07,
+        "ellipse_q_max": 0.9999947339737456,
+        "nonfinite_ellipse_q_count": 0,
+        "retained_membership_violations": 0
+      },
+      "AllWISE": {
+        "readback_rows": 46150,
+        "input_columns_preserved": 85,
+        "missing_input_columns": [],
+        "ellipse_q_min": 2.819282278843423e-05,
+        "ellipse_q_max": 0.9999983715653077,
+        "nonfinite_ellipse_q_count": 0,
+        "retained_membership_violations": 0
+      },
+      "UKIDSS GPS DR8": {
+        "readback_rows": 2068488,
+        "input_columns_preserved": 31,
+        "missing_input_columns": [],
+        "ellipse_q_min": 2.877859148449504e-08,
+        "ellipse_q_max": 0.9999996959503923,
+        "nonfinite_ellipse_q_count": 0,
+        "retained_membership_violations": 0
+      }
+    },
+    "association_index_rows": 23039524,
+    "association_index_rows_by_survey": {
+      "GLIMPSE I": 2701972,
+      "AllWISE": 419366,
+      "UKIDSS GPS DR8": 19918186
+    },
+    "pass": true
+  }
+}

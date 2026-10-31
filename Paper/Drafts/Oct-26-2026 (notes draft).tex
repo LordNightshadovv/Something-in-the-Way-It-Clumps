@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+
+% English text and fonts: pdfLaTeX setup
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{listings}
+
+% Page layout for a standalone draft
+\usepackage[margin=2.5cm]{geometry}
+
+% Mathematics
+\usepackage{amsmath,amssymb}
+
+% Figures and tables
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% Numbers and physical units
+\usepackage{siunitx}
+
+% Author-year citations
+\usepackage[authoryear,round]{natbib}
+
+% Optional: code in the paper or appendix
+\usepackage{listings}
+
+% Optional: separately captioned figure panels
+% \usepackage{subcaption}
+
+% Hyperlinks and cross-references
+% Keep these near the end, with cleveref after hyperref
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref} % Automatic cross-reference names
+
+\title{Two Views of Clump Evolution}
+\author{Vold Cao}
+\date{October 2026}
+
+% Temporary text for sections that have not been written yet
+\newcommand{\placeholder}{%
+    \noindent\textit{[To be written.]}\par
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Keywords: 
+\end{abstract}
+
+% Optional table of contents for the full report
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\section{General Notes (Delete before 1st Complete Draft)}
+   - research question: 
+            1. Do high-mass star-forming clumps provide useful predictive information about the aggregate evolutionary status of the YSO population associated with the clump? (Overall)
+            2. What features of the clump play the most important roles? (LOFO and Ablation)
+                - roles here must be predictive power, with analysis being lofo and grouped ablation (removing features that may correlate or provide similar info).
+            3. Do images of the clumps (several images, each at one particular bandwith) provide more information than catalog data of the clumps? (ML vs CNN)
+- We only consider \textit{photometric association}. That is, the YSOs are projected onto the clump and thus photometrically associated with it, but unless we know the distance (sometimes practically unattainable although theoretically obtainable) we do not know if they just overlap or are actually physically associated.
+            
+\section{Introduction}
+\placeholder
+- hook: why we should care or why the community already cares, in 1-2 sentences
+- roadmap: 
+        - research question: 
+            1. Do high-mass star-forming clumps provide any additional information about the aggregate evolutionary status of the YSO population associated with the clump? (Overall)
+            2. What features of the clump play the most important roles? (LOFO and Ablation)
+            3. Do images of the clumps (several images, each at one particular bandwith) provide more information than catalog data of the clumps? (ML vs CNN)
+        - what we want to do here, with pointers to specific sections
+        - aggregate evolutionary class, a number calculated from the class of all YSOs associated with a clump, is a proxy of the evolutionary class of the population in the clump.
+        - where we'll announce results and conclusions
+        - no conclusions given
+        
+
+- notable novel contributions
+
+\section{Scientific Background and Related Studies}
+\placeholder
+- define and distinguish clumps and YSOs
+- importance of high-mass star-forming clumps 
+
+- studying the evolution of YSO population associated with a clump is important
+- aggregate evolutionary class, a number calculated from the class of all YSOs associated with a clump, is a proxy of the evolutionary class of the population in the clump.
+- prior efforts to find predictors and proxies
+    - Urquhart et al. found L/M
+
+- more recently there have been attempts to utilize ml
+    - Maruccia et al.
+
+- the gaps:
+- end with "that's why we're here"
+\section{Data and Target Definition}
+
+\subsection{Surveys and Parent Sample}
+\placeholder
+- higal (elia, molinari)
+    - elia 2021 did not supply 350µm; had to match Elia with Molinari, got 17k instead of 90k.
+- allwise
+- glimpse
+- ukidss gps 8
+\subsection{Positional Associations, Cross-Matching, and Sample Selection}
+\placeholder
+
+\textbf{- match Elia and Molinari PMW clumps}, transfer the PMW 350 µm fitted ellipse geometry (center, FWHMA/FWHMB, and PA) to each accepted Elia parent clump.
+- rules: accept exact-ID matches; otherwise:
+    - compare coordinates in Elia's DESIGNATION\verb|_|350 to Molinari coordinates
+    - require pairwise mutual closest neighbors. 
+    define $d_1$ to be distance between the pair of interest and $d_2$ the distance between the second closest PMW source to the Elia source of interest.
+    $d_1\leq5″, d_2>5″, d_2/d_1\geq2,$ and $d_2-d_1\geq5″.$
+
+
+\textbf{- bulk retrieve ALLWISE, GLIMPSE, and UKIDSS GPS 8}
+\textbf{- G3: Galactic Coordinates convention}
+- rule: 65" radius of retrieval, as the greatest semiaxis among all 350µm elipses from Molinary catalogue is roughly 59", hence securing that all sources within clump 350µm ellipses must have been retrieved with a 65" radius
+- action: GLIMPSE I Spring '07 Catalog ("highly reliable") instead of Archive (includes low reliability). Catalog was used in an experimental updated rule that will be discussed later (WISE Blend updated rule).
+- rule: for UKIDSS GPS DR8, priOrSec <= 0 OR priOrSec = frameSetID. Essentially, UKIDSS observed the sky in frames (patches) that may have overlapped; the survey labels a preferred detection as primary and another one as secondary if the two are deemed duplicates of the same source due to overlapping.
+
+\textbf{- membership verification}; for each clump, preserve only sources within their fitted 350µm elipse.
+- action+rule: offsets were calculated
+\[u = −E \cos P + N \sin P; v = E \sin P + N \cos P\]
+Here, $E$ is the source’s angular offset east of the clump centre, in Galactic coordinates, $N$ is its angular offset north of the centre, and $P$ is the ellipse’s position angle relative to the A axis (measured from Galactic west toward Galactic north).
+Offset q:
+\[q=(\frac{u}{a})^2+(\frac{v}{b})^2\]
+Where semiaxes $a$ and $b$ are
+\[a = \frac{FWHM_{A}}2{}, b=\frac{FWHM_{B}}{2}\]
+The source is accepted as within the ellipse if $q\leq1$.
+P is relative to A even if $FWHM_A<FWHM_B$
+- rule: if a source appears in more than one clump, all associations are kept.
+
+\textbf{- Positional cross-matching for sources}
+- rule: (radii) We call a certain positional cross-match between detections from 2 and only 2surveys a "match" or a "pass" if they are:
+    - within a given radius. GLIMPSE-UKIDSS 1.0″, GLIMPSE–AllWISE 2.0″, UKIDSS–AllWISE 1.2″.
+    - Reciprocal nearest neighbours.
+    - Exactly one candidate at each endpoint within the pair radius.
+    - Both endpoints belong to the primary matching inventory.
+    - The applicable blend rule passes.
+- initial rule: only accepted sources with detections from all three surveys IFF U-W, U-G, W-G AND with no more than 2 UKIDSS or GLIMPSE source, depending on which pair of counterparts are being assessed, in the WISE blend (the source of interest is included in the count).
+- This 3-survey rule, however, had left only 451 sources that passed positional cross-matching; 
+- updated rule: accepted sources if G-U, G-W (U-W not required); instead of looking for other sources in WISE blend, we calculated a proxy of flux contribution of the G source of interest to the WISE blend. It's only a proxy because it's calculated by dividing the G source's flux by the summed flux of all sources (including counterpart of interest) within a circle of 5" radius centered at the WISE catalogue position (as G wavelength is close to W wavelength).
+Blend rule:
+
+\[s_b=\frac{\text{flux of the nominated GLIMPSE counterpart in band }}{\text{summed GLIMPSE neighbour flux within 5" of WISE in band}}\]
+
+if $s_b\geq0.8$ for both 4.5$\mu $m and 3.6$\mu $m, the source passes the blend rule, as these are the two wavelength bands that sit close to the WISE bands.
+
+\subsection{Label Provenance and Continuous Target Definition}
+\placeholder
+- YSO-class
+- evostats
+- aggregate evolutionary class, a number calculated from the class of all YSOs associated with a clump, is a proxy of the evolutionary class of the population in the clump.
+- justification for proxy choice: average class = 1 + proportion of class II. This makes it inherently a good proxy for the overall evolutionary status of this YSO population and even a better one than binary (rounded) used by Maruccia in training.
+\subsection{Catalog Features and Image Inputs}
+\placeholder
+\subsection{Label Uncertainty and Input--Target Dependence}
+\placeholder
+
+\section{Computational Methods}
+
+\subsection{Catalog-Only Models}
+\placeholder
+\subsection{Image-Only Convolutional Neural Networks}
+\placeholder
+\subsection{Catalog--Image Fusion}
+\placeholder
+\subsection{Continuous Regression and Discrete Classification Baselines}
+\placeholder
+\subsection{Predictive Uncertainty and Calibration}
+\placeholder
+
+\section{Experimental Design and Evaluation}
+
+\subsection{Region-Aware Training, Validation, and Test Splits}
+\placeholder
+\subsection{Leakage Controls, Training, and Model Selection}
+\placeholder
+\subsection{Matched Comparisons of Catalog-Only, Image-Only, and Fused Models}
+\placeholder
+\subsection{Evaluation Metrics and Statistical Uncertainty}
+\placeholder
+\subsection{Ablation and Leave-One-Feature-Out Analysis}
+\placeholder
+\subsection{Robustness to Observational and Regional Differences}
+\placeholder
+
+\section{Results}
+
+\subsection{Catalog-Only, Image-Only, and Fusion Performance}
+\placeholder
+\subsection{Continuous-Score Prediction and Comparison with Discrete Classification}
+\placeholder
+\subsection{Ablation and Leave-One-Feature-Out Results}
+\placeholder
+\subsection{Performance across Held-Out Regions}
+\placeholder
+\subsection{Prediction Uncertainty and Error Analysis}
+\placeholder
+\subsection{Candidate Prioritization and Source-Level Case Studies}
+\placeholder
+
+\section{Discussion}
+
+\subsection{Astrophysical Interpretation of Predictive Information}
+\placeholder
+\subsection{Interpretation of the Continuous Clump Population Score}
+\placeholder
+\subsection{Comparison with Previous Studies}
+\placeholder
+\subsection{Selection Effects, Generalization, and Limitations}
+\placeholder
+
+\section{Conclusions}
+
+
+\section*{Data and Code Availability}
+\placeholder
+\section*{Acknowledgments and Funding}
+\placeholder
+\section*{Author Contributions}
+\placeholder
+\section*{Disclosure of AI Assistance}
+\placeholder
+\section*{References}
+
+
+\appendix
+
+
+\section{Extended Data and Label Documentation}
+
+\subsection{Catalog Feature Dictionary and Units}
+
+\subsection{Detailed Cross-Matching and Sample Selection}
+
+\subsection{Label Construction and Quality Flags}
+
+
+\section{Image Construction and Preprocessing}
+
+\subsection{Cutouts, Coordinates, and Reprojection}
+
+\subsection{Resolution, Masking, and Normalization}
+
+\subsection{Additional Image Examples}
+
+
+\section{Implementation and Reproducibility}
+
+\subsection{Model Architectures and Hyperparameters}
+
+\subsection{Training Configuration, Random Seeds, and Computing Resources}
+
+\subsection{Code, Environment, and Reproduction Instructions}
+
+
+\section{Supplementary Evaluation}
+
+\subsection{Full Repeated-Run and Region-Level Results}
+
+\subsection{Additional Ablations and Robustness Tests}
+
+\subsection{Extended Diagnostics and Error Analysis}
+
+
+\section{Candidate Catalog and Extended Case Studies}
+
+\subsection{Source-Level Predictions and Uncertainties}
+
+\subsection{Candidate Review and Additional Cutouts}
+\end{document}

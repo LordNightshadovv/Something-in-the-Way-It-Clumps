@@ -1,0 +1,32 @@
+{
+  "unchanged_functions": [
+    "path_for",
+    "data_path_for",
+    "read_table",
+    "write_parquet",
+    "write_multiwavelength_sources",
+    "valid_coords",
+    "consolidate",
+    "unit_vectors",
+    "coverage_mask",
+    "local_neighbor_counts",
+    "crowding_bins",
+    "stream_raw_batches",
+    "extract_boundary_pools",
+    "boundary_pair_candidates",
+    "uncertainty_metrics",
+    "shift_catalog",
+    "resume_finalize"
+  ],
+  "changed_functions": [
+    "search_candidates",
+    "refresh_candidate_relationships",
+    "main",
+    "pa_sensitivity",
+    "report"
+  ],
+  "exact_equivalence_cases": 15,
+  "function_tests_passed": 7,
+  "performance_change": "Use existing rank==2 to extract second-nearest distance instead of groupwise Python callbacks. Exact DataFrame equality verified against historical functions for ties, dense/isolated candidates, invalid coordinates, asymmetric lists and RA wrap.",
+  "resume": "Completed G3 raw-65 candidate pools reused; all pairwise/control diagnostics recomputed."
+}

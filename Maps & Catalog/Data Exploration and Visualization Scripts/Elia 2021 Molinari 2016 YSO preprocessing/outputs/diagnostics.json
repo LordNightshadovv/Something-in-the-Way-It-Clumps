@@ -1,0 +1,419 @@
+{
+  "catalog_scope_notes": [
+    "The local Elia CSV has 94,604 rows, equal to the Elia paper's high-reliability table count; the low-reliability 55,619-row table is not present as this input file.",
+    "Only 677 of the 22,824 footprint rows match the 2016 PMW Name exactly after FITS fixed-width padding is stripped. Case-folding and alphanumeric normalization do not increase this count.",
+    "The 2021 paper says its SED lists start from Molinari et al. photometry 'in preparation'. The exact-ID coverage pattern is consistent with a catalog-version difference, but this is an inference and is not proven as the cause of the unmatched rows.",
+    "No nearest-neighbor fallback was used. Unmatched parent clumps remain in the all-footprint geometry CSV and unmatched CSV with blank Molinari ellipse fields.",
+    "The authoritative Gator table contains matched rows only and uses matched PMW RAJ2000/DEJ2000 centers. The separately named all-Elia positions table preserves parent coverage but is not ellipse-ready.",
+    "No GLIMPSE or AllWISE queries and no exact ellipse cut were performed."
+  ],
+  "counts": {
+    "all_elia_footprint_position_aid_rows": 22824,
+    "ambiguous_identifier_match_file_rows": 0,
+    "ambiguous_identifier_match_rows_inside_footprint": 0,
+    "duplicate_elia_designation_350_keys_inside_footprint": 0,
+    "duplicate_molinari_name_keys_global": 1,
+    "elia_rows_before_filtering": 94604,
+    "elia_rows_inside_10_to_60_deg_and_abs_b_le_1_deg": 22824,
+    "inside_footprint_join_status_counts": {
+      "matched": 677,
+      "unmatched_in_molinari_2016_pmw": 22147
+    },
+    "invalid_elia_equatorial_coordinates_all_rows": 0,
+    "invalid_elia_equatorial_coordinates_inside_footprint": 0,
+    "invalid_elia_galactic_coordinates_all_rows": 0,
+    "invalid_ellipse_geometry_among_matches": 0,
+    "invalid_molinari_equatorial_coordinates_among_unique_matches": 0,
+    "matched_rows_with_Constr_equal_4": 9,
+    "matched_rows_with_FWHMA_less_than_FWHMB": 245,
+    "matched_rows_with_duplicate_Elia_ID_excluded_from_upload": 0,
+    "matched_rows_with_equal_FWHMA_and_FWHMB": 3,
+    "matched_rows_with_fitst_not_1": 0,
+    "matched_rows_with_half_longer_axis_over_65_arcsec": 0,
+    "missing_designation_350_inside_footprint": 0,
+    "primary_gator_upload_rows": 677,
+    "successfully_matched_unique_350um_counterparts": 677,
+    "suspicious_ellipse_geometry_among_matches": 9,
+    "unmatched_or_ambiguous_rows": 22147
+  },
+  "inputs": {
+    "elia_csv": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Catalogs/Hi-GAL 360\u00ba physical properties (Elia 2021)/higal-elia-2021.csv",
+    "elia_csv_sha256": "a7f343aadcc6df0b5b422f883c1cdc95bf1bf749163a08501105a75f697f03c8",
+    "original_files_modified": false,
+    "pmw_fits": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Catalogs/HI-GAL CSC (Molinari 2016)/J_A+A_591_A149_higalpmw.fits",
+    "pmw_fits_sha256": "dc030f895d2bf8a73d86b681fb586341fe87d4074d7d397f06eb271e6bde2845"
+  },
+  "outputs": {
+    "ambiguous_identifier_candidates": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/ambiguous_identifier_matches.csv",
+    "full_elia_parent_positions_not_ellipse_ready": {
+      "circular_radius_arcsec_to_set_in_gator": 65.0,
+      "columns": [
+        "clump_id",
+        "ra",
+        "dec"
+      ],
+      "equinox": "J2000.0",
+      "first_five_rows": [
+        {
+          "clump_id": "21981",
+          "dec": 6.633576,
+          "ra": 287.02611
+        },
+        {
+          "clump_id": "21982",
+          "dec": 6.941256,
+          "ra": 286.43567
+        },
+        {
+          "clump_id": "21983",
+          "dec": 7.020746,
+          "ra": 286.28765
+        },
+        {
+          "clump_id": "21984",
+          "dec": 6.737776,
+          "ra": 286.85351
+        },
+        {
+          "clump_id": "21985",
+          "dec": 6.83507,
+          "ra": 286.67111
+        }
+      ],
+      "gator_required_coordinate_columns": "ra and dec present as decimal degrees",
+      "ipac_parser_round_trip": "passed",
+      "path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/elia_footprint_all_valid_positions_not_ellipse_ready.tbl",
+      "radius_column_present": false,
+      "row_count": 22824,
+      "units": {
+        "dec": "deg",
+        "ra": "deg"
+      }
+    },
+    "galactic_plot": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/elia_galactic_footprint_and_pmw_matches.png",
+    "geometry_table_all_footprint_rows": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/geometry_all_footprint_clumps.csv",
+    "primary_gator_ipac_table": {
+      "circular_radius_arcsec_to_set_in_gator": 65.0,
+      "columns": [
+        "clump_id",
+        "ra",
+        "dec"
+      ],
+      "equinox": "J2000.0",
+      "first_five_rows": [
+        {
+          "clump_id": "21997",
+          "dec": 7.265433,
+          "ra": 285.88429
+        },
+        {
+          "clump_id": "21998",
+          "dec": 6.978472,
+          "ra": 286.4558
+        },
+        {
+          "clump_id": "23341",
+          "dec": 9.657106,
+          "ra": 288.80213
+        },
+        {
+          "clump_id": "23359",
+          "dec": 10.157388,
+          "ra": 287.91975
+        },
+        {
+          "clump_id": "22564",
+          "dec": 8.653444,
+          "ra": 286.19906
+        }
+      ],
+      "gator_required_coordinate_columns": "ra and dec present as decimal degrees",
+      "ipac_parser_round_trip": "passed",
+      "path": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/gator_matched_pmw_centers_65arcsec_preselection.tbl",
+      "radius_column_present": false,
+      "row_count": 677,
+      "units": {
+        "dec": "deg",
+        "ra": "deg"
+      }
+    },
+    "unmatched_or_ambiguous_rows": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 YSO preprocessing/outputs/unmatched_or_ambiguous_footprint_clumps.csv"
+  },
+  "runtime": {
+    "astropy": "5.3.4",
+    "matplotlib": "3.8.0",
+    "numpy": "1.26.3",
+    "python": "3.9.18"
+  },
+  "schema_inspection": {
+    "elia_embedded_units": "CSV has no unit metadata; article defines GLON/GLAT and RA/Dec fields, and values are decimal degrees.",
+    "elia_exact_columns": [
+      "id",
+      "designation",
+      "glon",
+      "glat",
+      "ra",
+      "dec",
+      "designation_70",
+      "f70",
+      "df70",
+      "f70_tot",
+      "df70_tot",
+      "f70_add_tot",
+      "df70_add_tot",
+      "ulim_70",
+      "designation_160",
+      "f160",
+      "df160",
+      "f160_add",
+      "df160_add",
+      "ulim_160",
+      "designation_250",
+      "f250",
+      "df250",
+      "designation_350",
+      "f350",
+      "df350",
+      "fsc350",
+      "dfsc350",
+      "designation_500",
+      "f500",
+      "df500",
+      "fsc500",
+      "dfsc500",
+      "designation_21",
+      "f21",
+      "df21",
+      "f21_tot",
+      "df21_tot",
+      "designation_22",
+      "f22",
+      "df22",
+      "f22_tot",
+      "df22_tot",
+      "designation_24",
+      "f24",
+      "df24",
+      "f24_tot",
+      "df24_tot",
+      "designation_870",
+      "f870",
+      "df870",
+      "designation_1100",
+      "f1100",
+      "df1100",
+      "dfwhm250",
+      "dist",
+      "vlsr",
+      "d_flag",
+      "r_gal",
+      "diam",
+      "m_lars",
+      "fit_type",
+      "evol_flag",
+      "mass",
+      "dmass",
+      "temp",
+      "dtemp",
+      "lam_0_tk",
+      "l_bol",
+      "lratio",
+      "t_bol",
+      "surf_dens"
+    ],
+    "elia_required_columns": [
+      "dec",
+      "designation",
+      "designation_350",
+      "glat",
+      "glon",
+      "id",
+      "ra"
+    ],
+    "fwhm_definitions": {
+      "FWHMA": "FWHM along fitted elliptical-Gaussian axis a; FITS unit arcsec.",
+      "FWHMB": "FWHM along fitted elliptical-Gaussian axis b; FITS unit arcsec.",
+      "PA": "Fitted ellipse position angle with catalog convention N toward E; FITS unit deg; raw values are preserved.",
+      "axis_order": "A/B are retained exactly; A is not assumed numerically larger than B."
+    },
+    "identifier_join": "Elia designation_350 -> Molinari FITS Name; only fixed-width FITS padding is stripped for the exact key comparison.",
+    "join_used_case_or_punctuation_normalization": false,
+    "normalization_audit_counts": {
+      "alphanumeric_casefold_normalized_diagnostic": 677,
+      "casefold_normalized_diagnostic": 677,
+      "exact_after_fits_padding_trim": 677
+    },
+    "pmw": {
+      "column_names": [
+        "recno",
+        "rowid",
+        "Name",
+        "GLON",
+        "GLAT",
+        "e_GLON",
+        "e_GLAT",
+        "RAJ2000",
+        "DEJ2000",
+        "Image",
+        "Xpos",
+        "Ypos",
+        "e_Xpos",
+        "e_Ypos",
+        "Source",
+        "Fint",
+        "e_Fint",
+        "Fpeak",
+        "e_Fpeak",
+        "FWHMA",
+        "FWHMB",
+        "e_FWHMA",
+        "e_FWHMB",
+        "PA",
+        "e_PA",
+        "Bckg",
+        "Bckga",
+        "Bckgb",
+        "Bckgc",
+        "Bckgd",
+        "Bckge",
+        "Bckgf",
+        "rms",
+        "rmss",
+        "SNR",
+        "detX",
+        "detY",
+        "detX45",
+        "detY45",
+        "detlimX",
+        "detlimY",
+        "detlimx45",
+        "detlimy45",
+        "Clump",
+        "Ncomp",
+        "Xcent",
+        "Ycent",
+        "Xwin",
+        "Ywin",
+        "NCont",
+        "Cent",
+        "DOF",
+        "Chi2",
+        "Chi2O",
+        "fitst",
+        "Guess",
+        "Group",
+        "Constr",
+        "rd2dx",
+        "rd2dy",
+        "rd2dx45",
+        "rd2dy45",
+        "ovlap",
+        "ovflux"
+      ],
+      "column_units": {
+        "Bckg": "MJy/sr",
+        "Bckga": "MJy/sr",
+        "Bckgb": "MJy/sr",
+        "Bckgc": "MJy.sr**-1.pixel**-1",
+        "Bckgd": "MJy.sr**-1.pixel**-2",
+        "Bckge": "MJy.sr**-1.pixel**-2",
+        "Bckgf": "MJy.sr**-1.pixel**-2",
+        "Cent": "pix",
+        "DEJ2000": "deg",
+        "FWHMA": "arcsec",
+        "FWHMB": "arcsec",
+        "Fint": "Jy",
+        "Fpeak": "MJy/sr",
+        "GLAT": "deg",
+        "GLON": "deg",
+        "PA": "deg",
+        "RAJ2000": "deg",
+        "Xcent": "pix",
+        "Xpos": "pix",
+        "Xwin": "pix",
+        "Ycent": "pix",
+        "Ypos": "pix",
+        "Ywin": "pix",
+        "detlimX": "MJy.sr**-1.pixel**-2",
+        "detlimY": "MJy.sr**-1.pixel**-2",
+        "detlimx45": "MJy.sr**-1.pixel**-2",
+        "detlimy45": "MJy.sr**-1.pixel**-2",
+        "e_FWHMA": "arcsec",
+        "e_FWHMB": "arcsec",
+        "e_Fint": "Jy",
+        "e_Fpeak": "MJy/sr",
+        "e_GLAT": "deg",
+        "e_GLON": "deg",
+        "e_PA": "deg",
+        "e_Xpos": "pix",
+        "e_Ypos": "pix",
+        "rms": "MJy/sr",
+        "rmss": "MJy/sr"
+      },
+      "coordinate_columns": [
+        "RAJ2000",
+        "DEJ2000",
+        "GLON",
+        "GLAT"
+      ],
+      "extension_name": "J/A+A/591/A149/higalpmw",
+      "geometry_columns": [
+        "FWHMA",
+        "FWHMB",
+        "PA"
+      ],
+      "key_column": "Name",
+      "quality_columns_included": [
+        "fitst",
+        "Constr",
+        "e_FWHMA",
+        "e_FWHMB",
+        "e_PA",
+        "Chi2O",
+        "Ncomp",
+        "NCont",
+        "Clump",
+        "Guess",
+        "Group",
+        "SNR"
+      ],
+      "row_count": 161946,
+      "verified_coordinate_geometry_units": {
+        "DEJ2000": "deg",
+        "FWHMA": "arcsec",
+        "FWHMB": "arcsec",
+        "GLAT": "deg",
+        "GLON": "deg",
+        "PA": "deg",
+        "RAJ2000": "deg"
+      }
+    }
+  },
+  "value_checks": {
+    "duplicate_elia_designation_350_keys_in_footprint": [],
+    "global_duplicate_molinari_name_keys": [
+      {
+        "Name": "HIGALPM300.1579-0.2036",
+        "row_count": 2
+      }
+    ],
+    "matched_FWHMA_arcsec_range": {
+      "max": 113.94000244140625,
+      "min": 23.75
+    },
+    "matched_FWHMB_arcsec_range": {
+      "max": 83.4000015258789,
+      "min": 23.75
+    },
+    "matched_elia_to_pmw_centroid_offset_arcsec": {
+      "max": 35.08269866004517,
+      "median": 4.70165753610576,
+      "min": 0.11520000000322632
+    },
+    "matched_raw_PA_deg_range": {
+      "max": 320.6000061035156,
+      "min": -357.20001220703125
+    },
+    "raw_PA_range_validation": "Finiteness checked; no 0..180 degree restriction or modulo normalization applied because raw catalog PA values include negative and >180 degree values."
+  }
+}

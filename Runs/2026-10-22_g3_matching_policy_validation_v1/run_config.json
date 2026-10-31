@@ -1,0 +1,106 @@
+{
+  "run_id": "2026-10-22_g3_matching_policy_validation_v1",
+  "policy": "Policies/positional_crossmatch_policies_v2.md",
+  "policy_section": "8; DR-2026-10-22-02",
+  "baseline_run": "Runs/2026-10-20_g3_v1",
+  "baseline_inputs_reused": true,
+  "pair_radii_arcsec": {
+    "GLIMPSE I__UKIDSS GPS DR8": 1.0,
+    "GLIMPSE I__AllWISE": 2.0,
+    "UKIDSS GPS DR8__AllWISE": 1.2
+  },
+  "blend_neighbour_radius_arcsec": 5.0,
+  "terminal_accounting_precedence": [
+    "invalid_input",
+    "unassessed",
+    "held_unresolved",
+    "accepted_multi",
+    "accepted_pair",
+    "unmatched_under_policy"
+  ],
+  "failure_reason_policy": "Record every applicable reason independently; no exclusive primary reason is inferred.",
+  "cells": {
+    "A": {
+      "grouping": "all three accepted pair edges",
+      "blend": "existing WISE neighbour-count veto",
+      "status": "completed; exact baseline membership reproduced, full terminal ledger and six shifted controls completed"
+    },
+    "B": {
+      "grouping": "all three accepted pair edges",
+      "blend": "nominated (WISE, GLIMPSE) flux proxy replaces both WISE count vetoes",
+      "proxy_categories": {
+        "clean": "share >= 0.80 in both relevant bands",
+        "fail": "share < 0.50 in either assessed band",
+        "intermediate": "otherwise assessed; not accepted in primary 0.80 analysis",
+        "unassessed": "unavailable/nonunique anchor, missing or invalid/saturated relevant flux, or incomplete five-arcsec neighbor inventory; never accepted",
+        "sensitivity": "require both-band shares >=0.50, >=0.70, >=0.80, or >=0.90"
+      },
+      "competing_anchors": "assess separately per nominated pair; never transfer clean status between GLIMPSE anchors; only accepted one-to-one G-W candidates enter a triplet",
+      "unassessed": "missing/invalid/saturated relevant flux, inadequate Archive coverage, or missing G anchor remains unassessed and is not accepted",
+      "status": "completed at experimental >=0.80 both-band cutoff; full terminal ledger and six shifted controls completed; shifted proxy controls wholly unassessed"
+    },
+    "C": {
+      "grouping": "same accepted G-U and G-W anchor; U-W gate diagnostic only",
+      "blend": "existing WISE neighbour-count veto",
+      "status": "completed; 17,900 same-anchor hubs, full terminal ledger and six shifted controls completed"
+    },
+    "D": {
+      "grouping": "same accepted G-U and G-W anchor; U-W gate diagnostic only",
+      "blend": "nominated (WISE, GLIMPSE) flux proxy replaces both WISE count vetoes",
+      "proxy_categories": {
+        "clean": "share >= 0.80 in both relevant bands",
+        "fail": "share < 0.50 in either assessed band",
+        "intermediate": "otherwise assessed; not accepted in primary 0.80 analysis",
+        "unassessed": "unavailable/nonunique anchor, missing or invalid/saturated relevant flux, or incomplete five-arcsec neighbor inventory; never accepted",
+        "sensitivity": "require both-band shares >=0.50, >=0.70, >=0.80, or >=0.90"
+      },
+      "status": "completed at experimental >=0.80 both-band cutoff; full terminal ledger and six shifted controls completed; shifted proxy controls wholly unassessed"
+    }
+  },
+  "archive_inventory": {
+    "catalog": "IRSA GLIMPSE Archive glimpse_s07_ar",
+    "initial_aperture_arcsec": 5.0,
+    "bands_micron": [
+      3.6,
+      4.5
+    ],
+    "anchor_inventory": "unique reliable GLIMPSE Catalog anchors only; Archive rows are neighbour/photometry evidence, never added as matching detections",
+    "flux_policy": "one Archive source realization per nominated Catalog anchor; numerator and WISE-centered Archive denominator use the same Archive product; Catalog copy is not added into the sum; invalid, saturated, missing or uncertain mapping is unknown, never zero",
+    "quality": "unscreened valid-neighbour share is primary exploratory; retain all Archive rows and source flags; strict SQF=0 conditional share is a separately reported sensitivity",
+    "query_status": "Completed: 45,801 WISE-centered and 283,213 GLIMPSE-anchor-centered 5-arcsec positions; 567 anchor batches; every anchor returned rows and has one Archive correspondence within 0.5 arcsec. Query return is not proof of catalogue completeness."
+  },
+  "source_id_conflicts": "Compared intrinsic columns present in the filtered source-clump tables, excluding query/clump metadata; no conflicting field values found.",
+  "classification_sensitivity": "pending; no dependent classification product found in scoped workspace",
+  "shift_controls": {
+    "shifts_arcsec": [
+      [
+        30,
+        0
+      ],
+      [
+        -30,
+        0
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        -30
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        0,
+        45
+      ]
+    ],
+    "geometry": "shift GLIMPSE anchor positions and their boundary-competitor pool; retain actual UKIDSS/AllWISE populations and the same common-coverage eligibility",
+    "selection": "recompute candidate competition, radii, uniqueness, grouping, neighbour-count or nominated-pair proxy gates per cell; U-W gate remains diagnostic in hub cells",
+    "reporting": "per shift counts and control/real ratios, plus crowding, brightness, background, and available-band strata; report proxy-unassessed controls separately",
+    "status": "Six full-group shifted-position controls completed for A-D; B/D shifted nominated-anchor proxy cases were all unassessed and their zero accepted counts are not interpretable as zero false-association rates."
+  }
+}

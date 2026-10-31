@@ -1,0 +1,92 @@
+<div id="crossmatch-sets">
+  <style>
+    #crossmatch-sets .set-figure {width:100%;display:block;}
+    #crossmatch-sets .set-figure text {fill:var(--foreground);font-size:12px;}
+    #crossmatch-sets .set-caption {margin:8px 0;}
+  </style>
+  <h3>Experimental triplet selections</h3>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th>Cell</th><th>Grouping</th><th>WISE screening</th><th class="text-end">Triplets</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>All three pairs</td><td>Neighbour count</td><td class="text-end tabular-nums">451</td></tr>
+        <tr><td>B</td><td>All three positional pairs</td><td>Flux proxy ≥80% in both bands</td><td class="text-end tabular-nums">19,127</td></tr>
+        <tr><td>C</td><td>Same-G hub</td><td>Neighbour count</td><td class="text-end tabular-nums">17,900</td></tr>
+        <tr><td>D</td><td>Same-G hub</td><td>Flux proxy ≥80% in both bands</td><td class="text-end tabular-nums">21,013</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">Compare selections
+      <select class="form-select" id="crossmatch-comparison">
+        <option value="AC">Grouping only: A → C</option>
+        <option value="CD">Blend screening only: C → D</option>
+        <option value="AB">Blend screening only: A → B</option>
+        <option value="BD">Grouping after proxy: B → D</option>
+        <option value="AD">Both changes: A → D</option>
+      </select>
+    </label>
+  </div>
+  <svg class="set-figure" role="img" aria-labelledby="crossmatch-title crossmatch-description">
+    <title id="crossmatch-title">Overlap of selected triplets</title>
+    <desc id="crossmatch-description"></desc>
+    <g class="drawing"></g>
+  </svg>
+  <div class="set-caption text-small" aria-live="polite" id="crossmatch-detail"></div>
+  <div class="text-small">Exact membership counts · schematic areas, not proportional · 80% experimental proxy threshold</div>
+  <script>
+    (() => {
+      const root = document.getElementById('crossmatch-sets');
+      const control = root.querySelector('select');
+      const svg = root.querySelector('svg');
+      const drawing = root.querySelector('.drawing');
+      const description = root.querySelector('desc');
+      const detail = root.querySelector('#crossmatch-detail');
+      const comparisons = {
+        AC: {left:'A',right:'C',onlyLeft:0,both:451,onlyRight:17449},
+        CD: {left:'C',right:'D',onlyLeft:2870,both:15030,onlyRight:5983},
+        AB: {left:'A',right:'B',onlyLeft:37,both:414,onlyRight:18713},
+        BD: {left:'B',right:'D',onlyLeft:0,both:19127,onlyRight:1886},
+        AD: {left:'A',right:'D',onlyLeft:37,both:414,onlyRight:20599}
+      };
+      const fmt = n => n.toLocaleString('en-US');
+      function node(tag,attrs,text) {
+        const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+        if(text!==undefined)e.textContent=text;
+        drawing.appendChild(e);return e;
+      }
+      function label(x,y,text){node('text',{x,y,'text-anchor':'middle'},text);}
+      function draw() {
+        const d=comparisons[control.value];
+        const w=Math.max(280,root.getBoundingClientRect().width);
+        const h=265;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';
+        drawing.replaceChildren();
+        if(d.onlyLeft===0) {
+          node('ellipse',{cx:w/2,cy:132,rx:w*.44,ry:104,fill:'var(--viz-series-2)','fill-opacity':'.16',stroke:'var(--viz-series-2)','stroke-width':1.5});
+          node('ellipse',{cx:w*.35,cy:139,rx:w*.19,ry:61,fill:'var(--viz-series-1)','fill-opacity':'.23',stroke:'var(--viz-series-1)','stroke-width':1.5});
+          label(w/2,51,`${d.right}: ${fmt(d.both+d.onlyRight)} total`);
+          label(w*.35,128,`${d.left} inside ${d.right}`);
+          label(w*.35,150,fmt(d.both));
+          label(w*.75,128,`${d.right} only`);
+          label(w*.75,150,fmt(d.onlyRight));
+        } else {
+          node('ellipse',{cx:w*.36,cy:133,rx:w*.29,ry:94,fill:'var(--viz-series-1)','fill-opacity':'.20',stroke:'var(--viz-series-1)','stroke-width':1.5});
+          node('ellipse',{cx:w*.64,cy:133,rx:w*.29,ry:94,fill:'var(--viz-series-2)','fill-opacity':'.20',stroke:'var(--viz-series-2)','stroke-width':1.5});
+          label(w*.22,119,`${d.left} only`);label(w*.22,142,fmt(d.onlyLeft));
+          label(w*.5,119,'Both');label(w*.5,142,fmt(d.both));
+          label(w*.78,119,`${d.right} only`);label(w*.78,142,fmt(d.onlyRight));
+          label(w*.24,250,`${d.left}: ${fmt(d.onlyLeft+d.both)}`);
+          label(w*.76,250,`${d.right}: ${fmt(d.onlyRight+d.both)}`);
+        }
+        description.textContent=`${d.left} only: ${fmt(d.onlyLeft)} triplets; both selections: ${fmt(d.both)}; ${d.right} only: ${fmt(d.onlyRight)}. Diagram areas are schematic.`;
+        detail.textContent=`Retained ${fmt(d.both)} · Excluded ${fmt(d.onlyLeft)} · Added ${fmt(d.onlyRight)} · Net gain ${fmt(d.onlyRight-d.onlyLeft)}`;
+      }
+      function restore(state){const key=state?.modelContent?.comparison;if(comparisons[key])control.value=key;draw();}
+      control.addEventListener('change',()=>{draw();window.openai?.setWidgetState?.({modelContent:{comparison:control.value},privateContent:null}).catch(()=>{});});
+      window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+      restore(window.openai?.widgetState);
+      new ResizeObserver(draw).observe(root);
+    })();
+  </script>
+</div>

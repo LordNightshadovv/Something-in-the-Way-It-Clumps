@@ -1,0 +1,110 @@
+{
+  "coordinate_and_separation_definitions": {
+    "exact_name_match_separation_arcsec": "Existing diagnostic control field designation_encoded_to_exact_pmw_arcsec; not zero. The separate Elia band-merged-center offset is retained in elia_bandmerged_center_to_pmw_arcsec.",
+    "gator_radius_arcsec": 65.0,
+    "geometry": "Raw Molinari FWHMA, FWHMB, PA, Constr, and fitst copied from FITS by rowid; A/B order and raw PA are preserved.",
+    "master_ra_dec": "Original Molinari 2016 higalpmw RAJ2000/DEJ2000 center in decimal degrees (J2000).",
+    "positional_strong_match_separation_arcsec": "Accepted diagnostic d1_arcsec, using its query coordinate source; d2_arcsec is also retained.",
+    "radius_application": "Set the 65 arcsec circular preselection in Gator. The IPAC table contains no radius column and this script does not query Gator."
+  },
+  "counts": {
+    "accepted_exact_name": 677,
+    "accepted_positional_strong": 16919,
+    "accepted_total": 17596,
+    "invalid_elia_or_pmw_ra_dec": 0,
+    "invalid_geometry": 0,
+    "original_elia_rows": 94604,
+    "rows_with_half_max_fwhm_at_or_above_65_arcsec": 0,
+    "unique_elia_ids": 17596,
+    "unique_pmw_rowids": 17596
+  },
+  "coverage_check": {
+    "affected_clump_ids": [],
+    "definition": "max(FWHMA, FWHMB)/2 is the circumscribed half-FWHM radius.",
+    "maximum_half_max_axis_arcsec": 59.33000183105469,
+    "strictly_below_65_arcsec": true
+  },
+  "fits_units_verified": {
+    "DEJ2000": "deg",
+    "FWHMA": "arcsec",
+    "FWHMB": "arcsec",
+    "GLAT": "deg",
+    "GLON": "deg",
+    "PA": "deg",
+    "RAJ2000": "deg"
+  },
+  "input_sha256": {
+    "accepted_positional_strong_csv": "8ce9bbf3260db5ec3e87d40656b9073f00150a064159e023c714c225bee50e79",
+    "elia_2021_csv": "a7f343aadcc6df0b5b422f883c1cdc95bf1bf749163a08501105a75f697f03c8",
+    "exact_name_controls_csv": "ef0e9ec403bf9f56998e8d04318690f8d4595ce19684d55c098ef720148ca536",
+    "molinari_2016_pmw_fits": "dc030f895d2bf8a73d86b681fb586341fe87d4074d7d397f06eb271e6bde2845"
+  },
+  "match_separation_validation": {
+    "exact_name_offset_max_arcsec": 0.26064299777270766,
+    "exact_name_offset_min_arcsec": 0.010831650013352994,
+    "exact_name_rows_using_nonzero_encoded_coordinate_offset": 677,
+    "positional_rows_match_separation_equals_d1": 16919
+  },
+  "output_sha256": {
+    "gator_parent_centers_v1.tbl": "06d5ab3bdbe357622bb84712e8ed80b55e25ec32b3750e47c5fba73eaa18a15f",
+    "higal_parent_clumps_v1.csv": "a4247537df80c77c2dfb3a53cf7dac199340d376e4d2591aab87fa29842753c6"
+  },
+  "sample_definition": {
+    "exact_name_input": "exact_name_control_offsets.csv",
+    "exclusions": "No review, distant, or other unmatched rows were added.",
+    "identity_limit": "The positional-strong list is accepted as the requested sample, but its same-band cross-catalog proximity does not independently prove same-extracted-source identity or geometry transfer.",
+    "positional_rule_recomputed": false,
+    "positional_strong_input": "very_strong_provisional_candidates.csv"
+  },
+  "serialization_validation": {
+    "ipac_column_names": [
+      "clump_id",
+      "ra",
+      "dec"
+    ],
+    "ipac_first_five_rows": [
+      {
+        "clump_id": "5036",
+        "dec": -20.654761,
+        "ra": 272.64509
+      },
+      {
+        "clump_id": "5037",
+        "dec": -20.102974,
+        "ra": 271.58566
+      },
+      {
+        "clump_id": "5038",
+        "dec": -20.271991,
+        "ra": 271.91194
+      },
+      {
+        "clump_id": "5039",
+        "dec": -20.381425,
+        "ra": 272.11852
+      },
+      {
+        "clump_id": "5040",
+        "dec": -20.665867,
+        "ra": 272.6765
+      }
+    ],
+    "ipac_ra_dec_units": {
+      "dec": "deg",
+      "ra": "deg"
+    },
+    "ipac_roundtrip_matches_master_pmw_centers": true,
+    "ipac_rows": 17596,
+    "master_csv_rows": 17596
+  },
+  "source_row_verification": {
+    "exact_elia_ids_verified": 677,
+    "exact_pmw_rowids_verified_against_name": 677,
+    "geometry_values_crosschecked_against_fits": 17596,
+    "pmw_centers_crosschecked_against_fits": 17596,
+    "positional_elia_ids_verified": 16919,
+    "positional_pmw_rowids_verified_against_name": 16919,
+    "serialized_master_rows_crosschecked_against_fits_by_rowid_and_name": 17596
+  },
+  "status": "PASS"
+}

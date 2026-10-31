@@ -1,0 +1,33 @@
+{
+  "format": "JSONL; one source or reconciled object per line",
+  "identity": {
+    "object_id": "string",
+    "identity_status": "accepted | native_only | ambiguous | conflict",
+    "source_ids": "optional map of survey name to immutable catalog ID",
+    "clump_ids": "optional list; repeated links are unioned during reconciliation"
+  },
+  "photometry_block": {
+    "mag": "map of band name to finite numeric magnitude",
+    "error": "map of band name to finite nonnegative magnitude uncertainty",
+    "status": "optional map; upper_limit, limit, invalid, saturated, or missing prevents detection use",
+    "upper_limits": "optional map from band name to true for nondetections"
+  },
+  "survey_blocks": {
+    "glimpse": "photometry_block; IRAC keys 3.6, 4.5, 5.8, 8.0",
+    "wise": "photometry_block plus snr and rchi2 maps; lowercase keys w1, w2, w3, w4",
+    "twomass": "photometry_block; lowercase keys j, h, ks; used only with accepted cross-survey identity",
+    "mips": "photometry_block; 24; used only with accepted IRAC-MIPS identity"
+  },
+  "g09_phase2": {
+    "system": "2MASS+IRAC",
+    "provenance": "required nonempty description of origin/calculation",
+    "a0": "precomputed dereddened [3.6] magnitude",
+    "X": "precomputed dereddened [3.6]-[4.5] color",
+    "Y": "precomputed dereddened Ks-[3.6] color"
+  },
+  "constraints": [
+    "UKIDSS values are not accepted as 2MASS inputs",
+    "Raw extinction correction is not performed",
+    "Native branch outputs may be retained when merged identity is withheld"
+  ]
+}

@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Galactic sky explorer · Astro × AI</title>
+<style>
+:root{--ink:#172522;--muted:#5b6d67;--rule:#dce4df;--paper:#f8faf8;--teal:#1f6f5f;--tint:#e4f1ec;--night:#071219;--sky-ink:#e6f0f4;--sky-muted:#9dafb9;--band:#70d7c6;--point:#f2cb8c;--font:Inter,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper)}button,input,select{font:inherit}button,select,input{accent-color:var(--teal)}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #529988;outline-offset:3px}button:disabled{opacity:.5;cursor:default}a{color:var(--teal)}
+header{height:94px;display:flex;align-items:center;gap:24px;padding:16px 28px;border-bottom:1px solid var(--rule);background:#fff}header .identity{margin-right:auto}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;color:var(--muted)}h1{font-size:25px;letter-spacing:-.7px;margin:6px 0 0;font-weight:600}.segmented{display:flex;background:#eef3f0;padding:4px;border-radius:9px;gap:3px}.segmented button{border:0;background:transparent;border-radius:6px;padding:10px 16px;font-size:14px;color:var(--muted);white-space:nowrap}.segmented button[aria-pressed=true]{background:var(--teal);color:#fff}.head-actions{display:flex;gap:8px}.plain{border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);padding:9px 12px;font-size:13px}.plain:hover{background:var(--tint)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 342px;height:calc(100dvh - 130px);min-height:610px}.stage{position:relative;min-width:0;overflow:hidden;background:var(--night);color:var(--sky-ink)}#sky{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#sky.dragging{cursor:grabbing}.hud{position:absolute;top:25px;left:28px;pointer-events:none}.hud .eyebrow{color:#94b3bb}.hud h2{font-weight:500;letter-spacing:-.5px;font-size:25px;margin:7px 0 9px}.hud p{font-size:13px;line-height:1.5;margin:0;color:var(--sky-muted);max-width:420px}.readout{position:absolute;top:27px;right:24px;font:12px/1.8 var(--font);font-variant-numeric:tabular-nums;color:var(--sky-muted);text-align:right;pointer-events:none}.readout strong{color:#dce7ec;font-weight:500}.scale-tag{display:inline-block;border:1px solid #31564f;padding:3px 8px;margin-top:7px;color:var(--band);border-radius:4px;font-size:12px}.overlay-tools{position:absolute;left:25px;bottom:78px;display:flex;gap:6px}.dark-button{border:1px solid #34434b;background:#10212b;color:#d8e5e9;border-radius:5px;min-height:36px;padding:7px 11px;font-size:13px}.dark-button:hover{background:#20383d}.offscreen{position:absolute;left:50%;bottom:117px;transform:translateX(-50%);font-size:12px;white-space:nowrap;border:1px solid #846f4e;color:var(--point);background:#162024;padding:8px 12px;border-radius:5px}.offscreen[hidden]{display:none}
+#miniWrap{position:absolute;right:22px;bottom:77px;width:218px;height:222px;border:1px solid #30404a;border-radius:8px;background:#091821;overflow:hidden}#mini{display:block;width:218px;height:177px}#miniSwitch{width:100%;height:44px;border:0;border-top:1px solid #273b42;background:#10212b;color:#d6e7ea;font-size:12px}#miniSwitch:hover{background:#1b343c}.canvas-footer{position:absolute;bottom:0;left:0;right:0;padding:14px 26px;background:#0b1a23;border-top:1px solid #24343c;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:12px;line-height:1.5}.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.key{display:inline-flex;gap:7px;align-items:center}.key i{display:inline-block;width:19px;height:3px;background:var(--band)}.key .target{width:7px;height:7px;background:var(--point);transform:rotate(45deg)}.key .plane{background:#a7b7be;height:1px}.interaction-help{color:var(--sky-muted);text-align:right}
+aside{overflow:auto;background:#fff;border-left:1px solid var(--rule);scrollbar-width:thin;padding:23px 24px 30px}section+section{margin-top:22px;padding-top:21px;border-top:1px solid var(--rule)}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section-heading h2{font-weight:600;font-size:15px;margin:0}.small{font-size:12px;color:var(--muted);line-height:1.6}.pair{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.pair label{font-size:14px;font-weight:500}.symbol{font-size:18px;font-style:italic;margin-right:5px}.numeric{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}.numeric input{width:84px;padding:6px 5px 6px 9px;border:1px solid var(--rule);border-radius:4px;text-align:right;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}input[type=range]{width:100%;margin:2px 0 5px;cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:20px}.primary{display:block;width:100%;border:0;border-radius:5px;padding:11px;background:var(--teal);color:#fff;font-size:13px;margin-top:12px}.primary:hover{background:#175b4e}.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.quick button{font-size:12px;padding:8px 3px}.status{margin-top:12px;font-size:12px;border-left:3px solid #99b9b0;padding:8px 10px;background:#f1f6f3;line-height:1.5;color:#42594f}.status.outside{border-left-color:#a4adb1;background:#f6f7f7}.pole-note{color:#7c591e;background:#faf5e9;padding:8px 10px;font-size:12px;line-height:1.5;margin-top:8px}.pole-note[hidden]{display:none}select{width:100%;font-size:13px;border:1px solid #cad7cf;background:#fff;color:var(--ink);border-radius:5px;padding:9px 7px}.range-summary{margin:12px 0 6px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.6}.ruler{width:100%;height:51px;display:block;margin:3px 0 5px}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5;margin-top:10px}.check input{margin:3px 0 0;flex:0 0 auto}.note{font-size:12px;line-height:1.6;color:var(--muted);margin:12px 0 0}.note strong{font-weight:600;color:#3f554d}.tour{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tour button{text-align:left;padding:9px 8px;line-height:1.4}.tour b{display:inline-block;margin-right:6px;font-weight:500;color:var(--teal)}details{font-size:13px;line-height:1.65}details+details{margin-top:16px}summary{cursor:pointer;font-weight:600}details p{color:#50675d}details ul{padding-left:17px;font-size:12px;color:var(--muted)}details li+li{margin-top:8px}code{font-size:12px;background:#edf2ef;padding:1px 3px;border-radius:3px}.formula{font-size:12px;line-height:1.9;background:#f4f7f5;padding:9px 10px;color:#4f625b}footer{height:36px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);padding:0 25px}.toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);background:#20483d;color:#fff;padding:10px 18px;border-radius:5px;font-size:13px;z-index:30}.toast[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(min-width:1450px){main{grid-template-columns:minmax(0,1fr) 365px}aside{padding-left:28px;padding-right:28px}}
+@media(max-width:1080px){header{gap:14px;padding:16px 20px}h1{font-size:22px}.segmented button{padding:9px 11px}main{grid-template-columns:minmax(0,1fr) 310px}aside{padding:21px 18px}.hud{left:21px}.hud h2{font-size:21px}.hud p{max-width:300px}.readout{top:108px;left:21px;right:auto;text-align:left}.readout .scale-tag{margin-left:8px}.readout br{display:none}#miniWrap{width:186px;height:197px;right:15px}#mini{width:186px;height:153px}.interaction-help{max-width:175px}.canvas-footer{padding-left:20px;padding-right:18px}.legend{gap:10px}.key .plane{display:none}.key.plane-key{display:none}}
+@media(max-width:780px){header{height:auto;min-height:124px;flex-wrap:wrap;padding:16px 18px;gap:12px}header .identity{width:calc(100% - 165px)}h1{font-size:23px}.head-actions{margin-left:auto;order:2}.segmented{order:3;width:100%}.segmented button{flex:1}main{display:flex;flex-direction:column;height:auto;min-height:0}.stage{height:65dvh;min-height:480px}.hud{top:20px;left:19px}.hud h2{font-size:21px}.hud p{max-width:300px;font-size:12px}.readout{top:104px;left:19px;font-size:11px}#miniWrap{width:155px;height:164px;bottom:85px;right:14px}#mini{width:155px;height:123px}#miniSwitch{height:40px;font-size:11px}.canvas-footer{font-size:11px;min-height:69px;padding:11px 18px;gap:7px;align-items:flex-start;flex-direction:column}.legend{gap:16px}.interaction-help{max-width:none;text-align:left;font-size:11px}.overlay-tools{left:17px;bottom:92px;max-width:180px;flex-wrap:wrap;gap:5px}.dark-button{font-size:12px;padding:6px 9px}.offscreen{bottom:145px;left:18px;transform:none;max-width:calc(100% - 198px);white-space:normal;font-size:11px}aside{padding:23px;border-left:0;border-top:1px solid var(--rule);overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:24px}section+section{padding:0;margin:0;border-top:0}aside section:nth-child(n+3){border-top:1px solid var(--rule);padding-top:20px}.note{max-width:100%}footer{height:auto;min-height:50px;padding:12px 18px;align-items:flex-start;flex-direction:column;gap:4px}}
+@media(max-width:510px){header .identity{width:100%;margin-right:0}.head-actions{position:absolute;right:17px;top:17px}.head-actions .plain{padding:7px;font-size:11px}h1{font-size:21px;padding-right:15px}header .eyebrow{font-size:10px}aside{display:block}section+section{margin-top:23px;padding-top:21px;border-top:1px solid var(--rule)}.hud p{max-width:270px}.hud h2{font-size:20px}#miniWrap{bottom:94px}.overlay-tools{bottom:101px}.offscreen{bottom:194px}.canvas-footer{min-height:78px}.readout{max-width:90%;font-size:11px}.readout .scale-tag{margin:5px 0 0}.readout br{display:block}}
+@media(max-width:510px){header .desktop-caption{display:none}.hud p{display:none}.readout{top:79px;font-size:12px}}
+
+/* Expanded view fits the available viewport; it never tries to resize a parent frame. */
+#fullscreen{background:var(--teal);border-color:var(--teal);color:white;white-space:nowrap}
+#controlsToggle{white-space:nowrap}
+.screen-mode{font-size:12px;color:var(--muted);white-space:nowrap}
+.screen-mode[hidden]{display:none}
+#screenHelp{padding:9px 16px;font-size:12px;line-height:1.5;background:#e4f1ec;color:#244b40;flex:0 0 auto}
+#screenHelp[hidden]{display:none}
+html.sky-expanded{height:100%;overflow:hidden}
+body.sky-expanded{position:fixed;inset:0;display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;overflow:hidden}
+body.sky-expanded header{height:auto;min-height:0;flex:0 0 auto;padding:10px 16px;gap:10px;flex-wrap:wrap}
+body.sky-expanded header .identity{width:auto;margin-right:auto}
+body.sky-expanded header .eyebrow{display:none}
+body.sky-expanded h1{font-size:19px;padding:0;margin:0}
+body.sky-expanded .head-actions{position:static;margin:0;order:0;display:flex;flex-wrap:wrap;gap:6px}
+body.sky-expanded .head-actions .plain{padding:8px 10px;font-size:12px}
+body.sky-expanded .segmented{order:0;width:auto}
+body.sky-expanded .segmented button{font-size:12px;padding:8px 10px}
+body.sky-expanded main{flex:1 1 0;min-height:0;height:auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;overflow:hidden}
+body.sky-expanded .stage{min-height:0;height:100%;min-width:0}
+body.sky-expanded aside{display:block;min-height:0;height:100%;overflow:auto;border-left:1px solid var(--rule);border-top:0;padding:20px}
+body.sky-expanded aside section+section{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
+body.sky-expanded>footer{display:none}
+body.sky-controls-hidden main{grid-template-columns:minmax(0,1fr)!important}
+body.sky-controls-hidden aside{display:none!important}
+body.sky-expanded .toast{max-width:calc(100% - 32px);width:max-content;bottom:20px;z-index:50}
+@media(max-width:1050px){
+ header{height:auto;min-height:94px;flex-wrap:wrap;padding:14px 18px;gap:12px}
+ header .identity{width:auto;margin-right:auto}
+ .head-actions{position:static;order:0;margin:0;flex-wrap:wrap}
+ .head-actions .plain{padding:8px;font-size:12px}
+ .segmented{order:3;width:100%}
+ .segmented button{flex:1}
+ body.sky-expanded .segmented{order:3;width:100%}
+}
+@media(max-width:650px){
+ header .identity{width:100%}
+ .head-actions{width:100%;justify-content:flex-end}
+ body.sky-expanded header{padding:8px 10px;gap:7px}
+ body.sky-expanded header .identity{width:auto;flex:1}
+ body.sky-expanded h1{font-size:16px}
+ body.sky-expanded #reset{display:none}
+ body.sky-expanded .head-actions{width:auto;flex-wrap:nowrap}
+ body.sky-expanded .screen-mode{display:none}
+ body.sky-expanded main{position:relative;grid-template-columns:minmax(0,1fr)}
+ body.sky-expanded aside{position:absolute;inset:0 0 0 auto;width:min(320px,88%);z-index:20;box-shadow:-8px 0 24px #0004}
+}
+@media(max-height:580px){
+ body.sky-expanded .hud{top:12px;left:16px}
+ body.sky-expanded .hud h2{font-size:18px;margin:4px 0}
+ body.sky-expanded .hud p{display:none}
+ body.sky-expanded .readout{top:62px;left:16px;right:auto;text-align:left;font-size:11px;max-width:90%;display:flex;gap:12px;flex-wrap:wrap}
+ body.sky-expanded .readout br{display:none}
+ body.sky-expanded .readout .scale-tag{display:none}
+ body.sky-expanded #miniWrap{display:none}
+ body.sky-expanded .overlay-tools{bottom:75px}
+ body.sky-expanded .offscreen{bottom:120px}
+}
+@media(min-width:651px) and (max-height:580px){
+ body.sky-expanded header{flex-wrap:nowrap;padding:8px 12px;gap:8px}
+ body.sky-expanded h1{font-size:16px}
+ body.sky-expanded .screen-mode{display:none}
+ body.sky-expanded .segmented{order:0;width:auto}
+ body.sky-expanded .head-actions{flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="identity"><div class="eyebrow">Astro × AI<span class="desktop-caption"> · An interactive field guide</span></div><h1>Galactic sky explorer</h1></div>
+ <div class="segmented" aria-label="Viewpoint"><button id="insideBtn" aria-pressed="true">Inside the sky</button><button id="outsideBtn" aria-pressed="false">Outside the globe</button></div>
+ <div class="head-actions">
+  <span class="screen-mode" id="screenMode" role="status" hidden></span>
+  <button class="plain" id="reset" type="button">Reset</button>
+  <button class="plain" id="controlsToggle" type="button" aria-controls="explorerControls" aria-expanded="true">Hide controls</button>
+  <button class="plain" id="fullscreen" type="button" aria-pressed="false" aria-keyshortcuts="f" title="Full screen (F); Escape to exit">⛶ Fullscreen</button>
+ </div>
+</header>
+<div id="screenHelp" role="status" hidden></div>
+<main>
+ <div class="stage" id="stage">
+  <canvas id="sky" tabindex="0" aria-label="Interactive celestial sphere. Drag to turn. Click to select a direction. Arrow keys turn the view; plus and minus zoom. Use the labelled coordinate controls for precise entry."></canvas>
+  <div class="hud"><div class="eyebrow" id="viewLabel">You are at the centre</div><h2 id="viewTitle">The sky surrounds you.</h2><p id="viewNote">Turn your view, not your position. The sphere is a map of directions.</p></div>
+  <div class="readout"><strong id="cameraReadout"></strong><br><span id="zoomReadout"></span><br><span class="scale-tag">True angular width · schematic footprint</span></div>
+  <button id="offscreen" class="offscreen" hidden>Selected point is off screen · Look at it →</button>
+  <div class="overlay-tools"><button class="dark-button" id="zoomIn" aria-label="Zoom in">＋</button><button class="dark-button" id="zoomOut" aria-label="Zoom out">−</button><button class="dark-button" id="beltClose">Zoom to Hi-GAL</button></div>
+  <div id="miniWrap"><canvas id="mini" aria-label="Outside overview showing the observer at the centre of the celestial sphere"></canvas><button id="miniSwitch">See the globe from outside ↗</button></div>
+  <div class="canvas-footer"><div class="legend"><span class="key"><i></i><span id="bandLegend">Hi-GAL reference belt</span></span><span class="key"><i class="target"></i>Your selected direction</span><span class="key plane-key"><i class="plane"></i>b = 0°</span></div><div class="interaction-help" id="interactionHelp">Drag to look · Click to select · Scroll to zoom</div></div>
+ </div>
+ <aside id="explorerControls" aria-label="Explorer controls">
+  <section>
+   <div class="section-heading"><h2>Select a direction</h2><span class="small">Angles in degrees</span></div>
+   <div class="pair"><label for="lon"><span class="symbol">ℓ</span> Galactic longitude</label><div class="numeric"><input id="lonN" type="number" value="35" min="0" max="360" step="0.1" aria-label="Galactic longitude in degrees">°</div></div>
+   <input id="lon" type="range" min="0" max="359.9" step="0.1" value="35" aria-label="Galactic longitude"><div class="ends"><span>0° · Centre direction</span><span>360° = 0°</span></div>
+   <div class="pair"><label for="lat"><span class="symbol">b</span> Galactic latitude</label><div class="numeric"><input id="latN" type="number" value="25" min="-90" max="90" step="0.1" aria-label="Galactic latitude in degrees">°</div></div>
+   <input id="lat" type="range" min="-90" max="90" step="0.1" value="25" aria-label="Galactic latitude"><div class="ends"><span>−90° · South pole</span><span>+90° · North pole</span></div>
+   <div class="pole-note" id="poleNote" hidden>At a Galactic pole, longitude is undefined. The longitude control only chooses a reference meridian for the angle diagram.</div>
+   <button class="primary" id="aim">Look at this direction →</button>
+   <div class="quick"><button class="plain" data-point="0,0">ℓ = 0° · Centre</button><button class="plain" data-point="180,0">ℓ = 180° · Anticentre</button><button class="plain" data-point="0,90">b = +90° · North</button><button class="plain" data-point="0,-90">b = −90° · South</button></div>
+   <div class="status" id="status" role="status"></div>
+  </section>
+  <section>
+   <div class="section-heading"><h2>Where did Hi-GAL look?</h2></div>
+   <label for="footprint" class="sr">Choose a survey or example region</label>
+   <select id="footprint"><option value="full">Full Hi-GAL · all 360° of longitude</option><option value="dr1">DR1 · −70° to +68° longitude</option><option value="project">Example slice · 10° to 60° longitude</option><option value="none">Hide the survey footprint</option></select>
+   <div class="range-summary" id="rangeSummary"></div>
+   <canvas class="ruler" id="ruler" aria-label="Longitude ruler from zero to 360 degrees, showing the selected longitude range"></canvas>
+   <label class="check"><input type="checkbox" id="project"><span>Mark an example 10°–60° longitude slice</span></label>
+   <p class="note"><strong>A teaching footprint, not a coverage mask.</strong> The teal belt uses |b| ≤ 1° at its true angular scale. Actual Hi-GAL tile edges vary; outer-Galaxy coverage shifts with the Galactic warp. The optional 10°–60° slice illustrates a longitude selection, not a verified sample footprint.</p>
+   <p class="note">Hi-GAL observed at 70, 160, 250, 350 and 500 μm. This is a coordinate model, not a Herschel image.</p>
+  </section>
+  <section>
+   <div class="section-heading"><h2>Try a guided view</h2></div>
+   <div class="tour"><button class="plain" data-lesson="longitude"><b>01</b>Longitude</button><button class="plain" data-lesson="latitude"><b>02</b>Latitude</button><button class="plain" data-lesson="survey"><b>03</b>The thin belt</button><button class="plain" data-lesson="project"><b>04</b>Example slice</button></div>
+   <p class="note" id="lessonNote">Try “Longitude” to see the angle around you, then “Latitude” to see the angle above the plane.</p>
+   <label class="check"><input type="checkbox" id="grid" checked><span>Coordinate grid and landmark labels</span></label>
+   <label class="check"><input type="checkbox" id="angles" checked><span>Angle arcs and line of sight</span></label>
+   <label class="check"><input type="checkbox" id="stars" checked><span>Schematic background stars</span></label>
+  </section>
+  <section>
+   <details open><summary>How to read the sphere</summary>
+    <p>You occupy the centre. The surface represents <strong>every direction you could look</strong>, not the edge of the Galaxy. Its radius is arbitrary.</p>
+    <p><strong>Longitude ℓ:</strong> go around the Galactic equator from the nominal Galactic Centre direction. <strong>Latitude b:</strong> go up or down from that equator. The solid gold arc shows ℓ; the dashed gold arc shows b.</p>
+    <p>In the inside view, with Galactic north up, increasing longitude goes to your <strong>left</strong>. From outside, the orientation looks reversed—just as writing on a transparent globe does.</p>
+    <p>Galactic north is not necessarily overhead at your location. This model has no local horizon, date, Earth rotation or atmosphere.</p>
+   </details>
+   <details><summary>Geometry and sources</summary>
+    <p>The renderer uses an observer-centred, right-handed frame. +x points toward (ℓ, b) = (0°, 0°), +y toward (90°, 0°), and +z toward the north Galactic pole.</p>
+    <div class="formula">x = r cos(b) cos(ℓ)<br>y = r cos(b) sin(ℓ)<br>z = r sin(b)<br>Angles are converted to radians in the code.</div>
+    <p>The coordinate origin (0°, 0°) is the nominal Galactic Centre direction; it is not the exact modern position of Sagittarius A*. Membership messages test only the displayed idealised belt, never actual detection or catalogue inclusion.</p>
+    <ul>
+     <li><a href="https://chandra.si.edu/build/navigation.html" target="_blank" rel="noopener noreferrer">NASA/CXC: Galactic navigation</a> — observer-centred sky and coordinate definitions.</li>
+     <li><a href="https://irsa.ipac.caltech.edu/data/Herschel/Hi-GAL/overview.html" target="_blank" rel="noopener noreferrer">NASA/IPAC IRSA: Hi-GAL overview</a> — 360° coverage, DR1 bounds and wavebands.</li>
+     <li><a href="https://academic.oup.com/mnras/article/504/2/2742/6228892" target="_blank" rel="noopener noreferrer">Elia et al. (2021)</a> — the 360° catalogue and coverage following the outer-Galaxy warp.</li>
+    </ul>
+    <p>No astronomical catalogue or sky image is loaded. Background stars are seeded random directions. This file runs offline; source links alone require a connection.</p>
+   </details>
+  </section>
+ </aside>
+</main>
+<footer><span>天球 · A sphere of directions, with you at its centre.</span><span>No install · No external libraries · Schematic stars and survey geometry</span></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript>This interactive explorer requires JavaScript. Enable JavaScript and reopen this HTML file in a browser.</noscript>
+<script>
+'use strict';
+/* Galactic sky explorer. All rendering and interactions are self-contained.
+ * Scientific conventions:
+ *   x = cos(b)cos(l), y = cos(b)sin(l), z = sin(b).
+ *   Inside camera: origin is ALWAYS [0,0,0]. External view changes only the
+ *   teaching camera; the observer marker remains at [0,0,0].
+ *   All footprint checks use an IDEALISED +/-1-degree band, not survey data.
+ *   No external libraries, requests, textures, fonts, storage or tracking.
+ */
+(() => {
+const $ = id => document.getElementById(id);
+const DEG = Math.PI / 180, RAD = 180 / Math.PI, TAU = 2 * Math.PI;
+const C = {bg:'#071219',grid:'#73919d',ink:'#e6f0f4',muted:'#9dafb9',band:'#70d7c6',point:'#f2cb8c'};
+const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+const wrap = v => ((v % 360) + 360) % 360;
+const add = (a,b) => [a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const sub = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul = (a,k) => [a[0]*k,a[1]*k,a[2]*k];
+const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const unit = a => mul(a,1/(Math.hypot(...a)||1));
+function sph(l,b,r=1){l*=DEG;b*=DEG;return [r*Math.cos(b)*Math.cos(l),r*Math.cos(b)*Math.sin(l),r*Math.sin(b)];}
+function coords(p){const r=Math.hypot(...p);if(r<1e-12)return null;return {l:wrap(Math.atan2(p[1],p[0])*RAD),b:Math.asin(clamp(p[2]/r,-1,1))*RAD,pole:Math.hypot(p[0],p[1])<1e-10*r};}
+const INITIAL={mode:'inside',l:35,b:25,lookL:35,lookB:8,fov:80,orbitL:110,orbitB:28,distance:3.55,footprint:'full',project:false,grid:true,angles:true,stars:true};
+const state={...INITIAL};
+const regions={full:[[0,360]],dr1:[[290,360],[0,68]],project:[[10,60]],none:[]};
+const regNames={full:'Hi-GAL reference belt',dr1:'DR1 reference region',project:'Example longitude slice',none:'Survey overlay hidden'};
+function footprintContains(l,b,region=state.footprint){if(!Number.isFinite(l)||!Number.isFinite(b)||Math.abs(b)>1+1e-9)return false;l=wrap(l);return(regions[region]||[]).some(([a,z])=>l>=a-1e-9&&l<=z+1e-9);}
+const mainCanvas=$('sky'),mainCtx=mainCanvas.getContext('2d'),miniCanvas=$('mini'),miniCtx=miniCanvas.getContext('2d'),ruler=$('ruler'),rulerCtx=ruler.getContext('2d');
+if(!mainCtx||!miniCtx||!rulerCtx){$('viewNote').textContent='This browser could not create a Canvas 2D drawing surface. Please open the file in another browser.';return;}
+let W=1,H=1,MW=218,MH=177,RW=280,RH=51,scheduled=false,pointer=null,hover=null,toastTimer;
+const cameraCache={};
+function cameraFor(w,h,mini=false){
+ const inside=!mini&&state.mode==='inside';
+ const l=inside?state.lookL:(mini?110:state.orbitL),b=inside?state.lookB:(mini?28:state.orbitB);
+ const distance=mini?3.55:state.distance;
+ const pos=inside?[0,0,0]:sph(l,b,distance);
+ const forward=inside?sph(l,b):unit(mul(pos,-1));
+ const right=unit(cross(forward,[0,0,1]));
+ const up=unit(cross(right,forward));
+ const fov=inside?state.fov:(mini?48:43);
+ return{inside,pos,forward,right,up,w,h,cx:w*.5,cy:h*(inside?.50:.53),f:h/(2*Math.tan(fov*DEG/2)),near:.025,mini,distance,fov};
+}
+function toCam(p,cam){const q=sub(p,cam.pos);return [dot(q,cam.right),dot(q,cam.up),dot(q,cam.forward)];}
+function projectCam(q,cam){if(q[2]<cam.near)return null;return {x:cam.cx+cam.f*q[0]/q[2],y:cam.cy-cam.f*q[1]/q[2],z:q[2]};}
+function project(p,cam){return projectCam(toCam(p,cam),cam);}
+function onScreen(p,cam,pad=0){return p&&p.x>=pad&&p.x<=cam.w-pad&&p.y>=pad&&p.y<=cam.h-pad;}
+function isFront(p,cam){return cam.inside||dot(p,cam.pos)>dot(p,p);}
+/* Clip at the near plane before perspective projection. This prevents line
+ * flips when a grid arc crosses behind the observer. Canvas clips the viewport. */
+function screenSegment(a,b,cam){let q=toCam(a,cam),r=toCam(b,cam);if(q[2]<cam.near&&r[2]<cam.near)return null;
+ if(q[2]<cam.near){let t=(cam.near-q[2])/(r[2]-q[2]);q=add(q,mul(sub(r,q),t));q[2]=cam.near;}
+ if(r[2]<cam.near){let t=(cam.near-r[2])/(q[2]-r[2]);r=add(r,mul(sub(q,r),t));r[2]=cam.near;}
+ return[projectCam(q,cam),projectCam(r,cam)];}
+function line(ctx,a,b,cam,color,width=1,alpha=1,dash=[]){const s=screenSegment(a,b,cam);if(!s)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(s[0].x,s[0].y);ctx.lineTo(s[1].x,s[1].y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+function path(ctx,pts,cam,color,width=1,alpha=1,dash=[],pass='all'){
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.setLineDash(dash);ctx.beginPath();let last=null;
+ for(let i=1;i<pts.length;i++){
+  const mid=mul(add(pts[i-1],pts[i]),.5),front=isFront(mid,cam);
+  if((pass==='front'&&!front)||(pass==='back'&&front)){last=null;continue;}
+  const s=screenSegment(pts[i-1],pts[i],cam);if(!s){last=null;continue;}
+  if(!last||Math.hypot(last.x-s[0].x,last.y-s[0].y)>.4)ctx.moveTo(s[0].x,s[0].y);
+  ctx.lineTo(s[1].x,s[1].y);last=s[1];
+ }ctx.stroke();ctx.globalAlpha=1;ctx.setLineDash([]);
+}
+function polygon(ctx,pts,cam,color,alpha,appendOnly=false){
+ let vs=pts.map(p=>toCam(p,cam)),out=[];
+ for(let i=0;i<vs.length;i++){
+  const a=vs[i],b=vs[(i+1)%vs.length],ai=a[2]>=cam.near,bi=b[2]>=cam.near;
+  if(ai)out.push(a);if(ai!==bi){const t=(cam.near-a[2])/(b[2]-a[2]);const p=add(a,mul(sub(b,a),t));p[2]=cam.near;out.push(p);}
+ }
+ if(out.length<3)return;
+ const ps=out.map(q=>projectCam(q,cam));if(!appendOnly){ctx.fillStyle=color;ctx.globalAlpha=alpha;ctx.beginPath();}ctx.moveTo(ps[0].x,ps[0].y);ps.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();if(!appendOnly){ctx.fill();ctx.globalAlpha=1;}
+}
+function sample(fn,start,end,step=2){const n=Math.max(1,Math.ceil(Math.abs(end-start)/step)),out=[];for(let i=0;i<=n;i++)out.push(fn(start+(end-start)*i/n));return out;}
+const gridLines=[];
+for(let l=0;l<360;l+=30)gridLines.push({pts:sample(b=>sph(l,b),-90,90,3),major:l%90===0});
+for(let b=-75;b<=75;b+=15)if(b!==0)gridLines.push({pts:sample(l=>sph(l,b),0,360,3),major:b%30===0});
+const equator=sample(l=>sph(l,0),0,360,2);
+/* Seeded stars provide orientation only: not a map of actual stars. */
+let seed=721039;function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
+const stars=Array.from({length:900},()=>({p:sph(random()*360,Math.asin(2*random()-1)*RAD),r:.4+random()*.85,a:.12+random()*.4}));
+function drawStars(ctx,cam){if(!state.stars||cam.mini)return;ctx.fillStyle='#d4e7ec';
+ for(const star of stars){if(!cam.inside&&!isFront(star.p,cam))continue;const p=project(star.p,cam);if(!onScreen(p,cam,2))continue;ctx.globalAlpha=star.a*(cam.inside?1:.42);ctx.beginPath();ctx.arc(p.x,p.y,star.r,0,TAU);ctx.fill();}ctx.globalAlpha=1;}
+function drawGrid(ctx,cam,pass){
+ const back=pass==='back';
+ if(state.grid)for(const g of gridLines){if(cam.mini&&!g.major)continue;path(ctx,g.pts,cam,C.grid,cam.mini?.55:(g.major?.85:.6),back?.2:(cam.mini?.6:.55),back?[3,5]:[],pass);}
+ path(ctx,equator,cam,'#c5d9dc',cam.mini?.8:1,back?.3:.75,[],pass);
+}
+function drawBand(ctx,cam,pass){
+ const back=pass==='back';
+ // Fill each intensity group as ONE path. Shared mesh edges then disappear;
+ // the mesh is numerical geometry, not a set of real Hi-GAL scan tiles.
+ for(const highlighted of[false,true]){
+  ctx.beginPath();
+  for(const [a,b]of regions[state.footprint])for(let l=a;l<b;l+=1){
+   const end=Math.min(l+1,b),mid=sph((l+end)/2,0);
+   if((pass==='front')!==isFront(mid,cam))continue;
+   const marked=Boolean(state.project&&l>=10&&end<=60);
+   if(marked!==highlighted)continue;
+   polygon(ctx,[sph(l,-1),sph(end,-1),sph(end,1),sph(l,1)],cam,C.band,1,true);
+  }
+  ctx.fillStyle=C.band;ctx.globalAlpha=back?.10:(highlighted?.54:.29);ctx.fill();ctx.globalAlpha=1;
+ }
+ for(const [a,b]of regions[state.footprint]){
+  for(const lat of[-1,1])path(ctx,sample(l=>sph(l,lat),a,b,1),cam,C.band,cam.mini?.8:1.15,back?.23:.9,[],pass);
+  if(b-a<359)for(const l of[a,b])path(ctx,sample(v=>sph(l,v),-1,1,.5),cam,C.band,1,back?.25:.9,[],pass);
+ }
+ if(state.project){
+  // Longitude guides extend beyond the narrow belt; they are dashed, not filled.
+  for(const l of[10,60])path(ctx,sample(b=>sph(l,b),-8,9,1),cam,C.band,cam.mini?.8:1.2,back?.2:.8,[3,4],pass);
+  path(ctx,sample(l=>sph(l,0),10,60,1),cam,C.band,cam.mini?1.5:2.4,back?.32:.98,[],pass);
+ }
+}
+function circle(ctx,p,r,color,fill=true,alpha=1){ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);if(fill){ctx.fillStyle=color;ctx.fill();}else{ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.stroke();}ctx.globalAlpha=1;}
+let labelBoxes=[];
+function label(ctx,text,p,cam,opts={}){
+ if(!p||p.z<cam.near)return false;
+ const size=opts.size||(cam.mini?10:12),padding=opts.padding??6;
+ ctx.font=`${opts.bold?'600':'400'} ${size}px Arial, sans-serif`;
+ const tw=ctx.measureText(text).width,th=size+8;
+ const offsets=opts.offsets||[[10,-12],[10,15],[-tw-10,-12],[-tw-10,17],[10,-32]];
+ for(const[dx,dy]of offsets){const x=p.x+dx,y=p.y+dy,box={x:x-4,y:y-th+5,w:tw+8,h:th};
+  const top=cam.mini?2:(cam.w<760?142:108),bottom=cam.mini?cam.h-2:cam.h-76;
+  if(box.x<padding||box.x+box.w>cam.w-padding||box.y<top||box.y+box.h>bottom)continue;
+  if(!opts.force&&labelBoxes.some(q=>box.x<q.x+q.w+4&&box.x+box.w+4>q.x&&box.y<q.y+q.h+3&&box.y+box.h+3>q.y))continue;
+  ctx.globalAlpha=opts.alpha??1;ctx.fillStyle=opts.bg||'#0a1922';ctx.fillRect(box.x,box.y,box.w,box.h);ctx.fillStyle=opts.color||C.ink;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(text,x,y);ctx.globalAlpha=1;labelBoxes.push(box);return true;
+ }return false;
+}
+function arrowHead(ctx,a,b,cam,color,size=6){const ps=screenSegment(a,b,cam);if(!ps||!onScreen(ps[1],cam,3))return;const p=ps[1],q=ps[0],theta=Math.atan2(p.y-q.y,p.x-q.x);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-size*Math.cos(theta-.45),p.y-size*Math.sin(theta-.45));ctx.lineTo(p.x-size*Math.cos(theta+.45),p.y-size*Math.sin(theta+.45));ctx.closePath();ctx.fill();}
+function drawGeometry(ctx,cam){
+ const p=sph(state.l,state.b),foot=sph(state.l,0),pole=Math.abs(state.b)>89.99999;
+ if(!cam.inside){
+  const o=project([0,0,0],cam);
+  // Baseline to the nominal Galactic Centre direction, then selected sightline.
+  if(state.angles){line(ctx,[0,0,0],sph(0,0),cam,'#c4d2d7',.8,.55,[3,5]);line(ctx,[0,0,0],foot,cam,C.point,.9,.55,[3,5]);line(ctx,[0,0,0],p,cam,C.point,cam.mini?1:1.7,.95);line(ctx,p,foot,cam,C.point,.8,.4,[3,5]);}
+  if(o){circle(ctx,o,cam.mini?3.4:4.8,C.point);circle(ctx,o,cam.mini?8:11,C.point,false,.68);label(ctx,cam.mini?'You':'You · observer',o,cam,{size:cam.mini?11:13,color:C.point,bold:true,offsets:[[12,23],[12,-17],[-85,24]]});}
+ }
+ if(state.angles){
+  const lr=cam.inside?1:.49,br=cam.inside?1:.70;
+  const lPts=sample(l=>sph(l,0,lr),0,state.l,1.5),bPts=sample(b=>sph(state.l,b,br),0,state.b,1.5);
+  if(!pole&&state.l>.05){path(ctx,lPts,cam,C.point,cam.mini?1:2,.9);if(lPts.length>1)arrowHead(ctx,lPts.at(-2),lPts.at(-1),cam,C.point,cam.mini?4:7);}
+  if(Math.abs(state.b)>.05){path(ctx,bPts,cam,C.point,cam.mini?1:2,.95,cam.mini?[3,3]:[5,4]);if(bPts.length>1)arrowHead(ctx,bPts.at(-2),bPts.at(-1),cam,C.point,cam.mini?4:7);}
+  if(!cam.mini){
+   if(!pole&&state.l>3)label(ctx,`ℓ = ${fmt(state.l)}°`,project(sph(state.l*.5,0,lr),cam),cam,{color:C.point,size:13,offsets:[[6,22],[6,-14],[-65,25]]});
+   if(Math.abs(state.b)>3)label(ctx,`b = ${signed(state.b)}°`,project(sph(state.l,state.b*.5,br),cam),cam,{color:C.point,size:13,offsets:[[10,0],[-83,0],[10,-20]]});
+  }
+  const fp=project(foot,cam);if(onScreen(fp,cam,3))circle(ctx,fp,cam.mini?2.1:3.3,C.point,false,.8);
+ }
+ const pp=project(p,cam),front=isFront(p,cam);
+ if(onScreen(pp,cam,8)){
+  const size=cam.mini?3:5,alpha=front?1:.5;ctx.globalAlpha=alpha;ctx.fillStyle=C.point;ctx.beginPath();ctx.moveTo(pp.x,pp.y-size);ctx.lineTo(pp.x+size,pp.y);ctx.lineTo(pp.x,pp.y+size);ctx.lineTo(pp.x-size,pp.y);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  if(!cam.mini)label(ctx,pole?'Selected Galactic pole':`Selected · (${fmt(state.l)}°, ${signed(state.b)}°)`,pp,cam,{color:C.point,size:13,bold:true,alpha,offsets:[[12,-16],[12,29],[-205,-16],[12,-38]]});
+ }
+ if(!cam.mini){$('offscreen').hidden=state.mode!=='inside'||onScreen(pp,cam,45);}
+}
+function drawLabels(ctx,cam){
+ if(!state.grid)return;
+ const landmarks=[{p:sph(0,0),text:'0° · Galactic Centre direction'},{p:sph(180,0),text:'180° · Anticentre direction'},{p:sph(90,0),text:'ℓ = 90°'},{p:sph(270,0),text:'ℓ = 270°'},{p:sph(0,90),text:'North Galactic pole · b = +90°'},{p:sph(0,-90),text:'South Galactic pole · b = −90°'}];
+ if(cam.mini){for(const m of[{p:sph(0,90),text:'N'},{p:sph(0,0),text:'0°'},{p:sph(180,0),text:'180°'}])label(ctx,m.text,project(m.p,cam),cam,{color:C.muted,size:10,offsets:[[5,-1],[-12,0],[5,11]]});return;}
+ for(const m of landmarks){const pp=project(m.p,cam);if(!onScreen(pp,cam,8))continue;const front=isFront(m.p,cam);circle(ctx,pp,2.3,'#b5cbd2',true,front?.9:.35);label(ctx,m.text,pp,cam,{color:front?'#d1e2e6':'#819ba6',size:12,offsets:[[9,-10],[9,23],[-190,-12],[-70,25],[9,-30]]});}
+ if(state.project){for(const l of[10,60])label(ctx,`${l}° · slice edge`,project(sph(l,9),cam),cam,{color:C.band,size:12});}
+ if(cam.inside){
+  for(let l=0;l<360;l+=30)if(l%90!==0)label(ctx,`ℓ ${l}°`,project(sph(l,-7),cam),cam,{color:'#9bb4bf',size:12,offsets:[[-15,12],[5,14]]});
+  const labelL=wrap(Math.round(state.lookL/30)*30-30);
+  for(let b=-75;b<=75;b+=15)if(b!==0)label(ctx,`b ${signed(b)}°`,project(sph(labelL,b),cam),cam,{color:'#9bb4bf',size:12,offsets:[[7,-4],[7,15]]});
+  // Latitude labels close to the +/-1-degree survey edges become readable on zoom.
+  if(state.fov<=28&&state.footprint!=='none'){
+   for(const b of[-1,1])label(ctx,`b = ${signed(b)}° · reference edge`,project(sph(wrap(state.lookL-state.fov*.30),b),cam),cam,{color:C.band,size:12,offsets:[[7,b>0?-9:20],[-190,b>0?-9:20]]});
+  }
+ }
+}
+function drawCrosshair(ctx,cam){if(!cam.inside)return;ctx.strokeStyle='#92aab4';ctx.globalAlpha=.6;ctx.lineWidth=.8;ctx.beginPath();for(const s of[-1,1]){ctx.moveTo(cam.cx+s*5,cam.cy);ctx.lineTo(cam.cx+s*12,cam.cy);ctx.moveTo(cam.cx,cam.cy+s*5);ctx.lineTo(cam.cx,cam.cy+s*12);}ctx.stroke();ctx.globalAlpha=1;}
+function renderScene(ctx,cam){
+ ctx.clearRect(0,0,cam.w,cam.h);ctx.fillStyle=cam.mini?'#091821':C.bg;ctx.fillRect(0,0,cam.w,cam.h);labelBoxes=[];
+ // Reserve text space around the HTML controls, including responsive overlays.
+ if(!cam.mini){const origin=$('sky').getBoundingClientRect();
+  for(const el of document.querySelectorAll('.hud,.readout,#miniWrap,.canvas-footer,.overlay-tools,#offscreen')){
+   if(el.hidden||getComputedStyle(el).display==='none')continue;
+   const r=el.getBoundingClientRect();
+   labelBoxes.push({x:r.left-origin.left-3,y:r.top-origin.top-3,w:r.width+6,h:r.height+6});
+  }
+ }
+ if(!cam.inside){const radius=cam.f/Math.sqrt(cam.distance**2-1);ctx.beginPath();ctx.arc(cam.cx,cam.cy,radius,0,TAU);ctx.fillStyle='#0a1b25';ctx.fill();ctx.strokeStyle='#3b535f';ctx.lineWidth=cam.mini?.65:1;ctx.stroke();}
+ drawStars(ctx,cam);
+ if(!cam.inside){drawBand(ctx,cam,'back');drawGrid(ctx,cam,'back');}
+ drawBand(ctx,cam,'front');drawGrid(ctx,cam,'front');
+ drawCrosshair(ctx,cam);drawGeometry(ctx,cam);drawLabels(ctx,cam);
+ if(hover&&!cam.mini&&!pointer){
+  const {x,y,l,b,pole}=hover;const tx=pole?`b ${signed(b)}° · pole`:`ℓ ${fmt(l)}°  ·  b ${signed(b)}°`;
+  ctx.font='12px Arial';const tw=ctx.measureText(tx).width;const bx=clamp(x+14,8,cam.w-tw-22),by=clamp(y-22,154,cam.h-100);ctx.fillStyle='#102a32';ctx.fillRect(bx,by,tw+16,26);ctx.strokeStyle='#48616c';ctx.strokeRect(bx,by,tw+16,26);ctx.fillStyle='#e4f0f2';ctx.fillText(tx,bx+8,by+17);
+ }
+}
+function drawRuler(){
+ const ctx=rulerCtx,w=RW,h=RH,pad=9,x=l=>pad+(w-pad*2)*l/360;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#e5ece8';ctx.fillRect(pad,5,w-2*pad,7);ctx.fillStyle='#1f6f5f';for(const[a,b]of regions[state.footprint])ctx.fillRect(x(a),5,x(b)-x(a),7);
+ if(state.project){ctx.strokeStyle='#1f6f5f';ctx.lineWidth=1;ctx.strokeRect(x(10),2,x(60)-x(10),13);}
+ ctx.strokeStyle='#aebeb6';ctx.fillStyle='#566e63';ctx.font='11px Arial';ctx.textAlign='center';
+ for(const l of[0,90,180,270,360]){ctx.beginPath();ctx.moveTo(x(l),15);ctx.lineTo(x(l),20);ctx.stroke();ctx.fillText(`${l}°`,clamp(x(l),12,w-14),34);}
+ const tx=x(state.l);ctx.fillStyle='#6e532d';ctx.beginPath();ctx.moveTo(tx,13);ctx.lineTo(tx-4,20);ctx.lineTo(tx+4,20);ctx.closePath();ctx.fill();ctx.textAlign='left';
+}
+function render(){scheduled=false;const cam=cameraFor(W,H);cameraCache.main=cam;renderScene(mainCtx,cam);if(state.mode==='inside')renderScene(miniCtx,cameraFor(MW,MH,true));drawRuler();
+ $('cameraReadout').textContent=state.mode==='inside'?`Looking toward ℓ ${fmt(state.lookL)}° · b ${signed(state.lookB)}°`:'Observer stays at the centre';
+ $('zoomReadout').textContent=state.mode==='inside'?`Vertical field of view ${fmt(state.fov)}°`:'Dashed / faint grid = far side of the sphere';
+}
+function requestRender(){if(!scheduled){scheduled=true;requestAnimationFrame(render);}}
+function fmt(n){return Number(n.toFixed(1)).toString().replace('-', '−');}
+function signed(n){return(n>0?'+':'')+fmt(n);}
+function syncUI(){
+ $('lon').value=state.l;$('lonN').value=+state.l.toFixed(1);$('lat').value=state.b;$('latN').value=+state.b.toFixed(1);
+ $('insideBtn').setAttribute('aria-pressed',state.mode==='inside');$('outsideBtn').setAttribute('aria-pressed',state.mode==='outside');
+ $('viewLabel').textContent=state.mode==='inside'?'You are at the centre':'The same sky, seen from outside';
+ $('viewTitle').textContent=state.mode==='inside'?'The sky surrounds you.':'The observer is still you.';
+ $('viewNote').textContent=state.mode==='inside'?'Turn your view, not your position. The sphere is a map of directions.':'The central dot is your location—not the Galactic Centre.';
+ $('miniWrap').hidden=state.mode!=='inside';
+ $('interactionHelp').textContent=state.mode==='inside'?'Drag to look · Click to select · Scroll to zoom':'Drag to orbit · Click the near side · Scroll to zoom';
+ $('footprint').value=state.footprint;for(const key of['project','grid','angles','stars'])$(key).checked=state[key];
+ $('bandLegend').textContent=regNames[state.footprint];
+ const desc={full:'All longitudes: 0° ≤ ℓ < 360°',dr1:'Longitude: −70° ≤ ℓ ≤ +68°',project:'Longitude: 10° ≤ ℓ ≤ 60°',none:'Survey shading is hidden.'};
+ $('rangeSummary').innerHTML=desc[state.footprint]+(state.footprint==='none'?'':'<br>Reference latitude: −1° ≤ b ≤ +1°');
+ const inside=footprintContains(state.l,state.b);const status=$('status');status.classList.toggle('outside',!inside);
+ status.textContent=state.footprint==='none'?'Membership applies only to a displayed teaching footprint.':`${inside?'Inside':'Outside'} the displayed reference region. This is not an actual coverage or detection check.`;
+ $('poleNote').hidden=Math.abs(state.b)<89.99999;
+ requestRender();
+}
+function setTarget(l,b){if(!Number.isFinite(l)||!Number.isFinite(b))return false;state.l=wrap(l);state.b=clamp(b,-90,90);hover=null;syncUI();return true;}
+function setMode(mode){if(!['inside','outside'].includes(mode))return;state.mode=mode;hover=null;syncUI();resize();}
+function aim(){state.mode='inside';state.lookL=state.l;state.lookB=clamp(state.b,-89.999,89.999);hover=null;syncUI();resize();}
+function reset(){Object.assign(state,INITIAL);$('lessonNote').textContent='Try “Longitude” to see the angle around you, then “Latitude” to see the angle above the plane.';hover=null;syncUI();resize();}
+function zoom(factor){if(state.mode==='inside')state.fov=clamp(state.fov*factor,6,110);else state.distance=clamp(state.distance*factor,2.6,7);requestRender();}
+function zoomBelt(){state.mode='inside';if(state.footprint==='none')state.footprint='full';state.lookL=state.footprint==='project'?35:state.footprint==='dr1'?35:state.l;state.lookB=0;state.fov=12;hover=null;syncUI();resize();}
+function fitCanvas(canvas,ctx,w,h){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
+function resize(){const rect=mainCanvas.getBoundingClientRect();W=Math.max(1,rect.width);H=Math.max(1,rect.height);fitCanvas(mainCanvas,mainCtx,W,H);
+ const mr=miniCanvas.getBoundingClientRect();MW=Math.max(1,mr.width||218);MH=Math.max(1,mr.height||177);fitCanvas(miniCanvas,miniCtx,MW,MH);
+ const rr=ruler.getBoundingClientRect();RW=Math.max(1,rr.width);RH=Math.max(1,rr.height);fitCanvas(ruler,rulerCtx,RW,RH);requestRender();}
+function pick(x,y){
+ const cam=cameraCache.main||cameraFor(W,H),dir=unit(add(cam.forward,add(mul(cam.right,(x-cam.cx)/cam.f),mul(cam.up,-(y-cam.cy)/cam.f))));
+ if(cam.inside)return coords(dir);
+ // Intersection of the external camera ray with the near hemisphere of r=1.
+ const B=dot(cam.pos,dir),disc=B*B-(dot(cam.pos,cam.pos)-1);if(disc<0)return null;
+ const t=-B-Math.sqrt(disc);if(t<=0)return null;return coords(add(cam.pos,mul(dir,t)));
+}
+const activePointers=new Map();let pinchDistance=null,moved=false;
+function local(e){const r=mainCanvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+mainCanvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.pointerType==='mouse')return;mainCanvas.focus({preventScroll:true});const p=local(e);activePointers.set(e.pointerId,p);mainCanvas.setPointerCapture(e.pointerId);hover=null;moved=false;
+ pointer={id:e.pointerId,x:p.x,y:p.y,startX:p.x,startY:p.y};
+ if(activePointers.size===2){const ps=[...activePointers.values()];pinchDistance=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);moved=true;}
+ mainCanvas.classList.add('dragging');requestRender();
+});
+mainCanvas.addEventListener('pointermove',e=>{
+ const p=local(e);
+ if(activePointers.has(e.pointerId)){
+  const old=activePointers.get(e.pointerId);activePointers.set(e.pointerId,p);
+  if(activePointers.size===2){const ps=[...activePointers.values()],distance=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);if(pinchDistance&&distance>1)zoom(pinchDistance/distance);pinchDistance=distance;moved=true;return;}
+  const dx=p.x-old.x,dy=p.y-old.y;if(pointer&&Math.hypot(p.x-pointer.startX,p.y-pointer.startY)>4)moved=true;
+  if(state.mode==='inside'){const sensitivity=state.fov/Math.max(H,1);state.lookL=wrap(state.lookL+dx*sensitivity);state.lookB=clamp(state.lookB+dy*sensitivity,-89.999,89.999);}
+  else{state.orbitL=wrap(state.orbitL-dx*.32);state.orbitB=clamp(state.orbitB+dy*.27,-85,85);}
+  requestRender();return;
+ }
+ if(e.pointerType==='mouse'){const q=pick(p.x,p.y);hover=q?{...q,x:p.x,y:p.y}:null;requestRender();}
+});
+function endPointer(e){
+ if(!activePointers.has(e.pointerId))return;const p=local(e),wasPinching=activePointers.size>1;activePointers.delete(e.pointerId);
+ if(!moved&&!wasPinching&&e.type!=='pointercancel'){const q=pick(p.x,p.y);if(q)setTarget(q.pole?state.l:q.l,q.b);}
+ if(mainCanvas.hasPointerCapture(e.pointerId))mainCanvas.releasePointerCapture(e.pointerId);
+ if(activePointers.size===0){pointer=null;pinchDistance=null;mainCanvas.classList.remove('dragging');}
+ else{const [id,pos]=[...activePointers.entries()][0];pointer={id,x:pos.x,y:pos.y,startX:pos.x,startY:pos.y};moved=true;}
+ requestRender();
+}
+mainCanvas.addEventListener('pointerup',endPointer);mainCanvas.addEventListener('pointercancel',endPointer);
+mainCanvas.addEventListener('pointerleave',()=>{if(!pointer){hover=null;requestRender();}});
+mainCanvas.addEventListener('wheel',e=>{e.preventDefault();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?H:1);zoom(Math.exp(clamp(delta,-500,500)*.0012));},{passive:false});
+mainCanvas.addEventListener('keydown',e=>{
+ const step=e.shiftKey?10:3;let used=true;
+ if(e.key==='ArrowLeft'){if(state.mode==='inside')state.lookL=wrap(state.lookL+step);else state.orbitL=wrap(state.orbitL+step);}
+ else if(e.key==='ArrowRight'){if(state.mode==='inside')state.lookL=wrap(state.lookL-step);else state.orbitL=wrap(state.orbitL-step);}
+ else if(e.key==='ArrowUp'){if(state.mode==='inside')state.lookB=clamp(state.lookB+step,-89.999,89.999);else state.orbitB=clamp(state.orbitB+step,-85,85);}
+ else if(e.key==='ArrowDown'){if(state.mode==='inside')state.lookB=clamp(state.lookB-step,-89.999,89.999);else state.orbitB=clamp(state.orbitB-step,-85,85);}
+ else if(e.key==='+'||e.key==='=')zoom(.83);else if(e.key==='-')zoom(1.2);else if(e.key==='Home')reset();else used=false;
+ if(used){e.preventDefault();hover=null;requestRender();}
+});
+for(const[id,nid,key]of[['lon','lonN','l'],['lat','latN','b']]){
+ $(id).addEventListener('input',e=>setTarget(key==='l'?Number(e.target.value):state.l,key==='b'?Number(e.target.value):state.b));
+ $(nid).addEventListener('change',e=>{const value=e.target.valueAsNumber;if(!Number.isFinite(value)){syncUI();return;}setTarget(key==='l'?value:state.l,key==='b'?value:state.b);});
+ $(nid).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.dispatchEvent(new Event('change'));}});
+}
+$('insideBtn').onclick=()=>setMode('inside');$('outsideBtn').onclick=()=>setMode('outside');$('miniSwitch').onclick=()=>setMode('outside');
+$('aim').onclick=aim;$('offscreen').onclick=aim;$('reset').onclick=reset;$('beltClose').onclick=zoomBelt;$('zoomIn').onclick=()=>zoom(.8);$('zoomOut').onclick=()=>zoom(1.25);
+$('footprint').onchange=e=>{state.footprint=e.target.value;syncUI();};for(const key of['project','grid','angles','stars'])$(key).onchange=e=>{state[key]=e.target.checked;syncUI();};
+for(const btn of document.querySelectorAll('[data-point]'))btn.onclick=()=>{const[l,b]=btn.dataset.point.split(',').map(Number);setTarget(l,b);aim();};
+function lesson(which){state.grid=true;state.angles=true;hover=null;
+ if(which==='longitude'){Object.assign(state,{mode:'outside',l:60,b:0,orbitL:115,orbitB:48,distance:3.55});$('lessonNote').textContent='ℓ = 60°: start at the centre-direction ray, then turn 60° around the b = 0° plane. Viewed from the north Galactic pole, increasing ℓ is counterclockwise.';}
+ if(which==='latitude'){Object.assign(state,{mode:'outside',l:60,b:35,orbitL:135,orbitB:25,distance:3.55});$('lessonNote').textContent='Keep ℓ = 60°. Now raise the sightline 35° above the plane. The dashed arc is b; the point where its meridian meets the equator keeps the same longitude.';}
+ if(which==='survey'){Object.assign(state,{mode:'inside',lookL:35,lookB:0,l:35,b:.5,fov:12,footprint:'full'});$('lessonNote').textContent='At a 12° vertical field of view, the reference belt is easy to see: 1° above and 1° below b = 0°. It goes all the way around the sky, not across the whole sphere.';}
+ if(which==='project'){Object.assign(state,{mode:'outside',l:35,b:0,orbitL:110,orbitB:46,distance:3.55,footprint:'project',project:true});$('lessonNote').textContent='The example 10°–60° longitude slice spans 50°, only part of Hi-GAL’s 360°. The displayed ±1° latitude is a teaching choice, not a verified sample boundary.';}
+ syncUI();resize();
+}
+for(const btn of document.querySelectorAll('[data-lesson]'))btn.onclick=()=>lesson(btn.dataset.lesson);
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
+/* Fullscreen is requested only from a click or F keypress. If the host
+ * refuses it, use an honestly labelled, reversible in-preview expansion.
+ * Existing target, camera orientation, zoom and survey choices are untouched.
+ */
+const screenRoot=document.documentElement;
+let expanded=false,controlsHidden=false,screenBusy=false,savedScroll=[0,0];
+let restoreControlsHidden=false;
+const nativeScreen=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+function screenLayout(){
+ screenRoot.classList.toggle('sky-expanded',expanded);
+ document.body.classList.toggle('sky-expanded',expanded);
+ document.body.classList.toggle('sky-controls-hidden',controlsHidden);
+ const native=nativeScreen();
+ $('fullscreen').textContent=expanded?(native?'⤢ Exit fullscreen':'⤢ Exit expanded'):'⛶ Fullscreen';
+ $('fullscreen').setAttribute('aria-pressed',String(expanded));
+ $('fullscreen').title=expanded?'Exit enlarged view (Esc or F)':'Full screen (F)';
+ $('screenMode').hidden=!expanded;
+ $('screenMode').textContent=native?'Fullscreen':'Expanded preview';
+ $('controlsToggle').textContent=controlsHidden?'Show controls':'Hide controls';
+ $('controlsToggle').setAttribute('aria-expanded',String(!controlsHidden));
+ // Hidden controls must not remain in the keyboard navigation order.
+ $('explorerControls').inert=controlsHidden;
+ $('screenHelp').hidden=!(expanded&&!native);
+ $('screenHelp').textContent='Expanded within this preview only. The browser or host did not allow fullscreen. Press Esc or Exit expanded to return.';
+ resize();requestAnimationFrame(resize);
+}
+function beginExpanded(){
+ if(!expanded){
+  savedScroll=[window.scrollX,window.scrollY];
+  restoreControlsHidden=controlsHidden;
+  // The sky gets the full viewport by default; controls remain one click away.
+  controlsHidden=true;expanded=true;
+ }
+ screenLayout();
+}
+function finishExpanded(){
+ if(!expanded)return;
+ expanded=false;controlsHidden=restoreControlsHidden;
+ screenLayout();
+ requestAnimationFrame(()=>{
+  window.scrollTo(savedScroll[0],savedScroll[1]);
+  $('fullscreen').focus({preventScroll:true});
+ });
+}
+async function toggleScreen(){
+ if(screenBusy)return;
+ screenBusy=true;
+ $('fullscreen').disabled=true;
+ try{
+  if(expanded||nativeScreen()){
+   if(nativeScreen()){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen;
+    if(exit)await exit.call(document);
+   }
+   if(!nativeScreen())finishExpanded();
+   else toast('Use the browser’s Escape command to leave fullscreen.');
+  }else{
+   // Call before awaiting anything so the browser receives the user gesture.
+   const request=screenRoot.requestFullscreen||screenRoot.webkitRequestFullscreen;
+   let result=null;
+   try{
+    if(!request)throw new Error('Fullscreen is not supported.');
+    result=request.call(screenRoot);
+    beginExpanded();
+    await result;
+   }catch{
+    // Permission denial is an expected path in restricted embedded previews.
+    beginExpanded();
+   }
+   screenLayout();
+  }
+ }catch{
+  if(nativeScreen())toast('Use Escape to leave fullscreen.');
+  else finishExpanded();
+ }finally{
+  screenBusy=false;$('fullscreen').disabled=false;
+ }
+}
+$('fullscreen').onclick=toggleScreen;
+$('controlsToggle').onclick=()=>{controlsHidden=!controlsHidden;screenLayout();};
+for(const event of['fullscreenchange','webkitfullscreenchange']){
+ document.addEventListener(event,()=>{
+  if(nativeScreen()){beginExpanded();screenLayout();}
+  else finishExpanded();
+ });
+}
+document.addEventListener('keydown',event=>{
+ if(event.defaultPrevented||event.repeat)return;
+ if(event.key==='Escape'&&expanded){
+  if(!nativeScreen())event.preventDefault();
+  toggleScreen();return;
+ }
+ const t=event.target;
+ const editing=t instanceof Element&&(
+  t.matches('input,textarea,select')||t.isContentEditable
+ );
+ if(editing||event.ctrlKey||event.metaKey||event.altKey)return;
+ if(event.key.toLowerCase()==='f'){
+  event.preventDefault();toggleScreen();
+ }
+});
+// A resize does not reconstruct the model or reset its coordinates.
+if(window.visualViewport)window.visualViewport.addEventListener('resize',resize);
+window.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(resize).observe($('stage'));
+// A small inspection surface makes the coordinate maths and UI testable.
+window.GalacticSky={state,sph,coords,footprintContains,setTarget,setMode,reset,aim,lesson,zoomBelt,pick,cameraFor,project,render:requestRender};
+syncUI();resize();screenLayout();
+})();
+</script>
+</body>
+</html>

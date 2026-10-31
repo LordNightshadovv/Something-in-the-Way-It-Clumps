@@ -1,0 +1,89 @@
+<div id="shift-control-demo">
+  <style>
+    #shift-control-demo .sky {display:block;width:100%;overflow:visible}
+    #shift-control-demo .sky text {fill:var(--foreground);font-size:12px}
+    #shift-control-demo .legend {display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+    #shift-control-demo .detail {margin:8px 0}
+  </style>
+  <h3>Move one catalogue; keep the others fixed</h3>
+  <div class="viz-controls">
+    <label class="form-label">Catalogue offset
+      <select class="form-select" id="shift-control-offset">
+        <option value="0">Original positions</option>
+        <option value="1">East 30″</option>
+        <option value="2">West 30″</option>
+        <option value="3">North 30″</option>
+        <option value="4">South 30″</option>
+        <option value="5">East 45″</option>
+        <option value="6">North 45″</option>
+      </select>
+    </label>
+  </div>
+  <div class="legend text-small">
+    <span>○ GLIMPSE: moves</span><span>■ UKIDSS: fixed</span><span>＋ WISE: fixed</span>
+  </div>
+  <svg class="sky" role="img" aria-labelledby="shift-control-title shift-control-desc">
+    <title id="shift-control-title">Illustrative sky patch with shifted GLIMPSE positions</title>
+    <desc id="shift-control-desc">Three GLIMPSE sources move together. UKIDSS and WISE positions remain fixed. East 30 arcseconds creates an accidental positional hub at a different source.</desc>
+  </svg>
+  <div class="detail tabular-nums" id="shift-control-count" aria-live="polite"></div>
+  <div class="text-small">Illustrative positions · symbols enlarged · positional gates only, no blend screening</div>
+  <script>
+  (()=>{
+    const root=document.getElementById('shift-control-demo');
+    const svg=root.querySelector('.sky');
+    const select=root.querySelector('select');
+    const output=root.querySelector('#shift-control-count');
+    const ns='http://www.w3.org/2000/svg';
+    const shifts=[[0,0],[30,0],[-30,0],[0,30],[0,-30],[45,0],[0,45]];
+    const g=[[40,35],[78,60],[53,88]];
+    const u=[[40.3,35.1],[78.3,60.1],[53.3,88.1],[70.3,35.1]];
+    const w=[[40.7,34.6],[78.7,59.6],[53.7,87.6],[70.7,34.6]];
+    let current=[0,0],animation=0,frameWidth=0;
+    function el(tag,attrs,parent=svg,text){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;parent.appendChild(n);return n;}
+    function render(offset,settled){
+      const width=Math.max(280,root.getBoundingClientRect().width);
+      frameWidth=width;
+      const scale=Math.min((width-48)/145,2.65),height=140*scale+46;
+      svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.height=height+'px';
+      while(svg.children.length>2)svg.lastChild.remove();
+      const X=x=>(width-145*scale)/2+x*scale,Y=y=>24+(135-y)*scale;
+      el('rect',{x:X(0),y:Y(135),width:145*scale,height:135*scale,fill:'none',stroke:'var(--border)'});
+      el('text',{x:X(4),y:Y(135)+18},svg,'North ↑');
+      el('text',{x:X(141),y:Y(0)-9,'text-anchor':'end'},svg,'East →');
+      let count=0;
+      const shifted=g.map(p=>[p[0]+offset[0],p[1]+offset[1]]);
+      const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+      const uNeighbors=shifted.map(p=>u.map((q,i)=>dist(p,q)<=1?i:-1).filter(i=>i>=0));
+      const wNeighbors=shifted.map(p=>w.map((q,i)=>dist(p,q)<=2?i:-1).filter(i=>i>=0));
+      shifted.forEach((p,i)=>{
+        const original=g[i];
+        if(Math.hypot(...offset)>.01){
+          el('circle',{cx:X(original[0]),cy:Y(original[1]),r:7,fill:'none',stroke:'var(--muted-foreground)','stroke-dasharray':'2 3',opacity:.7});
+          el('line',{x1:X(original[0]),y1:Y(original[1]),x2:X(p[0]),y2:Y(p[1]),stroke:'var(--viz-series-1)','stroke-width':1,'stroke-dasharray':'3 4',opacity:.6});
+        }
+        const unique=uNeighbors[i].length===1&&wNeighbors[i].length===1&&uNeighbors.filter(a=>a.includes(uNeighbors[i][0])).length===1&&wNeighbors.filter(a=>a.includes(wNeighbors[i][0])).length===1;
+        if(unique){count++;el('circle',{cx:X(p[0]),cy:Y(p[1]),r:15,fill:'var(--viz-series-3)','fill-opacity':'.18'});}
+      });
+      u.forEach(p=>el('rect',{x:X(p[0])-3,y:Y(p[1])-3,width:6,height:6,fill:'var(--viz-series-2)'}));
+      w.forEach(p=>el('path',{d:`M ${X(p[0])-7} ${Y(p[1])} H ${X(p[0])+7} M ${X(p[0])} ${Y(p[1])-7} V ${Y(p[1])+7}`,fill:'none',stroke:'var(--viz-series-3)','stroke-width':2}));
+      shifted.forEach((p,i)=>{el('circle',{cx:X(p[0]),cy:Y(p[1]),r:8,fill:'none',stroke:'var(--viz-series-1)','stroke-width':2});el('text',{x:X(p[0])+12,y:Y(p[1])-12},svg,`G${i+1}`);});
+      if(settled){const isOriginal=offset[0]===0&&offset[1]===0;output.textContent=`${count} toy positional hub${count===1?'':'s'} · ${isOriginal?'Original alignments':count?'Accidental alignment after displacement':'Original alignments disrupted'}`;}
+    }
+    function update(animate){
+      cancelAnimationFrame(animation);
+      const target=shifts[Number(select.value)];
+      if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){current=[...target];render(current,true);return;}
+      const start=[...current],time=performance.now();
+      output.textContent='Moving all GLIMPSE positions by the same offset…';
+      function step(now){const t=Math.min((now-time)/850,1),k=t*t*(3-2*t);current=start.map((v,i)=>v+(target[i]-v)*k);render(current,t===1);if(t<1)animation=requestAnimationFrame(step);}
+      animation=requestAnimationFrame(step);
+    }
+    function restore(state){const i=state?.modelContent?.shiftIndex;if(Number.isInteger(i)&&i>=0&&i<shifts.length)select.value=String(i);update(false);}
+    select.addEventListener('change',()=>{update(true);window.openai?.setWidgetState?.({modelContent:{shiftIndex:Number(select.value)},privateContent:null}).catch(()=>{});});
+    window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+    restore(window.openai?.widgetState);
+    new ResizeObserver(()=>{if(Math.abs(root.getBoundingClientRect().width-frameWidth)>1)render(current,true);}).observe(root);
+  })();
+  </script>
+</div>

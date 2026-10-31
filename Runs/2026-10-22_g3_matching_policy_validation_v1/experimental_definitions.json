@@ -1,0 +1,45 @@
+{
+  "policy": "Policies/positional_crossmatch_policies_v2.md §8.4-8.5",
+  "scope": "Controlled infrared comparison only; no parent table, geometry, ellipse membership, source inventory, or pair radius is changed.",
+  "archive_inventory": {
+    "catalog": "glimpse_s07_ar",
+    "centered_uploads": ["all 45,801 unique AllWISE detections", "all 283,213 unique filtered GLIMPSE Catalog anchors"],
+    "radius_arcsec": 5.0,
+    "matching_anchors": "GLIMPSE Catalog only; Archive sources are diagnostic neighbors and never separately added to the detection population",
+    "proxy_photometry": "Archive numerator for the nominated GLIMPSE source divided by the Archive flux sum of the WISE-centered neighbor inventory, separately at 3.6 and 4.5 microns",
+    "flux_validity": "finite positive flux, finite nonnegative uncertainty, and no SQF predicted-saturation or saturated-wing bits; all neighbor fluxes in the band must be valid for the primary unscreened share",
+    "mapping": "unique Archive counterpart within 0.5 arcsec; the same Archive source may be returned around multiple centers but is counted once per center's neighborhood",
+    "unknown": "missing, invalid, saturated, incomplete, or nonunique flux/correspondence stays blend_unassessed and is never entered as zero",
+    "quality_sensitivity": "strict SQF=0 conditional shares are separate sensitivity outputs; removing a flagged neighbor does not imply zero flux",
+    "uncertainty": "independent-flux-error delta-method only; not calibrated and excludes covariance, background, variability, and instrumental response"
+  },
+  "fixed_candidate_gates": {
+    "GLIMPSE_UKIDSS_arcsec": 1.0,
+    "GLIMPSE_AllWISE_arcsec": 2.0,
+    "UKIDSS_AllWISE_arcsec": 1.2,
+    "candidate_inventory": "Saved complete G3 primary and boundary-competitor graphs; candidate radii, reciprocal-nearest and degree-one rules are unchanged",
+    "outside_ellipse_competitors": "Remain in uniqueness and blend competition",
+    "no_new_UKIDSS_AllWISE_2arcsec_gate": true
+  },
+  "proxy_treatments": {
+    "primary_threshold": "share >= 0.80 in both bands",
+    "fail_category": "share < 0.50 in either assessed band",
+    "intermediate_category": "assessed but not clean and not fail; not accepted in the primary 0.80 test",
+    "unassessed_category": "not accepted in B/D; identity candidate gates remain separately traceable",
+    "sensitivity_thresholds_both_bands": [0.5, 0.7, 0.8, 0.9],
+    "competing_anchors": "evaluate each nominated (WISE, GLIMPSE) pair separately; do not transfer a clean label"
+  },
+  "cells": {
+    "A": "all three positional pairs plus existing WISE neighbor-count veto; exact baseline reproduction",
+    "B": "all three positional pairs plus nominated-pair proxy; where the G anchor makes it definable, proxy replaces both WISE-related count vetoes; two-survey UKIDSS-WISE cases retain baseline information",
+    "C": "same GLIMPSE anchor with accepted G-U and G-W; existing G-W count veto; U-W is diagnostic only",
+    "D": "same GLIMPSE anchor with accepted G-U and G-W; nominated-pair proxy replaces WISE count veto; U-W is diagnostic only"
+  },
+  "manual_review": {
+    "sample": "96 position-gated G-W pairs, 24 per hidden proxy outcome stratum, seeded selection recorded in script",
+    "precision_target": "At worst-case p=0.5, nominal independent-binomial 95% margin is approximately +/-20 percentage points within each stratum; spatial clustering may increase the effective uncertainty",
+    "judgment": "Prepared images and row references only; human decisions remain blank and must be entered by the user",
+    "images": "Resampled public HiPS cutouts, not extraction pixels and not evidence of WISE flux closure"
+  },
+  "promotion": "All thresholds and grouping remain experimental pending six-cell/control results, blinded manual judgment, and downstream classification sensitivity if classification products become available."
+}

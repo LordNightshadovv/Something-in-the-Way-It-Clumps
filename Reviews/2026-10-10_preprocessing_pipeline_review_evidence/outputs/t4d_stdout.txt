@@ -1,0 +1,74 @@
+parents with zero raw 65-arcsec UKIDSS pairings: 31  ; list equals the 31 IDs in the integrity report: True
+IDs only in my zero list: []  only in report: []
+ clump_id    glon   glat  n_raw_ukidss
+    24454 46.9601 0.4932             0
+    24471 47.0049 0.5504             0
+    24476 47.0146 0.4776             0
+    24493 47.0613 0.6810             0
+    24510 47.1274 0.5728             0
+    24515 47.1538 0.6210             0
+    24516 47.1514 0.2307             0
+    24520 47.1724 0.2234             0
+    24523 47.1897 0.2373             0
+    24526 47.1900 0.1606             0
+    24527 47.1936 0.6216             0
+    24541 47.2279 0.2256             0
+    24544 47.2316 0.2634             0
+    24560 47.2675 0.1545             0
+    24569 47.2941 0.7484             0
+    24583 47.3185 0.7688             0
+    24589 47.3420 0.7680             0
+    24600 47.3905 0.7195             0
+    24603 47.4039 0.3055             0
+    24609 47.4234 0.3522             0
+    24612 47.4296 0.7392             0
+    24616 47.4652 0.2001             0
+    24618 47.4810 0.2437             0
+    24624 47.4996 0.2684             0
+    24625 47.5023 0.3423             0
+    24627 47.5102 0.7582             0
+    24647 47.5486 0.3305             0
+    24668 47.6633 0.3799             0
+    24671 47.6850 0.3696             0
+    24674 47.6932 0.4107             0
+    24678 47.7164 0.3449             0
+zero-match clumps: glon 46.9601..47.7164 (span 0.7563 deg), glat 0.1545..0.7688; Elia id range 24454..24678
+zero-match glon quantiles: [46.96, 47.181, 47.318, 47.49, 47.716]
+parents with glon in [46.960, 47.716]: 169; of these zero-match: 31 (18.3%)
+glon
+(46.9, 47.0]    1
+(47.0, 47.1]    3
+(47.1, 47.2]    7
+(47.2, 47.3]    4
+(47.3, 47.4]    3
+(47.4, 47.5]    6
+(47.5, 47.6]    3
+(47.6, 47.7]    3
+(47.7, 47.8]    1
+Name: count, dtype: int64
+zero clumps' glat distribution {'count': 31.0, 'mean': 0.438, 'std': 0.208, 'min': 0.155, '25%': 0.254, '50%': 0.37, '75%': 0.621, 'max': 0.769}
+median distance to nearest OTHER zero-match clump: 0.042 deg; to nearest covered clump: 0.0950 deg
+expected median NN distance for 31 random parents in the same glon box: 0.096 deg (5-95%: 0.075-0.125)
+
+parents with glon<15: 2015 ; glon>=15: 15581
+raw 65" UKIDSS pairings/clump: median glon<15 = 1032.0 (mean 1046.1); glon>=15 = 1100.0 (mean 1143.1)
+UKIDSS inside-ellipse (E0) /clump: median glon<15 = 91.0 (mean 104.8); glon>=15 = 105.0 (mean 119.2)
+GLIMPSE inside-ellipse (E0)/clump: median glon<15 = 19.0 (mean 21.4); glon>=15 = 13.0 (mean 15.6)
+AllWISE inside-ellipse (E0)/clump: median glon<15 = 2.0 (mean 2.4); glon>=15 = 2.0 (mean 2.7)
+glon<15: fraction with 0 raw UKIDSS pairings 0.0000; with 0 E0 UKIDSS members 0.0000 ; glon>=15: 0.0020, 0.0022
+             n  med_raw_ukidss  frac_raw_zero  med_inside_E0  med_glimpse_E0
+glon                                                                        
+[10, 11)   365          1127.0            0.0          106.0            19.0
+[11, 12)   389          1209.0            0.0          103.0            21.0
+[12, 13)   427          1024.0            0.0           88.0            18.0
+[13, 14)   394           814.5            0.0           73.0            19.0
+[14, 15)   440          1008.5            0.0           90.0            19.0
+[15, 16)   418          1324.0            0.0          115.5            20.0
+[16, 17)   458          1304.0            0.0          112.0            19.0
+[17, 18)   399          1469.0            0.0          126.0            19.0
+[18, 20)   825          1466.0            0.0          134.0            20.0
+[20, 25)  1993          1296.0            0.0          121.0            19.0
+[25, 30)  2205          1372.0            0.0          130.0            19.0
+
+clumps with zero UKIDSS inside-ellipse members (E0): 35 ; of which raw-zero: 31 ; glon range of the other 4: 41.955..47.326
+PYTHONDONTWRITEBYTECODE=1 python3 -B t4d_ukidss_zero_clumps.py  9.46s user 2.09s system 53% cpu 21.475 total
