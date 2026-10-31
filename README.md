@@ -32,3 +32,5 @@ GitHub's automatically generated source ZIP alone does **not** contain the large
 Transient OS metadata, Python/pytest caches and office lock files are excluded. Their exclusions are documented in the manifest. The archive is a development backup, not a DOI-bearing publication deposit. Future work requires new commits and, for changed large files, new release assets/manifests.
 
 Backup preparation: Codex, 2026-11-01. Original authorship of research files remains as recorded in those files and `Reviews/AUTHORSHIP.md`.
+
+Two existing review directory symlinks retain their original absolute targets. On another computer, these links may need relinking to the corresponding directories within the restored workspace; the target directories themselves are included.
