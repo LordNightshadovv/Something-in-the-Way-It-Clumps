@@ -1,4 +1,4 @@
-# Two Views of Clump Evolution
+# Something in the Way It Clumps
 
 Private research workspace snapshot for Astro x AI, saved 2026-11-01.
 
