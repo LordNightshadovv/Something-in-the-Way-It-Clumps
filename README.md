@@ -2,7 +2,7 @@
 
 Private research workspace snapshot for Astro x AI, saved 2026-11-01.
 
-The workspace contains survey catalogues, cross-matching and YSO classification scripts, policies, run outputs, reviews, and explanatory figures. This backup preserves existing work; it does not certify scientific validity or mark a final paper release.
+The included backup contains survey catalogues, cross-matching and YSO classification scripts, policies, run outputs, reviews, and explanatory figures. This backup preserves existing work; it does not certify scientific validity or mark a final paper release.
 
 ## Contents
 
@@ -13,23 +13,23 @@ The workspace contains survey catalogues, cross-matching and YSO classification 
 - `Explainer Notes & Visuals/`: learning notes and scientific diagrams.
 - `Paper/`, root documents and scripts: research writing and supporting work.
 
-## Full workspace restoration
+## Research backup restoration
 
-Files above 5 MiB are stored in the private GitHub release `workspace-backup-2026-11-01`, in split gzip-compressed tar archives. Smaller files are tracked in Git. The manifest in `backup/manifest.json` records paths, sizes, SHA-256 hashes and storage locations. Existing scientific files were copied without rewriting their contents.
+Included files above 5 MiB are stored in the private GitHub release `workspace-backup-2026-11-01`, in split gzip-compressed tar archives. Smaller files are tracked in Git. The manifest in `backup/manifest.json` records paths, sizes, SHA-256 hashes and storage locations. Existing scientific files were copied without rewriting their contents.
 
 From the root of a fresh clone, with authenticated GitHub CLI:
 
 ```sh
 mkdir -p /tmp/astro-release-download
-gh release download workspace-backup-2026-11-01 --repo LordNightshadovv/Two-Views-Of-Clump-Evolution --dir /tmp/astro-release-download
-(cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS)
-cat /tmp/astro-release-download/workspace-large-files.tar.gz.part* | tar -xz -f -
+gh release download workspace-backup-2026-11-01 --repo LordNightshadovv/Something-in-the-Way-It-Clumps --dir /tmp/astro-release-download
+(cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-clean-2026-11-06)
+cat /tmp/astro-release-download/workspace-large-files-clean-2026-11-06.tar.gz.part* | tar -xz -f -
 python3 backup/verify_snapshot.py
 ```
 
 GitHub's automatically generated source ZIP alone does **not** contain the large files. Download the release assets as well. Keep the repository private: it contains research working material.
 
-Transient OS metadata, Python/pytest caches and office lock files are excluded. Their exclusions are documented in the manifest. The archive is a development backup, not a DOI-bearing publication deposit. Future work requires new commits and, for changed large files, new release assets/manifests.
+Transient OS metadata, Python/pytest caches and office lock files are excluded. Their exclusions are documented in the manifest. The archive is a development backup, not a DOI-bearing publication deposit. Future work requires new commits and, for changed large files, new release assets/manifests. Private local documents are excluded from this backup.
 
 Backup preparation: Codex, 2026-11-01. Original authorship of research files remains as recorded in those files and `Reviews/AUTHORSHIP.md`.
 
