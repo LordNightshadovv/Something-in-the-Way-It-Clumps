@@ -1,0 +1,2745 @@
+{
+  "schema_version": "1.0",
+  "created_date": "2026-11-02",
+  "purpose": "Read-only evidence decomposition for the reported Maruccia et al. §3.4 population versus Astro x AI YSO-classification v2. The script does not alter source data, classifications, matching, or membership.",
+  "authorship_and_execution": {
+    "authoring_agent_tool": "Codex subagent /root/evo_diagnostics; Python diagnostic script invoked through functions.exec_command",
+    "model_reasoning_effort": "GPT-6 Luna, xhigh (explicitly assigned in this task; not inferred from file metadata)",
+    "date": "2026-11-02",
+    "source_chat_session": "01a19cc2-af92-7d00-9f00-450f249f2c6c",
+    "contributors_and_roles": [
+      {
+        "agent": "/root",
+        "role": "task coordination and review integration"
+      },
+      {
+        "agent": "/root/evo_implementation",
+        "role": "separate aggregator implementation; this diagnostic independently reads its existing v2 outputs"
+      },
+      {
+        "agent": "/root/evo_diagnostics",
+        "role": "authored this read-only discrepancy diagnostic"
+      }
+    ],
+    "independence": "The diagnostic author is separate from the aggregator implementation author. It consumes the existing outputs and does not modify the classifier, matcher, or their tables.",
+    "attribution_evidence": "Current task/session assignment and recorded tool execution",
+    "runtime": {
+      "python": "3.9.18",
+      "pandas": "2.1.4"
+    },
+    "script": {
+      "path": "Runs/2026-11-02_evo_stats_v1/diagnostics/diagnose_maruccia_population_discrepancy.py",
+      "sha256_at_execution": "3b4d980ebe1bb0ae4c291589454988bb47662df88806b8af61757142d6c9b143"
+    }
+  },
+  "paper_reference_evidence": {
+    "source": "Runs/2026-10-25_yso_classification_v1/sources/Maruccia.txt",
+    "section": "§3.4 Resulting features (extracted text of Maruccia et al. 2025)",
+    "quoted_report": {
+      "galactic_longitude_deg": [
+        10,
+        60
+      ],
+      "populated_clumps": 6940,
+      "YSOs": 10600
+    },
+    "excerpt_lines": [
+      {
+        "line": 290,
+        "text": "10◦ ≤ 𝓁 ≤ 60◦, composed by 6940 clumps populated by a total number"
+      },
+      {
+        "line": 291,
+        "text": "of 10,600 YSOs. In this catalog, each clump is described by a large set of"
+      }
+    ]
+  },
+  "v2_native_population": {
+    "source": "Runs/2026-10-25_yso_classification_v2/outputs/native_classifications.parquet",
+    "catalog_source_rows": 329014,
+    "unique_native_source_detections": 329014,
+    "native_class_I_or_II_detections": 5787,
+    "native_class_I_or_II_by_survey": [
+      {
+        "survey": "AllWISE",
+        "unique_native_detections": 45801,
+        "class_I_detections": 310,
+        "class_II_detections": 220,
+        "class_I_or_II_native_detections": 530,
+        "metadata_conflict_detections": 0
+      },
+      {
+        "survey": "GLIMPSE I",
+        "unique_native_detections": 283213,
+        "class_I_detections": 2858,
+        "class_II_detections": 2399,
+        "class_I_or_II_native_detections": 5257,
+        "metadata_conflict_detections": 0
+      }
+    ],
+    "native_class_I_or_II_by_survey_and_classifier_route": [
+      {
+        "survey": "AllWISE",
+        "route": "2MASS_WISE_fallback",
+        "label": "Class I",
+        "native_detection_count": 127
+      },
+      {
+        "survey": "AllWISE",
+        "route": "2MASS_WISE_fallback",
+        "label": "Class II",
+        "native_detection_count": 77
+      },
+      {
+        "survey": "AllWISE",
+        "route": "AGN_W4_recovery",
+        "label": "Class I",
+        "native_detection_count": 2
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "Class I",
+        "native_detection_count": 181
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "Class II",
+        "native_detection_count": 143
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "Class I",
+        "native_detection_count": 2822
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "Class II",
+        "native_detection_count": 1520
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P2",
+        "label": "Class I",
+        "native_detection_count": 36
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P2",
+        "label": "Class II",
+        "native_detection_count": 879
+      }
+    ],
+    "native_detection_counts_by_survey_route_and_final_native_label": [
+      {
+        "survey": "AllWISE",
+        "route": "2MASS_WISE_fallback",
+        "label": "Class I",
+        "native_detection_count": 127
+      },
+      {
+        "survey": "AllWISE",
+        "route": "2MASS_WISE_fallback",
+        "label": "Class II",
+        "native_detection_count": 77
+      },
+      {
+        "survey": "AllWISE",
+        "route": "AGN_W4_recovery",
+        "label": "Class I",
+        "native_detection_count": 2
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "AGB_CBe",
+        "native_detection_count": 12
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "AGN",
+        "native_detection_count": 32
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "Class I",
+        "native_detection_count": 181
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "Class II",
+        "native_detection_count": 143
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "SFG",
+        "native_detection_count": 28
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "eligible_non_excess",
+        "native_detection_count": 2296
+      },
+      {
+        "survey": "AllWISE",
+        "route": "KL14",
+        "label": "unclassified",
+        "native_detection_count": 42903
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "AGN",
+        "native_detection_count": 23
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "Class I",
+        "native_detection_count": 2822
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "Class II",
+        "native_detection_count": 1520
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "PAH_aperture",
+        "native_detection_count": 3884
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "SFG",
+        "native_detection_count": 35
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P1",
+        "label": "shock",
+        "native_detection_count": 254
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P2",
+        "label": "Class I",
+        "native_detection_count": 36
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "G09_P2",
+        "label": "Class II",
+        "native_detection_count": 879
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "no_selection",
+        "label": "eligible_non_excess",
+        "native_detection_count": 69582
+      },
+      {
+        "survey": "GLIMPSE I",
+        "route": "no_selection",
+        "label": "unclassified",
+        "native_detection_count": 204178
+      }
+    ],
+    "classifier_funnel": {
+      "GLIMPSE I": {
+        "P1:ineligible_missing_or_invalid_irac_or_error_ge_0.2": 236679,
+        "P2:eligible_no_yso_rule": 31586,
+        "label:eligible_non_excess": 69582,
+        "P2:deferred_2mass_irac_identity": 146635,
+        "label:unclassified": 204178,
+        "P1:eligible": 46534,
+        "P2:phase2_not_applicable_long_irac_usable": 50099,
+        "P2:missing_or_invalid_2mass_or_irac_quality": 53978,
+        "label:Class II": 2399,
+        "label:PAH_aperture": 3884,
+        "label:Class I": 2858,
+        "P2:eligible": 915,
+        "label:shock": 254,
+        "label:SFG": 35,
+        "label:AGN": 23
+      },
+      "AllWISE": {
+        "KL14:eligible": 16230,
+        "saturated_any": 6828,
+        "label:unclassified": 42903,
+        "KL14:ineligible_W1_or_W2_quality": 29571,
+        "label:eligible_non_excess": 2296,
+        "label:Class I": 310,
+        "label:Class II": 220,
+        "label:AGB_CBe": 12,
+        "label:SFG": 28,
+        "label:AGN": 32
+      }
+    },
+    "source_clump_association_rows_unique": 2390419,
+    "native_yso_detections_with_any_association_link": 5787,
+    "native_yso_detections_without_association_link": 0,
+    "native_yso_source_clump_links_unique_survey_source_clump": 5851
+  },
+  "cross_study_count_context": {
+    "maruccia_reported_ysos": 10600,
+    "v2_native_class_I_or_II_detections": 5787,
+    "arithmetic_difference_reported_minus_native_detections": 4813,
+    "maruccia_reported_populated_clumps": 6940,
+    "v2_parent_clump_rows": 17596,
+    "v2_primary_populated_clump_range_by_cell": [
+      3129,
+      3742
+    ],
+    "v2_primary_yso_entity_clump_link_range_by_cell": [
+      3935,
+      4815
+    ],
+    "comparison_limit": "Arithmetic contrasts only: Maruccia's catalog-level YSO and populated-clump totals are not shown to use the same detection, matching, clump geometry, reconciliation, or counting units as v2. The 5,787 native detections are not an upper bound on physical YSOs, and the difference is not an estimate of missed or absent physical YSOs."
+  },
+  "cell_accounting": {
+    "A": {
+      "cell": "A",
+      "detection_universe": {
+        "source_detection_rows": 2377666,
+        "distinct_parent_clumps_in_entity_link_table": 17596,
+        "native_class_I_or_II_detections": 5787
+      },
+      "native_yso_detection_terminal_status": [
+        {
+          "terminal_status": "accepted_multi",
+          "native_yso_detections": 76
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "native_yso_detections": 3350
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "native_yso_detections": 1208
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "native_yso_detections": 1153
+        }
+      ],
+      "native_yso_detection_status_and_final_reconciliation_label": [
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 40
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 24
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 10
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 2
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 1601
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 1727
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 6
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 4
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 12
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 709
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 499
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 315
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 306
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 47
+        }
+      ],
+      "native_yso_detection_reconciliation_outcomes": [
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 40
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 24
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 10
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 2
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 1601
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 1727
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 6
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 4
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 12
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 709
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 499
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 315
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 306
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 47
+        }
+      ],
+      "entities": {
+        "total_entity_rows": 2144281,
+        "count_eligible_entity_rows": 244857,
+        "count_ineligible_entity_rows": 1899424,
+        "terminal_status_and_count_eligibility": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "entity_count": 451
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "entity_count": 232483
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "entity_count": 52437
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "entity_count": 1846987
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "entity_count": 11923
+          }
+        ],
+        "accepted_entity_reconciliation_labels": [
+          {
+            "label": "AGN",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 14
+          },
+          {
+            "label": "Class I",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 1619
+          },
+          {
+            "label": "Class II",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 1742
+          },
+          {
+            "label": "PAH_aperture",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2747
+          },
+          {
+            "label": "SFG",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 31
+          },
+          {
+            "label": "branch_disagreement",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 30
+          },
+          {
+            "label": "classification_conflict_class",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 8
+          },
+          {
+            "label": "classification_conflict_yso_vs_contaminant",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 4
+          },
+          {
+            "label": "discordant_selection",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 14
+          },
+          {
+            "label": "eligible_non_excess",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 51251
+          },
+          {
+            "label": "shock",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 165
+          },
+          {
+            "label": "unclassified",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 175309
+          }
+        ],
+        "primary_reconciled_yso_entities_all_eligibilities": 5722,
+        "primary_countable_yso_entities": 3893,
+        "primary_yso_label_entities_held_or_identity_withheld": 1829,
+        "primary_countable_yso_entities_by_terminal_status_and_class": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 33
+          },
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 19
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 1586
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 1723
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 709
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 499
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 315
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 306
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 485
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 47
+          }
+        ],
+        "accepted_native_yso_member_detections": 3426,
+        "accepted_native_yso_members_retained_in_primary_yso_entities": 3392,
+        "accepted_primary_yso_entities": 3361,
+        "accepted_native_yso_members_not_retained_as_countable_primary_yso": 34,
+        "unresolved_native_yso_detections": 1208,
+        "unmatched_native_yso_detections": 1153,
+        "unmatched_native_yso_detections_excluded_due_to_in_radius_candidate": 621,
+        "reconciliation_label_counts_for_accepted_entities": {
+          "AGN": 14,
+          "Class I": 1619,
+          "Class II": 1742,
+          "PAH_aperture": 2747,
+          "SFG": 31,
+          "branch_disagreement": 30,
+          "classification_conflict_class": 8,
+          "classification_conflict_yso_vs_contaminant": 4,
+          "discordant_selection": 14,
+          "eligible_non_excess": 51251,
+          "shock": 165,
+          "unclassified": 175309
+        }
+      },
+      "link_unit_comparison": {
+        "native_yso_source_clump_links_unique_survey_source_clump": 5851,
+        "native_yso_source_detections_with_any_clump_link": 5787,
+        "native_yso_detections_with_no_source_clump_link": 0,
+        "native_yso_source_clump_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 76
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 3384
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 1220
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 631
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 540
+          }
+        ],
+        "mapped_native_yso_entity_clump_pairs_before_reconciliation": 5812,
+        "primary_countable_entity_yso_clump_links": 3935,
+        "overlap_mapped_native_yso_entity_clump_pairs_and_primary_countable_entity_yso_links": 3935,
+        "mapped_native_yso_entity_clump_pairs_not_in_primary_yso_links": 1877,
+        "primary_yso_links_without_same_clump_native_yso_member_link": 0,
+        "count_waterfall_native_source_links_to_primary_entity_links": {
+          "native_yso_source_clump_links": 5851,
+          "within_cell_duplicate_source_clump_pairs_collapsed_by_entity_mapping": 39,
+          "mapped_entity_clump_pairs_excluded_or_withheld_by_primary_label_or_count_eligibility": 1877,
+          "primary_countable_entity_yso_clump_links": 3935,
+          "new_primary_links_without_a_native_yso_member_in_same_clump": 0,
+          "arithmetic_check": 3935
+        },
+        "primary_entity_yso_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "primary_entity_yso_clump_links": 52
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "primary_entity_yso_clump_links": 3343
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "primary_entity_yso_clump_links": 540
+          }
+        ],
+        "definition": "Native links are unique (survey, source_id, clump_id) pairs for detections labeled Class I/II in native_classifications.parquet. Entity links are unique (entity_id, clump_id) pairs after v2 grouping and its preserved-member membership union; primary links also require the reconciled entity label to be Class I/II and count_eligible=true. Overlap maps native YSO members through each cell's entity_id before comparing pairs."
+      },
+      "published_v2_clump_stats_by_variant": {
+        "primary": {
+          "labelled_clumps": 3129,
+          "class_0": 1770,
+          "class_1": 1359,
+          "YSO_links": 3935
+        },
+        "g_precedence": {
+          "labelled_clumps": 3141,
+          "class_0": 1777,
+          "class_1": 1364,
+          "YSO_links": 3951
+        },
+        "held_native": {
+          "labelled_clumps": 4182,
+          "class_0": 2442,
+          "class_1": 1740,
+          "YSO_links": 5786
+        },
+        "held_glimpse": {
+          "labelled_clumps": 3801,
+          "class_0": 2208,
+          "class_1": 1593,
+          "YSO_links": 4898
+        },
+        "global_agb": {
+          "labelled_clumps": 3129,
+          "class_0": 1770,
+          "class_1": 1359,
+          "YSO_links": 3935
+        },
+        "ext_RCW49": {
+          "labelled_clumps": 3129,
+          "class_0": 1770,
+          "class_1": 1359,
+          "YSO_links": 3935
+        },
+        "ext_l42": {
+          "labelled_clumps": 3129,
+          "class_0": 1770,
+          "class_1": 1359,
+          "YSO_links": 3935
+        }
+      }
+    },
+    "B": {
+      "cell": "B",
+      "detection_universe": {
+        "source_detection_rows": 2377666,
+        "distinct_parent_clumps_in_entity_link_table": 17596,
+        "native_class_I_or_II_detections": 5787
+      },
+      "native_yso_detection_terminal_status": [
+        {
+          "terminal_status": "accepted_multi",
+          "native_yso_detections": 1308
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "native_yso_detections": 3263
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "native_yso_detections": 137
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "native_yso_detections": 1079
+        }
+      ],
+      "native_yso_detection_status_and_final_reconciliation_label": [
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 670
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 394
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 130
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 26
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 88
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 1518
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 1714
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 8
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 3
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 20
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 81
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 56
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 289
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 258
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 47
+        }
+      ],
+      "native_yso_detection_reconciliation_outcomes": [
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 670
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 394
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 130
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 26
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 88
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 1518
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 1714
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 8
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 3
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 20
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 81
+        },
+        {
+          "terminal_status": "held_unresolved",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 56
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 289
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 258
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 47
+        }
+      ],
+      "entities": {
+        "total_entity_rows": 2109678,
+        "count_eligible_entity_rows": 260784,
+        "count_ineligible_entity_rows": 1848894,
+        "terminal_status_and_count_eligibility": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "entity_count": 19127
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "entity_count": 229734
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "entity_count": 5805
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "entity_count": 1843089
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "entity_count": 11923
+          }
+        ],
+        "accepted_entity_reconciliation_labels": [
+          {
+            "label": "AGN",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 14
+          },
+          {
+            "label": "Class I",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2068
+          },
+          {
+            "label": "Class II",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2033
+          },
+          {
+            "label": "PAH_aperture",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 3315
+          },
+          {
+            "label": "SFG",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 34
+          },
+          {
+            "label": "branch_disagreement",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 126
+          },
+          {
+            "label": "classification_conflict_class",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 69
+          },
+          {
+            "label": "classification_conflict_yso_vs_contaminant",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 29
+          },
+          {
+            "label": "discordant_selection",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 108
+          },
+          {
+            "label": "eligible_non_excess",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 63878
+          },
+          {
+            "label": "shock",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 187
+          },
+          {
+            "label": "unclassified",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 177000
+          }
+        ],
+        "primary_reconciled_yso_entities_all_eligibilities": 5317,
+        "primary_countable_yso_entities": 4633,
+        "primary_yso_label_entities_held_or_identity_withheld": 684,
+        "primary_countable_yso_entities_by_terminal_status_and_class": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 565
+          },
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 330
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 1503
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 1703
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 81
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 56
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 289
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 258
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 485
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 47
+          }
+        ],
+        "accepted_native_yso_member_detections": 4571,
+        "accepted_native_yso_members_retained_in_primary_yso_entities": 4296,
+        "accepted_primary_yso_entities": 4101,
+        "accepted_native_yso_members_not_retained_as_countable_primary_yso": 275,
+        "unresolved_native_yso_detections": 137,
+        "unmatched_native_yso_detections": 1079,
+        "unmatched_native_yso_detections_excluded_due_to_in_radius_candidate": 547,
+        "reconciliation_label_counts_for_accepted_entities": {
+          "AGN": 14,
+          "Class I": 2068,
+          "Class II": 2033,
+          "PAH_aperture": 3315,
+          "SFG": 34,
+          "branch_disagreement": 126,
+          "classification_conflict_class": 69,
+          "classification_conflict_yso_vs_contaminant": 29,
+          "discordant_selection": 108,
+          "eligible_non_excess": 63878,
+          "shock": 187,
+          "unclassified": 177000
+        }
+      },
+      "link_unit_comparison": {
+        "native_yso_source_clump_links_unique_survey_source_clump": 5851,
+        "native_yso_source_detections_with_any_clump_link": 5787,
+        "native_yso_detections_with_no_source_clump_link": 0,
+        "native_yso_source_clump_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 1323
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 3294
+          },
+          {
+            "terminal_status": "held_unresolved",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 140
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 554
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 540
+          }
+        ],
+        "mapped_native_yso_entity_clump_pairs_before_reconciliation": 5584,
+        "primary_countable_entity_yso_clump_links": 4682,
+        "overlap_mapped_native_yso_entity_clump_pairs_and_primary_countable_entity_yso_links": 4682,
+        "mapped_native_yso_entity_clump_pairs_not_in_primary_yso_links": 902,
+        "primary_yso_links_without_same_clump_native_yso_member_link": 0,
+        "count_waterfall_native_source_links_to_primary_entity_links": {
+          "native_yso_source_clump_links": 5851,
+          "within_cell_duplicate_source_clump_pairs_collapsed_by_entity_mapping": 267,
+          "mapped_entity_clump_pairs_excluded_or_withheld_by_primary_label_or_count_eligibility": 902,
+          "primary_countable_entity_yso_clump_links": 4682,
+          "new_primary_links_without_a_native_yso_member_in_same_clump": 0,
+          "arithmetic_check": 4682
+        },
+        "primary_entity_yso_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "primary_entity_yso_clump_links": 905
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "primary_entity_yso_clump_links": 3237
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "primary_entity_yso_clump_links": 540
+          }
+        ],
+        "definition": "Native links are unique (survey, source_id, clump_id) pairs for detections labeled Class I/II in native_classifications.parquet. Entity links are unique (entity_id, clump_id) pairs after v2 grouping and its preserved-member membership union; primary links also require the reconciled entity label to be Class I/II and count_eligible=true. Overlap maps native YSO members through each cell's entity_id before comparing pairs."
+      },
+      "published_v2_clump_stats_by_variant": {
+        "primary": {
+          "labelled_clumps": 3656,
+          "class_0": 2134,
+          "class_1": 1522,
+          "YSO_links": 4682
+        },
+        "g_precedence": {
+          "labelled_clumps": 3741,
+          "class_0": 2158,
+          "class_1": 1583,
+          "YSO_links": 4805
+        },
+        "held_native": {
+          "labelled_clumps": 4060,
+          "class_0": 2375,
+          "class_1": 1685,
+          "YSO_links": 5376
+        },
+        "held_glimpse": {
+          "labelled_clumps": 3738,
+          "class_0": 2187,
+          "class_1": 1551,
+          "YSO_links": 4807
+        },
+        "global_agb": {
+          "labelled_clumps": 3656,
+          "class_0": 2134,
+          "class_1": 1522,
+          "YSO_links": 4682
+        },
+        "ext_RCW49": {
+          "labelled_clumps": 3656,
+          "class_0": 2134,
+          "class_1": 1522,
+          "YSO_links": 4682
+        },
+        "ext_l42": {
+          "labelled_clumps": 3656,
+          "class_0": 2134,
+          "class_1": 1522,
+          "YSO_links": 4682
+        }
+      }
+    },
+    "C": {
+      "cell": "C",
+      "detection_universe": {
+        "source_detection_rows": 2377666,
+        "distinct_parent_clumps_in_entity_link_table": 17596,
+        "native_class_I_or_II_detections": 5787
+      },
+      "native_yso_detection_terminal_status": [
+        {
+          "terminal_status": "accepted_multi",
+          "native_yso_detections": 1275
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "native_yso_detections": 3358
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "native_yso_detections": 1154
+        }
+      ],
+      "native_yso_detection_status_and_final_reconciliation_label": [
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 647
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 405
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 124
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 30
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 69
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 1607
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 1729
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 6
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 4
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 12
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 316
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 306
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 47
+        }
+      ],
+      "native_yso_detection_reconciliation_outcomes": [
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 647
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 405
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 124
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 30
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 69
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 1607
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 1729
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 6
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 4
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 12
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 316
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 306
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 47
+        }
+      ],
+      "entities": {
+        "total_entity_rows": 2109353,
+        "count_eligible_entity_rows": 262336,
+        "count_ineligible_entity_rows": 1847017,
+        "terminal_status_and_count_eligibility": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "entity_count": 17900
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "entity_count": 232513
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "entity_count": 1847017
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "entity_count": 11923
+          }
+        ],
+        "accepted_entity_reconciliation_labels": [
+          {
+            "label": "AGN",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 15
+          },
+          {
+            "label": "Class I",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2153
+          },
+          {
+            "label": "Class II",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2080
+          },
+          {
+            "label": "PAH_aperture",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 3379
+          },
+          {
+            "label": "SFG",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 35
+          },
+          {
+            "label": "branch_disagreement",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 110
+          },
+          {
+            "label": "classification_conflict_class",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 65
+          },
+          {
+            "label": "classification_conflict_yso_vs_contaminant",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 34
+          },
+          {
+            "label": "discordant_selection",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 81
+          },
+          {
+            "label": "eligible_non_excess",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 64653
+          },
+          {
+            "label": "shock",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 190
+          },
+          {
+            "label": "unclassified",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 177618
+          }
+        ],
+        "primary_reconciled_yso_entities_all_eligibilities": 5387,
+        "primary_countable_yso_entities": 4765,
+        "primary_yso_label_entities_held_or_identity_withheld": 622,
+        "primary_countable_yso_entities_by_terminal_status_and_class": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 561
+          },
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 355
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 1592
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 1725
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 316
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 306
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 485
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 47
+          }
+        ],
+        "accepted_native_yso_member_detections": 4633,
+        "accepted_native_yso_members_retained_in_primary_yso_entities": 4388,
+        "accepted_primary_yso_entities": 4233,
+        "accepted_native_yso_members_not_retained_as_countable_primary_yso": 245,
+        "unresolved_native_yso_detections": 0,
+        "unmatched_native_yso_detections": 1154,
+        "unmatched_native_yso_detections_excluded_due_to_in_radius_candidate": 622,
+        "reconciliation_label_counts_for_accepted_entities": {
+          "AGN": 15,
+          "Class I": 2153,
+          "Class II": 2080,
+          "PAH_aperture": 3379,
+          "SFG": 35,
+          "branch_disagreement": 110,
+          "classification_conflict_class": 65,
+          "classification_conflict_yso_vs_contaminant": 34,
+          "discordant_selection": 81,
+          "eligible_non_excess": 64653,
+          "shock": 190,
+          "unclassified": 177618
+        }
+      },
+      "link_unit_comparison": {
+        "native_yso_source_clump_links_unique_survey_source_clump": 5851,
+        "native_yso_source_detections_with_any_clump_link": 5787,
+        "native_yso_detections_with_no_source_clump_link": 0,
+        "native_yso_source_clump_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 1287
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 3392
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 632
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 540
+          }
+        ],
+        "mapped_native_yso_entity_clump_pairs_before_reconciliation": 5629,
+        "primary_countable_entity_yso_clump_links": 4815,
+        "overlap_mapped_native_yso_entity_clump_pairs_and_primary_countable_entity_yso_links": 4815,
+        "mapped_native_yso_entity_clump_pairs_not_in_primary_yso_links": 814,
+        "primary_yso_links_without_same_clump_native_yso_member_link": 0,
+        "count_waterfall_native_source_links_to_primary_entity_links": {
+          "native_yso_source_clump_links": 5851,
+          "within_cell_duplicate_source_clump_pairs_collapsed_by_entity_mapping": 222,
+          "mapped_entity_clump_pairs_excluded_or_withheld_by_primary_label_or_count_eligibility": 814,
+          "primary_countable_entity_yso_clump_links": 4815,
+          "new_primary_links_without_a_native_yso_member_in_same_clump": 0,
+          "arithmetic_check": 4815
+        },
+        "primary_entity_yso_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "primary_entity_yso_clump_links": 924
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "primary_entity_yso_clump_links": 3351
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "primary_entity_yso_clump_links": 540
+          }
+        ],
+        "definition": "Native links are unique (survey, source_id, clump_id) pairs for detections labeled Class I/II in native_classifications.parquet. Entity links are unique (entity_id, clump_id) pairs after v2 grouping and its preserved-member membership union; primary links also require the reconciled entity label to be Class I/II and count_eligible=true. Overlap maps native YSO members through each cell's entity_id before comparing pairs."
+      },
+      "published_v2_clump_stats_by_variant": {
+        "primary": {
+          "labelled_clumps": 3742,
+          "class_0": 2196,
+          "class_1": 1546,
+          "YSO_links": 4815
+        },
+        "g_precedence": {
+          "labelled_clumps": 3824,
+          "class_0": 2222,
+          "class_1": 1602,
+          "YSO_links": 4929
+        },
+        "held_native": {
+          "labelled_clumps": 4074,
+          "class_0": 2376,
+          "class_1": 1698,
+          "YSO_links": 5447
+        },
+        "held_glimpse": {
+          "labelled_clumps": 3742,
+          "class_0": 2196,
+          "class_1": 1546,
+          "YSO_links": 4815
+        },
+        "global_agb": {
+          "labelled_clumps": 3742,
+          "class_0": 2196,
+          "class_1": 1546,
+          "YSO_links": 4815
+        },
+        "ext_RCW49": {
+          "labelled_clumps": 3742,
+          "class_0": 2196,
+          "class_1": 1546,
+          "YSO_links": 4815
+        },
+        "ext_l42": {
+          "labelled_clumps": 3742,
+          "class_0": 2196,
+          "class_1": 1546,
+          "YSO_links": 4815
+        }
+      }
+    },
+    "D": {
+      "cell": "D",
+      "detection_universe": {
+        "source_detection_rows": 2377666,
+        "distinct_parent_clumps_in_entity_link_table": 17596,
+        "native_class_I_or_II_detections": 5787
+      },
+      "native_yso_detection_terminal_status": [
+        {
+          "terminal_status": "accepted_multi",
+          "native_yso_detections": 1438
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "native_yso_detections": 3269
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "native_yso_detections": 1080
+        }
+      ],
+      "native_yso_detection_status_and_final_reconciliation_label": [
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 738
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 438
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 136
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 28
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 98
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 1522
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 1716
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_class",
+          "native_yso_detections": 8
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "native_yso_detections": 3
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "count_eligible": true,
+          "label_final": "discordant_selection",
+          "native_yso_detections": 20
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class I",
+          "native_yso_detections": 290
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": false,
+          "label_final": "Class II",
+          "native_yso_detections": 258
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class I",
+          "native_yso_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "count_eligible": true,
+          "label_final": "Class II",
+          "native_yso_detections": 47
+        }
+      ],
+      "native_yso_detection_reconciliation_outcomes": [
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 738
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 438
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 136
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 28
+        },
+        {
+          "terminal_status": "accepted_multi",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 98
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 1522
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 1716
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_class",
+          "count_eligible": true,
+          "native_yso_source_detections": 8
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "classification_conflict_yso_vs_contaminant",
+          "count_eligible": true,
+          "native_yso_source_detections": 3
+        },
+        {
+          "terminal_status": "accepted_pair",
+          "label_final": "discordant_selection",
+          "count_eligible": true,
+          "native_yso_source_detections": 20
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": false,
+          "native_yso_source_detections": 290
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class I",
+          "count_eligible": true,
+          "native_yso_source_detections": 485
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": false,
+          "native_yso_source_detections": 258
+        },
+        {
+          "terminal_status": "unmatched_under_policy",
+          "label_final": "Class II",
+          "count_eligible": true,
+          "native_yso_source_detections": 47
+        }
+      ],
+      "entities": {
+        "total_entity_rows": 2105857,
+        "count_eligible_entity_rows": 262719,
+        "count_ineligible_entity_rows": 1843138,
+        "terminal_status_and_count_eligibility": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "entity_count": 21013
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "entity_count": 229783
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "entity_count": 1843138
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "entity_count": 11923
+          }
+        ],
+        "accepted_entity_reconciliation_labels": [
+          {
+            "label": "AGN",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 14
+          },
+          {
+            "label": "Class I",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2138
+          },
+          {
+            "label": "Class II",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 2078
+          },
+          {
+            "label": "PAH_aperture",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 3389
+          },
+          {
+            "label": "SFG",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 34
+          },
+          {
+            "label": "branch_disagreement",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 130
+          },
+          {
+            "label": "classification_conflict_class",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 72
+          },
+          {
+            "label": "classification_conflict_yso_vs_contaminant",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 31
+          },
+          {
+            "label": "discordant_selection",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 118
+          },
+          {
+            "label": "eligible_non_excess",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 65182
+          },
+          {
+            "label": "shock",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 191
+          },
+          {
+            "label": "unclassified",
+            "count_eligible": true,
+            "uncertain_count_identity": false,
+            "accepted_entities": 177419
+          }
+        ],
+        "primary_reconciled_yso_entities_all_eligibilities": 5296,
+        "primary_countable_yso_entities": 4748,
+        "primary_yso_label_entities_held_or_identity_withheld": 548,
+        "primary_countable_yso_entities_by_terminal_status_and_class": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 631
+          },
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 373
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 1507
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 1705
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class I",
+            "yso_labelled_entity_count": 290
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "label": "Class II",
+            "yso_labelled_entity_count": 258
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class I",
+            "yso_labelled_entity_count": 485
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "label": "Class II",
+            "yso_labelled_entity_count": 47
+          }
+        ],
+        "accepted_native_yso_member_detections": 4707,
+        "accepted_native_yso_members_retained_in_primary_yso_entities": 4414,
+        "accepted_primary_yso_entities": 4216,
+        "accepted_native_yso_members_not_retained_as_countable_primary_yso": 293,
+        "unresolved_native_yso_detections": 0,
+        "unmatched_native_yso_detections": 1080,
+        "unmatched_native_yso_detections_excluded_due_to_in_radius_candidate": 548,
+        "reconciliation_label_counts_for_accepted_entities": {
+          "AGN": 14,
+          "Class I": 2138,
+          "Class II": 2078,
+          "PAH_aperture": 3389,
+          "SFG": 34,
+          "branch_disagreement": 130,
+          "classification_conflict_class": 72,
+          "classification_conflict_yso_vs_contaminant": 31,
+          "discordant_selection": 118,
+          "eligible_non_excess": 65182,
+          "shock": 191,
+          "unclassified": 177419
+        }
+      },
+      "link_unit_comparison": {
+        "native_yso_source_clump_links_unique_survey_source_clump": 5851,
+        "native_yso_source_detections_with_any_clump_link": 5787,
+        "native_yso_detections_with_no_source_clump_link": 0,
+        "native_yso_source_clump_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 1456
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 3300
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": false,
+            "native_yso_source_clump_links": 555
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "count_eligible": true,
+            "native_yso_source_clump_links": 540
+          }
+        ],
+        "mapped_native_yso_entity_clump_pairs_before_reconciliation": 5578,
+        "primary_countable_entity_yso_clump_links": 4800,
+        "overlap_mapped_native_yso_entity_clump_pairs_and_primary_countable_entity_yso_links": 4800,
+        "mapped_native_yso_entity_clump_pairs_not_in_primary_yso_links": 778,
+        "primary_yso_links_without_same_clump_native_yso_member_link": 0,
+        "count_waterfall_native_source_links_to_primary_entity_links": {
+          "native_yso_source_clump_links": 5851,
+          "within_cell_duplicate_source_clump_pairs_collapsed_by_entity_mapping": 273,
+          "mapped_entity_clump_pairs_excluded_or_withheld_by_primary_label_or_count_eligibility": 778,
+          "primary_countable_entity_yso_clump_links": 4800,
+          "new_primary_links_without_a_native_yso_member_in_same_clump": 0,
+          "arithmetic_check": 4800
+        },
+        "primary_entity_yso_links_by_terminal_status": [
+          {
+            "terminal_status": "accepted_multi",
+            "primary_entity_yso_clump_links": 1017
+          },
+          {
+            "terminal_status": "accepted_pair",
+            "primary_entity_yso_clump_links": 3243
+          },
+          {
+            "terminal_status": "unmatched_under_policy",
+            "primary_entity_yso_clump_links": 540
+          }
+        ],
+        "definition": "Native links are unique (survey, source_id, clump_id) pairs for detections labeled Class I/II in native_classifications.parquet. Entity links are unique (entity_id, clump_id) pairs after v2 grouping and its preserved-member membership union; primary links also require the reconciled entity label to be Class I/II and count_eligible=true. Overlap maps native YSO members through each cell's entity_id before comparing pairs."
+      },
+      "published_v2_clump_stats_by_variant": {
+        "primary": {
+          "labelled_clumps": 3732,
+          "class_0": 2186,
+          "class_1": 1546,
+          "YSO_links": 4800
+        },
+        "g_precedence": {
+          "labelled_clumps": 3822,
+          "class_0": 2211,
+          "class_1": 1611,
+          "YSO_links": 4930
+        },
+        "held_native": {
+          "labelled_clumps": 4049,
+          "class_0": 2370,
+          "class_1": 1679,
+          "YSO_links": 5355
+        },
+        "held_glimpse": {
+          "labelled_clumps": 3732,
+          "class_0": 2186,
+          "class_1": 1546,
+          "YSO_links": 4800
+        },
+        "global_agb": {
+          "labelled_clumps": 3732,
+          "class_0": 2186,
+          "class_1": 1546,
+          "YSO_links": 4800
+        },
+        "ext_RCW49": {
+          "labelled_clumps": 3732,
+          "class_0": 2186,
+          "class_1": 1546,
+          "YSO_links": 4800
+        },
+        "ext_l42": {
+          "labelled_clumps": 3732,
+          "class_0": 2186,
+          "class_1": 1546,
+          "YSO_links": 4800
+        }
+      }
+    }
+  },
+  "provenance_hash_audit": {
+    "description": "Focused SHA-256 readback against the v2 execution provenance, the G3 input hash list, and relevant entries of the G3 provenance manifest. This checks present bytes against recorded hashes; it does not reconstruct historical execution state beyond those records.",
+    "v2_execution_provenance": {
+      "manifest": "Runs/2026-10-25_yso_classification_v2/outputs/provenance.json",
+      "coverage": {
+        "checked": 16,
+        "status_counts": {
+          "matches": 16
+        },
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "checks": [
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/scripts/yso_classifier.py",
+          "exists": true,
+          "expected_sha256": "5583e9f7811aa65cf3fbff295cd6b90b7d574c1b5b7bcef23d62b2f26c131a00",
+          "expected_bytes": null,
+          "actual_sha256": "5583e9f7811aa65cf3fbff295cd6b90b7d574c1b5b7bcef23d62b2f26c131a00",
+          "actual_bytes": 25300,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/scripts/run_pipeline.py",
+          "exists": true,
+          "expected_sha256": "7eef81350f06702480b45884c15acfb0186d47545b2ac0c8025706b0757d76ee",
+          "expected_bytes": null,
+          "actual_sha256": "7eef81350f06702480b45884c15acfb0186d47545b2ac0c8025706b0757d76ee",
+          "actual_bytes": 14834,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/tests/test_yso_classifier.py",
+          "exists": true,
+          "expected_sha256": "08fb6d7ef37d44496c1ea1a1b0c7338c628bec6dd06b955ec4404c5bdedb4a61",
+          "expected_bytes": null,
+          "actual_sha256": "08fb6d7ef37d44496c1ea1a1b0c7338c628bec6dd06b955ec4404c5bdedb4a61",
+          "actual_bytes": 11267,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/tests/test_pipeline.py",
+          "exists": true,
+          "expected_sha256": "202908c85188668b3bb54aa2a42d27f1a465ba416e1d7a5489abe49ace45cd10",
+          "expected_bytes": null,
+          "actual_sha256": "202908c85188668b3bb54aa2a42d27f1a465ba416e1d7a5489abe49ace45cd10",
+          "actual_bytes": 1837,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/tests/test_v2.py",
+          "exists": true,
+          "expected_sha256": "169c98179b27d22f0dc4062936211d88b5b9549a3bbff050d90327a3ead517a5",
+          "expected_bytes": null,
+          "actual_sha256": "169c98179b27d22f0dc4062936211d88b5b9549a3bbff050d90327a3ead517a5",
+          "actual_bytes": 2199,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-25_yso_classification_v2/config.json",
+          "exists": true,
+          "expected_sha256": "2ecc39cb135ceac25bba02ec11fc47f34ba3fd7b4f8541c6a583a2d89cbc5dc9",
+          "expected_bytes": null,
+          "actual_sha256": "2ecc39cb135ceac25bba02ec11fc47f34ba3fd7b4f8541c6a583a2d89cbc5dc9",
+          "actual_bytes": 1571,
+          "status": "matches"
+        },
+        {
+          "path": "Policies/yso_classification_policy_v2.md",
+          "exists": true,
+          "expected_sha256": "0c2560bd3c366336bb243553b5df830a4de25337dc0e7c76ecb4e2baa61bf4a9",
+          "expected_bytes": null,
+          "actual_sha256": "0c2560bd3c366336bb243553b5df830a4de25337dc0e7c76ecb4e2baa61bf4a9",
+          "actual_bytes": 16696,
+          "status": "matches"
+        },
+        {
+          "path": "Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/higal_parent_clumps_v1.csv",
+          "exists": true,
+          "expected_sha256": "a4247537df80c77c2dfb3a53cf7dac199340d376e4d2591aab87fa29842753c6",
+          "expected_bytes": null,
+          "actual_sha256": "a4247537df80c77c2dfb3a53cf7dac199340d376e4d2591aab87fa29842753c6",
+          "actual_bytes": 8502854,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/source_clump_associations.parquet",
+          "exists": true,
+          "expected_sha256": "c7ffba054a37a56d13239bbd9ad774fb40ab35809e11ad54881c5d61bc57ae85",
+          "expected_bytes": null,
+          "actual_sha256": "c7ffba054a37a56d13239bbd9ad774fb40ab35809e11ad54881c5d61bc57ae85",
+          "actual_bytes": 54051396,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/unique_survey_detections/glimpse.parquet",
+          "exists": true,
+          "expected_sha256": "d660169f478e73339b0d80d6d65306155f1e442e8707c097f69da77693fa937b",
+          "expected_bytes": null,
+          "actual_sha256": "d660169f478e73339b0d80d6d65306155f1e442e8707c097f69da77693fa937b",
+          "actual_bytes": 44498202,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/unique_survey_detections/allwise.parquet",
+          "exists": true,
+          "expected_sha256": "692b17da50ec75e46be924ea3c6ff040a789b5056f65f56c8096b3039428034a",
+          "expected_bytes": null,
+          "actual_sha256": "692b17da50ec75e46be924ea3c6ff040a789b5056f65f56c8096b3039428034a",
+          "actual_bytes": 13125608,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/unique_survey_detections/ukidss.parquet",
+          "exists": true,
+          "expected_sha256": "29dfaef2400c8e0c00929b2391c7aa286ffefa5633667a4b106bb76833a6ed7a",
+          "expected_bytes": null,
+          "actual_sha256": "29dfaef2400c8e0c00929b2391c7aa286ffefa5633667a4b106bb76833a6ed7a",
+          "actual_bytes": 154547417,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/four_way/cell_A_detection_accounting.parquet",
+          "exists": true,
+          "expected_sha256": "760b44be456b96c7133b6a46b998015943eea7ec55d30b30664466661e9b57f9",
+          "expected_bytes": null,
+          "actual_sha256": "760b44be456b96c7133b6a46b998015943eea7ec55d30b30664466661e9b57f9",
+          "actual_bytes": 26041853,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/four_way/cell_B_detection_accounting.parquet",
+          "exists": true,
+          "expected_sha256": "d3cd4c2639cdc62bea9896cd72b486e240d533e5b2e8c3d41f86c38d60c2d55b",
+          "expected_bytes": null,
+          "actual_sha256": "d3cd4c2639cdc62bea9896cd72b486e240d533e5b2e8c3d41f86c38d60c2d55b",
+          "actual_bytes": 26144702,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/four_way/cell_C_detection_accounting.parquet",
+          "exists": true,
+          "expected_sha256": "d4c4018ce4da44583800ea1cd71784f44913a5bdab84275aa852d39eb2f49e3d",
+          "expected_bytes": null,
+          "actual_sha256": "d4c4018ce4da44583800ea1cd71784f44913a5bdab84275aa852d39eb2f49e3d",
+          "actual_bytes": 26005165,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/four_way/cell_D_detection_accounting.parquet",
+          "exists": true,
+          "expected_sha256": "a2d5996daf30f1ca71dd8e03af566399488c7b44edd9978f2fa1d6e42a72b9b7",
+          "expected_bytes": null,
+          "actual_sha256": "a2d5996daf30f1ca71dd8e03af566399488c7b44edd9978f2fa1d6e42a72b9b7",
+          "actual_bytes": 26091196,
+          "status": "matches"
+        }
+      ]
+    },
+    "g3_recorded_input_hashes": {
+      "manifest": "Runs/2026-10-22_g3_matching_policy_validation_v1/outputs/input_hashes.json",
+      "coverage": {
+        "checked": 8,
+        "status_counts": {
+          "changed": 1,
+          "matches": 7
+        },
+        "changed_paths": [
+          "Policies/positional_crossmatch_policies_v2.md"
+        ],
+        "missing_paths": []
+      },
+      "checks": [
+        {
+          "path": "Policies/positional_crossmatch_policies_v2.md",
+          "exists": true,
+          "expected_sha256": "fa476ca4e971f2e2f56da95f9e6e14bf6a27c668185f7cb780a6921b9610fe40",
+          "expected_bytes": null,
+          "actual_sha256": "cba53aec8b3f0268594aae118ca6637b6abb0ec4f00a3be525139249964d01f8",
+          "actual_bytes": 41806,
+          "status": "changed"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/matching_config_g3.yaml",
+          "exists": true,
+          "expected_sha256": "51dc1fb3305d9712ebc36545572900d01597ed48b33c45a9165eeaef05c7c2a9",
+          "expected_bytes": null,
+          "actual_sha256": "51dc1fb3305d9712ebc36545572900d01597ed48b33c45a9165eeaef05c7c2a9",
+          "actual_bytes": 5509,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/ellipse_full/glimpse_ellipse_filtered.parquet",
+          "exists": true,
+          "expected_sha256": "6de9d33723424335cf8a0f061692a200e50c62842021827c5d2a8299c04b747a",
+          "expected_bytes": null,
+          "actual_sha256": "6de9d33723424335cf8a0f061692a200e50c62842021827c5d2a8299c04b747a",
+          "actual_bytes": 52453763,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/ellipse_full/allwise_ellipse_filtered.parquet",
+          "exists": true,
+          "expected_sha256": "8adb6c22565260b1edca224392751e58d3c76ffedcd149d7710483c91086b734",
+          "expected_bytes": null,
+          "actual_sha256": "8adb6c22565260b1edca224392751e58d3c76ffedcd149d7710483c91086b734",
+          "actual_bytes": 12645807,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/ellipse_full/ukidss_ellipse_filtered.parquet",
+          "exists": true,
+          "expected_sha256": "ca3af6c9c987993fb3a4d9d8cc209a3794feb07f5f7bbd3225f9dd16d81ac0d6",
+          "expected_bytes": null,
+          "actual_sha256": "ca3af6c9c987993fb3a4d9d8cc209a3794feb07f5f7bbd3225f9dd16d81ac0d6",
+          "actual_bytes": 165194489,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/provisionally_accepted_associations.parquet",
+          "exists": true,
+          "expected_sha256": "b14691488b8588b58b305d3fed1b85f169c48276006c2be7af3ee14fad267fc5",
+          "expected_bytes": null,
+          "actual_sha256": "b14691488b8588b58b305d3fed1b85f169c48276006c2be7af3ee14fad267fc5",
+          "actual_bytes": 16122989,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/unresolved_three_survey_groups.parquet",
+          "exists": true,
+          "expected_sha256": "d86ebec8f3ab2972b7dbe89ac7dda01e3e621b261e2e0bfbb92e99e027b35a61",
+          "expected_bytes": null,
+          "actual_sha256": "d86ebec8f3ab2972b7dbe89ac7dda01e3e621b261e2e0bfbb92e99e027b35a61",
+          "actual_bytes": 774261,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/pairwise_match_candidates/ukidss__allwise.parquet",
+          "exists": true,
+          "expected_sha256": "94053787da381c02b3f0b9ef034bac9256272d8be7b35ba5980bf076e0f58c54",
+          "expected_bytes": null,
+          "actual_sha256": "94053787da381c02b3f0b9ef034bac9256272d8be7b35ba5980bf076e0f58c54",
+          "actual_bytes": 14332175,
+          "status": "matches"
+        }
+      ]
+    },
+    "g3_relevant_provenance_entries": {
+      "manifest": "Runs/2026-10-22_g3_matching_policy_validation_v1/provenance_hashes.json",
+      "coverage": {
+        "checked": 11,
+        "status_counts": {
+          "matches": 11
+        },
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "manifest_total_entries": 694,
+      "scope": "matching configuration and code, positional policy, and unique GLIMPSE/AllWISE/UKIDSS source tables; not the full 694-entry archive manifest",
+      "checks": [
+        {
+          "path": "Policies/positional_crossmatch_policies_v2.md",
+          "exists": true,
+          "expected_sha256": "cba53aec8b3f0268594aae118ca6637b6abb0ec4f00a3be525139249964d01f8",
+          "expected_bytes": 41806,
+          "actual_sha256": "cba53aec8b3f0268594aae118ca6637b6abb0ec4f00a3be525139249964d01f8",
+          "actual_bytes": 41806,
+          "status": "matches",
+          "freeze_sha256": "fa476ca4e971f2e2f56da95f9e6e14bf6a27c668185f7cb780a6921b9610fe40",
+          "matches_freeze_sha256": false,
+          "manifest_revision_note": "25 Oct 2026: re-hashed after authorship note added; v2 also includes edits made after the 23 Oct freeze. Compare sha256_at_freeze for the frozen bytes."
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/matching_config_g3.yaml",
+          "exists": true,
+          "expected_sha256": "51dc1fb3305d9712ebc36545572900d01597ed48b33c45a9165eeaef05c7c2a9",
+          "expected_bytes": 5509,
+          "actual_sha256": "51dc1fb3305d9712ebc36545572900d01597ed48b33c45a9165eeaef05c7c2a9",
+          "actual_bytes": 5509,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/unique_survey_detections/glimpse.parquet",
+          "exists": true,
+          "expected_sha256": "d660169f478e73339b0d80d6d65306155f1e442e8707c097f69da77693fa937b",
+          "expected_bytes": 44498202,
+          "actual_sha256": "d660169f478e73339b0d80d6d65306155f1e442e8707c097f69da77693fa937b",
+          "actual_bytes": 44498202,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/unique_survey_detections/allwise.parquet",
+          "exists": true,
+          "expected_sha256": "692b17da50ec75e46be924ea3c6ff040a789b5056f65f56c8096b3039428034a",
+          "expected_bytes": 13125608,
+          "actual_sha256": "692b17da50ec75e46be924ea3c6ff040a789b5056f65f56c8096b3039428034a",
+          "actual_bytes": 13125608,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-20_g3_v1/crossmatch/unique_survey_detections/ukidss.parquet",
+          "exists": true,
+          "expected_sha256": "29dfaef2400c8e0c00929b2391c7aa286ffefa5633667a4b106bb76833a6ed7a",
+          "expected_bytes": 154547417,
+          "actual_sha256": "29dfaef2400c8e0c00929b2391c7aa286ffefa5633667a4b106bb76833a6ed7a",
+          "actual_bytes": 154547417,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/matching_config_g3.yaml",
+          "exists": true,
+          "expected_sha256": "e0375566d538667a66d03abee7b0c1a352c6e9b86a6754a03140b2c319775b18",
+          "expected_bytes": 5536,
+          "actual_sha256": "e0375566d538667a66d03abee7b0c1a352c6e9b86a6754a03140b2c319775b18",
+          "actual_bytes": 5536,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/run_config.json",
+          "exists": true,
+          "expected_sha256": "a198c04a91d6be95721173b3a193b1f5f5a677c6596b1e1f7c0a85bbed8ed118",
+          "expected_bytes": 5551,
+          "actual_sha256": "a198c04a91d6be95721173b3a193b1f5f5a677c6596b1e1f7c0a85bbed8ed118",
+          "actual_bytes": 5551,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/experimental_definitions.json",
+          "exists": true,
+          "expected_sha256": "0c50e55bda2f4573ba438b6acc327c05ec43796a9f1e5fb2a472e176a404aee8",
+          "expected_bytes": 3911,
+          "actual_sha256": "0c50e55bda2f4573ba438b6acc327c05ec43796a9f1e5fb2a472e176a404aee8",
+          "actual_bytes": 3911,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/scripts/build_four_way_detection_ledgers.py",
+          "exists": true,
+          "expected_sha256": "b54ea428a80e126f46e2d58c0c69a8af41df8be3d514b313158c672bf60500e9",
+          "expected_bytes": 6168,
+          "actual_sha256": "b54ea428a80e126f46e2d58c0c69a8af41df8be3d514b313158c672bf60500e9",
+          "actual_bytes": 6168,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/scripts/compare_four_cells.py",
+          "exists": true,
+          "expected_sha256": "a56b1c7ec211799657d870a77d6e2e7e7ff2222c7b2e20e8416793a031139a8d",
+          "expected_bytes": 10976,
+          "actual_sha256": "a56b1c7ec211799657d870a77d6e2e7e7ff2222c7b2e20e8416793a031139a8d",
+          "actual_bytes": 10976,
+          "status": "matches"
+        },
+        {
+          "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/scripts/crossmatch_surveys_g3_v1.py",
+          "exists": true,
+          "expected_sha256": "9bf64fdea3022e33e6d648b207702755b1fa52bceb7f37e291b657c317fe4547",
+          "expected_bytes": 71100,
+          "actual_sha256": "9bf64fdea3022e33e6d648b207702755b1fa52bceb7f37e291b657c317fe4547",
+          "actual_bytes": 71100,
+          "status": "matches"
+        }
+      ]
+    }
+  },
+  "diagnostic_input_snapshot": {
+    "purpose": "Diagnostic-time SHA-256 and byte-size readback for the produced v2 tables and source-association table actually consumed above. These are not historical run hashes because the v2 provenance does not hash all produced output tables.",
+    "v2_outputs_and_parent_input": [
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/native_classifications.parquet",
+        "exists": true,
+        "bytes": 25443263,
+        "sha256_at_diagnostic_readback": "406e78acf092108036b1630bf27be052be2653ff8ad2661b6287d6766315a022"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/branch_funnel.json",
+        "exists": true,
+        "bytes": 881,
+        "sha256_at_diagnostic_readback": "f23a10f22113bce611029dd951f89f623a6ffe3bd5e750599b737d0c835e89d3"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/run_summary.json",
+        "exists": true,
+        "bytes": 8013,
+        "sha256_at_diagnostic_readback": "f73396e85bb4797e8bdb8aeac130562efddf3a920d7fe69e5506d77613984ab0"
+      },
+      {
+        "path": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/source_clump_associations.parquet",
+        "exists": true,
+        "bytes": 54051396,
+        "sha256_at_diagnostic_readback": "c7ffba054a37a56d13239bbd9ad774fb40ab35809e11ad54881c5d61bc57ae85"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_A_entities.parquet",
+        "exists": true,
+        "bytes": 24717434,
+        "sha256_at_diagnostic_readback": "f277e1ad2eee5afe7133af82ac4ef1bcdf19d214b688ac0f9760c69891158075"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_A_entity_clump_links.parquet",
+        "exists": true,
+        "bytes": 16313686,
+        "sha256_at_diagnostic_readback": "96c026e13a31f8d9448cba1ef89d0c65f38d93d5e84f20702f271919372db853"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_A_detection_labels.parquet",
+        "exists": true,
+        "bytes": 38814593,
+        "sha256_at_diagnostic_readback": "2c184fd5b3a220290fbc6dc96f66994fb965a4bb1d52f284ed03cd74f9e4de70"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_B_entities.parquet",
+        "exists": true,
+        "bytes": 24233199,
+        "sha256_at_diagnostic_readback": "62fbb10b8b3ee59855189956967bac9f60b799464c8d919a13300871ece681fe"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_B_entity_clump_links.parquet",
+        "exists": true,
+        "bytes": 16035205,
+        "sha256_at_diagnostic_readback": "900a4bd4d6aef9d919002a5d914bc848ad42e4e55034ad2caa3bfa564c6be21b"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_B_detection_labels.parquet",
+        "exists": true,
+        "bytes": 38165476,
+        "sha256_at_diagnostic_readback": "30a93f6cfcd427d08f851b216ee67c39a99d0af3ffdce2d6c96863d93c0d7caa"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_C_entities.parquet",
+        "exists": true,
+        "bytes": 24180245,
+        "sha256_at_diagnostic_readback": "91a9d08c3460e6177aa220460a6cffbeacb129d0c3583ac900114745d87e236a"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_C_entity_clump_links.parquet",
+        "exists": true,
+        "bytes": 16053485,
+        "sha256_at_diagnostic_readback": "d0b7f35110b8dd6225bf716ea7479c3a28f1b651456d82f5d20a44dc5de282e0"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_C_detection_labels.parquet",
+        "exists": true,
+        "bytes": 38017079,
+        "sha256_at_diagnostic_readback": "73ffda1acfeabb55facbe7434687388c497c1a046990580a4b497447d4ffaf56"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_D_entities.parquet",
+        "exists": true,
+        "bytes": 24157845,
+        "sha256_at_diagnostic_readback": "c9beaa8a687e2c34736c5f95a974a1d34116d619391f4ea978901325eb3c2bb6"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_D_entity_clump_links.parquet",
+        "exists": true,
+        "bytes": 15999758,
+        "sha256_at_diagnostic_readback": "5127040278030634d6dc407d759fa2e424054d9b014ca97c7652bf3ea330d76b"
+      },
+      {
+        "path": "Runs/2026-10-25_yso_classification_v2/outputs/cell_D_detection_labels.parquet",
+        "exists": true,
+        "bytes": 38044911,
+        "sha256_at_diagnostic_readback": "3ff7a83b99ccdc167a5746b1bdb2b5a0c1915ebc88b7b8b3ac15c7bacfa1935c"
+      }
+    ]
+  },
+  "interpretive_limits": [
+    "A native Class I/II row is a catalog detection classified by this local v2 implementation; it is not independently verified physical identity or membership.",
+    "Native source-clump links are projected positional associations. The entity-clump table preserves unioned member links and can include multiple clumps per entity.",
+    "A clump with a non-null v2 mean_class has at least one countable reconciled Class I/II entity link under the stated cell and primary rules; it is not automatically equivalent to a Maruccia populated clump.",
+    "The held_native scenario is an identity sensitivity case that can count unresolved native detections; it is not a validated correction, physical upper bound, or direct reconstruction of Maruccia's pipeline.",
+    "The diagnostic decomposes observed differences but does not establish one causal source for the cross-study difference. Method differences and count-policy effects remain separate evidence categories."
+  ]
+}

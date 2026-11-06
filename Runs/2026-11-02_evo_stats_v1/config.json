@@ -1,0 +1,36 @@
+{
+  "run": "Evo-Stats v1",
+  "date": "2026-11-02",
+  "upstream_run": "Runs/2026-10-25_yso_classification_v2",
+  "input_scientific_status": "provisional classifications; scientific validation pending",
+  "unit_of_counting": "one canonical entity per entity-clump link",
+  "membership_rule": "use the preserved entity-clump link table; one entity may link to multiple clumps",
+  "class_mapping": {
+    "I": ["Class I", "Class I*", "Class I recovered"],
+    "II": ["Class II", "Class II TD"]
+  },
+  "binary_target": {
+    "rule": "0 when mean_class <= 1.5; 1 when mean_class > 1.5",
+    "tie_at_1_5": 0,
+    "zero_yso": null
+  },
+  "mean_class": "(N_I + 2*N_II) / (N_I + N_II); null when N_YSO is zero",
+  "delta_yso_classified": "N_YSO / N_classified; null when N_classified is zero; preserves upstream diagnostic denominator",
+  "delta_yso_all_entities": "N_YSO / N_all_entities; null when N_all_entities is zero; descriptive paper-like denominator, not a physical surface density",
+  "variants": [
+    "primary",
+    "g_precedence",
+    "held_native",
+    "held_glimpse",
+    "global_agb",
+    "ext_RCW49",
+    "ext_l42"
+  ],
+  "verification": "independently recompute clump statistics from entity and entity-clump link tables; compare all original count, mean, binary, and delta_YSO cells against the upstream aggregate CSVs",
+  "paper_reference": {
+    "source": "Runs/2026-10-25_yso_classification_v1/sources/Maruccia.txt",
+    "section_3_4": {"clumps": 6940, "YSOs": 10600},
+    "section_5": {"starting_clumps": 6079, "final_clumps": 6075, "discarded_nan_physical_features": 4, "class_0": 3552, "class_1": 2523}
+  },
+  "acceptance": "arithmetic agreement does not validate individual source classifications or make paper populations comparable"
+}
