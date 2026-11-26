@@ -1,0 +1,3236 @@
+{
+  "run": "2026-11-25_image_cutout_pilot_v1",
+  "date": "2026-11-25",
+  "seed": 20261125,
+  "policy": {
+    "path": "Policies/image_cutout_policy_v1.md",
+    "sha256": "33848d38bd5053d0c08d079dacbad0ffa87180a1aca06ae2728c6e3f9772554e",
+    "expected_sha256": "33848d38bd5053d0c08d079dacbad0ffa87180a1aca06ae2728c6e3f9772554e",
+    "matches_expected": true
+  },
+  "environment": {
+    "python": "3.9.18 (main, Sep 11 2023, 08:38:23) \n[Clang 14.0.6 ]",
+    "platform": "macOS-26.6-x86_64-i386-64bit",
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "astropy": "5.3.4",
+    "scipy": "1.11.4"
+  },
+  "code_sha256": {
+    "scripts/analyze_pilot.py": "4926212c50444dc19a3774a35213e13315325bb1cb997951fb5a794ad1604525",
+    "scripts/brightness_loss.py": "7a4ce160cb2909360bd1df3d31faf85cfa93d4438158eaf30ca1cfeb27d41aaa",
+    "scripts/build_pilot.py": "8b9a3d0318231425c8b46d928c2d7cd6d5bf66966d62bd1c6171d867052d0af3",
+    "scripts/compare_rebuild.py": "d73d9733da4d8342887b0b013b0b8a488bc0bc8115070c955cd19affc2cbb24c",
+    "scripts/coverage_all.py": "752c52511697932df992458d8bc1869fe93c1952fc08ed789b02781dfb714944",
+    "scripts/cutout_lib.py": "e880cce97f4d3469c7159a35c838ee6d7f9d46b9e2a6156825dd6e9e666a035e",
+    "scripts/make_provenance.py": "79e4343f2fc2b1f3347d642cbc601ba011ca3b8b4f997c8f437b922a6157dd5a",
+    "scripts/make_sheets.py": "557a0905853a95fa2b2468a998f5a1b03b82a46e2e32f6a68de7d1cfeb29e06f",
+    "scripts/run_checks.py": "33126cea12d90597287ebed448b1560ff62b87f2fbca2e0dba58446ead499109",
+    "scripts/select_pilot.py": "26127f38fc50d94057c271026ea15f1a707177084685984ad2bd32703021154b",
+    "tests/conftest.py": "c6042b548eb7b542b692a41c4b7ff2f93e0464d8b54622d23d57218164945738",
+    "tests/synth.py": "ce6cb2d3ac1b14a08cd4a78ef7984225559a0bcb694c51188e2f7f17deb1b2d7",
+    "tests/test_cutout_pipeline.py": "4cc0668026ff3c16ca16b4518fa498ee92b7c5b0780d5f95f0e26468145b3ff7",
+    "tests/test_selection.py": "5e1bd3a9e7be96d486d14a1e2e13d77004df162875c316ef0dd8ef3b016ddc58",
+    "README.md": "3fcf818d3616523cfac3f56bc4b6771612dfba03a3da49593b1612457d5ae048"
+  },
+  "inputs": {
+    "spec": {
+      "path": "Policies/image_cutout_policy_v1.md",
+      "sha256": "33848d38bd5053d0c08d079dacbad0ffa87180a1aca06ae2728c6e3f9772554e",
+      "bytes": 12206
+    },
+    "parent_table": {
+      "path": "Maps & Catalog/Data Exploration and Visualization Scripts/Elia 2021 Molinari 2016 accepted parent clump table/higal_parent_clumps_v1.csv",
+      "sha256": "a4247537df80c77c2dfb3a53cf7dac199340d376e4d2591aab87fa29842753c6",
+      "bytes": 8502854
+    },
+    "v1_footprint_manifest": {
+      "path": "Runs/2026-11-15_spatial_datasets_v1/outputs/footprint_coverage_manifest.csv",
+      "sha256": "a1c6ebb5dceffa3a191334089b56fe3f6271aef4fd514588f0eb89a678a54604",
+      "bytes": 23387956
+    },
+    "v1_build_cutouts_script": {
+      "path": "Runs/2026-11-15_spatial_datasets_v1/scripts/build_cutouts.py",
+      "sha256": "741d31ac2252d49e24aac3d43bf0af9b69f67971e61419aa89710e6fbda5c9ae",
+      "bytes": 21123
+    },
+    "v1_build_splits_script": {
+      "path": "Runs/2026-11-15_spatial_datasets_v1/scripts/build_splits.py",
+      "sha256": "0c379aa4aac2b496734b83085928785440cc5986604e03919e7dc95460ca2bd4",
+      "bytes": 25191
+    },
+    "pacs_download_manifest": {
+      "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/download_manifest.json",
+      "sha256": "5786937a458e9ab6c92675571dd0513dd740fa10c98d43097ba2de1935b4fca8",
+      "bytes": 671674
+    },
+    "spire_download_manifest": {
+      "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/download_manifest.json",
+      "sha256": "43a2abbc95dbe51603e308f5e360effa48ac2bec71d381ac92ce08ae80be09e7",
+      "bytes": 59552
+    },
+    "ids_files_read": {
+      "ids_train_buffer_0arcmin.csv": {
+        "sha256": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+        "bytes": 126911
+      },
+      "ids_validation_buffer_0arcmin.csv": {
+        "sha256": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+        "bytes": 27491
+      },
+      "ids_test_buffer_0arcmin.csv": {
+        "sha256": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+        "bytes": 41218
+      }
+    },
+    "label_files_read_train_validation_only": {
+      "y_train_buffer_0arcmin.csv": {
+        "sha256": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+        "bytes": 1241140
+      },
+      "y_validation_buffer_0arcmin.csv": {
+        "sha256": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+        "bytes": 315104
+      }
+    },
+    "label_files_never_opened": [
+      "y_test_buffer_0arcmin.csv",
+      "y_test_buffer_1arcmin.csv",
+      "y_test_buffer_5arcmin.csv"
+    ],
+    "v1_cutouts_read": "outputs/cutouts/clump_*.fits for the 14,146 parents with pmw_glon < 47, extension B70 only (maximum), by select_pilot.py; no v1 cutout with pmw_glon >= 47 was opened"
+  },
+  "outputs_sha256": {
+    "automatic_checks.json": {
+      "sha256": "4d63e9aafeb015fb26cc25aa159b15effac7ae03e79a9edf40f5f8408cfb2f99",
+      "bytes": 11886
+    },
+    "background_stability.json": {
+      "sha256": "217f170b4694c4831eb2d2ef6fa1e30a8aed24d7976fe9448fc716c0b63fe51b",
+      "bytes": 14469
+    },
+    "brightness_vs_loss.json": {
+      "sha256": "8c779ffcc81c8e0ae0624c3883d7994f53f6d8cdffedf378b723f8bf75d07955",
+      "bytes": 45157
+    },
+    "build_summary.json": {
+      "sha256": "bcc37af2fa9f51eb1441453204d532a7ba277caaffaea6c9747cda1470cfc67b",
+      "bytes": 26043
+    },
+    "coverage_summary.json": {
+      "sha256": "b0a4b8005230aca32627adac175f03e1deda18bb685fc67a7f8636307cfb34ec",
+      "bytes": 6363
+    },
+    "partial_band_diagnostics.csv": {
+      "sha256": "bb22c24bde23b989d6a1fe74d651be34ecffa1c37f48cb573b723e8fe1512273",
+      "bytes": 6100
+    },
+    "pilot_manifest.csv": {
+      "sha256": "aad855d6e8e921fde4e534c5fe94aabb46287be9a46b538df9233496ca5f7301",
+      "bytes": 165704
+    },
+    "pilot_selection.csv": {
+      "sha256": "a929764a7e756647f7d03bf602ea7a4254ed95299e28c50433906a86e68b099e",
+      "bytes": 24490
+    },
+    "pilot_selection_summary.json": {
+      "sha256": "c95fbd4d4b09c5116bc6a94865ac19e681c390e7d450ea7f4b282623adb0a1f1",
+      "bytes": 2249
+    },
+    "rebuild_comparison.json": {
+      "sha256": "aeaae8439d6e6300b0ccc827607cf751b112d420dcb2ee63bb094b3def7a863b",
+      "bytes": 748
+    },
+    "single_map_coverage_all.csv": {
+      "sha256": "3aa4f0f9ee112a8f5521f7bae110e6fbc5aa3f38c673e673748916b104e15607",
+      "bytes": 4671577
+    },
+    "stitched160_comparison.json": {
+      "sha256": "838b80d062b85d287799ff6c59dda931742c066abd41aa5d2ad50a7b19cfac47",
+      "bytes": 5173
+    },
+    "stress_partial_blobs.csv": {
+      "sha256": "19fb9f92a40e3848f9ec05baedf840dfc805898172c20bf9d27d985e141cbae6",
+      "bytes": 7928
+    },
+    "stress_partial_summary.json": {
+      "sha256": "f0520f31866c611d1b08e20d5d1361611d5e64be73ba9d16d9d4a35600af15e0",
+      "bytes": 12166
+    },
+    "tests.log": {
+      "sha256": "5503ca1625f1f0657f89db476e8692ff35bc5c7e7c536c9c9b6d801ab90ec3f7",
+      "bytes": 5209
+    },
+    "v1_cutout_stats.csv": {
+      "sha256": "5a7581b783b1c38e89febe1b7141689080fb4d303df555488269d75c11febbfa",
+      "bytes": 334195
+    },
+    "v1_cutout_stats_250um.csv": {
+      "sha256": "1686f0149a830beaeebd1f7530b62561ccb4e8adf8ae30531dda6aef3d35ff6c",
+      "bytes": 329562
+    },
+    "cutouts/*.fits": {
+      "clump_05070.fits": "fad57305a17ab28976031240b200f57757b7230ccb7eff87d5f75634efd76b59",
+      "clump_05075.fits": "a822e88ee6f0327be2521b600d7cb29593c901166f94130545caae479cad5170",
+      "clump_05132.fits": "f20ee6778681773e73bc0c5468235bc318a2deda97e9392ddeb6de92bd8eb151",
+      "clump_05134.fits": "c59eb1d6c116c6bc656ced4122c5b58ef382d2c254bad870ce53033ce1b82fb7",
+      "clump_05164.fits": "00fa003b08554bd169db797aea146fd1049affce7d56b088ec4dfad5b64d0fce",
+      "clump_05287.fits": "ce28815031d28374c833373c306a6c5169e5122c068896a4d9d8b61769b0a890",
+      "clump_05302.fits": "9b8c20fa395a0b4c6e02ace8b0682013a202850f37abb40fbe9f42250ad68193",
+      "clump_05420.fits": "9646b34213c2c34790dc964e8dce554f25a7e9798555fb8b330bdd20e5e228dc",
+      "clump_05459.fits": "a1745f5a813debb340467ec477e4cc90e0da2bc2d7b74ad19f39b71d4ecc15b9",
+      "clump_05468.fits": "576b8e1b3d4344ae26399d14e4c73f8412133323409bb5de20f6917fa78c7dda",
+      "clump_05522.fits": "e6e4272125a2fed14ad434ed7ba09c236003071e9e616e0da01364c3140a3867",
+      "clump_05622.fits": "c31d0b2be8668bb68f3a09767700c513e0f1516f1dadc453721b5046f194d701",
+      "clump_05792.fits": "1cbe7555a8ee6bb65fafd980eb270b48cb18b1de7617dd04c43e382825e2ed70",
+      "clump_06077.fits": "bcb1e752a5053926a65fcb0575d30568daa1626a78f5dc62ddc833c68ae8c761",
+      "clump_06121.fits": "381eb7e3a68e5ae8c312b3c439dcc9e75ade8874297f647ba8f12891f91d2608",
+      "clump_06196.fits": "5d4c4c205651a591e605a331e41ed98bb61a4fb2a9fc3fd0e45fd8700bc25965",
+      "clump_06287.fits": "7e0ec1f0756c3acd3380b7d35bd1b8d4b7be64ceb697567c0153ec212bc0871f",
+      "clump_06395.fits": "f0b60e7489fd5405a9898526c21b61661cfed6e34eaf791265356dd7b3ccb671",
+      "clump_06499.fits": "df00c222f5d699426d2d12ff1ef6ab4bd9652dd996f625150a0f60fe4a5517d1",
+      "clump_06611.fits": "9170da4476234953d80d8203b5b96c39d18e832e8c9f3357be553b3f7749bbce",
+      "clump_06770.fits": "f8a998947160a0aaa7024b7a2fcdf2d531575a314c45eae1e2615259f1fa4957",
+      "clump_06879.fits": "8be23cadab2259d95011a0d694745b6fde6eac05292b4fa1721c65a4c28cd944",
+      "clump_06960.fits": "adb98c2399af8931b8b73e1ff4f401eae1f72a7f0055dff515837b06118d8896",
+      "clump_06988.fits": "a1a53253d273db9883e538f2bbc8cd286a28469c6e063b26c01f961e503a267f",
+      "clump_07156.fits": "01ad6447e1ed2bed3678fb0abafdac95b5788d5ab1615c34955268c05d0282c1",
+      "clump_07309.fits": "422950c20132fc32604d4d0c4fda907ad67f1162d38f352759a3a8b8bd52e946",
+      "clump_07329.fits": "d24cdef7a4e6245a66068c2efa214ad34a501f5fe68cfc7bc15ef45ae8d9cb62",
+      "clump_07433.fits": "ada7399adddd8e2263df438ffb9d8b5633d8e03df41d5ae87db051ebcc627121",
+      "clump_07478.fits": "b9ab5eae7cbb1fbe1359081e5c357f06d71779624ae96b8c3e0647bb51feec3b",
+      "clump_07512.fits": "619ada23d0234a6183878088d26a56dc35f0bc96a94f95dfb8c6fd71e5ead9b1",
+      "clump_07635.fits": "685f62bd592966f3b8d0578aba995362f6eb4ed46c772895e607fc0c08991eb7",
+      "clump_07731.fits": "6fed4b0e2db1b8da2ec19a81bf91020ebc1f85c83253946847ace92359edde80",
+      "clump_07757.fits": "4c8f3cbfbeef8296faac09d86d77b2fa163d2a423a967fdc57dae07e06e6910e",
+      "clump_08074.fits": "6dd0211fcd3a5800aea25931c6cabe998af72a5b71bef6ef3b06c5c2e29eecf6",
+      "clump_08368.fits": "8976cb6320afb9c803c88e66de577c73accab9516b5d983c53357fb12eab7a8a",
+      "clump_08666.fits": "14ecba283c3e6727569e5e312fa9883b98b179258e4c72b645945e3ef67a75dd",
+      "clump_08701.fits": "1be189ca3181c6cdc84a0ae47388934fe03ef4161b41479d269dfbe66777c532",
+      "clump_08930.fits": "388479828c2d33e4951cc696cd8809a0cb4d857aaf6081f61d7c3f1a5e4895ff",
+      "clump_09269.fits": "1144e2a1abe83f5b08aa1a0c036c7b7f1c27ef2dc4b5676fbe58736c73773f2e",
+      "clump_09679.fits": "e5e91a52afcadf2f13e5ff2a9c4237f53bba1a2aca41dfb39d239aa57f2a48df",
+      "clump_09799.fits": "b9ff58b41c188a817232cf3396d629dd0d3e4d7bd8355ebb94efb60776ae1dec",
+      "clump_09888.fits": "e1bc048a00f5185b3891c81be847a4b7d43ce635322439f24b07d7feb7ab5f09",
+      "clump_10022.fits": "b27abcc09c01a5fe0ed86e4ce782472562dbca8e3abe0ee1eb27667dbe33e66d",
+      "clump_10048.fits": "ab4b2a42d6fe8b79bf20fd2a296cfcd6a695386b23ec74b8e14c091e07c35d6a",
+      "clump_10427.fits": "bd83f122f0a60f4a21122387efd337b3c049420083b561068593aeab75769ceb",
+      "clump_10620.fits": "5b322f0222e0676c89826fea5693feb84aa8a084c260be6192a85069f204b03b",
+      "clump_10746.fits": "95a61b2fe7d80a75b0a9cc1aaa3fa1190ddb089ce70598d4ae36ec2b8d6b92de",
+      "clump_10897.fits": "29225480012d796904c1fcd90c223d1cabcf4c0feb046b2506060b1de319c1d5",
+      "clump_11093.fits": "a77815eb7b2be13fd5a20959c2dd8561b1d0bde014d88d1c9db0fd649bfbecfd",
+      "clump_11997.fits": "a43d570385289913c8b5bb723c66f0250815ee0d282a2c436cfab2201df31ea3",
+      "clump_12000.fits": "939e194be1ef61ee059a9500a134f1b159e1cf55010cccb77e20e2e23e55712d",
+      "clump_12008.fits": "f852d805f52ec52918c4505c2f8f03be70995975d0916629301b31662d56e1d5",
+      "clump_12399.fits": "8d7db25f0e1776df049f307bc699acbbc1f95550ccc351d373be06d93142886b",
+      "clump_12432.fits": "d827d32500ea7ac451b877638221f82be6bded7c87322a604050993dafdd9486",
+      "clump_12603.fits": "9d6bfe8176919415b9c945c863855d58f27e4372211b72742c25375b3f37ae72",
+      "clump_13178.fits": "c2ad6372642e18958dfaed9f21d0502a72b72ab1fc24ba61a539183c7d627e81",
+      "clump_13249.fits": "4a1838bfbb6bbf569041cad7355d08c161b6ccb7edc939003238ef3701f3fe96",
+      "clump_13334.fits": "92e413f83c80cba63f45e878700d8482539b1bff0546ca67d9e4aab11fb5bb22",
+      "clump_13470.fits": "8df81a3019896adf889e96603895bc7ca1939ec0a87f921a60f2ab33a40bb05c",
+      "clump_13502.fits": "b7824177b22451a554a0ebe1653f6ac60e053e05f68d613abf656c7aff197b8c",
+      "clump_13533.fits": "c2eef180087f58ae5be10f951824ea546f5659a5e2c2f7dc11c0f150783494a9",
+      "clump_13723.fits": "3c3fdde62006570f69a30a6fcf3d61b53688e3e4c7ebb8ab71ebf690497dd094",
+      "clump_14541.fits": "8d58f3c1afe377ec475b044158cec91790c7088c842a8a45d981a794bcc9978b",
+      "clump_14708.fits": "3eeab70a9003d1abf9f5dffe317156c374ed5fb8d3883fb1fd4753e7367c8a49",
+      "clump_15065.fits": "e808d740239d6d5e02dfda52948a6f230da4ae3aa59997c5d024cd4bf048c234",
+      "clump_15272.fits": "c257565a0bacf5fdd76ac1ebbd95129cdfd24f4f55d3236a1bd7943372e4070d",
+      "clump_15826.fits": "7862abedd1d75f390d3a536020b51a4e274b9971dad79d81198c78affbf414a7",
+      "clump_16747.fits": "c1b83d55aa686cb6711caafaae5ec1c7e68c251d4d737072883976f2d2f076ce",
+      "clump_16957.fits": "bfb0f0fdaba3d12da2205053724bf02ee208f92255cb7a3467423804f72a6ca5",
+      "clump_17072.fits": "f0cd294661e8c75e91a0abad3430bb31d49c332e1c00a1459f862f4017274608",
+      "clump_17313.fits": "9262f7ad64f99186a044f524d1bededc4a2ddb74e739f355578b13d577488b12",
+      "clump_17941.fits": "c4cdb00cd7c6c772f257b4785f7ec3783640ba137ee8b137e85ec928a9a53866",
+      "clump_18153.fits": "6c98f29152241690874ac06e22dcacb1df96bf321843cdbc97c2130783f65087",
+      "clump_18244.fits": "118b07dcdaff1ccbded31fff255371b7066076ae149034825c5ec634c8697ee8",
+      "clump_18969.fits": "ad16a4afc8e37faed55d97a87e2e8dffa884a08fde4e30ac9731e50cfd202a0d",
+      "clump_19053.fits": "f3855354d60cf7defdd3a8f6cf9391d6ab0e3644abbd1425b5e01a73e48f8862",
+      "clump_19389.fits": "4a969c7a753f6ffe13b2d1a009e419b377e88e5f0afaaf73273ac6b91d19a252",
+      "clump_19408.fits": "1c4eae470feb74918a55e9a394c111634a96155366bc5f75c53c4b4c080942d3",
+      "clump_19483.fits": "4d932da645641c9570a14d2fc875c2fb3b3ba8f399c514e856c284277bdf8700",
+      "clump_20133.fits": "6e0c0424dc41189f4aa3f9644aae2d233c47d44dfc39cec7c11dd01f0204a8f4",
+      "clump_20387.fits": "6ad55a4c259c2105657455d76c76b88b92d65c6eef709740b2a946b33506ac63",
+      "clump_20390.fits": "ab0ba36273ce226512946856f8743232652ca5d44460cf2e8d38a056c6f22d43",
+      "clump_20790.fits": "7cf84ba667bb67de1ef96f8074d132d68d2d81c756fa64b6ed12495162fe96b7",
+      "clump_20890.fits": "5fa3a4c971b7db52b6d813f70de7e9c8bf7eb69e688961a1b2158870b214f037",
+      "clump_21038.fits": "13792a4ce3afbf67b3f73432ef3d2483799542aba6d2e00cd29cad5d6e727079",
+      "clump_21098.fits": "33fb72a58b1dbcc249cbab0c7b021bfba981779da8174c811b080c8fc4e9ebca",
+      "clump_21764.fits": "2341fd0a807e5c792ee54821446b44453ade60f0f98f1fcac7d891d2137cf132",
+      "clump_22617.fits": "c43a5abed190b6101a7c870a24b5c0acb09f000f1cbdc8e43fd7af32564a9e36",
+      "clump_22635.fits": "9ce290c237edc8be4486671f9a61e18a40464707d529d8f4b59be6bf4cb780db",
+      "clump_22697.fits": "10cd36d69f0d4b892c17a52474a0cfe50a67037bcf82d66ac93c90d71ab989c5",
+      "clump_22915.fits": "d713a1f82c2aa2f652bbb19c38ad21ede78d58cff8510fdc84c3fe0b5695b84d",
+      "clump_22955.fits": "99a453baa59cc1c64dd647cf9d22f3964cbd058d10a0137f1448f260dab9d9a5",
+      "clump_22962.fits": "77bdb7ba60f4e6cd49f432076d3261dee4367aa416e70e3aa027ccf1baed76bf",
+      "clump_23135.fits": "b87cc9ac15a74386728995317661a30680852b8a2beed52f3e861ff449fd857d",
+      "clump_23210.fits": "6dc97517ade2f5dff67e8d0ca94124af0ed161b4c4dbfe734869bb17c06140ca",
+      "clump_23249.fits": "a6a2b686d7f4583f9ea94cee78b91cac3590944ab2109a461490312ad1605322",
+      "clump_23468.fits": "f95241616e01c904f1ce74a78ea9dfad62292d5bf86ca84c52066df4dc6020a0",
+      "clump_23995.fits": "695133d5a5be8e5f01c1bd94fe051ad380af18594ae356c43e3e5a30c5867248",
+      "clump_24121.fits": "3548bf2a82a3ff089400e01889597f99c10e3c23061a8fe4150a6e554f8d3764",
+      "clump_24198.fits": "314f5c7640b6040d7b4197e1a6df17b7657b0953ffe8116d18a087db284b6682"
+    },
+    "sheets/*": {
+      "KEY_unblinded.csv": "84583bd573fbc7a712bcce297f8b1b6aa6257eb2a71054bb0f8279bdf3444118",
+      "rep_page_01.png": "178fc4299ec5f79dfc351b06c7f41261eba2266f8f04caab54ef6bd83d1415a5",
+      "rep_page_02.png": "942f8f67da0cfc32fadd6aa5cd76b1596ff57272a1eb2eb05e32ebe638b3500d",
+      "rep_page_03.png": "e0abf78d412ce67e4d637d4e9938be7095f26140b84047b226d631bfe29b0ef4",
+      "rep_page_04.png": "192bbf4abda57847bd0ad1d352289e1dc2bcbf23308e2ccbf6917d2b2289aa2c",
+      "rep_page_05.png": "07faa29340018f42501f64e2d66abcf9c392376c08ef93603ac2488e6e15c6ff",
+      "rep_page_06.png": "94e18cbcbcb34b9929034cceec918b66cc4675e53b48da53013224ac1e3f8689",
+      "rep_page_07.png": "940763794630557605c96bbf1844dced40a9a09580a9b516419590c2d57769b7",
+      "rep_page_08.png": "9a156965426fe0facd3b12f8e9fcf8ef5a80d6812dfff6a2d00c3b41a0c2bd5d",
+      "stitched160_comparison.png": "6e41dc9a232688b9c0b5c73d10f130b51929b432bbda6420cf701049b5b62191",
+      "stress_page_01.png": "2bea3f5e43daa8b179624b3223d98f1c70c053bd4e6c1ce23cb504b8d1a0f3da",
+      "stress_page_02.png": "c7681d8cfc717f326d057500d49e300e2384656348242135946e9b274a917e48",
+      "stress_page_03.png": "6259d9ca44ae1a4324f27ae1fc00d5082c98b685bc5111721e32305a590120ae"
+    }
+  },
+  "source_maps_used_by_pilot": [
+    {
+      "band": 250,
+      "nominal_longitude": 30.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_250um_image.fits",
+        "sha256": "3a62ab30575e932fddcd53ef5b50be2fe3782e8edaa4da22ebbdb878843e62da",
+        "bytes": 36210240,
+        "mtime_ns": 1794664774782095686
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspirepsw163_25pxmp_1845_m0238_1342186275_1342186276_1462442609394.fits.gz",
+        "sha256": "32e64e9959e12621b05103a273b4b1718b4d5f58fc6f2a173076ca1c8931ddc1",
+        "bytes": 42564029,
+        "mtime_ns": 1794656755893503141,
+        "sha256_recorded_in_download_manifest": "32e64e9959e12621b05103a273b4b1718b4d5f58fc6f2a173076ca1c8931ddc1",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 30.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_350um_image.fits",
+        "sha256": "fa7ca84a07d4fde2644e6f930019866abf85bdf3dce6a18a346bc7c05cf4a34f",
+        "bytes": 13092480,
+        "mtime_ns": 1794664732722936100
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspirepmw163_25pxmp_1845_m0238_1342186275_1342186276_1462442607618.fits.gz",
+        "sha256": "8e2e3b3b3f10917d19772c715922729c272b2197c7406ca136b47399a9b1e616",
+        "bytes": 15478709,
+        "mtime_ns": 1794656755851155172,
+        "sha256_recorded_in_download_manifest": "8e2e3b3b3f10917d19772c715922729c272b2197c7406ca136b47399a9b1e616",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 30.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_500um_image.fits",
+        "sha256": "ace6058bc8564221302f053151617fc12e516874732cb0d66abce5c3c85e3e0d",
+        "bytes": 6681600,
+        "mtime_ns": 1794665123827511128
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspireplw163_25pxmp_1845_m0238_1342186275_1342186276_1462442606161.fits.gz",
+        "sha256": "435a5effb3edd98612f272e533a6bfa2b374936f89b76c59ac154cd4a478461d",
+        "bytes": 7882960,
+        "mtime_ns": 1794656755815948261,
+        "sha256_recorded_in_download_manifest": "435a5effb3edd98612f272e533a6bfa2b374936f89b76c59ac154cd4a478461d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 11.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_160um_image.fits",
+        "sha256": "2d9d676c37e83be330d781c8c44a03b9a52eecf8f4f6b76a9c48830419a8c799",
+        "bytes": 122843520,
+        "mtime_ns": 1794665550786552529
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l11.000_1342218965/hpacs_25HPPJSMAPR_1809_m1925_00_v1.0_1471711872401.fits.gz",
+        "sha256": "6b2f4ed5ed5a9b61cf2a145167ae6e5757e3ee62a3cc0a0d8ab03b031b998c88",
+        "bytes": 195638438,
+        "mtime_ns": 1794665225938087815,
+        "sha256_recorded_in_download_manifest": "6b2f4ed5ed5a9b61cf2a145167ae6e5757e3ee62a3cc0a0d8ab03b031b998c88",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 11.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_250um_image.fits",
+        "sha256": "d67b6115ffc6f4e3bbb5cf4d1a6a2bbf473063d8ad74c34f5fa196761bd28415",
+        "bytes": 36846720,
+        "mtime_ns": 1794665538780720190
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspirepsw695_25pxmp_1810_m1924_1342218965_1342218966_1462572828083.fits.gz",
+        "sha256": "df7e8b90233e2a4909d47b84412ad03c8ee628a57190a9819e8c65f400a2e95d",
+        "bytes": 42715782,
+        "mtime_ns": 1794656640601289146,
+        "sha256_recorded_in_download_manifest": "df7e8b90233e2a4909d47b84412ad03c8ee628a57190a9819e8c65f400a2e95d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 11.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_350um_image.fits",
+        "sha256": "53414c2f643cb5e4a3e975580b3019db192cba54182f093caf802288d90e339c",
+        "bytes": 13320000,
+        "mtime_ns": 1794665538371131319
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspirepmw695_25pxmp_1810_m1924_1342218965_1342218966_1462572825011.fits.gz",
+        "sha256": "5a4b7f8e7be358e10dccb31d717608760ed184ef477a7c0b971ffb7c5d4e9db3",
+        "bytes": 15522128,
+        "mtime_ns": 1794656638637964629,
+        "sha256_recorded_in_download_manifest": "5a4b7f8e7be358e10dccb31d717608760ed184ef477a7c0b971ffb7c5d4e9db3",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 11.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_500um_image.fits",
+        "sha256": "0f80d43ed5aab1b287ba64c8227798124af70307977a60a704197511fa1e0553",
+        "bytes": 6799680,
+        "mtime_ns": 1794665538214507593
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspireplw695_25pxmp_1810_m1924_1342218965_1342218966_1462572823256.fits.gz",
+        "sha256": "add8cb7059975a1a944027a4dc018ab82554edd278cfb1fcc1f15b2a486655b6",
+        "bytes": 7905109,
+        "mtime_ns": 1794656636549880108,
+        "sha256_recorded_in_download_manifest": "add8cb7059975a1a944027a4dc018ab82554edd278cfb1fcc1f15b2a486655b6",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 11.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_70um_image.fits",
+        "sha256": "b301f61789e455928495a45b0df901e0e0b4ae59178ecfacbf073d879df65e28",
+        "bytes": 122780160,
+        "mtime_ns": 1794665543142728528
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l11.000_1342218965/hpacs_25HPPJSMAPB_blue_1809_m1925_00_v1.0_1471711851693.fits.gz",
+        "sha256": "f8a9e1e1d1210ebace45285ff55be8dd7bf9ddb8d5cb45cf9ddf8297298a1dd2",
+        "bytes": 195123793,
+        "mtime_ns": 1794665226801618828,
+        "sha256_recorded_in_download_manifest": "f8a9e1e1d1210ebace45285ff55be8dd7bf9ddb8d5cb45cf9ddf8297298a1dd2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 13.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_160um_image.fits",
+        "sha256": "8a48e0058943820bbfa9992b249d520f03fe63d16bb95b528543ac01ac3d650d",
+        "bytes": 122592960,
+        "mtime_ns": 1794665260553357385
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l13.200_1342218999/hpacs_25HPPJSMAPR_1814_m1729_00_v1.0_1471715032699.fits.gz",
+        "sha256": "0c51ffd0fa4f39b22126f6d1189c705290e0c82020af3ec9c972d143189a7aa9",
+        "bytes": 195612144,
+        "mtime_ns": 1794665254539989578,
+        "sha256_recorded_in_download_manifest": "0c51ffd0fa4f39b22126f6d1189c705290e0c82020af3ec9c972d143189a7aa9",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 13.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_250um_image.fits",
+        "sha256": "194545f05f8a9ab7080a5104e2cb5bcc61e39a2adcd921be3e5b33e0851116fb",
+        "bytes": 36797760,
+        "mtime_ns": 1794665539479805020
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspirepsw696_25pxmp_1815_m1728_1342218999_1342219000_1462568118401.fits.gz",
+        "sha256": "c5d9e775939a33406afbedd6f11708cd2d16ca0871710c1a5b414278773c2d26",
+        "bytes": 42687422,
+        "mtime_ns": 1794656654595014317,
+        "sha256_recorded_in_download_manifest": "c5d9e775939a33406afbedd6f11708cd2d16ca0871710c1a5b414278773c2d26",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 13.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_350um_image.fits",
+        "sha256": "fcdf2f4f6c61de6b3769684b6ebe5873c03ead83566b271eb975b2f3a50f9656",
+        "bytes": 13308480,
+        "mtime_ns": 1794665539063643762
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspirepmw696_25pxmp_1815_m1728_1342218999_1342219000_1462568116524.fits.gz",
+        "sha256": "4d037f58efe9e3b0415616660a2392efc8f99dfa3f69be19d04ee8f6f5aac5c7",
+        "bytes": 15524259,
+        "mtime_ns": 1794656652514103315,
+        "sha256_recorded_in_download_manifest": "4d037f58efe9e3b0415616660a2392efc8f99dfa3f69be19d04ee8f6f5aac5c7",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 13.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_500um_image.fits",
+        "sha256": "d57a54944ec4980009b7c1672260a4c656ee9b29211eed54c835336d6f8871e8",
+        "bytes": 6793920,
+        "mtime_ns": 1794665538908171065
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspireplw696_25pxmp_1815_m1728_1342218999_1342219000_1462568114570.fits.gz",
+        "sha256": "1ebdc8223affd5548be7281f4fa13817189bb8112bbd5fd76867cc2b694129ff",
+        "bytes": 7901985,
+        "mtime_ns": 1794656651015797180,
+        "sha256_recorded_in_download_manifest": "1ebdc8223affd5548be7281f4fa13817189bb8112bbd5fd76867cc2b694129ff",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 13.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_70um_image.fits",
+        "sha256": "de48540928c36e2d6f2aafd31d10b62351357991d4a739c7b5cc330b61e46167",
+        "bytes": 122561280,
+        "mtime_ns": 1794665256550990415
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l13.200_1342218999/hpacs_25HPPJSMAPB_blue_1814_m1729_00_v1.0_1471715016581.fits.gz",
+        "sha256": "ba224b6222f5f50f30a43941aa1563bf67db4cdb806ca5615af651860c71ec24",
+        "bytes": 195107882,
+        "mtime_ns": 1794665252261116257,
+        "sha256_recorded_in_download_manifest": "ba224b6222f5f50f30a43941aa1563bf67db4cdb806ca5615af651860c71ec24",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 15.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_160um_image.fits",
+        "sha256": "377570bd502fb18082670f0805083efafa95e05f1855847afe2e3edf867cb334",
+        "bytes": 122434560,
+        "mtime_ns": 1794665288089884104
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l15.400_1342218998/hpacs_25HPPJSMAPR_1818_m1533_00_v1.0_1471713939078.fits.gz",
+        "sha256": "0abcdf4e666b475cb67f0855b504ead17f72c2f7461f3e365504644f6df3e4d2",
+        "bytes": 195652274,
+        "mtime_ns": 1794665283201113243,
+        "sha256_recorded_in_download_manifest": "0abcdf4e666b475cb67f0855b504ead17f72c2f7461f3e365504644f6df3e4d2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 15.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_250um_image.fits",
+        "sha256": "781541fcb1109c28f8b2af719f86caeafb5c00c8baf8b4f425d3cb6dcf04f4b2",
+        "bytes": 36777600,
+        "mtime_ns": 1794665540195729251
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspirepsw696_25pxmp_1819_m1532_1342218997_1342218998_1462567966838.fits.gz",
+        "sha256": "57ef751abdfa8e2bba4832607c1e0ac419fd9da6102fea36c226e865d195950e",
+        "bytes": 42713577,
+        "mtime_ns": 1794656669378618791,
+        "sha256_recorded_in_download_manifest": "57ef751abdfa8e2bba4832607c1e0ac419fd9da6102fea36c226e865d195950e",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 15.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_350um_image.fits",
+        "sha256": "6328327e16c3dcbedae9b3bd9f536f19770b3482ce360a4477c5671864316479",
+        "bytes": 13276800,
+        "mtime_ns": 1794665539781369890
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspirepmw696_25pxmp_1819_m1532_1342218997_1342218998_1462567964759.fits.gz",
+        "sha256": "9e025040b4e00ae67650e7e35b32f3da46a88d8dc746476759f81e87ac8915fe",
+        "bytes": 15522847,
+        "mtime_ns": 1794656666540158741,
+        "sha256_recorded_in_download_manifest": "9e025040b4e00ae67650e7e35b32f3da46a88d8dc746476759f81e87ac8915fe",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 15.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_500um_image.fits",
+        "sha256": "258bd83627f454b05faa0009cac6eb634917b8335e1ff425848e3c5bd2a175f4",
+        "bytes": 6776640,
+        "mtime_ns": 1794665539610114655
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspireplw696_25pxmp_1819_m1532_1342218997_1342218998_1462567963415.fits.gz",
+        "sha256": "37d2451fa85abd528c72ed2497842b099aecae75b586416e4f24f895ba29176c",
+        "bytes": 7904291,
+        "mtime_ns": 1794656664035835886,
+        "sha256_recorded_in_download_manifest": "37d2451fa85abd528c72ed2497842b099aecae75b586416e4f24f895ba29176c",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 15.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_70um_image.fits",
+        "sha256": "2145c6ac85df4ac3f87ee8e47c07091b43c8929f8ac34258515c86f5ac9d04ea",
+        "bytes": 122434560,
+        "mtime_ns": 1794665283777551230
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l15.400_1342218998/hpacs_25HPPJSMAPB_blue_1818_m1533_00_v1.0_1471713918383.fits.gz",
+        "sha256": "45b60c8700a21689c67911ce5f3e570d5f7b5f0562443b45bb4b1c5557387cd3",
+        "bytes": 195270550,
+        "mtime_ns": 1794665279785373316,
+        "sha256_recorded_in_download_manifest": "45b60c8700a21689c67911ce5f3e570d5f7b5f0562443b45bb4b1c5557387cd3",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 17.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_160um_image.fits",
+        "sha256": "952f2721918eac2471e4071b221fe7ea88c55b1d4b1492c99563e87b6a20e486",
+        "bytes": 122215680,
+        "mtime_ns": 1794665314104905620
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l17.600_1342218996/hpacs_25HPPJSMAPR_1822_m1337_00_v1.0_1471714953602.fits.gz",
+        "sha256": "6d1b377adf1bbe20911d80ba9b701afca2f79e99f9ccbadbd32bbe007a89112d",
+        "bytes": 195642415,
+        "mtime_ns": 1794665308333824240,
+        "sha256_recorded_in_download_manifest": "6d1b377adf1bbe20911d80ba9b701afca2f79e99f9ccbadbd32bbe007a89112d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 17.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_250um_image.fits",
+        "sha256": "37c32a44118f6f062b85b7a7a7a0fc498d668477426f187c2a0af6537340a144",
+        "bytes": 36898560,
+        "mtime_ns": 1794665540924013558
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspirepsw696_25pxmp_1823_m1335_1342218995_1342218996_1462565962570.fits.gz",
+        "sha256": "4d443b5ca8476aaf1d0a3bc70c2a8555e4adf6a914b2ca66522f9bd0e577b0d3",
+        "bytes": 42726220,
+        "mtime_ns": 1794656682676245622,
+        "sha256_recorded_in_download_manifest": "4d443b5ca8476aaf1d0a3bc70c2a8555e4adf6a914b2ca66522f9bd0e577b0d3",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 17.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_350um_image.fits",
+        "sha256": "b3612c76ee27fbb1730923da626073815c3a242289c13c615f111c573e0e4e58",
+        "bytes": 13348800,
+        "mtime_ns": 1794665540485040004
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspirepmw696_25pxmp_1823_m1335_1342218995_1342218996_1462565960474.fits.gz",
+        "sha256": "9c766b8fcf45c3c7c44173198711d8a23667edf4dd8b00d051b92352f7b10ec1",
+        "bytes": 15529507,
+        "mtime_ns": 1794656680878607803,
+        "sha256_recorded_in_download_manifest": "9c766b8fcf45c3c7c44173198711d8a23667edf4dd8b00d051b92352f7b10ec1",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 17.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_500um_image.fits",
+        "sha256": "ce3ee71c2d6bd913a41b23819d18e3421c60c3c97bbfd08e421b6d8bc4040405",
+        "bytes": 6814080,
+        "mtime_ns": 1794665540320472280
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspireplw696_25pxmp_1823_m1335_1342218995_1342218996_1462565958982.fits.gz",
+        "sha256": "b4022c5935b5a28528a4e2db5239225d8fd6114bb876dc696e511044e840dff0",
+        "bytes": 7904189,
+        "mtime_ns": 1794656679607820200,
+        "sha256_recorded_in_download_manifest": "b4022c5935b5a28528a4e2db5239225d8fd6114bb876dc696e511044e840dff0",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 17.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_70um_image.fits",
+        "sha256": "87a9e764d71fb9044ae144a035f0196d14966151215c9b9cff2db5680b0d94ad",
+        "bytes": 122279040,
+        "mtime_ns": 1794665312275818820
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l17.600_1342218996/hpacs_25HPPJSMAPB_blue_1822_m1337_00_v1.0_1471714932224.fits.gz",
+        "sha256": "f229a9c2f32f656d1734d9a0ca6e6e06180db057a4d28cdd57e2993eb8ce7f7a",
+        "bytes": 195303388,
+        "mtime_ns": 1794665307752194642,
+        "sha256_recorded_in_download_manifest": "f229a9c2f32f656d1734d9a0ca6e6e06180db057a4d28cdd57e2993eb8ce7f7a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 19.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_160um_image.fits",
+        "sha256": "00859f6dde18971c24b207ff81ed954384ba3ed81e097830fce9dccf95c076f7",
+        "bytes": 122028480,
+        "mtime_ns": 1794665339918862723
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l19.800_1342218644/hpacs_25HPPJSMAPR_1826_m1140_00_v1.0_1471704607883.fits.gz",
+        "sha256": "f280be0852f2f5d24317cc7d447ee10ab2ab060ed2d0a565ebd731db0795be7b",
+        "bytes": 195526817,
+        "mtime_ns": 1794665335540228522,
+        "sha256_recorded_in_download_manifest": "f280be0852f2f5d24317cc7d447ee10ab2ab060ed2d0a565ebd731db0795be7b",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 19.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_250um_image.fits",
+        "sha256": "41dcccf8a93871dcc4e24482980cfdd8e5b3cc58403da1a7dfc894695f7c103f",
+        "bytes": 36711360,
+        "mtime_ns": 1794665541650476425
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspirepsw701_25pxmp_1827_m1138_1342218644_1342218645_1462562589921.fits.gz",
+        "sha256": "e1fad63502db5dcd8fb57e8933fd67947d275660adf8912711b67c0853c2b17a",
+        "bytes": 42652149,
+        "mtime_ns": 1794656696344999873,
+        "sha256_recorded_in_download_manifest": "e1fad63502db5dcd8fb57e8933fd67947d275660adf8912711b67c0853c2b17a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 19.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_350um_image.fits",
+        "sha256": "c43ebb728dd41a05cacc2da6dca1255ae2c4a02b297e3099ff94d572809f6d17",
+        "bytes": 13268160,
+        "mtime_ns": 1794665541205088274
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspirepmw701_25pxmp_1827_m1138_1342218644_1342218645_1462562587849.fits.gz",
+        "sha256": "8e236a332f8a58f2d1bfdc010839ab230c1cbbe9f1b01fa94a8abcd9514930ba",
+        "bytes": 15489828,
+        "mtime_ns": 1794656693850741504,
+        "sha256_recorded_in_download_manifest": "8e236a332f8a58f2d1bfdc010839ab230c1cbbe9f1b01fa94a8abcd9514930ba",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 19.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_500um_image.fits",
+        "sha256": "7170c7a6ce8fcb9206c31576bbdca945a4cabc1b8823c593c0983cd54f483bfc",
+        "bytes": 6770880,
+        "mtime_ns": 1794665541052045551
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspireplw701_25pxmp_1827_m1138_1342218644_1342218645_1462562586019.fits.gz",
+        "sha256": "25495aac1f4d5fd6f97e131127c5275ca06a491de11f2ea404208ab79db98393",
+        "bytes": 7890033,
+        "mtime_ns": 1794656692772279379,
+        "sha256_recorded_in_download_manifest": "25495aac1f4d5fd6f97e131127c5275ca06a491de11f2ea404208ab79db98393",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 19.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_70um_image.fits",
+        "sha256": "462b8b34eb72079f050d8615e1d49de0ba79816ef5f01a5f127383f135548637",
+        "bytes": 122088960,
+        "mtime_ns": 1794665341836468819
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l19.800_1342218644/hpacs_25HPPJSMAPB_blue_1826_m1141_00_v1.0_1471704582374.fits.gz",
+        "sha256": "f5c12cd5158be93b48de0be11621163fe02fd9f34b7e7ae36e9db07aa41e7ff4",
+        "bytes": 195173539,
+        "mtime_ns": 1794665335857018854,
+        "sha256_recorded_in_download_manifest": "f5c12cd5158be93b48de0be11621163fe02fd9f34b7e7ae36e9db07aa41e7ff4",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 22.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_160um_image.fits",
+        "sha256": "7065dd952c94b77b29566c7d97ef8495bfb967df45b30e85f06311e64202ec60",
+        "bytes": 121933440,
+        "mtime_ns": 1794665371404982690
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l22.000_1342218643/hpacs_25HPPJSMAPR_1831_m0944_00_v1.0_1471689603614.fits.gz",
+        "sha256": "9fda171447e3f5ecd212811fd80c6a3245f9f09aa7f337d002e35e726615af63",
+        "bytes": 195802137,
+        "mtime_ns": 1794665367059224552,
+        "sha256_recorded_in_download_manifest": "9fda171447e3f5ecd212811fd80c6a3245f9f09aa7f337d002e35e726615af63",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 22.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_250um_image.fits",
+        "sha256": "e1d5e541fc1a9fefebd17a1957af95dde724be56b26f44e2bfdf9255afed75f9",
+        "bytes": 36846720,
+        "mtime_ns": 1794665542492048426
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspirepsw701_25pxmp_1832_m0941_1342218642_1342218643_1462561414316.fits.gz",
+        "sha256": "df722f5c1a385cf2be21e98567bd6e3c68ef020ba5067909280da886b488304a",
+        "bytes": 42719322,
+        "mtime_ns": 1794656711011144779,
+        "sha256_recorded_in_download_manifest": "df722f5c1a385cf2be21e98567bd6e3c68ef020ba5067909280da886b488304a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 22.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_350um_image.fits",
+        "sha256": "a126574696d3009c79e777c3bb7c994cf932b13565166175995fbcb4d063d693",
+        "bytes": 13308480,
+        "mtime_ns": 1794665541936739211
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspirepmw701_25pxmp_1832_m0941_1342218642_1342218643_1462561411924.fits.gz",
+        "sha256": "279d9a9df03f7d2bfb05ae81d6b6e113a61c9d0aae4ae9b28f81f05ff9779186",
+        "bytes": 15522374,
+        "mtime_ns": 1794656709314637025,
+        "sha256_recorded_in_download_manifest": "279d9a9df03f7d2bfb05ae81d6b6e113a61c9d0aae4ae9b28f81f05ff9779186",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 22.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_500um_image.fits",
+        "sha256": "01c20709b18e312b968402ee6652c377e60ce359fde782c1a717128e4d47314a",
+        "bytes": 6799680,
+        "mtime_ns": 1794665541778834165
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspireplw701_25pxmp_1832_m0941_1342218642_1342218643_1462561410492.fits.gz",
+        "sha256": "2b99890a0cbb87679ac86e66db2e7230267d306c3cb73824b48e3940fb07f5b4",
+        "bytes": 7900768,
+        "mtime_ns": 1794656706940041771,
+        "sha256_recorded_in_download_manifest": "2b99890a0cbb87679ac86e66db2e7230267d306c3cb73824b48e3940fb07f5b4",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 22.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_70um_image.fits",
+        "sha256": "15db75540c4fad18bb0867b53b43ee74ca4ba00435cc49d61ee9620bacd95c57",
+        "bytes": 121996800,
+        "mtime_ns": 1794665367083792536
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l22.000_1342218643/hpacs_25HPPJSMAPB_blue_1831_m0944_00_v1.0_1471689586891.fits.gz",
+        "sha256": "492173ebae76548e30d0bdbd9fb8321244d088da375eb2ae77c0928459b14911",
+        "bytes": 195364071,
+        "mtime_ns": 1794665363246077206,
+        "sha256_recorded_in_download_manifest": "492173ebae76548e30d0bdbd9fb8321244d088da375eb2ae77c0928459b14911",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 24.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_160um_image.fits",
+        "sha256": "da942b588e60a3dfc8b2af37426b5301eb0e429c750014be71249e734c17865d",
+        "bytes": 121743360,
+        "mtime_ns": 1794665395737792695
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l24.200_1342218646/hpacs_25HPPJSMAPR_1835_m0747_00_v1.0_1471702183778.fits.gz",
+        "sha256": "93ca1bc70025f92005855ada0ca4fed85c3a5ce430dd36cfc461425183a9fc96",
+        "bytes": 195687028,
+        "mtime_ns": 1794665391521625533,
+        "sha256_recorded_in_download_manifest": "93ca1bc70025f92005855ada0ca4fed85c3a5ce430dd36cfc461425183a9fc96",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 24.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_250um_image.fits",
+        "sha256": "b1ffadea0c02b93bc04be83ff589e4dd759e587921caafd87631e0bbb30ff796",
+        "bytes": 36760320,
+        "mtime_ns": 1794665543261127500
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspirepsw701_25pxmp_1836_m0744_1342218646_1342218647_1462566069291.fits.gz",
+        "sha256": "4818bd135801d36cd961783702f04ab5e4da13a3eb492009369b681f509430d5",
+        "bytes": 42744337,
+        "mtime_ns": 1794656725660247723,
+        "sha256_recorded_in_download_manifest": "4818bd135801d36cd961783702f04ab5e4da13a3eb492009369b681f509430d5",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 24.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_350um_image.fits",
+        "sha256": "20fe2d24dbb8a0a911b22bc3c3001418bf75dafd817b13ed7daab8dc0fcd5645",
+        "bytes": 13296960,
+        "mtime_ns": 1794665542828136549
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspirepmw701_25pxmp_1836_m0744_1342218646_1342218647_1462566066931.fits.gz",
+        "sha256": "baf5d5b400a1497e2beaf3ea5b6c22fa8f84f0efd0d494f3d789abf6d21e49a4",
+        "bytes": 15551154,
+        "mtime_ns": 1794656722814037485,
+        "sha256_recorded_in_download_manifest": "baf5d5b400a1497e2beaf3ea5b6c22fa8f84f0efd0d494f3d789abf6d21e49a4",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 24.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_500um_image.fits",
+        "sha256": "48bfb8dd6a45b2f64137e18453883a382d9b9bcaccff6457796ec24d85b5466a",
+        "bytes": 6791040,
+        "mtime_ns": 1794665542638087933
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspireplw701_25pxmp_1836_m0744_1342218646_1342218647_1462566065636.fits.gz",
+        "sha256": "86cf0296fd9f33be4f4ae06046640c22c73e6843c2a7970d4cb851d86cbb66c4",
+        "bytes": 7913430,
+        "mtime_ns": 1794656720835123509,
+        "sha256_recorded_in_download_manifest": "86cf0296fd9f33be4f4ae06046640c22c73e6843c2a7970d4cb851d86cbb66c4",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 24.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_70um_image.fits",
+        "sha256": "c338973fd1c7c584e1d42cedd74de225573da71168060b062e41b15af6c5e88d",
+        "bytes": 121746240,
+        "mtime_ns": 1794665397626240396
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l24.200_1342218646/hpacs_25HPPJSMAPB_blue_1835_m0747_00_v1.0_1471702164371.fits.gz",
+        "sha256": "86c621471cebfc653d880d9de906aa411d368472b33ac6fc2a750e020a211e53",
+        "bytes": 195324290,
+        "mtime_ns": 1794665393089812316,
+        "sha256_recorded_in_download_manifest": "86c621471cebfc653d880d9de906aa411d368472b33ac6fc2a750e020a211e53",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 26.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_160um_image.fits",
+        "sha256": "c1e6148ab8b45a7a2703ba488c7424052c3a8247a1b697a9fbc53a8ac1eecbe8",
+        "bytes": 121432320,
+        "mtime_ns": 1794665426510931274
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l26.400_1342218696/hpacs_25HPPJSMAPR_1839_m0550_00_v1.0_1471710885848.fits.gz",
+        "sha256": "823c59dd63a7c46fe0d339e99def202e1573935de6ceb1358441bb2f53e92d26",
+        "bytes": 195804222,
+        "mtime_ns": 1794665421791092256,
+        "sha256_recorded_in_download_manifest": "823c59dd63a7c46fe0d339e99def202e1573935de6ceb1358441bb2f53e92d26",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 26.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_250um_image.fits",
+        "sha256": "4c74c0227eb33e69af5bb36c89f08ba4f34e7cea9a1a76bacaa00b7ba25cf679",
+        "bytes": 36590400,
+        "mtime_ns": 1794665543956983157
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspirepsw702_25pxmp_1840_m0546_1342218696_1342218697_1462566192313.fits.gz",
+        "sha256": "38d5bb85bf10abb5ff65f4940351e57351a2853b93d963d3e44492df0b56281e",
+        "bytes": 42695404,
+        "mtime_ns": 1794656738779821114,
+        "sha256_recorded_in_download_manifest": "38d5bb85bf10abb5ff65f4940351e57351a2853b93d963d3e44492df0b56281e",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 26.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_350um_image.fits",
+        "sha256": "bc4d94b9c2953b527299fe54ee2ccec63f9348527456af6830935a7fe8e20601",
+        "bytes": 13224960,
+        "mtime_ns": 1794665543550770999
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspirepmw702_25pxmp_1840_m0546_1342218696_1342218697_1462566189398.fits.gz",
+        "sha256": "b66706fbbffc4b1a75342902e2b947b27f570fd7cff69ecae78628225eb88c1a",
+        "bytes": 15504153,
+        "mtime_ns": 1794656737323000341,
+        "sha256_recorded_in_download_manifest": "b66706fbbffc4b1a75342902e2b947b27f570fd7cff69ecae78628225eb88c1a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 26.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_500um_image.fits",
+        "sha256": "6b5c82107eddb323d6c1c8a3a9f11bb0d61dfd0f0379e2dca7aca7e136253370",
+        "bytes": 6756480,
+        "mtime_ns": 1794665543395246344
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspireplw702_25pxmp_1840_m0546_1342218696_1342218697_1462566187661.fits.gz",
+        "sha256": "9cc4ba0cf0a33d9ba82cb0304a0beaa6d8abdf44ef7d8cb6fc0f4989e137a55c",
+        "bytes": 7894487,
+        "mtime_ns": 1794656736019594816,
+        "sha256_recorded_in_download_manifest": "9cc4ba0cf0a33d9ba82cb0304a0beaa6d8abdf44ef7d8cb6fc0f4989e137a55c",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 26.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_70um_image.fits",
+        "sha256": "605375822502d50249f5ebb9623bde00669ee909a2e92e7ded552bdd1a7185c2",
+        "bytes": 121492800,
+        "mtime_ns": 1794665422242467843
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l26.400_1342218696/hpacs_25HPPJSMAPB_blue_1839_m0550_00_v1.0_1471710861840.fits.gz",
+        "sha256": "1c2b7b923008c810cefa4fc44d5ddd60518f79039ca4359b3a3b2ac3390641c1",
+        "bytes": 195330643,
+        "mtime_ns": 1794665418402142916,
+        "sha256_recorded_in_download_manifest": "1c2b7b923008c810cefa4fc44d5ddd60518f79039ca4359b3a3b2ac3390641c1",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 28.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_160um_image.fits",
+        "sha256": "cc666e2a82d306a4e682e21ce8dc55fde1045c57d8d3a917f3cf62193e262bb1",
+        "bytes": 121305600,
+        "mtime_ns": 1794665450008762583
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l28.600_1342218694/hpacs_25HPPJSMAPR_1843_m0352_00_v1.0_1471701751789.fits.gz",
+        "sha256": "3b5c33376bb6fb7e88976228644483e3abc6811609994c28ea9d405938369d2d",
+        "bytes": 195857478,
+        "mtime_ns": 1794665445765472504,
+        "sha256_recorded_in_download_manifest": "3b5c33376bb6fb7e88976228644483e3abc6811609994c28ea9d405938369d2d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 28.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_250um_image.fits",
+        "sha256": "83ae831e56b7af189195cb4cdc96184e1c1213e7b16c17bfd9c4c732e80d13f5",
+        "bytes": 36555840,
+        "mtime_ns": 1794665544735847792
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspirepsw702_25pxmp_1844_m0349_1342218694_1342218695_1462569134207.fits.gz",
+        "sha256": "3bb4a61c28077c8cbd74032b16bf17e0931b543e999356c681d8942c9df894f5",
+        "bytes": 42694696,
+        "mtime_ns": 1794656752563940761,
+        "sha256_recorded_in_download_manifest": "3bb4a61c28077c8cbd74032b16bf17e0931b543e999356c681d8942c9df894f5",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 28.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_350um_image.fits",
+        "sha256": "9702add13623a265e443f3f9b352dd22cc64f1816a90ba9c98b3fdcf16c5a987",
+        "bytes": 13204800,
+        "mtime_ns": 1794665544321183601
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspirepmw702_25pxmp_1844_m0349_1342218694_1342218695_1462569131922.fits.gz",
+        "sha256": "b5f995ec028750743bf72c523a5d3f9258e5624c03c28ca50e839ea1f2d470a0",
+        "bytes": 15505690,
+        "mtime_ns": 1794656750543998187,
+        "sha256_recorded_in_download_manifest": "b5f995ec028750743bf72c523a5d3f9258e5624c03c28ca50e839ea1f2d470a0",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 28.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_500um_image.fits",
+        "sha256": "aacc4e8b42df1f4c863d2a4d7a3c7b7a8e0abffd673abbefb2e3e1f3426c462a",
+        "bytes": 6747840,
+        "mtime_ns": 1794665544090829379
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspireplw702_25pxmp_1844_m0349_1342218694_1342218695_1462569130494.fits.gz",
+        "sha256": "2b182f34a8052edb861016d55da9c487409af7e102b490a8d955978aae777cff",
+        "bytes": 7896391,
+        "mtime_ns": 1794656748446376710,
+        "sha256_recorded_in_download_manifest": "2b182f34a8052edb861016d55da9c487409af7e102b490a8d955978aae777cff",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 28.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_70um_image.fits",
+        "sha256": "3be5a5c04c732bf69b6f86ce4a2a0d79e68ea9ec2a66c42b262f7b96c603c750",
+        "bytes": 121337280,
+        "mtime_ns": 1794665451940396360
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l28.600_1342218694/hpacs_25HPPJSMAPB_blue_1843_m0352_00_v1.0_1471701732447.fits.gz",
+        "sha256": "b320da46ecb2bec533cbc5fc6ec5c427bbfc0b0e32be9c8de1f45fc36ee66e4d",
+        "bytes": 195333130,
+        "mtime_ns": 1794665446094343997,
+        "sha256_recorded_in_download_manifest": "b320da46ecb2bec533cbc5fc6ec5c427bbfc0b0e32be9c8de1f45fc36ee66e4d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 30.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l30.000_160um_image.fits",
+        "sha256": "da2ee8d1f8229f4307d968c961d3fd383efa2e2bc41688fde360a88bbb8766ab",
+        "bytes": 120277440,
+        "mtime_ns": 1794665478048115334
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l30.000_1342186275/hpacs_25HPPJSMAPR_1847_m0235_00_v1.0_1470441137702.fits.gz",
+        "sha256": "126d6b94e9f9a997e4f182474299ac57037abb4b44ab2d673469c0607687b584",
+        "bytes": 195291144,
+        "mtime_ns": 1794665474330308668,
+        "sha256_recorded_in_download_manifest": "126d6b94e9f9a997e4f182474299ac57037abb4b44ab2d673469c0607687b584",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 30.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l30.000_70um_image.fits",
+        "sha256": "eb818cea759b360ed12808a8b86a38d040b82a217e7bc9c3690a5026a4881e4e",
+        "bytes": 120245760,
+        "mtime_ns": 1794665462122998002
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l30.000_1342186275/hpacs_25HPPJSMAPB_blue_1847_m0235_00_v1.0_1470441121071.fits.gz",
+        "sha256": "edff88093bbc253ccdb77713f39270671eae756a9e0b861b3f4579f3b8f3c846",
+        "bytes": 194879985,
+        "mtime_ns": 1794665087305775467,
+        "sha256_recorded_in_download_manifest": "edff88093bbc253ccdb77713f39270671eae756a9e0b861b3f4579f3b8f3c846",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 31.563,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_250um_image.fits",
+        "sha256": "5556ba64a064bd171e94558f92e07af4d5403630267cf54de113e072fc34e92b",
+        "bytes": 19656000,
+        "mtime_ns": 1794665546079586665
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspirepsw893_25pxmp_1847_m0111_1342231361_1342231362_1462599358951.fits.gz",
+        "sha256": "d43d777e585cdb8758f35654e47eaca02683bcee22037b3caafc69a2895aa950",
+        "bytes": 20263918,
+        "mtime_ns": 1794656767835785909,
+        "sha256_recorded_in_download_manifest": "d43d777e585cdb8758f35654e47eaca02683bcee22037b3caafc69a2895aa950",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 31.563,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_350um_image.fits",
+        "sha256": "aae2ab1e7c6bf25b102bb95a43e14e8d79d24e9d87ccc1a76a2a1788a5da82fb",
+        "bytes": 7116480,
+        "mtime_ns": 1794665545744876985
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspirepmw893_25pxmp_1847_m0111_1342231361_1342231362_1462599357618.fits.gz",
+        "sha256": "6eb10fab6895a25cca6796923cf58bcbdd57b50d09e7ef1ec586605b69eab8ec",
+        "bytes": 7414339,
+        "mtime_ns": 1794656766032627480,
+        "sha256_recorded_in_download_manifest": "6eb10fab6895a25cca6796923cf58bcbdd57b50d09e7ef1ec586605b69eab8ec",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 31.563,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_500um_image.fits",
+        "sha256": "07d46309b6ac792e7f68c804e8283997e1ab1bde4e5acdf51a1512d496fb17cb",
+        "bytes": 3643200,
+        "mtime_ns": 1794665545561241842
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspireplw893_25pxmp_1847_m0111_1342231361_1342231362_1462599356877.fits.gz",
+        "sha256": "5d291cfcefac93a7260e3be8a31a3be80b9795d56fc7af9f0d44a886f9bdfae5",
+        "bytes": 3774783,
+        "mtime_ns": 1794656765144687318,
+        "sha256_recorded_in_download_manifest": "5d291cfcefac93a7260e3be8a31a3be80b9795d56fc7af9f0d44a886f9bdfae5",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 33.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_160um_image.fits",
+        "sha256": "a4ec62d6ee2fea3ea7d2eee736ef2dd08cb3ed759252730a3f012aea8d5a696f",
+        "bytes": 120962880,
+        "mtime_ns": 1794665519744870015
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l33.000_1342218693/hpacs_25HPPJSMAPR_1851_p0002_00_v1.0_1471700355466.fits.gz",
+        "sha256": "f681499d6044500a5c386f0f1a32e50ee2e780d79524004c1c909af89b95868a",
+        "bytes": 195824323,
+        "mtime_ns": 1794665515536721183,
+        "sha256_recorded_in_download_manifest": "f681499d6044500a5c386f0f1a32e50ee2e780d79524004c1c909af89b95868a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 33.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_250um_image.fits",
+        "sha256": "9c226fdb00cbcd610a6bec990a70819a6832e2060395f65879d6e3d151e53171",
+        "bytes": 36552960,
+        "mtime_ns": 1794665546751452288
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspirepsw702_25pxmp_1852_p0005_1342218692_1342218693_1462566522121.fits.gz",
+        "sha256": "0304f5ec7ad0e24e6d58ce8c7624c2f761b1e9bad15c17296fb1d85b44000525",
+        "bytes": 42660712,
+        "mtime_ns": 1794656780810693411,
+        "sha256_recorded_in_download_manifest": "0304f5ec7ad0e24e6d58ce8c7624c2f761b1e9bad15c17296fb1d85b44000525",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 33.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_350um_image.fits",
+        "sha256": "d2e5015a1a7571d09cbc543148c8a8fda9c8fa2006e254e0e8ffb979e7a1aa16",
+        "bytes": 13224960,
+        "mtime_ns": 1794665546341885834
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspirepmw702_25pxmp_1852_p0005_1342218692_1342218693_1462566519961.fits.gz",
+        "sha256": "df1f30d767ae8b9c6e7e59450d612d681298cca0b2e9c289d83e4fb57a87cfd9",
+        "bytes": 15481630,
+        "mtime_ns": 1794656778478138650,
+        "sha256_recorded_in_download_manifest": "df1f30d767ae8b9c6e7e59450d612d681298cca0b2e9c289d83e4fb57a87cfd9",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 33.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_500um_image.fits",
+        "sha256": "493c5e76e30573b7b127ef9473479388c4a404374dd1511d736376a354b5fefe",
+        "bytes": 6756480,
+        "mtime_ns": 1794665546184771571
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspireplw702_25pxmp_1852_p0005_1342218692_1342218693_1462566518260.fits.gz",
+        "sha256": "5d5cb0f1e0b215dcc5152cee616f606c60fcb0d5176ec72f573a53abad33e512",
+        "bytes": 7887908,
+        "mtime_ns": 1794656777043491945,
+        "sha256_recorded_in_download_manifest": "5d5cb0f1e0b215dcc5152cee616f606c60fcb0d5176ec72f573a53abad33e512",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 33.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_70um_image.fits",
+        "sha256": "39c74db816c845ed893d84a2b93917b5073cb19bf07a2e99817b8a0ae3c358b8",
+        "bytes": 121023360,
+        "mtime_ns": 1794665521594381846
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l33.000_1342218693/hpacs_25HPPJSMAPB_blue_1851_p0002_00_v1.0_1471700339187.fits.gz",
+        "sha256": "6b178b56f23dd184a079a92c76cab38ef1cf5d0472da6dbedf92e1d630978437",
+        "bytes": 195416126,
+        "mtime_ns": 1794665516311643070,
+        "sha256_recorded_in_download_manifest": "6b178b56f23dd184a079a92c76cab38ef1cf5d0472da6dbedf92e1d630978437",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 35.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_160um_image.fits",
+        "sha256": "2eea6859a56762b6545beedb347b30d63789a1eb00c139d4bcc9e6e9178b7364",
+        "bytes": 118108800,
+        "mtime_ns": 1794665549834118351
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l35.200_1342219631/hpacs_25HPPJSMAPR_1855_p0159_00_v1.0_1471719347495.fits.gz",
+        "sha256": "ab0b2a7f474ed0e798ceb5f5fca5ec80ce4015c47ed9a85034c3aca656bfc11c",
+        "bytes": 195697482,
+        "mtime_ns": 1794665543030594322,
+        "sha256_recorded_in_download_manifest": "ab0b2a7f474ed0e798ceb5f5fca5ec80ce4015c47ed9a85034c3aca656bfc11c",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 35.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_250um_image.fits",
+        "sha256": "59bf1ed1aacd4091162a422f4e906163c6e1be7fcec61ed7383f57802a22a174",
+        "bytes": 35766720,
+        "mtime_ns": 1794665547428977101
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspirepsw712_25pxmp_1856_p0203_1342219630_1342219631_1462573689810.fits.gz",
+        "sha256": "9abe5adc613e0ce9e93e07782f49f67c594b217344d63acb92df9a09756763a2",
+        "bytes": 42594949,
+        "mtime_ns": 1794656795165414083,
+        "sha256_recorded_in_download_manifest": "9abe5adc613e0ce9e93e07782f49f67c594b217344d63acb92df9a09756763a2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 35.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_350um_image.fits",
+        "sha256": "0ab31aace4cd6eed36a6d7211806a96a94b8e06340af99e13a43b626e6e9a48e",
+        "bytes": 12948480,
+        "mtime_ns": 1794665547036164674
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspirepmw712_25pxmp_1856_p0203_1342219630_1342219631_1462573687525.fits.gz",
+        "sha256": "c89c757ccc655e117f032627870732d87578ebc2330243372df464a57cadd942",
+        "bytes": 15462641,
+        "mtime_ns": 1794656793452006104,
+        "sha256_recorded_in_download_manifest": "c89c757ccc655e117f032627870732d87578ebc2330243372df464a57cadd942",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 35.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_500um_image.fits",
+        "sha256": "6107fcc85b3ddf955bcdc7d17fba607af1a79afdcbab369b139cb2f4450ce1c8",
+        "bytes": 6615360,
+        "mtime_ns": 1794665546878783248
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspireplw712_25pxmp_1856_p0203_1342219630_1342219631_1462573685811.fits.gz",
+        "sha256": "a61d6f8132ee46d33c5e9414fd28b13328a39f998d9209b1b7fc0164d315d967",
+        "bytes": 7882532,
+        "mtime_ns": 1794656791063704761,
+        "sha256_recorded_in_download_manifest": "a61d6f8132ee46d33c5e9414fd28b13328a39f998d9209b1b7fc0164d315d967",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 35.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_70um_image.fits",
+        "sha256": "dfd5c7e9a9244f5317f53e99b0c66db78e45c513c7b3abb7162b27e2103fc9d8",
+        "bytes": 118169280,
+        "mtime_ns": 1794665547522611132
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l35.200_1342219631/hpacs_25HPPJSMAPB_blue_1855_p0159_00_v1.0_1471719328409.fits.gz",
+        "sha256": "f94b6144a612a1091e3adf0bee5a70c0198815059aa722770bf01ffc30ef417b",
+        "bytes": 195411725,
+        "mtime_ns": 1794665542511594965,
+        "sha256_recorded_in_download_manifest": "f94b6144a612a1091e3adf0bee5a70c0198815059aa722770bf01ffc30ef417b",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 37.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_160um_image.fits",
+        "sha256": "4534376853fec17b89c84bb9affd5fd6116b2864eb639dfab18dedd5ac3db7d1",
+        "bytes": 119436480,
+        "mtime_ns": 1794665575716719932
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l37.400_1342207027/hpacs_25HPPJSMAPR_1900_p0400_00_v1.0_1471600798273.fits.gz",
+        "sha256": "128dce7e4280fa5a3150064e2a17e0575798ce9d42a5c247f64b148203c59be0",
+        "bytes": 195636097,
+        "mtime_ns": 1794665571400607689,
+        "sha256_recorded_in_download_manifest": "128dce7e4280fa5a3150064e2a17e0575798ce9d42a5c247f64b148203c59be0",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 37.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_250um_image.fits",
+        "sha256": "dd30e983f05c3419199b4cde3f80cf8d6599a5ac141b102379ee43513467f525",
+        "bytes": 36175680,
+        "mtime_ns": 1794665548366467732
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspirepsw528_25pxmp_1858_p0356_1342207026_1342207027_1462527252918.fits.gz",
+        "sha256": "535435ac4f097c8967ca4c3bca020f107799384fca9b8579a7453a9e7ac69507",
+        "bytes": 42590078,
+        "mtime_ns": 1794656808566211387,
+        "sha256_recorded_in_download_manifest": "535435ac4f097c8967ca4c3bca020f107799384fca9b8579a7453a9e7ac69507",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 37.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_350um_image.fits",
+        "sha256": "878b86001f4b07d1009912befe7ba601264bc614414dc4e8e04a77597aa99878",
+        "bytes": 13089600,
+        "mtime_ns": 1794665547729271818
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspirepmw528_25pxmp_1858_p0356_1342207026_1342207027_1462527250429.fits.gz",
+        "sha256": "37b15bfad419f0b02900741deda9c5eb5afdb8b8c460fac2bb633ced57927953",
+        "bytes": 15455986,
+        "mtime_ns": 1794656806164228267,
+        "sha256_recorded_in_download_manifest": "37b15bfad419f0b02900741deda9c5eb5afdb8b8c460fac2bb633ced57927953",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 37.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_500um_image.fits",
+        "sha256": "ca3c2338d02cff990e937dfe015005171bcaae5f176f47e4c022a2f3ae20df6c",
+        "bytes": 6672960,
+        "mtime_ns": 1794665547556666764
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspireplw528_25pxmp_1858_p0356_1342207026_1342207027_1462527248669.fits.gz",
+        "sha256": "71ebf3d3206600b3f4710593630a595a1ecde21686a083e5904412dc17998934",
+        "bytes": 7878876,
+        "mtime_ns": 1794656804835027282,
+        "sha256_recorded_in_download_manifest": "71ebf3d3206600b3f4710593630a595a1ecde21686a083e5904412dc17998934",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 37.4,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_70um_image.fits",
+        "sha256": "6587e1b7325a186843a6f78e6bcf91b6bab9a3b1364304f0279f7fdc9c0ad002",
+        "bytes": 119531520,
+        "mtime_ns": 1794665577747676873
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l37.400_1342207027/hpacs_25HPPJSMAPB_blue_1900_p0400_00_v1.0_1471600779023.fits.gz",
+        "sha256": "f6965ad77cfe515019630b2248443d177fff93df08fe3d087320eac3fe18ee0a",
+        "bytes": 195306907,
+        "mtime_ns": 1794665573329037549,
+        "sha256_recorded_in_download_manifest": "f6965ad77cfe515019630b2248443d177fff93df08fe3d087320eac3fe18ee0a",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 39.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_160um_image.fits",
+        "sha256": "cf8a5f6f3e3a18ecab25b3e76ff495e3a3eae0cd05b3c3ad70298e34f6f2302d",
+        "bytes": 119220480,
+        "mtime_ns": 1794665608369108742
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l39.600_1342207029/hpacs_25HPPJSMAPR_1904_p0558_00_v1.0_1471602047381.fits.gz",
+        "sha256": "95edcee005244170dbb54e2d6b749b9114f09dc829b88271106e14e13f226b1b",
+        "bytes": 195702393,
+        "mtime_ns": 1794665603390621131,
+        "sha256_recorded_in_download_manifest": "95edcee005244170dbb54e2d6b749b9114f09dc829b88271106e14e13f226b1b",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 39.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_250um_image.fits",
+        "sha256": "c79a3bcdf5de312480b31f31a4bc232fd53359babf9ef66eccfeca4b6b13eb7b",
+        "bytes": 36023040,
+        "mtime_ns": 1794665549045186449
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspirepsw528_25pxmp_1902_p0553_1342207028_1342207029_1462529049725.fits.gz",
+        "sha256": "b6a872ef125a2a60371ba2218b97fbabfe59f1cf62c4cb4e5c025cfe5463c95f",
+        "bytes": 42488081,
+        "mtime_ns": 1794656821721825151,
+        "sha256_recorded_in_download_manifest": "b6a872ef125a2a60371ba2218b97fbabfe59f1cf62c4cb4e5c025cfe5463c95f",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 39.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_350um_image.fits",
+        "sha256": "7f7e44aae01864af7d8c5b73e6ba1a99712d65245a5e95519e837520f75b74a7",
+        "bytes": 13037760,
+        "mtime_ns": 1794665548641683762
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspirepmw528_25pxmp_1902_p0553_1342207028_1342207029_1462529047481.fits.gz",
+        "sha256": "942d7d7038bec8ff2cc71692289a8112cd040d774a9f6dd4742077726c9aab3c",
+        "bytes": 15423968,
+        "mtime_ns": 1794656820037741567,
+        "sha256_recorded_in_download_manifest": "942d7d7038bec8ff2cc71692289a8112cd040d774a9f6dd4742077726c9aab3c",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 39.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_500um_image.fits",
+        "sha256": "1933802f990964a85e576b4d86e685eb9b4e65ab1bfba443f90f0a5508c09c67",
+        "bytes": 6652800,
+        "mtime_ns": 1794665548487401135
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspireplw528_25pxmp_1902_p0553_1342207028_1342207029_1462529046134.fits.gz",
+        "sha256": "e8f680acfdb0bd8367efca20d7c88f2eea34f28dc4013871016c0a9ace4877d0",
+        "bytes": 7867816,
+        "mtime_ns": 1794656818040427141,
+        "sha256_recorded_in_download_manifest": "e8f680acfdb0bd8367efca20d7c88f2eea34f28dc4013871016c0a9ace4877d0",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 39.6,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_70um_image.fits",
+        "sha256": "e02ccfb8fa45f7590a35860bae8cd80cca5aa4b861cfb57cefefdcd6b7c54372",
+        "bytes": 119252160,
+        "mtime_ns": 1794665604289605743
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l39.600_1342207029/hpacs_25HPPJSMAPB_blue_1904_p0558_00_v1.0_1471602027903.fits.gz",
+        "sha256": "bbc11589704c5a7a96429d2cfd87b5633035a4b915b6ef1ee13cdbf75394899d",
+        "bytes": 195397690,
+        "mtime_ns": 1794665600267351864,
+        "sha256_recorded_in_download_manifest": "bbc11589704c5a7a96429d2cfd87b5633035a4b915b6ef1ee13cdbf75394899d",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 41.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_160um_image.fits",
+        "sha256": "5a4b4e94b3bf40cc14e7fb158a98c5093931fca0bc4e7feee5e7a17138fb73f0",
+        "bytes": 119064960,
+        "mtime_ns": 1794665633227740052
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l41.800_1342207031/hpacs_25HPPJSMAPR_1908_p0755_00_v1.0_1471602625532.fits.gz",
+        "sha256": "98273dc9311b2363b9c409bee7758ac83aefed54611e3f063dad98dde0e4a859",
+        "bytes": 195705678,
+        "mtime_ns": 1794665629068571306,
+        "sha256_recorded_in_download_manifest": "98273dc9311b2363b9c409bee7758ac83aefed54611e3f063dad98dde0e4a859",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 41.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_250um_image.fits",
+        "sha256": "8be25db5dd1440e8386245b453a18c1b966825afa2d054a3c80c264df8f7f3e9",
+        "bytes": 35971200,
+        "mtime_ns": 1794665549967632243
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspirepsw528_25pxmp_1906_p0750_1342207030_1342207031_1462527707363.fits.gz",
+        "sha256": "42a8ef7a9303b29f504156aefd56d85288daf48876219b5e8eadb1067e6f7e53",
+        "bytes": 42473850,
+        "mtime_ns": 1794656834716664487,
+        "sha256_recorded_in_download_manifest": "42a8ef7a9303b29f504156aefd56d85288daf48876219b5e8eadb1067e6f7e53",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 41.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_350um_image.fits",
+        "sha256": "985fcbfb1486be270b28cac0c030f06012dcb6e296b7a2ea3ab542c1ac5041f8",
+        "bytes": 13008960,
+        "mtime_ns": 1794665549549407882
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspirepmw528_25pxmp_1906_p0750_1342207030_1342207031_1462527705242.fits.gz",
+        "sha256": "1635b0b1df6e2ac736e68bd016ab55cfab89da0243f68b623473ae90100de7d2",
+        "bytes": 15416646,
+        "mtime_ns": 1794656834323135007,
+        "sha256_recorded_in_download_manifest": "1635b0b1df6e2ac736e68bd016ab55cfab89da0243f68b623473ae90100de7d2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 41.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_500um_image.fits",
+        "sha256": "dcb3eaac37c7dbbfb95ec5e25cd58179148a95c49872542580d4ad4189b48321",
+        "bytes": 6644160,
+        "mtime_ns": 1794665549174626469
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspireplw528_25pxmp_1906_p0750_1342207030_1342207031_1462527703689.fits.gz",
+        "sha256": "181cddc9d8ce8eabe6a3c07bf1437fedb10fe7fd8cd4d907fcd4bdf9a3ad7363",
+        "bytes": 7865554,
+        "mtime_ns": 1794656831367708648,
+        "sha256_recorded_in_download_manifest": "181cddc9d8ce8eabe6a3c07bf1437fedb10fe7fd8cd4d907fcd4bdf9a3ad7363",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 41.8,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_70um_image.fits",
+        "sha256": "255225113eaf1193e1bd069d629c61c04dce4c0d4174adfc563b52d12b4b4e46",
+        "bytes": 119096640,
+        "mtime_ns": 1794665635057252431
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l41.800_1342207031/hpacs_25HPPJSMAPB_blue_1908_p0755_00_v1.0_1471602604634.fits.gz",
+        "sha256": "b987a7966bb4c58c95c37865fc41978853115dfa0286dd5ea4b21b0295a5e3d5",
+        "bytes": 195401858,
+        "mtime_ns": 1794665629617672237,
+        "sha256_recorded_in_download_manifest": "b987a7966bb4c58c95c37865fc41978853115dfa0286dd5ea4b21b0295a5e3d5",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 44.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_160um_image.fits",
+        "sha256": "998b96e8ed1941a63992c3cfe13c1ca61fe8fa871cac03d75cc31130717bff62",
+        "bytes": 118693440,
+        "mtime_ns": 1794665663043004135
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l44.000_1342207053/hpacs_25HPPJSMAPR_1912_p0952_00_v1.0_1471636948899.fits.gz",
+        "sha256": "e20932bef1f31ca381a4dca255ee5454780f1b0cc0e45fdb78c5eaef24c538d0",
+        "bytes": 195694453,
+        "mtime_ns": 1794665657353659775,
+        "sha256_recorded_in_download_manifest": "e20932bef1f31ca381a4dca255ee5454780f1b0cc0e45fdb78c5eaef24c538d0",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 44.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_250um_image.fits",
+        "sha256": "17a5b726040fc8dd90687c17a8b85aab5bd9d8bb11058958a604d8ffe5d0f6ca",
+        "bytes": 35936640,
+        "mtime_ns": 1794665550711448215
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspirepsw529_25pxmp_1911_p0947_1342207052_1342207053_1462527621327.fits.gz",
+        "sha256": "ae5ea650d4de667565e18986efae8b89905d6fcf5a7795ad1e11d4e8723eda84",
+        "bytes": 42480114,
+        "mtime_ns": 1794656861820872675,
+        "sha256_recorded_in_download_manifest": "ae5ea650d4de667565e18986efae8b89905d6fcf5a7795ad1e11d4e8723eda84",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 44.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_350um_image.fits",
+        "sha256": "240578bde890b21e9de24453730276adb83aac12d423ba3c3e6b88767fd3c310",
+        "bytes": 12997440,
+        "mtime_ns": 1794665550290703048
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspirepmw529_25pxmp_1911_p0947_1342207052_1342207053_1462527619193.fits.gz",
+        "sha256": "41408177fd9216f72ea7e8aa941ede9906422716cec40c259d9a356e4463ecc2",
+        "bytes": 15425464,
+        "mtime_ns": 1794656845559150538,
+        "sha256_recorded_in_download_manifest": "41408177fd9216f72ea7e8aa941ede9906422716cec40c259d9a356e4463ecc2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 44.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_500um_image.fits",
+        "sha256": "2c4e9ee4f49413efbab31261d8ecad92a0d0b5ebc858e3e4cd9b5a9ceacec4b0",
+        "bytes": 6638400,
+        "mtime_ns": 1794665550100015898
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspireplw529_25pxmp_1911_p0947_1342207052_1342207053_1462527617618.fits.gz",
+        "sha256": "a15bf542425649f8860eb08ce740ff8df6afd659661b9531f8cc1c7908ec7d18",
+        "bytes": 7866179,
+        "mtime_ns": 1794656844559411669,
+        "sha256_recorded_in_download_manifest": "a15bf542425649f8860eb08ce740ff8df6afd659661b9531f8cc1c7908ec7d18",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 44.0,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_70um_image.fits",
+        "sha256": "2da26ea3f3dda9fbd6910dd93db404134beaf30263fe45ed09d97d4e1580bdec",
+        "bytes": 118817280,
+        "mtime_ns": 1794665661185028612
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l44.000_1342207053/hpacs_25HPPJSMAPB_blue_1912_p0952_00_v1.0_1471636929902.fits.gz",
+        "sha256": "95f966448f5fa35a5dfd09cb0733edd1418960d8da826ebf5b7e64a5442c1cff",
+        "bytes": 195460302,
+        "mtime_ns": 1794665656941200229,
+        "sha256_recorded_in_download_manifest": "95f966448f5fa35a5dfd09cb0733edd1418960d8da826ebf5b7e64a5442c1cff",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 46.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_160um_image.fits",
+        "sha256": "289632c1fa186c566eb4bba796c5f566735379cf7d7ecdca4d39490080554260",
+        "bytes": 118632960,
+        "mtime_ns": 1794665687216481176
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l46.200_1342207055/hpacs_25HPPJSMAPR_1917_p1149_00_v1.0_1471608859743.fits.gz",
+        "sha256": "d279b20607c74ac6fc53cf635ebf32a012215026d946410812cbb9ff0dca76f2",
+        "bytes": 195768094,
+        "mtime_ns": 1794665683196097573,
+        "sha256_recorded_in_download_manifest": "d279b20607c74ac6fc53cf635ebf32a012215026d946410812cbb9ff0dca76f2",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 46.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_250um_image.fits",
+        "sha256": "081b0c9dcb5c2a8e956de87d0e70c5df0e3bc22263e4c7284a3c4ed3af9f5e30",
+        "bytes": 35870400,
+        "mtime_ns": 1794665551453292959
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspirepsw529_25pxmp_1915_p1144_1342207054_1342207055_1462529119525.fits.gz",
+        "sha256": "7ebff8eece4b55ebd3db23ad1c682aa2fa47a2b115aeee036d207a3a36c8d516",
+        "bytes": 42434838,
+        "mtime_ns": 1794656876175643119,
+        "sha256_recorded_in_download_manifest": "7ebff8eece4b55ebd3db23ad1c682aa2fa47a2b115aeee036d207a3a36c8d516",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 46.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_350um_image.fits",
+        "sha256": "bec30521bf1406b7ebd7ceef2a1d31a0e2808e8d4449449a0ca1ce1c7f66eb6a",
+        "bytes": 12968640,
+        "mtime_ns": 1794665551052820948
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspirepmw529_25pxmp_1915_p1144_1342207054_1342207055_1462529116620.fits.gz",
+        "sha256": "9c3df5de3c51c96f5cb3617d5e0af8ed66fbdeba64a0cc1274c25b89ee3a16ae",
+        "bytes": 15412628,
+        "mtime_ns": 1794656872994102348,
+        "sha256_recorded_in_download_manifest": "9c3df5de3c51c96f5cb3617d5e0af8ed66fbdeba64a0cc1274c25b89ee3a16ae",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 46.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_500um_image.fits",
+        "sha256": "b23fd10f8c5524528b5864e4803840d6a4fb22a0907ac8abcf0ed8c394579071",
+        "bytes": 6629760,
+        "mtime_ns": 1794665550894637238
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspireplw529_25pxmp_1915_p1144_1342207054_1342207055_1462529115012.fits.gz",
+        "sha256": "25bdde5b8644b4f2c1947673f0bf42738d10e36a5303a0143ca168fd5d4962ec",
+        "bytes": 7862369,
+        "mtime_ns": 1794656872008259224,
+        "sha256_recorded_in_download_manifest": "25bdde5b8644b4f2c1947673f0bf42738d10e36a5303a0143ca168fd5d4962ec",
+        "matches_recorded": true
+      }
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 46.2,
+      "image": {
+        "path": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_70um_image.fits",
+        "sha256": "a3f3c78680bc3663d20a6f0627ce06ffa32d5c2dd6c4f3de4a90a7362c03c4fe",
+        "bytes": 118632960,
+        "mtime_ns": 1794665691109409987
+      },
+      "coverage_gz": {
+        "path": "Maps & Catalog/Images/HiGAL_PACS_footprint/l46.200_1342207055/hpacs_25HPPJSMAPB_blue_1917_p1149_00_v1.0_1471608840533.fits.gz",
+        "sha256": "ea59ca539509e58d8a2156198d8c1110121c98eeba20e7582df0fef309bfc75b",
+        "bytes": 195519747,
+        "mtime_ns": 1794665685695955756,
+        "sha256_recorded_in_download_manifest": "ea59ca539509e58d8a2156198d8c1110121c98eeba20e7582df0fef309bfc75b",
+        "matches_recorded": true
+      }
+    }
+  ],
+  "source_maps_all_indexed_path_size_mtime": [
+    {
+      "band": 70,
+      "nominal_longitude": 8.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l08.800_70um_image.fits",
+      "image_bytes": 122999040,
+      "image_mtime_ns": 1794665202714889959,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l08.800_1342218963/hpacs_25HPPJSMAPB_blue_1805_m2121_00_v1.0_1471706065842.fits.gz",
+      "coverage_bytes": 195142131,
+      "coverage_mtime_ns": 1794665196379550710
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 11.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_70um_image.fits",
+      "image_bytes": 122780160,
+      "image_mtime_ns": 1794665543142728528,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l11.000_1342218965/hpacs_25HPPJSMAPB_blue_1809_m1925_00_v1.0_1471711851693.fits.gz",
+      "coverage_bytes": 195123793,
+      "coverage_mtime_ns": 1794665226801618828
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 13.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_70um_image.fits",
+      "image_bytes": 122561280,
+      "image_mtime_ns": 1794665256550990415,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l13.200_1342218999/hpacs_25HPPJSMAPB_blue_1814_m1729_00_v1.0_1471715016581.fits.gz",
+      "coverage_bytes": 195107882,
+      "coverage_mtime_ns": 1794665252261116257
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 15.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_70um_image.fits",
+      "image_bytes": 122434560,
+      "image_mtime_ns": 1794665283777551230,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l15.400_1342218998/hpacs_25HPPJSMAPB_blue_1818_m1533_00_v1.0_1471713918383.fits.gz",
+      "coverage_bytes": 195270550,
+      "coverage_mtime_ns": 1794665279785373316
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 17.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_70um_image.fits",
+      "image_bytes": 122279040,
+      "image_mtime_ns": 1794665312275818820,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l17.600_1342218996/hpacs_25HPPJSMAPB_blue_1822_m1337_00_v1.0_1471714932224.fits.gz",
+      "coverage_bytes": 195303388,
+      "coverage_mtime_ns": 1794665307752194642
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 19.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_70um_image.fits",
+      "image_bytes": 122088960,
+      "image_mtime_ns": 1794665341836468819,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l19.800_1342218644/hpacs_25HPPJSMAPB_blue_1826_m1141_00_v1.0_1471704582374.fits.gz",
+      "coverage_bytes": 195173539,
+      "coverage_mtime_ns": 1794665335857018854
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 22.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_70um_image.fits",
+      "image_bytes": 121996800,
+      "image_mtime_ns": 1794665367083792536,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l22.000_1342218643/hpacs_25HPPJSMAPB_blue_1831_m0944_00_v1.0_1471689586891.fits.gz",
+      "coverage_bytes": 195364071,
+      "coverage_mtime_ns": 1794665363246077206
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 24.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_70um_image.fits",
+      "image_bytes": 121746240,
+      "image_mtime_ns": 1794665397626240396,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l24.200_1342218646/hpacs_25HPPJSMAPB_blue_1835_m0747_00_v1.0_1471702164371.fits.gz",
+      "coverage_bytes": 195324290,
+      "coverage_mtime_ns": 1794665393089812316
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 26.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_70um_image.fits",
+      "image_bytes": 121492800,
+      "image_mtime_ns": 1794665422242467843,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l26.400_1342218696/hpacs_25HPPJSMAPB_blue_1839_m0550_00_v1.0_1471710861840.fits.gz",
+      "coverage_bytes": 195330643,
+      "coverage_mtime_ns": 1794665418402142916
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 28.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_70um_image.fits",
+      "image_bytes": 121337280,
+      "image_mtime_ns": 1794665451940396360,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l28.600_1342218694/hpacs_25HPPJSMAPB_blue_1843_m0352_00_v1.0_1471701732447.fits.gz",
+      "coverage_bytes": 195333130,
+      "coverage_mtime_ns": 1794665446094343997
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 30.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l30.000_70um_image.fits",
+      "image_bytes": 120245760,
+      "image_mtime_ns": 1794665462122998002,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l30.000_1342186275/hpacs_25HPPJSMAPB_blue_1847_m0235_00_v1.0_1470441121071.fits.gz",
+      "coverage_bytes": 194879985,
+      "coverage_mtime_ns": 1794665087305775467
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 31.563,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_70um_image.fits",
+      "image_bytes": 63558720,
+      "image_mtime_ns": 1794665497252267733,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l31.563_1342231361/hpacs_25HPPJSMAPB_blue_1849_m0108_00_v1.0_1471859756523.fits.gz",
+      "coverage_bytes": 88827230,
+      "coverage_mtime_ns": 1794665494934023795
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 33.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_70um_image.fits",
+      "image_bytes": 121023360,
+      "image_mtime_ns": 1794665521594381846,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l33.000_1342218693/hpacs_25HPPJSMAPB_blue_1851_p0002_00_v1.0_1471700339187.fits.gz",
+      "coverage_bytes": 195416126,
+      "coverage_mtime_ns": 1794665516311643070
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 35.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_70um_image.fits",
+      "image_bytes": 118169280,
+      "image_mtime_ns": 1794665547522611132,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l35.200_1342219631/hpacs_25HPPJSMAPB_blue_1855_p0159_00_v1.0_1471719328409.fits.gz",
+      "coverage_bytes": 195411725,
+      "coverage_mtime_ns": 1794665542511594965
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 37.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_70um_image.fits",
+      "image_bytes": 119531520,
+      "image_mtime_ns": 1794665577747676873,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l37.400_1342207027/hpacs_25HPPJSMAPB_blue_1900_p0400_00_v1.0_1471600779023.fits.gz",
+      "coverage_bytes": 195306907,
+      "coverage_mtime_ns": 1794665573329037549
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 39.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_70um_image.fits",
+      "image_bytes": 119252160,
+      "image_mtime_ns": 1794665604289605743,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l39.600_1342207029/hpacs_25HPPJSMAPB_blue_1904_p0558_00_v1.0_1471602027903.fits.gz",
+      "coverage_bytes": 195397690,
+      "coverage_mtime_ns": 1794665600267351864
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 41.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_70um_image.fits",
+      "image_bytes": 119096640,
+      "image_mtime_ns": 1794665635057252431,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l41.800_1342207031/hpacs_25HPPJSMAPB_blue_1908_p0755_00_v1.0_1471602604634.fits.gz",
+      "coverage_bytes": 195401858,
+      "coverage_mtime_ns": 1794665629617672237
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 44.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_70um_image.fits",
+      "image_bytes": 118817280,
+      "image_mtime_ns": 1794665661185028612,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l44.000_1342207053/hpacs_25HPPJSMAPB_blue_1912_p0952_00_v1.0_1471636929902.fits.gz",
+      "coverage_bytes": 195460302,
+      "coverage_mtime_ns": 1794665656941200229
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 46.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_70um_image.fits",
+      "image_bytes": 118632960,
+      "image_mtime_ns": 1794665691109409987,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l46.200_1342207055/hpacs_25HPPJSMAPB_blue_1917_p1149_00_v1.0_1471608840533.fits.gz",
+      "coverage_bytes": 195519747,
+      "coverage_mtime_ns": 1794665685695955756
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 48.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l48.400_70um_image.fits",
+      "image_bytes": 112988160,
+      "image_mtime_ns": 1794665717267088815,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l48.400_1342231859/hpacs_25HPPJSMAPB_blue_1921_p1347_00_v1.0_1471901652888.fits.gz",
+      "coverage_bytes": 195541418,
+      "coverage_mtime_ns": 1794665711530469191
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 50.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l50.600_70um_image.fits",
+      "image_bytes": 113472000,
+      "image_mtime_ns": 1794665746562339248,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l50.600_1342231851/hpacs_25HPPJSMAPB_blue_1925_p1544_00_v1.0_1471892159144.fits.gz",
+      "coverage_bytes": 195634685,
+      "coverage_mtime_ns": 1794665740669367228
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 52.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l52.800_70um_image.fits",
+      "image_bytes": 119779200,
+      "image_mtime_ns": 1794665774604902493,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l52.800_1342231342/hpacs_25HPPJSMAPB_blue_1929_p1741_00_v1.0_1471878654404.fits.gz",
+      "coverage_bytes": 195502672,
+      "coverage_mtime_ns": 1794665769139377067
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 55.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l55.000_70um_image.fits",
+      "image_bytes": 113592960,
+      "image_mtime_ns": 1794665801732683237,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l55.000_1342219813/hpacs_25HPPJSMAPB_blue_1932_p1935_00_v1.0_1471746754063.fits.gz",
+      "coverage_bytes": 195686866,
+      "coverage_mtime_ns": 1794665797640998898
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 57.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l57.200_70um_image.fits",
+      "image_bytes": 113472000,
+      "image_mtime_ns": 1794665828632374606,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l57.200_1342219815/hpacs_25HPPJSMAPB_blue_1936_p2133_00_v1.0_1471741249649.fits.gz",
+      "coverage_bytes": 194535232,
+      "coverage_mtime_ns": 1794665822866956752
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 59.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l59.000_70um_image.fits",
+      "image_bytes": 120090240,
+      "image_mtime_ns": 1794665858851298944,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l59.000_1342186235/hpacs_25HPPJSMAPB_blue_1942_p2303_00_v1.0_1470495806835.fits.gz",
+      "coverage_bytes": 195351822,
+      "coverage_mtime_ns": 1794665855217681829
+    },
+    {
+      "band": 70,
+      "nominal_longitude": 60.25,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l60.250_70um_image.fits",
+      "image_bytes": 62700480,
+      "image_mtime_ns": 1794665878788279715,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l60.250_1342231860/hpacs_25HPPJSMAPB_blue_1945_p2413_00_v1.0_1471905104555.fits.gz",
+      "coverage_bytes": 88503110,
+      "coverage_mtime_ns": 1794665876032262587
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 8.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l08.800_160um_image.fits",
+      "image_bytes": 122967360,
+      "image_mtime_ns": 1794665200786212608,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l08.800_1342218963/hpacs_25HPPJSMAPR_1805_m2120_00_v1.0_1471706082752.fits.gz",
+      "coverage_bytes": 195681425,
+      "coverage_mtime_ns": 1794665196351074476
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 11.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_160um_image.fits",
+      "image_bytes": 122843520,
+      "image_mtime_ns": 1794665550786552529,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l11.000_1342218965/hpacs_25HPPJSMAPR_1809_m1925_00_v1.0_1471711872401.fits.gz",
+      "coverage_bytes": 195638438,
+      "coverage_mtime_ns": 1794665225938087815
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 13.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_160um_image.fits",
+      "image_bytes": 122592960,
+      "image_mtime_ns": 1794665260553357385,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l13.200_1342218999/hpacs_25HPPJSMAPR_1814_m1729_00_v1.0_1471715032699.fits.gz",
+      "coverage_bytes": 195612144,
+      "coverage_mtime_ns": 1794665254539989578
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 15.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_160um_image.fits",
+      "image_bytes": 122434560,
+      "image_mtime_ns": 1794665288089884104,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l15.400_1342218998/hpacs_25HPPJSMAPR_1818_m1533_00_v1.0_1471713939078.fits.gz",
+      "coverage_bytes": 195652274,
+      "coverage_mtime_ns": 1794665283201113243
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 17.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_160um_image.fits",
+      "image_bytes": 122215680,
+      "image_mtime_ns": 1794665314104905620,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l17.600_1342218996/hpacs_25HPPJSMAPR_1822_m1337_00_v1.0_1471714953602.fits.gz",
+      "coverage_bytes": 195642415,
+      "coverage_mtime_ns": 1794665308333824240
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 19.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_160um_image.fits",
+      "image_bytes": 122028480,
+      "image_mtime_ns": 1794665339918862723,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l19.800_1342218644/hpacs_25HPPJSMAPR_1826_m1140_00_v1.0_1471704607883.fits.gz",
+      "coverage_bytes": 195526817,
+      "coverage_mtime_ns": 1794665335540228522
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 22.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_160um_image.fits",
+      "image_bytes": 121933440,
+      "image_mtime_ns": 1794665371404982690,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l22.000_1342218643/hpacs_25HPPJSMAPR_1831_m0944_00_v1.0_1471689603614.fits.gz",
+      "coverage_bytes": 195802137,
+      "coverage_mtime_ns": 1794665367059224552
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 24.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_160um_image.fits",
+      "image_bytes": 121743360,
+      "image_mtime_ns": 1794665395737792695,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l24.200_1342218646/hpacs_25HPPJSMAPR_1835_m0747_00_v1.0_1471702183778.fits.gz",
+      "coverage_bytes": 195687028,
+      "coverage_mtime_ns": 1794665391521625533
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 26.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_160um_image.fits",
+      "image_bytes": 121432320,
+      "image_mtime_ns": 1794665426510931274,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l26.400_1342218696/hpacs_25HPPJSMAPR_1839_m0550_00_v1.0_1471710885848.fits.gz",
+      "coverage_bytes": 195804222,
+      "coverage_mtime_ns": 1794665421791092256
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 28.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_160um_image.fits",
+      "image_bytes": 121305600,
+      "image_mtime_ns": 1794665450008762583,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l28.600_1342218694/hpacs_25HPPJSMAPR_1843_m0352_00_v1.0_1471701751789.fits.gz",
+      "coverage_bytes": 195857478,
+      "coverage_mtime_ns": 1794665445765472504
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 30.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l30.000_160um_image.fits",
+      "image_bytes": 120277440,
+      "image_mtime_ns": 1794665478048115334,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l30.000_1342186275/hpacs_25HPPJSMAPR_1847_m0235_00_v1.0_1470441137702.fits.gz",
+      "coverage_bytes": 195291144,
+      "coverage_mtime_ns": 1794665474330308668
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 31.563,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_160um_image.fits",
+      "image_bytes": 63541440,
+      "image_mtime_ns": 1794665496359441036,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l31.563_1342231361/hpacs_25HPPJSMAPR_1849_m0108_00_v1.0_1471859762283.fits.gz",
+      "coverage_bytes": 88779109,
+      "coverage_mtime_ns": 1794665494285892832
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 33.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_160um_image.fits",
+      "image_bytes": 120962880,
+      "image_mtime_ns": 1794665519744870015,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l33.000_1342218693/hpacs_25HPPJSMAPR_1851_p0002_00_v1.0_1471700355466.fits.gz",
+      "coverage_bytes": 195824323,
+      "coverage_mtime_ns": 1794665515536721183
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 35.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_160um_image.fits",
+      "image_bytes": 118108800,
+      "image_mtime_ns": 1794665549834118351,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l35.200_1342219631/hpacs_25HPPJSMAPR_1855_p0159_00_v1.0_1471719347495.fits.gz",
+      "coverage_bytes": 195697482,
+      "coverage_mtime_ns": 1794665543030594322
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 37.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_160um_image.fits",
+      "image_bytes": 119436480,
+      "image_mtime_ns": 1794665575716719932,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l37.400_1342207027/hpacs_25HPPJSMAPR_1900_p0400_00_v1.0_1471600798273.fits.gz",
+      "coverage_bytes": 195636097,
+      "coverage_mtime_ns": 1794665571400607689
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 39.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_160um_image.fits",
+      "image_bytes": 119220480,
+      "image_mtime_ns": 1794665608369108742,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l39.600_1342207029/hpacs_25HPPJSMAPR_1904_p0558_00_v1.0_1471602047381.fits.gz",
+      "coverage_bytes": 195702393,
+      "coverage_mtime_ns": 1794665603390621131
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 41.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_160um_image.fits",
+      "image_bytes": 119064960,
+      "image_mtime_ns": 1794665633227740052,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l41.800_1342207031/hpacs_25HPPJSMAPR_1908_p0755_00_v1.0_1471602625532.fits.gz",
+      "coverage_bytes": 195705678,
+      "coverage_mtime_ns": 1794665629068571306
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 44.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_160um_image.fits",
+      "image_bytes": 118693440,
+      "image_mtime_ns": 1794665663043004135,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l44.000_1342207053/hpacs_25HPPJSMAPR_1912_p0952_00_v1.0_1471636948899.fits.gz",
+      "coverage_bytes": 195694453,
+      "coverage_mtime_ns": 1794665657353659775
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 46.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_160um_image.fits",
+      "image_bytes": 118632960,
+      "image_mtime_ns": 1794665687216481176,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l46.200_1342207055/hpacs_25HPPJSMAPR_1917_p1149_00_v1.0_1471608859743.fits.gz",
+      "coverage_bytes": 195768094,
+      "coverage_mtime_ns": 1794665683196097573
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 48.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l48.400_160um_image.fits",
+      "image_bytes": 112988160,
+      "image_mtime_ns": 1794665715481457129,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l48.400_1342231859/hpacs_25HPPJSMAPR_1921_p1347_00_v1.0_1471901678593.fits.gz",
+      "coverage_bytes": 195753152,
+      "coverage_mtime_ns": 1794665711397379711
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 50.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l50.600_160um_image.fits",
+      "image_bytes": 113472000,
+      "image_mtime_ns": 1794665744775380452,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l50.600_1342231851/hpacs_25HPPJSMAPR_1925_p1544_00_v1.0_1471892182059.fits.gz",
+      "coverage_bytes": 195724836,
+      "coverage_mtime_ns": 1794665740675989240
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 52.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l52.800_160um_image.fits",
+      "image_bytes": 119715840,
+      "image_mtime_ns": 1794665770758454092,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l52.800_1342231342/hpacs_25HPPJSMAPR_1929_p1741_00_v1.0_1471878674453.fits.gz",
+      "coverage_bytes": 195768516,
+      "coverage_mtime_ns": 1794665766757067780
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 55.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l55.000_160um_image.fits",
+      "image_bytes": 113500800,
+      "image_mtime_ns": 1794665797500603121,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l55.000_1342219813/hpacs_25HPPJSMAPR_1932_p1935_00_v1.0_1471746773328.fits.gz",
+      "coverage_bytes": 195858355,
+      "coverage_mtime_ns": 1794665793901246137
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 57.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l57.200_160um_image.fits",
+      "image_bytes": 113411520,
+      "image_mtime_ns": 1794665826844568528,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l57.200_1342219815/hpacs_25HPPJSMAPR_1936_p2133_00_v1.0_1471741271315.fits.gz",
+      "coverage_bytes": 195670339,
+      "coverage_mtime_ns": 1794665822770267254
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 59.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l59.000_160um_image.fits",
+      "image_bytes": 120090240,
+      "image_mtime_ns": 1794665853284226906,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l59.000_1342186235/hpacs_25HPPJSMAPR_1942_p2303_00_v1.0_1470495825803.fits.gz",
+      "coverage_bytes": 195465389,
+      "coverage_mtime_ns": 1794665849607270632
+    },
+    {
+      "band": 160,
+      "nominal_longitude": 60.25,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l60.250_160um_image.fits",
+      "image_bytes": 62663040,
+      "image_mtime_ns": 1794665877612733027,
+      "coverage": "Maps & Catalog/Images/HiGAL_PACS_footprint/l60.250_1342231860/hpacs_25HPPJSMAPR_1945_p2413_00_v1.0_1471905113498.fits.gz",
+      "coverage_bytes": 88363917,
+      "coverage_mtime_ns": 1794665875255423554
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 8.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l08.800_250um_image.fits",
+      "image_bytes": 36846720,
+      "image_mtime_ns": 1794665538071585427,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l08.800_1342218963/hspirepsw695_25pxmp_1806_m2120_1342218963_1342218964_1462569041766.fits.gz",
+      "coverage_bytes": 42694937,
+      "coverage_mtime_ns": 1794656626873077692
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 11.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_250um_image.fits",
+      "image_bytes": 36846720,
+      "image_mtime_ns": 1794665538780720190,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspirepsw695_25pxmp_1810_m1924_1342218965_1342218966_1462572828083.fits.gz",
+      "coverage_bytes": 42715782,
+      "coverage_mtime_ns": 1794656640601289146
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 13.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_250um_image.fits",
+      "image_bytes": 36797760,
+      "image_mtime_ns": 1794665539479805020,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspirepsw696_25pxmp_1815_m1728_1342218999_1342219000_1462568118401.fits.gz",
+      "coverage_bytes": 42687422,
+      "coverage_mtime_ns": 1794656654595014317
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 15.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_250um_image.fits",
+      "image_bytes": 36777600,
+      "image_mtime_ns": 1794665540195729251,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspirepsw696_25pxmp_1819_m1532_1342218997_1342218998_1462567966838.fits.gz",
+      "coverage_bytes": 42713577,
+      "coverage_mtime_ns": 1794656669378618791
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 17.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_250um_image.fits",
+      "image_bytes": 36898560,
+      "image_mtime_ns": 1794665540924013558,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspirepsw696_25pxmp_1823_m1335_1342218995_1342218996_1462565962570.fits.gz",
+      "coverage_bytes": 42726220,
+      "coverage_mtime_ns": 1794656682676245622
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 19.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_250um_image.fits",
+      "image_bytes": 36711360,
+      "image_mtime_ns": 1794665541650476425,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspirepsw701_25pxmp_1827_m1138_1342218644_1342218645_1462562589921.fits.gz",
+      "coverage_bytes": 42652149,
+      "coverage_mtime_ns": 1794656696344999873
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 22.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_250um_image.fits",
+      "image_bytes": 36846720,
+      "image_mtime_ns": 1794665542492048426,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspirepsw701_25pxmp_1832_m0941_1342218642_1342218643_1462561414316.fits.gz",
+      "coverage_bytes": 42719322,
+      "coverage_mtime_ns": 1794656711011144779
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 24.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_250um_image.fits",
+      "image_bytes": 36760320,
+      "image_mtime_ns": 1794665543261127500,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspirepsw701_25pxmp_1836_m0744_1342218646_1342218647_1462566069291.fits.gz",
+      "coverage_bytes": 42744337,
+      "coverage_mtime_ns": 1794656725660247723
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 26.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_250um_image.fits",
+      "image_bytes": 36590400,
+      "image_mtime_ns": 1794665543956983157,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspirepsw702_25pxmp_1840_m0546_1342218696_1342218697_1462566192313.fits.gz",
+      "coverage_bytes": 42695404,
+      "coverage_mtime_ns": 1794656738779821114
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 28.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_250um_image.fits",
+      "image_bytes": 36555840,
+      "image_mtime_ns": 1794665544735847792,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspirepsw702_25pxmp_1844_m0349_1342218694_1342218695_1462569134207.fits.gz",
+      "coverage_bytes": 42694696,
+      "coverage_mtime_ns": 1794656752563940761
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 30.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_250um_image.fits",
+      "image_bytes": 36210240,
+      "image_mtime_ns": 1794664774782095686,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspirepsw163_25pxmp_1845_m0238_1342186275_1342186276_1462442609394.fits.gz",
+      "coverage_bytes": 42564029,
+      "coverage_mtime_ns": 1794656755893503141
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 31.563,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_250um_image.fits",
+      "image_bytes": 19656000,
+      "image_mtime_ns": 1794665546079586665,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspirepsw893_25pxmp_1847_m0111_1342231361_1342231362_1462599358951.fits.gz",
+      "coverage_bytes": 20263918,
+      "coverage_mtime_ns": 1794656767835785909
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 33.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_250um_image.fits",
+      "image_bytes": 36552960,
+      "image_mtime_ns": 1794665546751452288,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspirepsw702_25pxmp_1852_p0005_1342218692_1342218693_1462566522121.fits.gz",
+      "coverage_bytes": 42660712,
+      "coverage_mtime_ns": 1794656780810693411
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 35.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_250um_image.fits",
+      "image_bytes": 35766720,
+      "image_mtime_ns": 1794665547428977101,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspirepsw712_25pxmp_1856_p0203_1342219630_1342219631_1462573689810.fits.gz",
+      "coverage_bytes": 42594949,
+      "coverage_mtime_ns": 1794656795165414083
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 37.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_250um_image.fits",
+      "image_bytes": 36175680,
+      "image_mtime_ns": 1794665548366467732,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspirepsw528_25pxmp_1858_p0356_1342207026_1342207027_1462527252918.fits.gz",
+      "coverage_bytes": 42590078,
+      "coverage_mtime_ns": 1794656808566211387
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 39.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_250um_image.fits",
+      "image_bytes": 36023040,
+      "image_mtime_ns": 1794665549045186449,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspirepsw528_25pxmp_1902_p0553_1342207028_1342207029_1462529049725.fits.gz",
+      "coverage_bytes": 42488081,
+      "coverage_mtime_ns": 1794656821721825151
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 41.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_250um_image.fits",
+      "image_bytes": 35971200,
+      "image_mtime_ns": 1794665549967632243,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspirepsw528_25pxmp_1906_p0750_1342207030_1342207031_1462527707363.fits.gz",
+      "coverage_bytes": 42473850,
+      "coverage_mtime_ns": 1794656834716664487
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 44.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_250um_image.fits",
+      "image_bytes": 35936640,
+      "image_mtime_ns": 1794665550711448215,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspirepsw529_25pxmp_1911_p0947_1342207052_1342207053_1462527621327.fits.gz",
+      "coverage_bytes": 42480114,
+      "coverage_mtime_ns": 1794656861820872675
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 46.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_250um_image.fits",
+      "image_bytes": 35870400,
+      "image_mtime_ns": 1794665551453292959,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspirepsw529_25pxmp_1915_p1144_1342207054_1342207055_1462529119525.fits.gz",
+      "coverage_bytes": 42434838,
+      "coverage_mtime_ns": 1794656876175643119
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 48.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l48.400_250um_image.fits",
+      "image_bytes": 34208640,
+      "image_mtime_ns": 1794665552115484812,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l48.400_1342231859/hspirepsw905_25pxmp_1919_p1340_1342231858_1342231859_1462610300738.fits.gz",
+      "coverage_bytes": 42396680,
+      "coverage_mtime_ns": 1794656889781713121
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 50.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l50.600_250um_image.fits",
+      "image_bytes": 34341120,
+      "image_mtime_ns": 1794665552784134803,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l50.600_1342231851/hspirepsw904_25pxmp_1923_p1536_1342231851_1342231852_1462608961995.fits.gz",
+      "coverage_bytes": 42402202,
+      "coverage_mtime_ns": 1794656902896689339
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 52.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l52.800_250um_image.fits",
+      "image_bytes": 36227520,
+      "image_mtime_ns": 1794665553475465800,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l52.800_1342231342/hspirepsw892_25pxmp_1927_p1736_1342231341_1342231342_1462608958469.fits.gz",
+      "coverage_bytes": 42437315,
+      "coverage_mtime_ns": 1794656916621868958
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 55.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l55.000_250um_image.fits",
+      "image_bytes": 34407360,
+      "image_mtime_ns": 1794665554139780547,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l55.000_1342219813/hspirepsw718_25pxmp_1933_p1941_1342219812_1342219813_1462568299707.fits.gz",
+      "coverage_bytes": 42329259,
+      "coverage_mtime_ns": 1794656930672242122
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 57.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l57.200_250um_image.fits",
+      "image_bytes": 34390080,
+      "image_mtime_ns": 1794665554800642373,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l57.200_1342219815/hspirepsw718_25pxmp_1937_p2139_1342219814_1342219815_1462592423903.fits.gz",
+      "coverage_bytes": 42247542,
+      "coverage_mtime_ns": 1794656944373323925
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 59.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l59.000_250um_image.fits",
+      "image_bytes": 36144000,
+      "image_mtime_ns": 1794665555485138527,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l59.000_1342186235/hspirepsw162_25pxmp_1940_p2259_1342186235_1342186236_1462436645554.fits.gz",
+      "coverage_bytes": 42246286,
+      "coverage_mtime_ns": 1794656958846300400
+    },
+    {
+      "band": 250,
+      "nominal_longitude": 60.25,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l60.250_250um_image.fits",
+      "image_bytes": 19428480,
+      "image_mtime_ns": 1794665555873743250,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l60.250_1342231860/hspirepsw905_25pxmp_1943_p2406_1342231860_1342231861_1462600355042.fits.gz",
+      "coverage_bytes": 20053118,
+      "coverage_mtime_ns": 1794656970661845064
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 8.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l08.800_350um_image.fits",
+      "image_bytes": 13308480,
+      "image_mtime_ns": 1794665537641322154,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l08.800_1342218963/hspirepmw695_25pxmp_1806_m2120_1342218963_1342218964_1462569039168.fits.gz",
+      "coverage_bytes": 15511954,
+      "coverage_mtime_ns": 1794656624028366208
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 11.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_350um_image.fits",
+      "image_bytes": 13320000,
+      "image_mtime_ns": 1794665538371131319,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspirepmw695_25pxmp_1810_m1924_1342218965_1342218966_1462572825011.fits.gz",
+      "coverage_bytes": 15522128,
+      "coverage_mtime_ns": 1794656638637964629
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 13.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_350um_image.fits",
+      "image_bytes": 13308480,
+      "image_mtime_ns": 1794665539063643762,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspirepmw696_25pxmp_1815_m1728_1342218999_1342219000_1462568116524.fits.gz",
+      "coverage_bytes": 15524259,
+      "coverage_mtime_ns": 1794656652514103315
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 15.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_350um_image.fits",
+      "image_bytes": 13276800,
+      "image_mtime_ns": 1794665539781369890,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspirepmw696_25pxmp_1819_m1532_1342218997_1342218998_1462567964759.fits.gz",
+      "coverage_bytes": 15522847,
+      "coverage_mtime_ns": 1794656666540158741
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 17.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_350um_image.fits",
+      "image_bytes": 13348800,
+      "image_mtime_ns": 1794665540485040004,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspirepmw696_25pxmp_1823_m1335_1342218995_1342218996_1462565960474.fits.gz",
+      "coverage_bytes": 15529507,
+      "coverage_mtime_ns": 1794656680878607803
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 19.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_350um_image.fits",
+      "image_bytes": 13268160,
+      "image_mtime_ns": 1794665541205088274,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspirepmw701_25pxmp_1827_m1138_1342218644_1342218645_1462562587849.fits.gz",
+      "coverage_bytes": 15489828,
+      "coverage_mtime_ns": 1794656693850741504
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 22.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_350um_image.fits",
+      "image_bytes": 13308480,
+      "image_mtime_ns": 1794665541936739211,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspirepmw701_25pxmp_1832_m0941_1342218642_1342218643_1462561411924.fits.gz",
+      "coverage_bytes": 15522374,
+      "coverage_mtime_ns": 1794656709314637025
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 24.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_350um_image.fits",
+      "image_bytes": 13296960,
+      "image_mtime_ns": 1794665542828136549,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspirepmw701_25pxmp_1836_m0744_1342218646_1342218647_1462566066931.fits.gz",
+      "coverage_bytes": 15551154,
+      "coverage_mtime_ns": 1794656722814037485
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 26.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_350um_image.fits",
+      "image_bytes": 13224960,
+      "image_mtime_ns": 1794665543550770999,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspirepmw702_25pxmp_1840_m0546_1342218696_1342218697_1462566189398.fits.gz",
+      "coverage_bytes": 15504153,
+      "coverage_mtime_ns": 1794656737323000341
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 28.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_350um_image.fits",
+      "image_bytes": 13204800,
+      "image_mtime_ns": 1794665544321183601,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspirepmw702_25pxmp_1844_m0349_1342218694_1342218695_1462569131922.fits.gz",
+      "coverage_bytes": 15505690,
+      "coverage_mtime_ns": 1794656750543998187
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 30.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_350um_image.fits",
+      "image_bytes": 13092480,
+      "image_mtime_ns": 1794664732722936100,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspirepmw163_25pxmp_1845_m0238_1342186275_1342186276_1462442607618.fits.gz",
+      "coverage_bytes": 15478709,
+      "coverage_mtime_ns": 1794656755851155172
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 31.563,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_350um_image.fits",
+      "image_bytes": 7116480,
+      "image_mtime_ns": 1794665545744876985,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspirepmw893_25pxmp_1847_m0111_1342231361_1342231362_1462599357618.fits.gz",
+      "coverage_bytes": 7414339,
+      "coverage_mtime_ns": 1794656766032627480
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 33.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_350um_image.fits",
+      "image_bytes": 13224960,
+      "image_mtime_ns": 1794665546341885834,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspirepmw702_25pxmp_1852_p0005_1342218692_1342218693_1462566519961.fits.gz",
+      "coverage_bytes": 15481630,
+      "coverage_mtime_ns": 1794656778478138650
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 35.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_350um_image.fits",
+      "image_bytes": 12948480,
+      "image_mtime_ns": 1794665547036164674,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspirepmw712_25pxmp_1856_p0203_1342219630_1342219631_1462573687525.fits.gz",
+      "coverage_bytes": 15462641,
+      "coverage_mtime_ns": 1794656793452006104
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 37.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_350um_image.fits",
+      "image_bytes": 13089600,
+      "image_mtime_ns": 1794665547729271818,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspirepmw528_25pxmp_1858_p0356_1342207026_1342207027_1462527250429.fits.gz",
+      "coverage_bytes": 15455986,
+      "coverage_mtime_ns": 1794656806164228267
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 39.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_350um_image.fits",
+      "image_bytes": 13037760,
+      "image_mtime_ns": 1794665548641683762,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspirepmw528_25pxmp_1902_p0553_1342207028_1342207029_1462529047481.fits.gz",
+      "coverage_bytes": 15423968,
+      "coverage_mtime_ns": 1794656820037741567
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 41.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_350um_image.fits",
+      "image_bytes": 13008960,
+      "image_mtime_ns": 1794665549549407882,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspirepmw528_25pxmp_1906_p0750_1342207030_1342207031_1462527705242.fits.gz",
+      "coverage_bytes": 15416646,
+      "coverage_mtime_ns": 1794656834323135007
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 44.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_350um_image.fits",
+      "image_bytes": 12997440,
+      "image_mtime_ns": 1794665550290703048,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspirepmw529_25pxmp_1911_p0947_1342207052_1342207053_1462527619193.fits.gz",
+      "coverage_bytes": 15425464,
+      "coverage_mtime_ns": 1794656845559150538
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 46.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_350um_image.fits",
+      "image_bytes": 12968640,
+      "image_mtime_ns": 1794665551052820948,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspirepmw529_25pxmp_1915_p1144_1342207054_1342207055_1462529116620.fits.gz",
+      "coverage_bytes": 15412628,
+      "coverage_mtime_ns": 1794656872994102348
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 48.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l48.400_350um_image.fits",
+      "image_bytes": 12392640,
+      "image_mtime_ns": 1794665551728504613,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l48.400_1342231859/hspirepmw905_25pxmp_1919_p1340_1342231858_1342231859_1462610298251.fits.gz",
+      "coverage_bytes": 15417673,
+      "coverage_mtime_ns": 1794656887185613101
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 50.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l50.600_350um_image.fits",
+      "image_bytes": 12432960,
+      "image_mtime_ns": 1794665552383281046,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l50.600_1342231851/hspirepmw904_25pxmp_1923_p1536_1342231851_1342231852_1462608959523.fits.gz",
+      "coverage_bytes": 15420457,
+      "coverage_mtime_ns": 1794656901302553487
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 52.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l52.800_350um_image.fits",
+      "image_bytes": 13101120,
+      "image_mtime_ns": 1794665553071799324,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l52.800_1342231342/hspirepmw892_25pxmp_1927_p1736_1342231341_1342231342_1462608956033.fits.gz",
+      "coverage_bytes": 15415211,
+      "coverage_mtime_ns": 1794656913880686211
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 55.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l55.000_350um_image.fits",
+      "image_bytes": 12461760,
+      "image_mtime_ns": 1794665553747860402,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l55.000_1342219813/hspirepmw718_25pxmp_1933_p1941_1342219812_1342219813_1462568297618.fits.gz",
+      "coverage_bytes": 15399097,
+      "coverage_mtime_ns": 1794656928377793084
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 57.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l57.200_350um_image.fits",
+      "image_bytes": 12441600,
+      "image_mtime_ns": 1794665554409704134,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l57.200_1342219815/hspirepmw718_25pxmp_1937_p2139_1342219814_1342219815_1462592421680.fits.gz",
+      "coverage_bytes": 15377903,
+      "coverage_mtime_ns": 1794656943647832339
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 59.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l59.000_350um_image.fits",
+      "image_bytes": 13069440,
+      "image_mtime_ns": 1794665555084147272,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l59.000_1342186235/hspirepmw162_25pxmp_1940_p2259_1342186235_1342186236_1462436643220.fits.gz",
+      "coverage_bytes": 15370270,
+      "coverage_mtime_ns": 1794656955692274704
+    },
+    {
+      "band": 350,
+      "nominal_longitude": 60.25,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l60.250_350um_image.fits",
+      "image_bytes": 7050240,
+      "image_mtime_ns": 1794665555669568911,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l60.250_1342231860/hspirepmw905_25pxmp_1943_p2406_1342231860_1342231861_1462600353498.fits.gz",
+      "coverage_bytes": 7352019,
+      "coverage_mtime_ns": 1794656968681052874
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 8.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l08.800_500um_image.fits",
+      "image_bytes": 6793920,
+      "image_mtime_ns": 1794665537470574288,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l08.800_1342218963/hspireplw695_25pxmp_1806_m2120_1342218963_1342218964_1462569037674.fits.gz",
+      "coverage_bytes": 7899030,
+      "coverage_mtime_ns": 1794656622988610938
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 11.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l11.000_500um_image.fits",
+      "image_bytes": 6799680,
+      "image_mtime_ns": 1794665538214507593,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l11.000_1342218965/hspireplw695_25pxmp_1810_m1924_1342218965_1342218966_1462572823256.fits.gz",
+      "coverage_bytes": 7905109,
+      "coverage_mtime_ns": 1794656636549880108
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 13.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l13.200_500um_image.fits",
+      "image_bytes": 6793920,
+      "image_mtime_ns": 1794665538908171065,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l13.200_1342218999/hspireplw696_25pxmp_1815_m1728_1342218999_1342219000_1462568114570.fits.gz",
+      "coverage_bytes": 7901985,
+      "coverage_mtime_ns": 1794656651015797180
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 15.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l15.400_500um_image.fits",
+      "image_bytes": 6776640,
+      "image_mtime_ns": 1794665539610114655,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l15.400_1342218998/hspireplw696_25pxmp_1819_m1532_1342218997_1342218998_1462567963415.fits.gz",
+      "coverage_bytes": 7904291,
+      "coverage_mtime_ns": 1794656664035835886
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 17.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l17.600_500um_image.fits",
+      "image_bytes": 6814080,
+      "image_mtime_ns": 1794665540320472280,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l17.600_1342218996/hspireplw696_25pxmp_1823_m1335_1342218995_1342218996_1462565958982.fits.gz",
+      "coverage_bytes": 7904189,
+      "coverage_mtime_ns": 1794656679607820200
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 19.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l19.800_500um_image.fits",
+      "image_bytes": 6770880,
+      "image_mtime_ns": 1794665541052045551,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l19.800_1342218644/hspireplw701_25pxmp_1827_m1138_1342218644_1342218645_1462562586019.fits.gz",
+      "coverage_bytes": 7890033,
+      "coverage_mtime_ns": 1794656692772279379
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 22.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l22.000_500um_image.fits",
+      "image_bytes": 6799680,
+      "image_mtime_ns": 1794665541778834165,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l22.000_1342218643/hspireplw701_25pxmp_1832_m0941_1342218642_1342218643_1462561410492.fits.gz",
+      "coverage_bytes": 7900768,
+      "coverage_mtime_ns": 1794656706940041771
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 24.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l24.200_500um_image.fits",
+      "image_bytes": 6791040,
+      "image_mtime_ns": 1794665542638087933,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l24.200_1342218646/hspireplw701_25pxmp_1836_m0744_1342218646_1342218647_1462566065636.fits.gz",
+      "coverage_bytes": 7913430,
+      "coverage_mtime_ns": 1794656720835123509
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 26.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l26.400_500um_image.fits",
+      "image_bytes": 6756480,
+      "image_mtime_ns": 1794665543395246344,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l26.400_1342218696/hspireplw702_25pxmp_1840_m0546_1342218696_1342218697_1462566187661.fits.gz",
+      "coverage_bytes": 7894487,
+      "coverage_mtime_ns": 1794656736019594816
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 28.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l28.600_500um_image.fits",
+      "image_bytes": 6747840,
+      "image_mtime_ns": 1794665544090829379,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l28.600_1342218694/hspireplw702_25pxmp_1844_m0349_1342218694_1342218695_1462569130494.fits.gz",
+      "coverage_bytes": 7896391,
+      "coverage_mtime_ns": 1794656748446376710
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 30.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l030_500um_image.fits",
+      "image_bytes": 6681600,
+      "image_mtime_ns": 1794665123827511128,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l30.000_1342186275/hspireplw163_25pxmp_1845_m0238_1342186275_1342186276_1462442606161.fits.gz",
+      "coverage_bytes": 7882960,
+      "coverage_mtime_ns": 1794656755815948261
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 31.563,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l31.563_500um_image.fits",
+      "image_bytes": 3643200,
+      "image_mtime_ns": 1794665545561241842,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l31.563_1342231361/hspireplw893_25pxmp_1847_m0111_1342231361_1342231362_1462599356877.fits.gz",
+      "coverage_bytes": 3774783,
+      "coverage_mtime_ns": 1794656765144687318
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 33.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l33.000_500um_image.fits",
+      "image_bytes": 6756480,
+      "image_mtime_ns": 1794665546184771571,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l33.000_1342218693/hspireplw702_25pxmp_1852_p0005_1342218692_1342218693_1462566518260.fits.gz",
+      "coverage_bytes": 7887908,
+      "coverage_mtime_ns": 1794656777043491945
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 35.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l35.200_500um_image.fits",
+      "image_bytes": 6615360,
+      "image_mtime_ns": 1794665546878783248,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l35.200_1342219631/hspireplw712_25pxmp_1856_p0203_1342219630_1342219631_1462573685811.fits.gz",
+      "coverage_bytes": 7882532,
+      "coverage_mtime_ns": 1794656791063704761
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 37.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l37.400_500um_image.fits",
+      "image_bytes": 6672960,
+      "image_mtime_ns": 1794665547556666764,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l37.400_1342207027/hspireplw528_25pxmp_1858_p0356_1342207026_1342207027_1462527248669.fits.gz",
+      "coverage_bytes": 7878876,
+      "coverage_mtime_ns": 1794656804835027282
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 39.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l39.600_500um_image.fits",
+      "image_bytes": 6652800,
+      "image_mtime_ns": 1794665548487401135,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l39.600_1342207029/hspireplw528_25pxmp_1902_p0553_1342207028_1342207029_1462529046134.fits.gz",
+      "coverage_bytes": 7867816,
+      "coverage_mtime_ns": 1794656818040427141
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 41.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l41.800_500um_image.fits",
+      "image_bytes": 6644160,
+      "image_mtime_ns": 1794665549174626469,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l41.800_1342207031/hspireplw528_25pxmp_1906_p0750_1342207030_1342207031_1462527703689.fits.gz",
+      "coverage_bytes": 7865554,
+      "coverage_mtime_ns": 1794656831367708648
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 44.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l44.000_500um_image.fits",
+      "image_bytes": 6638400,
+      "image_mtime_ns": 1794665550100015898,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l44.000_1342207053/hspireplw529_25pxmp_1911_p0947_1342207052_1342207053_1462527617618.fits.gz",
+      "coverage_bytes": 7866179,
+      "coverage_mtime_ns": 1794656844559411669
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 46.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l46.200_500um_image.fits",
+      "image_bytes": 6629760,
+      "image_mtime_ns": 1794665550894637238,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l46.200_1342207055/hspireplw529_25pxmp_1915_p1144_1342207054_1342207055_1462529115012.fits.gz",
+      "coverage_bytes": 7862369,
+      "coverage_mtime_ns": 1794656872008259224
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 48.4,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l48.400_500um_image.fits",
+      "image_bytes": 6327360,
+      "image_mtime_ns": 1794665551578305568,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l48.400_1342231859/hspireplw905_25pxmp_1919_p1340_1342231858_1342231859_1462610296724.fits.gz",
+      "coverage_bytes": 7858189,
+      "coverage_mtime_ns": 1794656885967641224
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 50.6,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l50.600_500um_image.fits",
+      "image_bytes": 6356160,
+      "image_mtime_ns": 1794665552235039688,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l50.600_1342231851/hspireplw904_25pxmp_1923_p1536_1342231851_1342231852_1462608958213.fits.gz",
+      "coverage_bytes": 7864372,
+      "coverage_mtime_ns": 1794656899728375771
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 52.8,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l52.800_500um_image.fits",
+      "image_bytes": 6696000,
+      "image_mtime_ns": 1794665552916996328,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l52.800_1342231342/hspireplw892_25pxmp_1927_p1736_1342231341_1342231342_1462608954457.fits.gz",
+      "coverage_bytes": 7862786,
+      "coverage_mtime_ns": 1794656912672613903
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 55.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l55.000_500um_image.fits",
+      "image_bytes": 6361920,
+      "image_mtime_ns": 1794665553595535754,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l55.000_1342219813/hspireplw718_25pxmp_1933_p1941_1342219812_1342219813_1462568296048.fits.gz",
+      "coverage_bytes": 7851728,
+      "coverage_mtime_ns": 1794656926187500244
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 57.2,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l57.200_500um_image.fits",
+      "image_bytes": 6356160,
+      "image_mtime_ns": 1794665554259500172,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l57.200_1342219815/hspireplw718_25pxmp_1937_p2139_1342219814_1342219815_1462592420277.fits.gz",
+      "coverage_bytes": 7838408,
+      "coverage_mtime_ns": 1794656940470078078
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 59.0,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l59.000_500um_image.fits",
+      "image_bytes": 6681600,
+      "image_mtime_ns": 1794665554926531931,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l59.000_1342186235/hspireplw162_25pxmp_1940_p2259_1342186235_1342186236_1462436641865.fits.gz",
+      "coverage_bytes": 7838505,
+      "coverage_mtime_ns": 1794656954467482474
+    },
+    {
+      "band": 500,
+      "nominal_longitude": 60.25,
+      "image": "Maps & Catalog/Map(DS9_Ready)/HiGAL_l60.250_500um_image.fits",
+      "image_bytes": 3605760,
+      "image_mtime_ns": 1794665555581701776,
+      "coverage": "Maps & Catalog/Images/HiGAL_SPIRE_footprint/l60.250_1342231860/hspireplw905_25pxmp_1943_p2406_1342231860_1342231861_1462600352598.fits.gz",
+      "coverage_bytes": 3743206,
+      "coverage_mtime_ns": 1794656967355412956
+    }
+  ],
+  "build_record": {
+    "cutouts_first_written": "2026-11-25T14:53:33+08:00",
+    "cutouts_last_written": "2026-11-25T14:53:57+08:00",
+    "pilot_manifest_written": "2026-11-25T14:53:57+08:00",
+    "cutout_lib_py_last_modified": "2026-11-25T14:58:34+08:00",
+    "cutout_lib_modified_after_cutouts_built": true,
+    "last_cutout_lib_edit": "added Path(cache_dir).mkdir(parents=True, exist_ok=True) in load_valid_mask before an on-demand tile-mask computation (the cached-mask path used by the build is unchanged); earlier edits (shortened FITS comments, NOSTITCH keyword) preceded the build",
+    "verification_rebuild_with_current_scripts": "see rebuild_comparison (outputs/rebuild_comparison.json): all 100 clumps rebuilt into a scratch directory with the current scripts",
+    "rebuild_comparison": {
+      "all_identical": true,
+      "n_hdus_compared": 1300,
+      "arrays_byte_identical": 1300,
+      "arrays_nan_aware_equal": 1300,
+      "header_cards_compared": 40500,
+      "header_differences": 0,
+      "array_differences": 0,
+      "pilot_manifest_identical": true,
+      "pilot_manifest_cells_compared": 14400,
+      "partial_band_diagnostics_identical": true,
+      "sha256_of_comparison_file": "aeaae8439d6e6300b0ccc827607cf751b112d420dcb2ee63bb094b3def7a863b"
+    },
+    "tests_log": {
+      "path": "outputs/tests.log",
+      "sha256": "5503ca1625f1f0657f89db476e8692ff35bc5c7e7c536c9c9b6d801ab90ec3f7",
+      "summary_line": "45 passed in 5.68s",
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0
+    },
+    "other_reruns_recorded_by_author": {
+      "select_pilot_rerun_into_scratch": "pilot_selection.csv, v1_cutout_stats.csv, pilot_selection_summary.json byte-identical",
+      "run_checks_rerun_into_scratch": "automatic_checks.json identical except elapsed_seconds",
+      "coverage_all_rerun": "single_map_coverage_all.csv byte-identical on a second run (earlier today)"
+    }
+  },
+  "tile_validity_summary_all_130_maps": {
+    "n_tiles": 130,
+    "ds9_image_equals_gz_image_true": 130,
+    "n_valid_total": 531208881,
+    "n_pixels_total": 923737199,
+    "n_image_nan_total": 72395648,
+    "n_cov_zero_total": 392528318,
+    "n_cov_pos_image_nan_total": 0,
+    "n_cov_zero_image_finite_total": 320132670
+  },
+  "tile_validity_definition": "valid = (coverage > 0) & isfinite(DS9-ready image); coverage read from the 'coverage' extension of the gzipped source; cached per tile outside the run",
+  "rebuild_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/select_pilot.py",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/build_pilot.py --cache-dir CACHE",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/coverage_all.py --cache-dir CACHE",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/run_checks.py --cache-dir CACHE",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/analyze_pilot.py",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/brightness_loss.py",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/compare_rebuild.py --rebuild SCRATCH_OUT --out outputs/rebuild_comparison.json",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/make_sheets.py --cache-dir CACHE",
+    "PYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider tests",
+    "PYTHONDONTWRITEBYTECODE=1 python scripts/make_provenance.py --cache-dir CACHE"
+  ]
+}

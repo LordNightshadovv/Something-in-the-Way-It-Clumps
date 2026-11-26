@@ -1,0 +1,141 @@
+{
+  "run": "Presence label v3 (class zero)",
+  "date": "2026-11-10",
+  "state": "executes proposed policy v3; not yet reviewed by Codex; not scientifically validated",
+  "policy": "Policies/yso_classification_policy_v3.md",
+  "background_policy": "Policies/yso_classification_policy_v2.md",
+  "upstream_run": "Runs/2026-10-25_yso_classification_v2",
+  "evo_stats_run": "Runs/2026-11-02_evo_stats_v1",
+  "cells": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "expected_parent_clumps": 17596,
+  "labels": {
+    "class_I": [
+      "Class I",
+      "Class I*",
+      "Class I recovered"
+    ],
+    "class_II": [
+      "Class II",
+      "Class II TD"
+    ],
+    "contaminants": [
+      "AGB_CBe",
+      "AGN",
+      "PAH_aperture",
+      "SFG",
+      "shock"
+    ],
+    "eligible_non_excess": "eligible_non_excess",
+    "unclassified": "unclassified",
+    "conflict_labels_that_exclude": [
+      "branch_disagreement",
+      "classification_conflict_class",
+      "classification_conflict_yso_vs_contaminant",
+      "discordant_selection"
+    ],
+    "unknown_or_invalid_labels": "fail the run (invalid_metadata is not defined by policy v3)"
+  },
+  "presence_rule": {
+    "has_detected_yso_1": "primary N_YSO >= 1",
+    "has_detected_yso_0": "primary N_YSO == 0 and held_native N_YSO == 0 and zero linked entities with a conflict label (primary label column)",
+    "has_detected_yso_null": "every other clump; never promoted to 1",
+    "presence_null_reason": [
+      "possible_yso_unresolved (held_native N_YSO > 0)",
+      "conflict (>= 1 linked conflict entity)",
+      "both recorded as 'possible_yso_unresolved;conflict'"
+    ],
+    "N_possible_yso_unresolved": "held_native N_YSO minus primary N_YSO for every clump; the run fails if any value is negative",
+    "carried_unchanged_from_primary": [
+      "N_I",
+      "N_II",
+      "N_YSO",
+      "mean_class",
+      "binary_class"
+    ]
+  },
+  "ukidss_only_entity": "entity with native_ids_json null and entity_id prefix 'UKIDSS GPS DR8:' (both must agree, else the run fails); equivalent to an entity with no GLIMPSE or AllWISE detection",
+  "ukidss": {
+    "table": "Runs/2026-10-22_g3_matching_policy_validation_v1/crossmatch/unique_survey_detections/ukidss.parquet",
+    "join": "UKIDSS-only entity_id suffix after 'UKIDSS GPS DR8:' equals str(sourceID); the same id is the source_id of the UKIDSS row in cell_X_detection_labels.parquet",
+    "ks_columns": [
+      "K_1AperMag3",
+      "K_2AperMag3"
+    ],
+    "ks_column_note": "The table has no single kAperMag3 column. GPS provides two K measurements (K_1, K_2), both retained by the retrieval (ukidss_gps_dr8_wsa_crossid/README.md). Primary Ks rule: the brighter (smaller) of the valid K_1 and K_2 aperture-3 magnitudes. Diagnostic alternative: K_1 only.",
+    "primary_ks_rule": "min_k1_k2",
+    "alternative_ks_rules": [
+      "k1_only"
+    ],
+    "missing_value_rule": "non-finite or <= -99 is missing (WSA sentinel -999999488); a missing Ks never triggers S1",
+    "glimpse_counterpart_column": "GU_candidate_count_within_radius"
+  },
+  "s1": {
+    "primary_threshold_ks": 12.0,
+    "threshold_status": "provisional per policy v3 section 4; not yet justified against GLIMPSE 3.6 um completeness",
+    "scan_thresholds_ks": [
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0
+    ],
+    "trigger": "would-be-zero clump links to a UKIDSS-only entity with GU_candidate_count_within_radius == 0 and Ks < threshold (strict inequality)"
+  },
+  "sensitivities": {
+    "S0": "any linked UKIDSS-only entity turns a would-be-zero clump into null",
+    "S1": "bright-orphan UKIDSS rule above",
+    "S2": "all of the above reported for cells A-D",
+    "S3": "conflict exclusion off; only held_native N_YSO > 0 excludes"
+  },
+  "expected_counts": {
+    "A": {
+      "has_1": 3129,
+      "has_0": 13366,
+      "null_held_native_gt0": 1053,
+      "null_conflict_only": 48
+    },
+    "B": {
+      "has_1": 3656,
+      "has_0": 13285,
+      "null_held_native_gt0": 404,
+      "null_conflict_only": 251
+    },
+    "C": {
+      "has_1": 3742,
+      "has_0": 13297,
+      "null_held_native_gt0": 332,
+      "null_conflict_only": 225
+    },
+    "D": {
+      "has_1": 3732,
+      "has_0": 13281,
+      "null_held_native_gt0": 317,
+      "null_conflict_only": 266
+    }
+  },
+  "expected_cell_A_comparison_rules": {
+    "strict_all_unresolved_exclude": 0,
+    "ukidss_only_ignored": 27,
+    "ukidss_only_and_unclassified_ignored": 905,
+    "v3_presence_rule": 13366
+  },
+  "expected_S0_zeros_per_cell": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "s0_premise": "policy v3 section 4: every one of the 17,596 parents contains at least one UKIDSS-only entity, so S0 leaves zero zeros in every cell",
+  "comparison_rule_definitions": {
+    "resolved_record": "count_eligible and label in {Class I, Class I*, Class I recovered, Class II, Class II TD, eligible_non_excess, PAH_aperture, shock, SFG, AGN, AGB_CBe}",
+    "strict_all_unresolved_exclude": "zero iff primary N_YSO == 0 and every linked entity (UKIDSS-only included) is a resolved record",
+    "ukidss_only_ignored": "as strict, but UKIDSS-only entities never exclude",
+    "ukidss_only_and_unclassified_ignored": "UKIDSS-only entities never exclude; an entity excludes unless (count_eligible and label in resolved labels or 'unclassified'); i.e. counting-excluded entities and conflict labels always exclude"
+  },
+  "authorship": "Implemented by a Claude Sonnet subagent (model sonnet, effort xhigh) directed by Claude Opus 5.5 in Claude Code; date 2026-11-10; session ID unknown."
+}

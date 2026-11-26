@@ -1,0 +1,18 @@
+[23:57:46] PASS  tile-validity cache: 5 tiles recomputed from source maps are bit-identical; signatures match
+[23:57:46] PASS  tile-validity cache: all 130 signatures match the source files
+[23:57:46] PASS  rule_b_all.csv has 17,596 unique parents
+[23:57:46] PASS  every invalid grid pixel is edge or interior (n_invalid = n_edge + n_interior)
+[23:57:46] PASS  ellipse count <= invalid count; filled fraction in [0,1]
+[23:57:46] PASS  strict_A implies option B implies option C
+[23:57:46] PASS  strict numbers equal the pilot: 17,379 = 11,152 / 2,802 / 3,425 (zero-buffer set)
+[23:57:46] PASS  per-parent agreement with the pilot coverage table (complete flags, fields, union gaps, support, sections)
+[23:57:46] PASS  zero-buffer partition sizes are 2,855 / 11,217 / 3,433 (17,505)
+[23:57:46] PASS  47 November-incomplete clumps: 18 validation, 26 training, 3 test
+[23:57:46] PASS  no shared-identity component crosses sections (all 17,596 false)
+[23:57:50] PASS  independent recomputation (explicit weights + BFS) agrees with rule_b_all.csv: 340 clump-bands, 68 clumps (3 map-edge, hole clumps, complete clumps)
+[23:58:15] PASS  builder (pixel extraction) and validity-only table agree for 150 random l < 47 clumps
+[23:58:20] PASS  pilot rebuild: 500/500 band arrays (+masks) bit-identical for bands using the pilot's map (100 clumps); 0 bands use a different map under the B rule
+[23:58:26] PASS  affected cutouts: FITS checksums, NaN/mask rules; model input made for 101 kept clumps, finite, validity channel = 0 exactly where a band was filled; files unchanged
+[23:58:26] PASS  test-section guard: no cutout, manifest, key or brightness table row with l >= 47; no script reads a test y_ file
+[23:58:37] PASS  pytest: all tests pass, none skipped
+[23:58:37] 17/17 checks pass

@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
+  <info>
+    <title>The Planetary Science Journal (AAS Current — Custom, with titles)</title>
+    <id>http://www.zotero.org/styles/the-planetary-science-journal-aas-current-custom</id>
+    <link href="http://www.zotero.org/styles/the-planetary-science-journal-aas-current-custom" rel="self"/>
+    <link href="http://www.zotero.org/styles/nature" rel="template"/>
+    <link href="https://journals.aas.org/references/" rel="documentation"/>
+    <author>
+      <name>Chris Lowder</name>
+      <email>clowder@solar.physics.montana.edu</email>
+    </author>
+    <contributor>
+      <name>Sebastian Karcher</name>
+    </contributor>
+    <category citation-format="author-date"/>
+    <contributor>
+      <name>Codex (custom adaptation; not endorsed by AAS)</name>
+    </contributor>
+    <category field="science"/>
+    <updated>2026-11-11T00:00:00+08:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name sort-separator=", " delimiter=", " and="symbol" initialize-with=". " delimiter-precedes-last="always" name-as-sort-order="all"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="long" delimiter=", " and="symbol" initialize-with=". " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-count">
+    <!-- Sort helper: number of authors; capped at 6 by the sort key so all
+         "et al." (6+ author) entries share one value and sort last. -->
+    <names variable="author">
+      <name form="count"/>
+    </names>
+  </macro>
+  <macro name="issuance">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="year-date">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="editor">
+    <choose>
+      <if type="chapter paper-conference" match="any">
+        <names variable="editor">
+          <label form="short" plural="never" suffix=" "/>
+          <name and="symbol" delimiter=", " delimiter-precedes-last="contextual" initialize-with=". "/>
+        </names>
+      </if>
+    </choose>
+  </macro>
+  <macro name="container-title">
+    <choose>
+      <if type="article-journal">
+        <text variable="container-title" form="short"/>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <choose>
+            <if type="chapter paper-conference" match="any">
+              <text term="in" form="long" plural="false"/>
+            </if>
+          </choose>
+          <text variable="container-title"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="volume">
+    <choose>
+      <if type="article-journal article-magazine" match="any">
+        <text variable="volume"/>
+      </if>
+      <else>
+        <group delimiter=" ">
+          <text term="volume" form="short" text-case="capitalize-first"/>
+          <text variable="volume"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="publisher">
+    <group prefix="(" suffix=")" delimiter="; ">
+      <text macro="edition"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else>
+        <text variable="URL"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="version-access">
+    <choose>
+      <if variable="version">
+        <text variable="version"/>
+      </if>
+      <else-if variable="accessed">
+        <date variable="accessed" prefix="accessed " delimiter="-">
+          <date-part name="year"/>
+          <date-part name="month" form="numeric-leading-zeros"/>
+          <date-part name="day" form="numeric-leading-zeros"/>
+        </date>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="page-or-id">
+    <choose>
+      <if variable="page">
+        <text variable="page-first"/>
+      </if>
+      <else>
+        <text variable="number"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="body">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper" match="any">
+        <group delimiter=", ">
+          <!-- PSJ variant: AAS allows article titles for all references in PSJ -->
+          <text variable="title"/>
+          <text macro="container-title"/>
+          <text variable="volume"/>
+          <text macro="page-or-id"/>
+        </group>
+      </if>
+      <else-if type="software dataset" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text macro="version-access"/>
+          <choose>
+            <if variable="publisher">
+              <text variable="publisher"/>
+            </if>
+            <else>
+              <text variable="archive"/>
+            </else>
+          </choose>
+        </group>
+      </else-if>
+      <else-if type="chapter paper-conference" match="any">
+        <group delimiter=", ">
+          <choose>
+            <if variable="collection-title">
+              <group delimiter=" ">
+                <text variable="collection-title"/>
+                <text variable="collection-number"/>
+              </group>
+              <text variable="container-title"/>
+            </if>
+            <else>
+              <text variable="container-title" prefix="in "/>
+            </else>
+          </choose>
+          <text macro="editor"/>
+        </group>
+        <text macro="publisher" prefix=" "/>
+        <text variable="page-first" prefix=", "/>
+      </else-if>
+      <else-if type="book">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text macro="volume"/>
+        </group>
+        <text macro="publisher" prefix=" "/>
+      </else-if>
+      <else-if type="thesis">
+        <!-- AAS aasjournal.bst (phdthesis): Title, PhD thesis, School -->
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="publisher"/>
+        </group>
+      </else-if>
+      <else-if type="article">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <choose>
+            <if variable="archive">
+              <text variable="archive"/>
+            </if>
+            <else>
+              <text variable="publisher"/>
+            </else>
+          </choose>
+          <text variable="archive_location"/>
+          <text variable="number"/>
+          <text variable="version"/>
+          <text variable="status"/>
+        </group>
+      </else-if>
+      <else>
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="number"/>
+        </group>
+        <text macro="publisher" prefix=" "/>
+        <text macro="version-access" prefix=", "/>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort>
+      <key macro="issuance"/>
+      <key variable="author"/>
+      <key variable="title"/>
+    </sort>
+    <layout delimiter="; " prefix="(" suffix=")">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author-short"/>
+          <text macro="year-date"/>
+        </group>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography et-al-min="6" et-al-use-first="3" entry-spacing="0">
+    <sort>
+      <!-- AAS: alphabetical by authors; "et al." entries grouped last after
+           the same first three authors; then chronological. -->
+      <key variable="author" names-min="4" names-use-first="3"/>
+      <key macro="author-count" names-min="6" names-use-first="6"/>
+      <key variable="author" names-min="6" names-use-first="5"/>
+      <key macro="issuance"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author"/>
+          <text macro="issuance"/>
+        </group>
+        <text macro="body"/>
+        <text macro="access"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

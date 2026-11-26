@@ -1,0 +1,125 @@
+{
+ "label": "IMPORT STEP: run's model_input.py imported once; source not read by me",
+ "public_api_signatures": {
+  "ModelInput": {
+   "signature": "(x: 'np.ndarray', filled: 'np.ndarray', validity: 'np.ndarray', background: 'Dict[int, Optional[float]]', n_filled: 'Dict[int, int]', channels: 'Tuple[str, ...]' = ('B70', 'B160', 'B250', 'B350', 'B500', 'ELLIPSE', 'VALIDITY'), normalized: 'bool' = False, note: 'str' = 'arrays before asinh; normalization constants are not fitted; filled pixels are lower bounds, never use them for background, totals, peaks or normalization', meta: 'dict' = <factory>) -> None",
+   "doc": "ModelInput(x: 'np.ndarray', filled: 'np.ndarray', validity: 'np.ndarray', background: 'Dict[int, Optional[float]]', n_filled: 'Dict[int, int]', channels: 'Tuple"
+  },
+  "filled_masks": {
+   "signature": "(valid: 'Dict[int, np.ndarray]') -> 'np.ndarray'",
+   "doc": "(5, 50, 50) bool: pixels a model input would fill, in band order 70..500."
+  },
+  "filled_masks_from_fits": {
+   "signature": "(path: 'Path') -> 'np.ndarray'",
+   "doc": "(5, 50, 50) bool: the pixels ``model_input_from_fits`` fills for this stored cutout (stored mask == 0)."
+  },
+  "make_model_input": {
+   "signature": "(img: 'Dict[int, np.ndarray]', valid: 'Dict[int, np.ndarray]', ellipse: 'np.ndarray', background: 'Dict[int, Optional[float]]', subtract_bands: 'Sequence[int]' = (70, 160)) -> 'ModelInput'",
+   "doc": "Assemble the seven channels from stored arrays (see module docstring for the order of steps)."
+  },
+  "model_input_from_fits": {
+   "signature": "(path: 'Path') -> 'ModelInput'",
+   "doc": ""
+  },
+  "nearest_valid_fill": {
+   "signature": "(img: 'np.ndarray', valid: 'np.ndarray') -> 'Tuple[np.ndarray, np.ndarray]'",
+   "doc": "Fill the invalid pixels of one band from the nearest valid pixel of the same band."
+  },
+  "read_stored_clump": {
+   "signature": "(path: 'Path') -> 'dict'",
+   "doc": "Read a stored cutout (pilot / option-B FITS layout) without altering anything."
+  },
+  "valid_only_background": {
+   "signature": "(img: 'np.ndarray', filled_mask: 'np.ndarray', geometry: 'np.ndarray') -> 'dict'",
+   "doc": "Clipped-median background (pilot estimator) using only unfilled, background-eligible pixels."
+  },
+  "valid_only_peak": {
+   "signature": "(img: 'np.ndarray', filled_mask: 'np.ndarray') -> 'float'",
+   "doc": "Maximum over pixels that were NOT filled."
+  },
+  "valid_only_total": {
+   "signature": "(img: 'np.ndarray', filled_mask: 'np.ndarray', region: 'Optional[np.ndarray]' = None) -> 'float'",
+   "doc": "Sum over pixels that were NOT filled (optionally within ``region``)."
+  }
+ },
+ "fill_function_names_found": [
+  "filled_masks",
+  "filled_masks_from_fits",
+  "nearest_valid_fill"
+ ],
+ "attempts": [
+  {
+   "function": "filled_masks",
+   "call": "f(img)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "IndexError('index 70 is out of bounds for axis 0 with size 50')"
+  },
+  {
+   "function": "filled_masks",
+   "call": "f(img, valid)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError('filled_masks() takes 1 positional argument but 2 were given')"
+  },
+  {
+   "function": "filled_masks",
+   "call": "f(img, ~valid)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError('filled_masks() takes 1 positional argument but 2 were given')"
+  },
+  {
+   "function": "filled_masks_from_fits",
+   "call": "f(img)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError('expected str, bytes or os.PathLike object, not ndarray')"
+  },
+  {
+   "function": "filled_masks_from_fits",
+   "call": "f(img, valid)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError('filled_masks_from_fits() takes 1 positional argument but 2 were given')"
+  },
+  {
+   "function": "filled_masks_from_fits",
+   "call": "f(img, ~valid)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError('filled_masks_from_fits() takes 1 positional argument but 2 were given')"
+  },
+  {
+   "function": "nearest_valid_fill",
+   "call": "f(img)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "TypeError(\"nearest_valid_fill() missing 1 required positional argument: 'valid'\")"
+  },
+  {
+   "function": "nearest_valid_fill",
+   "call": "f(img, valid)",
+   "images_tried": 6,
+   "images_equal": 6,
+   "error": null
+  },
+  {
+   "function": "nearest_valid_fill",
+   "call": "f(img, ~valid)",
+   "images_tried": 0,
+   "images_equal": 0,
+   "error": "ValueError('a pixel marked valid is not finite')"
+  }
+ ],
+ "matched_call": {
+  "function": "nearest_valid_fill",
+  "call": "f(img, valid)"
+ },
+ "comparison_recovered_clumps": {
+  "n_band_images": 405,
+  "n_identical": 405,
+  "n_pixels_different": 0,
+  "mismatches": []
+ }
+}

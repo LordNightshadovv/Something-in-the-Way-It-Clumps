@@ -1,0 +1,2 @@
+KEY_unblinded.csv maps sheet row -> clump id and carries the cell-D labels, group, status and reasons.
+Do not open it before the first by-eye pass.  label_source: y_v2_v3.1 = model_ready_assembly_v2 y_ files (v3.1 presence labels, zero-buffer clumps), master_v1_v3 = Nov 15 master catalogue (historical v3 labels) for clumps outside the zero-buffer set.  Train/validation clumps only (pmw_glon < 47).

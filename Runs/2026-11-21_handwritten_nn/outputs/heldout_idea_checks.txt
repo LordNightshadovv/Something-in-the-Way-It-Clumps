@@ -1,0 +1,73 @@
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+<stdin>:15: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+Held-out checks of each hand-written idea (validation and test pooled separately).
+
+== presence train n=10284 mean y=0.214 mean pred=0.214
+ surf_dens quintile  y: [0.087 0.134 0.18  0.277 0.391]  pred: [0.116 0.139 0.184 0.245 0.386]
+ t_bol band          y: {'<24K': 0.152, '24-29K': 0.207, '>29K': 0.327}  n: {'<24K': 6022, '>29K': 3371, '24-29K': 891}
+ 70um group          y: {'70_blue': 0.285, '70_red': 0.391, 'no70': 0.145}  pred: {'70_blue': 0.321, '70_red': 0.355, 'no70': 0.145}
+ temp quintile       y: [0.228 0.206 0.208 0.21  0.217]
+ top decile          pred 0.511  obs 0.417
+  unit tbol_protostellar          active=0.40  mean h|y1=0.293 |y0=0.181  AP(h)=0.267
+  unit dense_surface              active=0.64  mean h|y1=0.486 |y0=0.211  AP(h)=0.350
+  unit diffuse_starless_absence   active=0.48  mean h|y1=0.162 |y0=0.426  AP(h)=0.181
+  unit red_70um_embedded          active=0.17  mean h|y1=0.197 |y0=0.087  AP(h)=0.265
+
+== presence validation n=1815 mean y=0.241 mean pred=0.265
+ surf_dens quintile  y: [0.091 0.127 0.215 0.295 0.477]  pred: [0.144 0.189 0.228 0.29  0.472]
+ t_bol band          y: {'<24K': 0.169, '24-29K': 0.249, '>29K': 0.34}  n: {'<24K': 946, '>29K': 668, '24-29K': 201}
+ 70um group          y: {'70_blue': 0.279, '70_red': 0.419, 'no70': 0.15}  pred: {'70_blue': 0.336, '70_red': 0.402, 'no70': 0.179}
+ temp quintile       y: [0.259 0.24  0.218 0.267 0.22 ]
+ top decile          pred 0.613  obs 0.533
+  unit tbol_protostellar          active=0.47  mean h|y1=0.290 |y0=0.199  AP(h)=0.288
+  unit dense_surface              active=0.77  mean h|y1=0.833 |y0=0.328  AP(h)=0.433
+  unit diffuse_starless_absence   active=0.31  mean h|y1=0.090 |y0=0.256  AP(h)=0.220
+  unit red_70um_embedded          active=0.24  mean h|y1=0.319 |y0=0.129  AP(h)=0.327
+
+== presence test n=2464 mean y=0.263 mean pred=0.168
+ surf_dens quintile  y: [0.079 0.15  0.226 0.351 0.511]  pred: [0.102 0.101 0.127 0.192 0.319]
+ t_bol band          y: {'<24K': 0.185, '24-29K': 0.182, '>29K': 0.455}  n: {'<24K': 1597, '>29K': 719, '24-29K': 148}
+ 70um group          y: {'70_blue': 0.389, '70_red': 0.562, 'no70': 0.18}  pred: {'70_blue': 0.296, '70_red': 0.319, 'no70': 0.112}
+ temp quintile       y: [0.26  0.266 0.25  0.276 0.266]
+ top decile          pred 0.423  obs 0.607
+  unit tbol_protostellar          active=0.34  mean h|y1=0.312 |y0=0.134  AP(h)=0.373
+  unit dense_surface              active=0.52  mean h|y1=0.269 |y0=0.109  AP(h)=0.432
+  unit diffuse_starless_absence   active=0.65  mean h|y1=0.280 |y0=0.708  AP(h)=0.206
+  unit red_70um_embedded          active=0.13  mean h|y1=0.153 |y0=0.041  AP(h)=0.353
+
+== regression train n=2199 mean y=1.452 mean pred=1.455
+ surf_dens quintile  y: [1.623 1.563 1.45  1.346 1.276]  pred: [1.574 1.558 1.497 1.383 1.265]
+ t_bol band          y: {'<24K': 1.582, '24-29K': 1.475, '>29K': 1.34}  n: {'>29K': 1102, '<24K': 913, '24-29K': 184}
+ 70um group          y: {'70_blue': 1.349, '70_red': 1.331, 'no70': 1.596}  pred: {'70_blue': 1.33, '70_red': 1.355, 'no70': 1.601}
+ temp quintile       y: [1.519 1.481 1.445 1.449 1.364]
+ top decile          pred 1.755  obs 1.714
+  unit dense_embedded             active=0.97  corr(h,y)=-0.210  sign(w2)=-1
+  unit diffuse_starless_field     active=0.49  corr(h,y)=+0.321  sign(w2)=+1
+  unit protostellar_warm_red      active=0.54  corr(h,y)=-0.225  sign(w2)=-1
+  unit luminous_distant           active=0.44  corr(h,y)=-0.111  sign(w2)=-1
+
+== regression validation n=437 mean y=1.372 mean pred=1.379
+ surf_dens quintile  y: [1.528 1.451 1.334 1.309 1.237]  pred: [1.526 1.473 1.376 1.302 1.221]
+ t_bol band          y: {'<24K': 1.522, '24-29K': 1.438, '>29K': 1.252}  n: {'>29K': 227, '<24K': 160, '24-29K': 50}
+ 70um group          y: {'70_blue': 1.248, '70_red': 1.321, 'no70': 1.528}  pred: {'70_blue': 1.304, '70_red': 1.323, 'no70': 1.502}
+ temp quintile       y: [1.388 1.381 1.428 1.391 1.273]
+ top decile          pred 1.692  obs 1.773
+  unit dense_embedded             active=0.99  corr(h,y)=-0.085  sign(w2)=-1
+  unit diffuse_starless_field     active=0.36  corr(h,y)=+0.360  sign(w2)=+1
+  unit protostellar_warm_red      active=0.62  corr(h,y)=-0.130  sign(w2)=-1
+  unit luminous_distant           active=0.47  corr(h,y)=-0.038  sign(w2)=-1
+
+== regression test n=649 mean y=1.485 mean pred=1.513
+ surf_dens quintile  y: [1.595 1.601 1.451 1.441 1.339]  pred: [1.608 1.582 1.548 1.493 1.332]
+ t_bol band          y: {'<24K': 1.544, '24-29K': 1.494, '>29K': 1.432}  n: {'>29K': 327, '<24K': 295, '24-29K': 27}
+ 70um group          y: {'70_blue': 1.471, '70_red': 1.382, 'no70': 1.546}  pred: {'70_blue': 1.35, '70_red': 1.371, 'no70': 1.674}
+ temp quintile       y: [1.419 1.498 1.482 1.532 1.495]
+ top decile          pred 1.788  obs 1.708
+  unit dense_embedded             active=0.97  corr(h,y)=-0.187  sign(w2)=-1
+  unit diffuse_starless_field     active=0.57  corr(h,y)=+0.197  sign(w2)=+1
+  unit protostellar_warm_red      active=0.51  corr(h,y)=-0.126  sign(w2)=-1
+  unit luminous_distant           active=0.19  corr(h,y)=-0.123  sign(w2)=-1

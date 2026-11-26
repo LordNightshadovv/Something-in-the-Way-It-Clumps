@@ -1,0 +1,284 @@
+{
+  "dataset": {
+    "task": "classification",
+    "cell": "A",
+    "buffer": 0,
+    "feature_set": "base"
+  },
+  "train": {
+    "partition": "train",
+    "cell": "A",
+    "buffer_arcmin": 0,
+    "task": "classification",
+    "target": "binary_class",
+    "feature_set": "base",
+    "complete_physical": true,
+    "input_sha256": {
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+      "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+      "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+    },
+    "partition_rows": 11217,
+    "binary_eligible_rows": 1959,
+    "binary_eligible_in_sky_region_rows": 1959,
+    "binary_eligible_in_sky_region_complete_physical_rows": 1874,
+    "rows": 1874,
+    "components": 1835,
+    "invalid_distance_rows_in_sample": 0,
+    "missing_by_feature": {
+      "mass": 0,
+      "temp": 0,
+      "l_bol": 0,
+      "t_bol": 0,
+      "lratio": 0,
+      "surf_dens": 0,
+      "l_bol_over_mass": 0,
+      "f70_1kpc": 850,
+      "f160_1kpc": 213,
+      "f250_1kpc": 0,
+      "f350_1kpc": 0,
+      "f500_1kpc": 173,
+      "color_70_250": 850,
+      "color_250_350": 0
+    },
+    "class_counts": {
+      "0": 1047,
+      "1": 827
+    }
+  },
+  "validation": {
+    "partition": "validation",
+    "cell": "A",
+    "buffer_arcmin": 0,
+    "task": "classification",
+    "target": "binary_class",
+    "feature_set": "base",
+    "complete_physical": true,
+    "input_sha256": {
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+      "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+      "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+    },
+    "partition_rows": 2855,
+    "binary_eligible_rows": 515,
+    "binary_eligible_in_sky_region_rows": 515,
+    "binary_eligible_in_sky_region_complete_physical_rows": 398,
+    "rows": 398,
+    "components": 391,
+    "invalid_distance_rows_in_sample": 0,
+    "missing_by_feature": {
+      "mass": 0,
+      "temp": 0,
+      "l_bol": 0,
+      "t_bol": 0,
+      "lratio": 0,
+      "surf_dens": 0,
+      "l_bol_over_mass": 0,
+      "f70_1kpc": 139,
+      "f160_1kpc": 26,
+      "f250_1kpc": 0,
+      "f350_1kpc": 0,
+      "f500_1kpc": 56,
+      "color_70_250": 139,
+      "color_250_350": 0
+    },
+    "class_counts": {
+      "0": 260,
+      "1": 138
+    }
+  },
+  "model": {
+    "estimator": "lightgbm",
+    "task": "classification",
+    "sample_weights": "equal",
+    "prediction_clip": null,
+    "device": "cuda",
+    "seed": 42,
+    "jobs": 4,
+    "feature_set": "base",
+    "selection": "all",
+    "selected_features": [
+      "mass",
+      "temp",
+      "l_bol",
+      "t_bol",
+      "lratio",
+      "surf_dens",
+      "l_bol_over_mass",
+      "f70_1kpc",
+      "f160_1kpc",
+      "f250_1kpc",
+      "f350_1kpc",
+      "f500_1kpc",
+      "color_70_250",
+      "color_250_350"
+    ],
+    "constant_or_unobserved_features": [],
+    "tentative_features": [],
+    "parameters": {
+      "learning_rate": 0.2,
+      "n_estimators": 800,
+      "num_leaves": 25
+    },
+    "parameter_source": "Maruccia Table 3 base PS, all features",
+    "importance_kind": "lightgbm_gain_and_split",
+    "missing_treatment": "lightgbm_native",
+    "selection_importance": null,
+    "feature_importances": [
+      {
+        "feature": "mass",
+        "gain": 553.1540696157681,
+        "split": 1566
+      },
+      {
+        "feature": "temp",
+        "gain": 308.39942083886126,
+        "split": 1009
+      },
+      {
+        "feature": "l_bol",
+        "gain": 338.15209691719065,
+        "split": 1220
+      },
+      {
+        "feature": "t_bol",
+        "gain": 427.5894717620249,
+        "split": 1061
+      },
+      {
+        "feature": "lratio",
+        "gain": 317.2163586812094,
+        "split": 1018
+      },
+      {
+        "feature": "surf_dens",
+        "gain": 875.3548548432591,
+        "split": 1851
+      },
+      {
+        "feature": "l_bol_over_mass",
+        "gain": 411.59685837501456,
+        "split": 1019
+      },
+      {
+        "feature": "f70_1kpc",
+        "gain": 530.8136953939975,
+        "split": 725
+      },
+      {
+        "feature": "f160_1kpc",
+        "gain": 617.3482655267435,
+        "split": 1764
+      },
+      {
+        "feature": "f250_1kpc",
+        "gain": 413.250191692372,
+        "split": 1391
+      },
+      {
+        "feature": "f350_1kpc",
+        "gain": 511.4683683411058,
+        "split": 1521
+      },
+      {
+        "feature": "f500_1kpc",
+        "gain": 768.0691979673575,
+        "split": 2258
+      },
+      {
+        "feature": "color_70_250",
+        "gain": 450.754643147513,
+        "split": 950
+      },
+      {
+        "feature": "color_250_350",
+        "gain": 610.5037252680922,
+        "split": 1847
+      }
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.6331658291457286,
+    "macro_f1": 0.5796585648148148,
+    "class1_recall": 0.39855072463768115,
+    "classification_report": {
+      "0": {
+        "precision": 0.7035714285714286,
+        "recall": 0.7576923076923077,
+        "f1-score": 0.7296296296296296,
+        "support": 260.0
+      },
+      "1": {
+        "precision": 0.4661016949152542,
+        "recall": 0.39855072463768115,
+        "f1-score": 0.4296875,
+        "support": 138.0
+      },
+      "accuracy": 0.6331658291457286,
+      "macro avg": {
+        "precision": 0.5848365617433414,
+        "recall": 0.5781215161649944,
+        "f1-score": 0.5796585648148148,
+        "support": 398.0
+      },
+      "weighted avg": {
+        "precision": 0.6212326767006948,
+        "recall": 0.6331658291457286,
+        "f1-score": 0.6256295947329239,
+        "support": 398.0
+      }
+    },
+    "confusion_matrix_true_by_predicted_0_1": [
+      [
+        197,
+        63
+      ],
+      [
+        83,
+        55
+      ]
+    ]
+  },
+  "model_sha256": "918ef2420fcfa6cbaead42e7dea4abfc701a5b39739af779627c65abac8fba99",
+  "paper_reference": {
+    "source": "https://doi.org/10.1016/j.ascom.2025.100985",
+    "sample": {
+      "0": 3552,
+      "1": 2523
+    },
+    "test": {
+      "0": 1059,
+      "1": 764
+    },
+    "table4_base_all": {
+      "accuracy": 0.63,
+      "macro_f1": 0.55,
+      "class1_recall": 0.24
+    },
+    "table4_base_selected": {
+      "accuracy": 0.63,
+      "macro_f1": 0.53,
+      "class1_recall": 0.2
+    }
+  },
+  "python": "3.11.18",
+  "versions": {
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scipy": "1.11.4",
+    "joblib": "1.2.0",
+    "scikit-learn": "1.3.0",
+    "lightgbm": "4.6.0"
+  },
+  "code_sha256": {
+    "model.py": "7a10cde38000f0acc39573257ecacef1c927bad8e8fac629f22e092370291ac7",
+    "data.py": "d6a7d23b95af6b761584b6be14c72095ab48d0d9b16b1233d6072fbaf618ca05",
+    "run.py": "a2ea346d10c6d26b18d3579f3ece9e47659ae373668bba30a04be54fc4196345"
+  }
+}

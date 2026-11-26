@@ -10,8 +10,9 @@ The included backup contains survey catalogues, cross-matching and YSO classific
 - `Runs/`: recorded pipeline runs and their documentation.
 - `Policies/`: matching and classification choices.
 - `Reviews/`: reviews with their existing authorship and provenance.
-- `Explainer Notes & Visuals/`: learning notes and scientific diagrams.
-- `Paper/`, root documents and scripts: research writing and supporting work.
+- [Explainer Notes & Visuals](<Explainer Notes & Visuals/README.md>): learning notes and scientific diagrams, including the YSO foundations syllabus and galactic sky explorer.
+- [Research planning](docs/planning/): the multimodal AI track plan. Proposals and other planning documents stay local and private.
+- `Paper/`: research writing and [citation styles](Paper/citation-styles/aas-current-custom/README.md).
 
 ## Research backup restoration
 

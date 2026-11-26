@@ -1,0 +1,183 @@
+{
+  "all_pass": true,
+  "n_checks": 17,
+  "elapsed_seconds": 55.9,
+  "checks": [
+    {
+      "check": "tile-validity cache: 5 tiles recomputed from source maps are bit-identical; signatures match",
+      "pass": true,
+      "detail": [
+        {
+          "tile": "HiGAL_l31.563_70um_image.fits",
+          "band": 70,
+          "signature_ok": true,
+          "bit_identical": true,
+          "n_valid": 3906381,
+          "ds9_image_equals_gz_image": true
+        },
+        {
+          "tile": "HiGAL_l28.600_160um_image.fits",
+          "band": 160,
+          "signature_ok": true,
+          "bit_identical": true,
+          "n_valid": 8606863,
+          "ds9_image_equals_gz_image": true
+        },
+        {
+          "tile": "HiGAL_l15.400_250um_image.fits",
+          "band": 250,
+          "signature_ok": true,
+          "bit_identical": true,
+          "n_valid": 2657909,
+          "ds9_image_equals_gz_image": true
+        },
+        {
+          "tile": "HiGAL_l08.800_350um_image.fits",
+          "band": 350,
+          "signature_ok": true,
+          "bit_identical": true,
+          "n_valid": 962628,
+          "ds9_image_equals_gz_image": true
+        },
+        {
+          "tile": "HiGAL_l55.000_500um_image.fits",
+          "band": 500,
+          "signature_ok": true,
+          "bit_identical": true,
+          "n_valid": 488275,
+          "ds9_image_equals_gz_image": true
+        }
+      ]
+    },
+    {
+      "check": "tile-validity cache: all 130 signatures match the source files",
+      "pass": true,
+      "detail": {
+        "stale": 0
+      }
+    },
+    {
+      "check": "rule_b_all.csv has 17,596 unique parents",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "every invalid grid pixel is edge or interior (n_invalid = n_edge + n_interior)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "ellipse count <= invalid count; filled fraction in [0,1]",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "strict_A implies option B implies option C",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "strict numbers equal the pilot: 17,379 = 11,152 / 2,802 / 3,425 (zero-buffer set)",
+      "pass": true,
+      "detail": {
+        "validation": 2802,
+        "train": 11152,
+        "test": 3425
+      }
+    },
+    {
+      "check": "per-parent agreement with the pilot coverage table (complete flags, fields, union gaps, support, sections)",
+      "pass": true,
+      "detail": {
+        "70": {
+          "single_complete": 0,
+          "single_field_lon_when_complete": 0,
+          "n_missing_union": 0,
+          "clump_ids_single_complete": []
+        },
+        "160": {
+          "single_complete": 0,
+          "single_field_lon_when_complete": 0,
+          "n_missing_union": 0,
+          "clump_ids_single_complete": []
+        },
+        "250": {
+          "single_complete": 0,
+          "single_field_lon_when_complete": 0,
+          "n_missing_union": 0,
+          "clump_ids_single_complete": []
+        },
+        "350": {
+          "single_complete": 0,
+          "single_field_lon_when_complete": 0,
+          "n_missing_union": 0,
+          "clump_ids_single_complete": []
+        },
+        "500": {
+          "single_complete": 0,
+          "single_field_lon_when_complete": 0,
+          "n_missing_union": 0,
+          "clump_ids_single_complete": []
+        }
+      }
+    },
+    {
+      "check": "zero-buffer partition sizes are 2,855 / 11,217 / 3,433 (17,505)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "47 November-incomplete clumps: 18 validation, 26 training, 3 test",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "no shared-identity component crosses sections (all 17,596 false)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "independent recomputation (explicit weights + BFS) agrees with rule_b_all.csv: 340 clump-bands, 68 clumps (3 map-edge, hole clumps, complete clumps)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "builder (pixel extraction) and validity-only table agree for 150 random l < 47 clumps",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "pilot rebuild: 500/500 band arrays (+masks) bit-identical for bands using the pilot's map (100 clumps); 0 bands use a different map under the B rule",
+      "pass": true,
+      "detail": {
+        "differences": [],
+        "bands_with_different_map": []
+      }
+    },
+    {
+      "check": "affected cutouts: FITS checksums, NaN/mask rules; model input made for 101 kept clumps, finite, validity channel = 0 exactly where a band was filled; files unchanged",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "test-section guard: no cutout, manifest, key or brightness table row with l >= 47; no script reads a test y_ file",
+      "pass": true,
+      "detail": {
+        "outputs": [],
+        "scripts": []
+      }
+    },
+    {
+      "check": "pytest: all tests pass, none skipped",
+      "pass": true,
+      "detail": [
+        "============================= 30 passed in 11.22s =============================="
+      ]
+    }
+  ],
+  "pilot_rebuild": {
+    "n_arrays": 500,
+    "n_identical": 500,
+    "different_map_bands": []
+  }
+}

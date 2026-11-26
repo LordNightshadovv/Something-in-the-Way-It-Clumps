@@ -1,0 +1,235 @@
+{
+  "dataset": {
+    "task": "regression",
+    "cell": "A",
+    "buffer": 0,
+    "feature_set": "base"
+  },
+  "train": {
+    "partition": "train",
+    "cell": "A",
+    "buffer_arcmin": 0,
+    "task": "regression",
+    "target": "mean_class",
+    "feature_set": "base",
+    "complete_physical": true,
+    "input_sha256": {
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+      "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+      "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+    },
+    "partition_rows": 11217,
+    "mean_class_eligible_rows": 1959,
+    "mean_class_eligible_in_sky_region_rows": 1959,
+    "mean_class_eligible_in_sky_region_complete_physical_rows": 1874,
+    "rows": 1874,
+    "components": 1835,
+    "invalid_distance_rows_in_sample": 0,
+    "missing_by_feature": {
+      "mass": 0,
+      "temp": 0,
+      "l_bol": 0,
+      "t_bol": 0,
+      "lratio": 0,
+      "surf_dens": 0,
+      "l_bol_over_mass": 0,
+      "f70_1kpc": 850,
+      "f160_1kpc": 213,
+      "f250_1kpc": 0,
+      "f350_1kpc": 0,
+      "f500_1kpc": 173,
+      "color_70_250": 850,
+      "color_250_350": 0
+    },
+    "mean_class_summary": {
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "mean": 1.4736481679117752,
+      "fractional_rows": 152
+    }
+  },
+  "validation": {
+    "partition": "validation",
+    "cell": "A",
+    "buffer_arcmin": 0,
+    "task": "regression",
+    "target": "mean_class",
+    "feature_set": "base",
+    "complete_physical": true,
+    "input_sha256": {
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+      "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+      "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+      "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+    },
+    "partition_rows": 2855,
+    "mean_class_eligible_rows": 515,
+    "mean_class_eligible_in_sky_region_rows": 515,
+    "mean_class_eligible_in_sky_region_complete_physical_rows": 398,
+    "rows": 398,
+    "components": 391,
+    "invalid_distance_rows_in_sample": 0,
+    "missing_by_feature": {
+      "mass": 0,
+      "temp": 0,
+      "l_bol": 0,
+      "t_bol": 0,
+      "lratio": 0,
+      "surf_dens": 0,
+      "l_bol_over_mass": 0,
+      "f70_1kpc": 139,
+      "f160_1kpc": 26,
+      "f250_1kpc": 0,
+      "f350_1kpc": 0,
+      "f500_1kpc": 56,
+      "color_70_250": 139,
+      "color_250_350": 0
+    },
+    "mean_class_summary": {
+      "minimum": 1.0,
+      "maximum": 2.0,
+      "mean": 1.3943467336683417,
+      "fractional_rows": 54
+    }
+  },
+  "model": {
+    "estimator": "lightgbm",
+    "task": "regression",
+    "sample_weights": "equal",
+    "prediction_clip": [
+      1.0,
+      2.0
+    ],
+    "device": "cuda",
+    "seed": 42,
+    "jobs": 4,
+    "feature_set": "base",
+    "selection": "all",
+    "selected_features": [
+      "mass",
+      "temp",
+      "l_bol",
+      "t_bol",
+      "lratio",
+      "surf_dens",
+      "l_bol_over_mass",
+      "f70_1kpc",
+      "f160_1kpc",
+      "f250_1kpc",
+      "f350_1kpc",
+      "f500_1kpc",
+      "color_70_250",
+      "color_250_350"
+    ],
+    "constant_or_unobserved_features": [],
+    "tentative_features": [],
+    "parameters": {
+      "learning_rate": 0.2,
+      "n_estimators": 800,
+      "num_leaves": 25
+    },
+    "parameter_source": "Maruccia Table 3 base PS, all features, adapted to squared-error regression",
+    "importance_kind": "lightgbm_gain_and_split",
+    "missing_treatment": "lightgbm_native",
+    "selection_importance": null,
+    "feature_importances": [
+      {
+        "feature": "mass",
+        "gain": 96.46710022751358,
+        "split": 1384
+      },
+      {
+        "feature": "temp",
+        "gain": 52.51962947318407,
+        "split": 863
+      },
+      {
+        "feature": "l_bol",
+        "gain": 63.064300710137104,
+        "split": 1536
+      },
+      {
+        "feature": "t_bol",
+        "gain": 60.09723556932295,
+        "split": 1029
+      },
+      {
+        "feature": "lratio",
+        "gain": 52.623049052080205,
+        "split": 991
+      },
+      {
+        "feature": "surf_dens",
+        "gain": 145.55535189956026,
+        "split": 1587
+      },
+      {
+        "feature": "l_bol_over_mass",
+        "gain": 61.222526627499974,
+        "split": 1108
+      },
+      {
+        "feature": "f70_1kpc",
+        "gain": 100.21896354803903,
+        "split": 732
+      },
+      {
+        "feature": "f160_1kpc",
+        "gain": 116.58276196014049,
+        "split": 1955
+      },
+      {
+        "feature": "f250_1kpc",
+        "gain": 73.60681112022394,
+        "split": 1435
+      },
+      {
+        "feature": "f350_1kpc",
+        "gain": 80.39542780461306,
+        "split": 1702
+      },
+      {
+        "feature": "f500_1kpc",
+        "gain": 124.92698547617147,
+        "split": 2252
+      },
+      {
+        "feature": "color_70_250",
+        "gain": 73.29087623349369,
+        "split": 865
+      },
+      {
+        "feature": "color_250_350",
+        "gain": 94.93903557303292,
+        "split": 1761
+      }
+    ]
+  },
+  "metrics": {
+    "mse": 0.23449475358732155,
+    "rmse": 0.4842465834544644,
+    "mae": 0.4095907401034011,
+    "raw_mse": 0.24058498052475677,
+    "clipped_count": 37
+  },
+  "model_sha256": "3f37ec0b298afbbebb94d95adb8b4f34a0b07fdfee10e4ffe7a09618c4d9bf49",
+  "python": "3.11.18",
+  "versions": {
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scipy": "1.11.4",
+    "joblib": "1.2.0",
+    "scikit-learn": "1.3.0",
+    "lightgbm": "4.6.0"
+  },
+  "code_sha256": {
+    "model.py": "7a10cde38000f0acc39573257ecacef1c927bad8e8fac629f22e092370291ac7",
+    "data.py": "d6a7d23b95af6b761584b6be14c72095ab48d0d9b16b1233d6072fbaf618ca05",
+    "run.py": "a2ea346d10c6d26b18d3579f3ece9e47659ae373668bba30a04be54fc4196345"
+  }
+}

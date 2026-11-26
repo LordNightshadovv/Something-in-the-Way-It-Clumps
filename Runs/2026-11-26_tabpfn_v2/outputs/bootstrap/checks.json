@@ -1,0 +1,92 @@
+{
+  "B": 10000,
+  "batch": 500,
+  "classification_and_regression_same_rows_and_components": true,
+  "reproduction_check": {
+    "max_abs_diff": 4.440892098500626e-16,
+    "n_values": 66,
+    "tolerance": 1e-09
+  },
+  "rng": "numpy.random.default_rng(20261126), fresh per task and level",
+  "seed": 20261126,
+  "tasks": {
+    "classification": {
+      "component_size_counts": {
+        "1": 609,
+        "2": 17,
+        "3": 2
+      },
+      "consistency": {
+        "lightgbm_week9_vs_neural_run_max_abs_diff": 0.0,
+        "random_forest_week9_vs_neural_run_max_abs_diff": 0.0
+      },
+      "ids_aligned_to_tabpfn_file": true,
+      "largest_component_rows": 3,
+      "meta_components": 628,
+      "n_components": 628,
+      "n_rows": 649
+    },
+    "presence": {
+      "component_size_counts": {
+        "1": 2327,
+        "2": 61,
+        "3": 5
+      },
+      "consistency": {
+        "lightgbm_week9_vs_neural_run_max_abs_diff": 3.3881317890172014e-21,
+        "random_forest_week9_vs_neural_run_max_abs_diff": 0.0
+      },
+      "ids_aligned_to_tabpfn_file": true,
+      "largest_component_rows": 3,
+      "meta_components": 2393,
+      "n_components": 2393,
+      "n_rows": 2464
+    },
+    "regression": {
+      "component_size_counts": {
+        "1": 609,
+        "2": 17,
+        "3": 2
+      },
+      "consistency": {
+        "lightgbm_week9_vs_neural_run_max_abs_diff": 0.0,
+        "random_forest_week9_vs_neural_run_max_abs_diff": 4.440892098500626e-16
+      },
+      "ids_aligned_to_tabpfn_file": true,
+      "largest_component_rows": 3,
+      "meta_components": 628,
+      "n_components": 628,
+      "n_rows": 649
+    }
+  },
+  "undefined_replicates_by_task_level_metric": {
+    "classification/clump/accuracy": 0,
+    "classification/clump/average_precision": 0,
+    "classification/clump/log_loss": 0,
+    "classification/clump/roc_auc": 0,
+    "classification/cluster/accuracy": 0,
+    "classification/cluster/average_precision": 0,
+    "classification/cluster/log_loss": 0,
+    "classification/cluster/roc_auc": 0,
+    "presence/clump/accuracy": 0,
+    "presence/clump/average_precision": 0,
+    "presence/clump/log_loss": 0,
+    "presence/clump/roc_auc": 0,
+    "presence/cluster/accuracy": 0,
+    "presence/cluster/average_precision": 0,
+    "presence/cluster/log_loss": 0,
+    "presence/cluster/roc_auc": 0,
+    "regression/clump/mae": 0,
+    "regression/clump/rmse": 0,
+    "regression/cluster/mae": 0,
+    "regression/cluster/rmse": 0
+  },
+  "weighted_vs_sklearn_explicit_resample_max_abs_diff": {
+    "classification/clump": 1.5543122344752192e-15,
+    "classification/cluster": 1.1102230246251565e-15,
+    "presence/clump": 5.440092820663267e-15,
+    "presence/cluster": 5.88418203051333e-15,
+    "regression/clump": 3.885780586188048e-16,
+    "regression/cluster": 4.440892098500626e-16
+  }
+}

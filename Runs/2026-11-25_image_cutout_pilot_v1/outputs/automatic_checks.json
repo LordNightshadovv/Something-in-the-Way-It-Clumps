@@ -1,0 +1,549 @@
+{
+  "title": "Automatic checks, image-cutout pilot v1 (builder-side; not the independent check)",
+  "overall_pass": true,
+  "n_clumps_checked": 100,
+  "policy_sha256": "33848d38bd5053d0c08d079dacbad0ffa87180a1aca06ae2728c6e3f9772554e",
+  "checks": {
+    "file_opens": {
+      "description": "FITS file opens without error",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "structure": {
+      "description": "13 named HDUs; 50x50; B float32, masks/ELLIPSE/BKGMASK uint8 with values in {0,1}",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "wcs_identical": {
+      "description": "identical WCS keywords and identical pixel->sky arrays in every image extension",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "centre_001arcsec": {
+      "description": "pixel (24.5,24.5) of every band is within 0.01 arcsec of the catalogue PMW position",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "orientation": {
+      "description": "GLON/GLAT-TAN, CDELT1<0, CDELT2>0 (north up, west right); l falls and b rises across the grid",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "pixel_scale_3arcsec": {
+      "description": "adjacent pixel centres 3.0 arcsec apart; opposite pixel edges 150 arcsec apart",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "units_mjy_sr": {
+      "description": "BUNIT == MJy/sr in all five band images",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "mask_equals_finite": {
+      "description": "M_b == isfinite(B_b) exactly; invalid pixels are NaN, never zero",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "single_source_map": {
+      "description": "one source map recorded per band (NSRCMAP==1 or 0 with NONE) and equal to the manifest",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "single_map_reproduces_pixels": {
+      "description": "re-sampling ONLY the recorded map reproduces every stored pixel and the mask (no other map contributed)",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "spot_resample_independent_formula": {
+      "description": "25 random valid pixels per band equal an independent manual bilinear sample of the recorded source map (rel. error < 1e-5)",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {},
+      "max_relative_error_seen": 6.456754615964723e-07
+    },
+    "array_hash_duplicates": {
+      "description": "no two clumps (or two band arrays with data) share an array hash",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {},
+      "duplicate_clump_groups": [],
+      "duplicate_band_groups": {},
+      "n_distinct_clump_hashes": 100
+    },
+    "fits_checksums": {
+      "description": "CHECKSUM and DATASUM verify in every HDU",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "ellipse_rederived": {
+      "description": "ELLIPSE equals the FWHM ellipse recomputed from header A, B, PA",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "bkgmask_rederived": {
+      "description": "BKGMASK equals the 1.5x target/other-parent geometry recomputed from the full parent table",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "metadata_consistent": {
+      "description": "header centre/FWHM/PA equal the parent table; header status/background equal the manifest",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "policy_sha256": {
+      "description": "header POLSHA equals the current sha256 of Policies/image_cutout_policy_v1.md",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "not_empty": {
+      "description": "every band with valid pixels has non-constant, non-zero finite data",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "longitude_limit": {
+      "description": "pmw_glon < 47 for every clump (no test-section clump extracted)",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "coverage_all_agrees_with_builder": {
+      "description": "whole-sample coverage run (coverage_all.py, a separate code path) gives the same per-band single-map status, field and missing-pixel count as the builder",
+      "n_pass": 100,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    }
+  },
+  "flags": {
+    "negative_pixel_after_subtraction_70_160": {
+      "n": 100,
+      "clump_ids": [
+        5070,
+        5075,
+        5132,
+        5134,
+        5164,
+        5287,
+        5302,
+        5420,
+        5459,
+        5468,
+        5522,
+        5622,
+        5792,
+        6077,
+        6121,
+        6196,
+        6287,
+        6395,
+        6499,
+        6611,
+        6770,
+        6879,
+        6960,
+        6988,
+        7156,
+        7309,
+        7329,
+        7433,
+        7478,
+        7512,
+        7635,
+        7731,
+        7757,
+        8074,
+        8368,
+        8666,
+        8701,
+        8930,
+        9269,
+        9679,
+        9799,
+        9888,
+        10022,
+        10048,
+        10427,
+        10620,
+        10746,
+        10897,
+        11093,
+        11997,
+        12000,
+        12008,
+        12399,
+        12432,
+        12603,
+        13178,
+        13249,
+        13334,
+        13470,
+        13502,
+        13533,
+        13723,
+        14541,
+        14708,
+        15065,
+        15272,
+        15826,
+        16747,
+        16957,
+        17072,
+        17313,
+        17941,
+        18153,
+        18244,
+        18969,
+        19053,
+        19389,
+        19408,
+        19483,
+        20133,
+        20387,
+        20390,
+        20790,
+        20890,
+        21038,
+        21098,
+        21764,
+        22617,
+        22635,
+        22697,
+        22915,
+        22955,
+        22962,
+        23135,
+        23210,
+        23249,
+        23468,
+        23995,
+        24121,
+        24198
+      ],
+      "note": "subtraction = 1.5x-mask background of the band; counts only clumps with sufficient background"
+    },
+    "peak_gt_15arcsec_from_centre_350um": {
+      "n": 45,
+      "clump_ids": [
+        5070,
+        5134,
+        5164,
+        5287,
+        5302,
+        5468,
+        5622,
+        6121,
+        6196,
+        6395,
+        6879,
+        6960,
+        6988,
+        7156,
+        7512,
+        7635,
+        7731,
+        8368,
+        8701,
+        8930,
+        9799,
+        10022,
+        10427,
+        10897,
+        12000,
+        12008,
+        12399,
+        13334,
+        13723,
+        14541,
+        14708,
+        15065,
+        16957,
+        17072,
+        17941,
+        18969,
+        20390,
+        20790,
+        21098,
+        22617,
+        22635,
+        22697,
+        22962,
+        23135,
+        23468
+      ]
+    },
+    "peak_gt_15arcsec_from_centre_any_band": {
+      "n": 78,
+      "clump_ids": [
+        5070,
+        5075,
+        5134,
+        5164,
+        5287,
+        5302,
+        5420,
+        5459,
+        5468,
+        5522,
+        5622,
+        5792,
+        6121,
+        6196,
+        6287,
+        6395,
+        6499,
+        6770,
+        6879,
+        6960,
+        6988,
+        7156,
+        7329,
+        7512,
+        7635,
+        7731,
+        7757,
+        8074,
+        8368,
+        8666,
+        8701,
+        8930,
+        9679,
+        9799,
+        9888,
+        10022,
+        10048,
+        10427,
+        10897,
+        11093,
+        11997,
+        12000,
+        12008,
+        12399,
+        12432,
+        13334,
+        13502,
+        13533,
+        13723,
+        14541,
+        14708,
+        15065,
+        15272,
+        15826,
+        16957,
+        17072,
+        17313,
+        17941,
+        18153,
+        18969,
+        19053,
+        19389,
+        19483,
+        20390,
+        20790,
+        20890,
+        21038,
+        21098,
+        22617,
+        22635,
+        22697,
+        22962,
+        23135,
+        23210,
+        23249,
+        23468,
+        23995,
+        24121
+      ]
+    },
+    "extreme_brightness": {
+      "definition": "band peak > median + 4 x 1.4826 MAD of log10(peak) over the 72 representative pilot clumps (placeholder: spec gives no threshold)",
+      "per_band": {
+        "70": {
+          "log10_threshold": 5.752830223848555,
+          "threshold_MJy_sr": 566017.9757515049,
+          "clump_ids": [
+            5302,
+            18244,
+            22955,
+            22962
+          ]
+        },
+        "160": {
+          "log10_threshold": 5.141647047308989,
+          "threshold_MJy_sr": 138562.9265253874,
+          "clump_ids": [
+            5302,
+            6611,
+            7433,
+            18244,
+            22955,
+            22962
+          ]
+        },
+        "250": {
+          "log10_threshold": 4.39786327403557,
+          "threshold_MJy_sr": 24995.58318945912,
+          "clump_ids": [
+            5132,
+            5134,
+            5302,
+            6611,
+            7433,
+            10746,
+            12603,
+            18244,
+            22955,
+            22962
+          ]
+        },
+        "350": {
+          "log10_threshold": 3.9679095503168855,
+          "threshold_MJy_sr": 9287.729328688623,
+          "clump_ids": [
+            5132,
+            5134,
+            5302,
+            6611,
+            7433,
+            10746,
+            12603,
+            18244,
+            22955,
+            22962
+          ]
+        },
+        "500": {
+          "log10_threshold": 3.352682204641147,
+          "threshold_MJy_sr": 2252.590274059002,
+          "clump_ids": [
+            5132,
+            5134,
+            5302,
+            6611,
+            7433,
+            12603,
+            18244,
+            22955,
+            22962
+          ]
+        }
+      },
+      "n_any_band": 10,
+      "clump_ids": [
+        5132,
+        5134,
+        5302,
+        6611,
+        7433,
+        10746,
+        12603,
+        18244,
+        22955,
+        22962
+      ]
+    },
+    "other_parents_in_field": {
+      "n": 31,
+      "distribution_of_n_other_centres": {
+        "0": 69,
+        "1": 19,
+        "2": 7,
+        "4": 3,
+        "5": 2
+      }
+    }
+  },
+  "info": {
+    "status_counts": {
+      "ok": 86,
+      "partial": 14
+    },
+    "band_status_counts": {
+      "70": {
+        "ok": 99,
+        "partial": 1
+      },
+      "160": {
+        "ok": 98,
+        "partial": 2
+      },
+      "250": {
+        "ok": 86,
+        "partial": 14
+      },
+      "350": {
+        "ok": 98,
+        "partial": 2
+      },
+      "500": {
+        "ok": 99,
+        "partial": 1
+      }
+    },
+    "in_main_sample": 86,
+    "not_all_bands_valid_clump_ids": [
+      5132,
+      5134,
+      5302,
+      6499,
+      6611,
+      6770,
+      7433,
+      7731,
+      10746,
+      12603,
+      13178,
+      18244,
+      22955,
+      22962
+    ],
+    "explanation": "status 'partial' = pixels missing in every nearby source map (NaN in the source images of 250 um [and 70/160/350/500 for clump 22962]); no clump is 'no_single_map' or 'background_insufficient'. These are reported, not check failures.",
+    "section_support_fail": 0,
+    "max_pmw_glon_deg": 46.253038,
+    "group_counts": {
+      "train_rep": 48,
+      "val_rep": 24,
+      "stress_incomplete_v1": 8,
+      "stress_stitched160_v1": 6,
+      "stress_crowded": 5,
+      "stress_largest": 5,
+      "stress_brightest70": 4
+    },
+    "n_files": 100
+  },
+  "elapsed_seconds": 30.4
+}

@@ -1,0 +1,99 @@
+{
+  "frozen_at_utc": "2026-11-26T12:54:18+00:00",
+  "protocol": {
+    "buffer_arcmin": 0,
+    "cell": "D",
+    "complete_physical": true,
+    "context": "train partition only",
+    "feature_set": "base",
+    "model": "official pretrained TabPFN v2 (tabpfn.constants.ModelVersion.V2), in-context only",
+    "other_settings": "TabPFN v2 defaults (create_default_for_version) except n_estimators, random_state, device, explicit model_path, ignore_pretraining_limits where listed",
+    "regression_clip": [
+      1.0,
+      2.0
+    ],
+    "seeds": [
+      42,
+      17,
+      103
+    ],
+    "selection_data": "validation partition only; test partition not loaded or present",
+    "selection_rule": "lowest 3-seed mean of log loss (classification, presence) or MSE of clipped prediction (regression); ties to earlier grid entry"
+  },
+  "selected": {
+    "classification": {
+      "config": "n32_all_rows",
+      "context": "all_rows",
+      "ignore_pretraining_limits": false,
+      "mean": 0.5642499696020042,
+      "n_estimators": 32,
+      "per_seed": {
+        "17": 0.5676361546029688,
+        "42": 0.5652669881698263,
+        "103": 0.5598467660332175
+      },
+      "sd": 0.003993042530216068,
+      "selection_metric": "log_loss",
+      "subsample_rule": null
+    },
+    "presence": {
+      "config": "n32_subsample_10000",
+      "context": "subsample_10000",
+      "ignore_pretraining_limits": false,
+      "mean": 0.4796284515207443,
+      "n_estimators": 32,
+      "per_seed": {
+        "17": 0.4788100136158184,
+        "42": 0.4810308816827652,
+        "103": 0.4790444592636493
+      },
+      "sd": 0.0012201839861087367,
+      "selection_metric": "log_loss",
+      "subsample_rule": "np.random.RandomState(seed).choice(n_train, 10000, replace=False), sorted; seed = the TabPFN random_state"
+    },
+    "regression": {
+      "config": "n32_all_rows",
+      "context": "all_rows",
+      "ignore_pretraining_limits": false,
+      "mean": 0.18053551235010667,
+      "n_estimators": 32,
+      "per_seed": {
+        "17": 0.1803065194607297,
+        "42": 0.1807495091430478,
+        "103": 0.1805505084465425
+      },
+      "sd": 0.00022187525062815447,
+      "selection_metric": "mse",
+      "subsample_rule": null
+    }
+  },
+  "sha256": {
+    "checkpoints": {
+      "classification": {
+        "path": "/home/yons/astro-tabpfn-20261126/checkpoints/tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+        "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+        "size": 29009539
+      },
+      "regression": {
+        "path": "/home/yons/astro-tabpfn-20261126/checkpoints/tabpfn-v2-regressor.ckpt",
+        "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+        "size": 44390977
+      }
+    },
+    "outputs/selection_trials.csv": "140663697c38fa09f4f53d0a3134ff5ec3b654c1d6144022380984f4dbbdec10",
+    "project_loader_data.py": "0d509529f3c623f6c97f54e839cfef20e3fa0bde682766c678d2c95249212da7",
+    "scripts": {
+      "common.py": "05b7e93542b988f52cc58478c68d744fef123c73a71a5e6b5c49b00eb968053d",
+      "freeze.py": "19f405020ba4761ed69896729d5c2b4bdf18b8e62f4aa75511a82173395d2205",
+      "score_frozen.py": "216cf9a828025359070ef94990fd5b2977b4b9956dc7f6023956740a3ecb274c",
+      "select_config.py": "1b6fb880ab186e2dc1fdadd70d3c93bec0508ba667aba998a9d91df29674d5ba"
+    }
+  },
+  "test_files_under_root_at_freeze": [],
+  "versions": {
+    "python": "3.10.15",
+    "tabpfn": "10.2.0",
+    "torch": "2.5.0+cu124"
+  }
+}
+

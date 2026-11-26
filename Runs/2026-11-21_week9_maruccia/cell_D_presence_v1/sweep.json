@@ -1,0 +1,356 @@
+{
+  "seeds": [
+    42,
+    17,
+    103
+  ],
+  "grid": {
+    "lightgbm": {
+      "original": {},
+      "rate_005": {
+        "learning_rate": 0.05
+      },
+      "short": {
+        "learning_rate": 0.05,
+        "n_estimators": 100
+      },
+      "small": {
+        "learning_rate": 0.05,
+        "n_estimators": 100,
+        "num_leaves": 7
+      },
+      "shallow": {
+        "learning_rate": 0.03,
+        "n_estimators": 100,
+        "num_leaves": 7,
+        "min_child_samples": 50
+      }
+    },
+    "random_forest": {
+      "original": {},
+      "leaf5": {
+        "min_samples_leaf": 5
+      },
+      "leaf15": {
+        "min_samples_leaf": 15
+      },
+      "leaf5_sqrt": {
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      }
+    }
+  },
+  "splits": {
+    "presence": {
+      "train": {
+        "partition": "train",
+        "cell": "D",
+        "buffer_arcmin": 0,
+        "task": "presence",
+        "target": "has_detected_yso",
+        "feature_set": "base",
+        "complete_physical": true,
+        "input_sha256": {
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+          "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+          "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+        },
+        "partition_rows": 11217,
+        "presence_eligible_rows": 10851,
+        "presence_eligible_in_sky_region_rows": 10851,
+        "presence_eligible_in_sky_region_complete_physical_rows": 10284,
+        "rows": 10284,
+        "components": 9954,
+        "invalid_distance_rows_in_sample": 0,
+        "missing_by_feature": {
+          "mass": 0,
+          "temp": 0,
+          "l_bol": 0,
+          "t_bol": 0,
+          "lratio": 0,
+          "surf_dens": 0,
+          "l_bol_over_mass": 0,
+          "f70_1kpc": 6612,
+          "f160_1kpc": 1945,
+          "f250_1kpc": 0,
+          "f350_1kpc": 0,
+          "f500_1kpc": 1039,
+          "color_70_250": 6612,
+          "color_250_350": 0
+        },
+        "class_counts": {
+          "0": 8085,
+          "1": 2199
+        }
+      },
+      "validation": {
+        "partition": "validation",
+        "cell": "D",
+        "buffer_arcmin": 0,
+        "task": "presence",
+        "target": "has_detected_yso",
+        "feature_set": "base",
+        "complete_physical": true,
+        "input_sha256": {
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+          "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+          "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+          "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+        },
+        "partition_rows": 2855,
+        "presence_eligible_rows": 2774,
+        "presence_eligible_in_sky_region_rows": 2774,
+        "presence_eligible_in_sky_region_complete_physical_rows": 1815,
+        "rows": 1815,
+        "components": 1759,
+        "invalid_distance_rows_in_sample": 0,
+        "missing_by_feature": {
+          "mass": 0,
+          "temp": 0,
+          "l_bol": 0,
+          "t_bol": 0,
+          "lratio": 0,
+          "surf_dens": 0,
+          "l_bol_over_mass": 0,
+          "f70_1kpc": 1010,
+          "f160_1kpc": 200,
+          "f250_1kpc": 0,
+          "f350_1kpc": 0,
+          "f500_1kpc": 254,
+          "color_70_250": 1010,
+          "color_250_350": 0
+        },
+        "class_counts": {
+          "0": 1378,
+          "1": 437
+        }
+      }
+    }
+  },
+  "selected": {
+    "presence_lightgbm": {
+      "setting": "original",
+      "model": {
+        "estimator": "lightgbm",
+        "task": "classification",
+        "sample_weights": "equal",
+        "prediction_clip": null,
+        "device": "cuda",
+        "seed": 42,
+        "jobs": 4,
+        "feature_set": "base",
+        "selection": "all",
+        "selected_features": [
+          "mass",
+          "temp",
+          "l_bol",
+          "t_bol",
+          "lratio",
+          "surf_dens",
+          "l_bol_over_mass",
+          "f70_1kpc",
+          "f160_1kpc",
+          "f250_1kpc",
+          "f350_1kpc",
+          "f500_1kpc",
+          "color_70_250",
+          "color_250_350"
+        ],
+        "constant_or_unobserved_features": [],
+        "tentative_features": [],
+        "parameters": {
+          "learning_rate": 0.2,
+          "n_estimators": 800,
+          "num_leaves": 25
+        },
+        "parameter_source": "Maruccia Table 3 base PS, all features",
+        "parameter_overrides": {},
+        "importance_kind": "lightgbm_gain_and_split",
+        "missing_treatment": "lightgbm_native",
+        "selection_importance": null,
+        "feature_importances": [
+          {
+            "feature": "mass",
+            "gain": 1793.9258637093008,
+            "split": 1478
+          },
+          {
+            "feature": "temp",
+            "gain": 1132.7438131049275,
+            "split": 921
+          },
+          {
+            "feature": "l_bol",
+            "gain": 1670.8077675718814,
+            "split": 1131
+          },
+          {
+            "feature": "t_bol",
+            "gain": 1904.495405998081,
+            "split": 1225
+          },
+          {
+            "feature": "lratio",
+            "gain": 1487.6078121941537,
+            "split": 1035
+          },
+          {
+            "feature": "surf_dens",
+            "gain": 3827.504953550175,
+            "split": 1849
+          },
+          {
+            "feature": "l_bol_over_mass",
+            "gain": 1238.7417300194502,
+            "split": 924
+          },
+          {
+            "feature": "f70_1kpc",
+            "gain": 1280.288428273052,
+            "split": 748
+          },
+          {
+            "feature": "f160_1kpc",
+            "gain": 2528.8853282667696,
+            "split": 1894
+          },
+          {
+            "feature": "f250_1kpc",
+            "gain": 1772.7672891970724,
+            "split": 1297
+          },
+          {
+            "feature": "f350_1kpc",
+            "gain": 2025.696799678728,
+            "split": 1492
+          },
+          {
+            "feature": "f500_1kpc",
+            "gain": 2929.862949160859,
+            "split": 2241
+          },
+          {
+            "feature": "color_70_250",
+            "gain": 2206.8258663173765,
+            "split": 1018
+          },
+          {
+            "feature": "color_250_350",
+            "gain": 2398.6622531339526,
+            "split": 1947
+          }
+        ]
+      }
+    },
+    "presence_random_forest": {
+      "setting": "original",
+      "model": {
+        "estimator": "random_forest",
+        "task": "classification",
+        "sample_weights": "equal",
+        "prediction_clip": null,
+        "device": "cpu",
+        "seed": 42,
+        "jobs": 4,
+        "feature_set": "base",
+        "selection": "all",
+        "selected_features": [
+          "mass",
+          "temp",
+          "l_bol",
+          "t_bol",
+          "lratio",
+          "surf_dens",
+          "l_bol_over_mass",
+          "f70_1kpc",
+          "f160_1kpc",
+          "f250_1kpc",
+          "f350_1kpc",
+          "f500_1kpc",
+          "color_70_250",
+          "color_250_350"
+        ],
+        "constant_or_unobserved_features": [],
+        "tentative_features": [],
+        "parameters": {
+          "n_estimators": 100
+        },
+        "parameter_source": "scikit-learn random forest defaults",
+        "parameter_overrides": {},
+        "importance_kind": "random_forest_mean_decrease_impurity",
+        "missing_treatment": "training_median",
+        "selection_importance": null,
+        "feature_importances": [
+          {
+            "feature": "mass",
+            "mean_decrease_impurity": 0.07276435366842171
+          },
+          {
+            "feature": "temp",
+            "mean_decrease_impurity": 0.052835213092682465
+          },
+          {
+            "feature": "l_bol",
+            "mean_decrease_impurity": 0.07449281608154747
+          },
+          {
+            "feature": "t_bol",
+            "mean_decrease_impurity": 0.08539683598544376
+          },
+          {
+            "feature": "lratio",
+            "mean_decrease_impurity": 0.06493192781819628
+          },
+          {
+            "feature": "surf_dens",
+            "mean_decrease_impurity": 0.10888981228354928
+          },
+          {
+            "feature": "l_bol_over_mass",
+            "mean_decrease_impurity": 0.07076057706416858
+          },
+          {
+            "feature": "f70_1kpc",
+            "mean_decrease_impurity": 0.04838746353367408
+          },
+          {
+            "feature": "f160_1kpc",
+            "mean_decrease_impurity": 0.06904960917514126
+          },
+          {
+            "feature": "f250_1kpc",
+            "mean_decrease_impurity": 0.07433833181758
+          },
+          {
+            "feature": "f350_1kpc",
+            "mean_decrease_impurity": 0.0739116080977719
+          },
+          {
+            "feature": "f500_1kpc",
+            "mean_decrease_impurity": 0.07478676812375273
+          },
+          {
+            "feature": "color_70_250",
+            "mean_decrease_impurity": 0.05151658334170463
+          },
+          {
+            "feature": "color_250_350",
+            "mean_decrease_impurity": 0.07793809991636594
+          }
+        ]
+      }
+    }
+  },
+  "code_sha256": {
+    "sweep_cell_d.py": "261686966460422003a784185703e5a8dc1ccbcf38aada699ca3921b44992a00",
+    "model.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+    "data.py": "0d509529f3c623f6c97f54e839cfef20e3fa0bde682766c678d2c95249212da7",
+    "run.py": "a2ea346d10c6d26b18d3579f3ece9e47659ae373668bba30a04be54fc4196345"
+  },
+  "elapsed_seconds": 19.875475435
+}

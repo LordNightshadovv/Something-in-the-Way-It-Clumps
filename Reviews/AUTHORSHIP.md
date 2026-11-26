@@ -5,6 +5,34 @@ Model / reasoning effort: exact primary-model identifier and effort not verified
 Created: 25 October 2026 (Asia/Singapore).
 Scope: authorship metadata only; not a scientific review or endorsement.
 
+## 15 November 2026: ML dataset v1 implementation review
+
+- [ML dataset v1 implementation review](2026-11-15_codex_ml_dataset_v1_review.md): Codex primary assistant; exact primary model/reasoning and session ID unknown. Implementation and tests by Codex subagent `/root/dataset_builder`, explicitly configured `gpt-6-luna`, reasoning `high`. Primary assistant directed the work, reviewed and returned corrections, ran eight tests and independently reconstructed the catalogue joins, predictor values and all four label tables, and verified hashes. Internal implementation review, not independent scientific validation. Evidence: current chat, spawn configuration and execution/write records.
+
+## 15 November 2026: Feature and regional split integration
+
+- [Feature and regional split integration review](2026-11-15_codex_model_ready_assembly_review.md): Codex primary assistant, exact primary model/reasoning and session ID unknown. Implementation by subagent `/root/integration_builder`, explicitly configured `gpt-6-luna`, reasoning `high`. Primary directed scope, returned corrections, independently compared all nine exports against their sources, reran tests and checked repeat-build reproducibility. Internal implementation review, not independent scientific label validation. Evidence: current chat, explicit spawn configuration, tool/write records and linked readback evidence.
+
+## 20 November 2026: Week 8 progress reconciliation
+
+- [Week 8 progress reconciliation](2026-11-20_codex_week8_progress_reconciliation.md): Codex primary assistant in chat `01a1dee8-befe-7b92-b92e-fa9887ad9cc9`; exact model/reasoning unknown. Reviewed saved decision chats, local artifacts and live ClickUp descriptions, and checked all 54 assembly CSV hashes. Corrects the prior outstanding-work list; supervising progress review, not independent scientific validation. Evidence: current read/tool/write records. No implementation or scientific data changed.
+
+## 21 November 2026: Presence v3.1 and model-ready assembly v2
+
+- [Presence v3.1 and assembly implementation review](2026-11-21_codex_presence_v3_1_review.md): Codex primary assistant in chat `01a1dee8-befe-7b92-b92e-fa9887ad9cc9`; exact primary model/reasoning unknown. User selected the minimum-detection rule. Production implementations and regression tests by Codex subagents `/root/presence_revision` and `/root/downstream_revision`, both explicitly configured `gpt-6.2-sol`, reasoning `high`. Primary wrote the policy amendment, reviewed and returned corrections, ran the test suites and authored separate ID-level readback checks. Internal supervising implementation review, not independent scientific validation. Evidence: current spawn/tool/write records and [verification artifacts](2026-11-21_codex_presence_v3_1_evidence/). Review status and final check results are recorded in the linked review; original implementations and reviews retain their authorship and bytes.
+
+## 21 November 2026: Cell D binary-class accuracy
+
+- [Validation-to-test class-balance decomposition](2026-11-21_codex_cell_d_binary_class_accuracy.md). Codex primary assistant, chat `01a1fe55-1a27-7b13-8c60-331acc769fba`. Exact model and reasoning effort unknown. Internal analysis of saved predictions by the neural evaluation implementation author. Evidence: current chat and calculation/write records.
+
+## 25 November 2026: Image-cutout policy and pilot review
+
+- [Image-cutout policy v1](../Policies/image_cutout_policy_v1.md) and [image-cutout pilot review](2026-11-25_claude_image_cutout_pilot_review.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. User approved the 150 arcsec field, shared grid, cell D and pilot. Pilot implementation by one Claude Sonnet subagent and the separate readback by another (both requested at xhigh effort; delegated per user preference). Internal supervising review by the spec author; not independent scientific validation. Evidence: current chat, spawn, tool and write records, and [evidence](2026-11-25_claude_image_cutout_pilot_evidence/).
+
+## 26 November 2026: Image-cutout option B
+
+- [Image-cutout policy v1.1](../Policies/image_cutout_policy_v1_1.md) and [option B review](2026-11-26_claude_image_cutout_option_b_review.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. User chose option B. Implementation and separate readback by two Claude Sonnet subagents (requested at xhigh effort; delegated per user preference). Internal supervising review by the spec author; not independent scientific validation. Evidence: current chat, spawn, tool and write records, and [evidence](2026-11-25_claude_image_cutout_option_b_evidence/).
+
 ## Required block for new reviews
 
 ```text
@@ -77,3 +105,23 @@ Added by Claude Sonnet 5.5 (this chat's assistant), after checking saved Claude 
 ## 2 November 2026: Evo-Stats implementation review
 
 - [Evo-Stats implementation and scientific comparison](2026-11-02_codex_evo_stats_review.md): authored by Codex primary assistant in chat `01a19cc2-af92-7d00-9f00-450f249f2c6c`; exact primary model/reasoning unknown. The primary assistant inspected the published definitions and existing pipeline, directed implementation, reviewed code and authored the synthesis. Implementation and test author: Codex subagent `/root/evo_implementation`; upstream diagnostic implementation/execution: Codex subagent `/root/evo_diagnostics`. Both subagents were explicitly configured as `gpt-6-luna`, reasoning `xhigh`, per the user's request. This is internal implementation review, not independent scientific validation. Evidence: current chat, explicit spawn configurations and write records. Earlier reviews and frozen run bytes were not changed for attribution.
+
+## 10 November 2026: Presence-label v3 review
+
+- [Presence-label policy v3 and executed pipeline review](2026-11-10_codex_presence_label_v3_review.md): Codex primary assistant; exact model/reasoning and source session ID unknown. Independent of Claude's implementation, with prior conceptual discussion in the reviewing chat disclosed. Codex inspected policy/code, ran 31 existing tests, independently checked all four cells and S1 from source tables, verified provenance hashes, and tested the preservation-check gate. Evidence: current chat and saved scripts/results in `2026-11-10_codex_presence_v3_evidence/`. No policy, production code or output edits.
+
+## 11 November 2026: Custom AAS CSL validation
+
+- [Custom AAS CSL requirements and validation report](../Paper/citation-styles/aas-current-custom/2026-11-11_codex_validation-report.md): Codex authored the adaptation, test harness, requirements assessment, and report in chat `01a1ca9e-5ac5-72f2-b43a-587e139f58f0`; exact model/reasoning unknown. This is implementation self-review, not independent validation. Original CSL credits remain Chris Lowder (author) and Sebastian Karcher (contributor). Evidence: current chat/write record, source credits, executed citeproc-js and schema checks. `validation-report.md` is a compatibility symlink to the dated report.
+
+## 14 November 2026: Spatial/environmental split literature
+
+- [Spatial and environmental holdouts for Hi-GAL](2026-11-14_codex_spatial_environmental_split_literature.md): Codex primary assistant; exact model/reasoning and source session ID unknown. Focused primary-literature search, evidence synthesis and proposed project adaptation; no independent reviewer. Also responsible for the associated map-download workflow. Evidence: current chat and saved write record; no split implementation or model validation claimed.
+
+## 15 November 2026: Spatial dataset construction
+
+- [Spatial dataset construction implementation review](2026-11-15_codex_spatial_dataset_construction_review.md): Codex primary supervising reviewer, exact primary model/effort and source chat ID unknown. Catalogue and image implementation authors are Codex subagents `/root/split_implementation` and `/root/image_implementation`, both explicitly configured as `gpt-6-luna`, reasoning `high`. Primary specified the design, inspected code, returned corrections and performed separate source/output checks. This is internal implementation review, not independent external scientific validation. Evidence: current chat/tool records, implementation files and `2026-11-15_codex_spatial_dataset_evidence/`. The review's acceptance status governs whether construction has passed final checks.
+
+## 21 November 2026: Week 8 readiness and sample distributions
+
+- [Readiness and sample review](2026-11-21_codex_week8_readiness_and_sample_review.md): Codex primary assistant in chat `01a1dee8-befe-7b92-b92e-fa9887ad9cc9`; exact primary model/reasoning unknown. Descriptive analysis implementation by Codex subagent `/root/sample_summary`, explicitly configured `gpt-6.2-sol`, reasoning `high`. Primary inspected computations and rendered chart, independently checked all 36 summary rows and regional feature missingness, and authored the readiness assessment. Internal supervising review, not independent scientific validation. Evidence: current spawn/tool/write records and linked source hashes/readback.
