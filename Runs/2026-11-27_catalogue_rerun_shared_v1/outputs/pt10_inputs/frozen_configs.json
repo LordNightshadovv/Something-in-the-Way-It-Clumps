@@ -1,0 +1,159 @@
+{
+ "configs": {
+  "regression_lightgbm": {
+   "task": "regression",
+   "estimator": "lightgbm",
+   "setting": "shallow",
+   "overrides": {
+    "learning_rate": 0.03,
+    "n_estimators": 100,
+    "num_leaves": 7,
+    "min_child_samples": 50
+   },
+   "parameters": {
+    "learning_rate": 0.03,
+    "n_estimators": 100,
+    "num_leaves": 7,
+    "min_child_samples": 50
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cuda",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "lightgbm_native",
+   "sweep_receipt": "cell_D_sweep_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  },
+  "regression_random_forest": {
+   "task": "regression",
+   "estimator": "random_forest",
+   "setting": "leaf15",
+   "overrides": {
+    "min_samples_leaf": 15
+   },
+   "parameters": {
+    "n_estimators": 100,
+    "min_samples_leaf": 15
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cpu",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "training_median",
+   "sweep_receipt": "cell_D_sweep_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  },
+  "classification_lightgbm": {
+   "task": "classification",
+   "estimator": "lightgbm",
+   "setting": "shallow",
+   "overrides": {
+    "learning_rate": 0.03,
+    "n_estimators": 100,
+    "num_leaves": 7,
+    "min_child_samples": 50
+   },
+   "parameters": {
+    "learning_rate": 0.03,
+    "n_estimators": 100,
+    "num_leaves": 7,
+    "min_child_samples": 50
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cuda",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "lightgbm_native",
+   "sweep_receipt": "cell_D_sweep_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  },
+  "classification_random_forest": {
+   "task": "classification",
+   "estimator": "random_forest",
+   "setting": "leaf15",
+   "overrides": {
+    "min_samples_leaf": 15
+   },
+   "parameters": {
+    "n_estimators": 100,
+    "min_samples_leaf": 15
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cpu",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "training_median",
+   "sweep_receipt": "cell_D_sweep_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  },
+  "presence_lightgbm": {
+   "task": "presence",
+   "estimator": "lightgbm",
+   "setting": "original",
+   "overrides": {},
+   "parameters": {
+    "learning_rate": 0.2,
+    "n_estimators": 800,
+    "num_leaves": 25
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cuda",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "lightgbm_native",
+   "sweep_receipt": "cell_D_presence_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  },
+  "presence_random_forest": {
+   "task": "presence",
+   "estimator": "random_forest",
+   "setting": "original",
+   "overrides": {},
+   "parameters": {
+    "n_estimators": 100
+   },
+   "seed": 42,
+   "jobs": 4,
+   "device": "cpu",
+   "feature_set": "base",
+   "selection": "all",
+   "missing_treatment": "training_median",
+   "sweep_receipt": "cell_D_presence_v1/sweep.json",
+   "sweep_seeds": [
+    42,
+    17,
+    103
+   ]
+  }
+ },
+ "receipt_sha256": {
+  "cell_D_sweep_v1/sweep.json": "af77ec4440186d3228c12a688957cf096588062bd0c62ef0ccac39e028bebaf5",
+  "cell_D_presence_v1/sweep.json": "dae4175f43a76311541c911adebb0bb22f45c8e06cfb1e22f8afdf413bac5707"
+ },
+ "snapshot_manifest_sha256": "16cd9e5193a965cc3dade2c78bdd14170a8fc50c0b57c7323477240a6bc598c0"
+}

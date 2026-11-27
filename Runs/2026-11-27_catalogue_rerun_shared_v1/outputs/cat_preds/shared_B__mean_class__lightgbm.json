@@ -1,0 +1,46 @@
+{
+ "estimator": "lightgbm",
+ "task": "regression",
+ "seed": 42,
+ "jobs": 4,
+ "device": "cuda",
+ "feature_set": "base",
+ "selection": "all",
+ "parameters": {
+  "learning_rate": 0.03,
+  "n_estimators": 100,
+  "num_leaves": 7,
+  "min_child_samples": 50
+ },
+ "parameter_overrides": {
+  "learning_rate": 0.03,
+  "n_estimators": 100,
+  "num_leaves": 7,
+  "min_child_samples": 50
+ },
+ "missing_treatment": "lightgbm_native",
+ "selected_features": [
+  "mass",
+  "temp",
+  "l_bol",
+  "t_bol",
+  "lratio",
+  "surf_dens",
+  "l_bol_over_mass",
+  "f70_1kpc",
+  "f160_1kpc",
+  "f250_1kpc",
+  "f350_1kpc",
+  "f500_1kpc",
+  "color_70_250",
+  "color_250_350"
+ ],
+ "constant_or_unobserved_features": [],
+ "variant": "shared_B",
+ "task_name": "mean_class",
+ "n_train": 2199,
+ "n_predict": 436,
+ "frozen_key": "regression_lightgbm",
+ "setting": "shallow",
+ "fit_predict_seconds": 0.09
+}

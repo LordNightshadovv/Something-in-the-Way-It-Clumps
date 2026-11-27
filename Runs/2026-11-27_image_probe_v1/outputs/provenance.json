@@ -1,0 +1,646 @@
+{
+  "written": "2026-11-27 23:25:42 +0800",
+  "plan": {
+    "path": "Policies/image_probe_plan_v1.md",
+    "sha256": "f042da4caec6eec7b37367512873c7710fff689f9ae6411f2a16c5ce348f6259",
+    "equals_expected": true
+  },
+  "freeze_record_sha256": "e604fb63267fd7bc94709c18dc208c8269bb6ad1e598719c4318418db8719397",
+  "dataset_inputs": {
+    "dataset_readme_sha256": "9b880d3c4a8f0cd0232faefdedfa8fe409db13463eab6c075d31a232f33bc113",
+    "loader_model_input_v2_sha256": "da22f8b0e4f5e864c77d96e570384a3f5245721e1cbb365372169c70ca5fbd87",
+    "normalization_constants_json_sha256": "b8d4fc2553720f866fb110f9a2f3891213085dfad4e4714d5e518153c0dd3f30",
+    "arrays_index_csv_sha256": "54b2eb06dd61fd837f7c93d9050cd4ea1546147f68cdcae0b8ebff8d886af34a",
+    "arrays_raw_bands_sha256": "not hashed (1.1 GB array; read by row for train/validation clumps only; see dataset provenance)",
+    "ids_and_y_files_read": [
+      "catalogue_inputs/A/ids_train_buffer_0arcmin.csv",
+      "catalogue_inputs/A/ids_validation_buffer_0arcmin.csv",
+      "catalogue_inputs/A/y_train_buffer_0arcmin.csv",
+      "catalogue_inputs/A/y_validation_buffer_0arcmin.csv",
+      "catalogue_inputs/B/ids_train_buffer_0arcmin.csv",
+      "catalogue_inputs/B/ids_validation_buffer_0arcmin.csv",
+      "catalogue_inputs/B/y_train_buffer_0arcmin.csv",
+      "catalogue_inputs/B/y_validation_buffer_0arcmin.csv"
+    ],
+    "test_files_read": "none (only arrays/index.csv: clump_id, section, pmw_glon_deg of all clumps, to prove the export holds no test clump)"
+  },
+  "export": {
+    "manifest": {
+      "built": "2026-11-27 22:57:24 +0800",
+      "buffer": 0,
+      "cell": "D",
+      "partitions": [
+        "train",
+        "validation"
+      ],
+      "samples": {
+        "B": {
+          "sample": "B",
+          "n": 14035,
+          "n_train": 11201,
+          "n_validation": 2834,
+          "n_filled_pixels": 1948,
+          "n_rows_with_fill": 81,
+          "seconds": 5.0
+        },
+        "A": {
+          "sample": "A",
+          "n": 13954,
+          "n_train": 11152,
+          "n_validation": 2802,
+          "n_filled_pixels": 0,
+          "n_rows_with_fill": 0,
+          "seconds": 3.7
+        }
+      },
+      "verification": {
+        "n_test_ids_in_dataset": 3450,
+        "B": {
+          "partitions": [
+            "train",
+            "validation"
+          ],
+          "n_ids_in_test_set": 0,
+          "max_glon_deg": 46.965748,
+          "n_clumps_with_l_ge_47": 0,
+          "sections_in_index_for_export_ids": [
+            "train",
+            "validation"
+          ],
+          "labels_ids_equal_index_ids": true,
+          "lengths": {
+            "X": 14035,
+            "ellipse": 14035,
+            "filled": 14035,
+            "brightness": 14035,
+            "brightness_allsub": 14035
+          }
+        },
+        "A": {
+          "partitions": [
+            "train",
+            "validation"
+          ],
+          "n_ids_in_test_set": 0,
+          "max_glon_deg": 46.965748,
+          "n_clumps_with_l_ge_47": 0,
+          "sections_in_index_for_export_ids": [
+            "train",
+            "validation"
+          ],
+          "labels_ids_equal_index_ids": true,
+          "lengths": {
+            "X": 13954,
+            "ellipse": 13954,
+            "filled": 13954,
+            "brightness": 13954,
+            "brightness_allsub": 13954
+          }
+        },
+        "A_subset_of_B": true
+      },
+      "inputs": {
+        "plan_sha256": "f042da4caec6eec7b37367512873c7710fff689f9ae6411f2a16c5ce348f6259",
+        "normalization_constants_json_sha256": "b8d4fc2553720f866fb110f9a2f3891213085dfad4e4714d5e518153c0dd3f30",
+        "arrays_index_csv_sha256": "54b2eb06dd61fd837f7c93d9050cd4ea1546147f68cdcae0b8ebff8d886af34a",
+        "loader_sha256": "da22f8b0e4f5e864c77d96e570384a3f5245721e1cbb365372169c70ca5fbd87"
+      },
+      "files": {
+        "A_X.npy": {
+          "sha256": "b4f5d88c22feb71b73137115e248373c54e6cf9302267b9703456179d544cda5",
+          "bytes": 697700128
+        },
+        "A_brightness.npy": {
+          "sha256": "6173f4618ac9ee92e639e345656d18ada527aeea0c0c7e78df0150bcac6113a4",
+          "bytes": 2232768
+        },
+        "A_brightness_allsub.npy": {
+          "sha256": "8699e4b8a969fb816d53cfcef4185cdb984dd3f4ee98ce42d67e594c27e8c185",
+          "bytes": 2232768
+        },
+        "A_ellipse.npy": {
+          "sha256": "d97b71b407864535407eb6d34ae42a384512ed9a8784fe9704ea010c08122230",
+          "bytes": 34885128
+        },
+        "A_filled.npy": {
+          "sha256": "a241a92820e788a21f64808b8bff05e99e577e385dacd10969569600588b0890",
+          "bytes": 174425128
+        },
+        "A_index.csv": {
+          "sha256": "5d41a2b639d4b434dafd3538014e3119a822d4d0b83aa28407ebb30369320b19",
+          "bytes": 388888
+        },
+        "A_labels.csv": {
+          "sha256": "674e2da8d9c6804b788431db39e065ec2e6f7b31b04253e2e41c25f8f7c8a388",
+          "bytes": 412863
+        },
+        "B_X.npy": {
+          "sha256": "bd34cd4a80f784402386e330f9758492bb748033116b339d2cbbea943b440656",
+          "bytes": 701750128
+        },
+        "B_brightness.npy": {
+          "sha256": "b03ee88accb84b31a645a971dfb0171686e78cc71fe1836b8b470e3c462ff4df",
+          "bytes": 2245728
+        },
+        "B_brightness_allsub.npy": {
+          "sha256": "60cfa580a51fe2a313c0080830a2e6d9fefeeb02f1b39f076d66d98308cfee6b",
+          "bytes": 2245728
+        },
+        "B_ellipse.npy": {
+          "sha256": "fad5c5fd4bb30322a6e32b09d24f01db1f1318d495a1c0f01a9f572d5f46fcb1",
+          "bytes": 35087628
+        },
+        "B_filled.npy": {
+          "sha256": "bafbdaa9a4f09ec9363bb939a81283bf24dac96fb9618e4c76ef232e7055a428",
+          "bytes": 175437628
+        },
+        "B_index.csv": {
+          "sha256": "44a29ab9248c5a63a33cc98f0e98413aadde730cad238f172db33e692ef21f53",
+          "bytes": 391182
+        },
+        "B_labels.csv": {
+          "sha256": "700a933cece95ebee46f1ae9477823baf352518fb9a7116acadaba3bea220120",
+          "bytes": 415262
+        },
+        "B_validity.npy": {
+          "sha256": "46567dd6af1cd9dd77aa6bb0905621eddf9cc72ffb4be3a6602466b0fae2466d",
+          "bytes": 112408
+        }
+      },
+      "builder_sha256": "c6fe8179aca256fbf9f298feb1295a465fbeae017a7483b5c2a645a029609121"
+    },
+    "mac_vs_pt10_checksums": "see export_sha256_mac.txt and export_sha256_pt10.txt (all 16 files equal)",
+    "n_files_compared": 16,
+    "all_equal": true
+  },
+  "weights": {
+    "resnet18": {
+      "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "file": "/home/yons/astro-probe-20261127/torch_home/hub/checkpoints/resnet18-f37072fd.pth",
+      "file_name": "resnet18-f37072fd.pth",
+      "embedded_hash_prefix": "f37072fd",
+      "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "prefix_matches": true,
+      "bytes": 46830571,
+      "n_tensors_in_state_dict": 102,
+      "seconds_download_and_load": 644.7,
+      "weights_enum": "ResNet18_Weights.IMAGENET1K_V1"
+    },
+    "convnext_tiny": {
+      "url": "https://download.pytorch.org/models/convnext_tiny-983f1562.pth",
+      "file": "/home/yons/astro-probe-20261127/torch_home/hub/checkpoints/convnext_tiny-983f1562.pth",
+      "file_name": "convnext_tiny-983f1562.pth",
+      "embedded_hash_prefix": "983f1562",
+      "sha256": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+      "prefix_matches": true,
+      "bytes": 114419221,
+      "n_tensors_in_state_dict": 182,
+      "seconds_download_and_load": 180.4,
+      "weights_enum": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1"
+    },
+    "_env": {
+      "torch": "2.5.0+cu124",
+      "torchvision": "0.20.0+cu124",
+      "fetched_at": "2026-11-27 23:03:44 +0800"
+    }
+  },
+  "code_sha256_mac": {
+    "scripts/aggregate.py": "139b6216ac037232ee5a4efda1224b7dbec86d1316a6f57e7c5ef7356345d593",
+    "scripts/build_export.py": "c6fe8179aca256fbf9f298feb1295a465fbeae017a7483b5c2a645a029609121",
+    "scripts/capture_environment.py": "af2dd65a2a52e0b207f9f378890ff9f3cb3700e4062c70db6f9535d22c6b23a6",
+    "scripts/determinism_gpu.py": "eb514fc8d49bc1390dc3528bf23e6ec4ec88241c42cb5070a682b9d4e46440e5",
+    "scripts/extract_features.py": "07bc6813afdbdc154d1d82c0b614c633bffbc902922c5ad4ae3d08b7d706e479",
+    "scripts/fetch_weights.py": "b6dedc13166744171ecedfb8c720b2bd35ee4f4bf6beb399866fc243dd3aa253",
+    "scripts/fit_probe.py": "26725c3a4a6ccc119f956c99b91a16226fbe1a6d9033e6cf7018d0ce767d1433",
+    "scripts/make_provenance.py": "90f4469b968ceb611aa203c59285819b7217c0347dc3060d0dd8111eaa695e0c",
+    "scripts/probe_lib.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+    "scripts/probe_torch.py": "72693d85c563db6c76f9d8693d18ee601bc05fd7f2b567961f2a34914a0b1996",
+    "tests/test_lib_and_export.py": "1909a01b29e73c372e883119e55e80c2f82b25689573643fc2e59b2d16b6db62",
+    "tests/test_outputs.py": "77300cfe357d0ec46cbfe4fde23e8bb31bfde992a93c46b708b563dca4ebc450",
+    "tests/test_probe_torch.py": "be603af1268545a43226344233383903019a36d501ec71da2e0d3864a3e1ba35",
+    "tests/test_saved_features.py": "eefd0ac3916a03e4439b9f01ef4eb19817c706ad12e6dca6e1bc863b7416d13f"
+  },
+  "code_sha256_pt10": {
+    "scripts/aggregate.py": "139b6216ac037232ee5a4efda1224b7dbec86d1316a6f57e7c5ef7356345d593",
+    "scripts/build_export.py": "c6fe8179aca256fbf9f298feb1295a465fbeae017a7483b5c2a645a029609121",
+    "scripts/capture_environment.py": "af2dd65a2a52e0b207f9f378890ff9f3cb3700e4062c70db6f9535d22c6b23a6",
+    "scripts/determinism_gpu.py": "eb514fc8d49bc1390dc3528bf23e6ec4ec88241c42cb5070a682b9d4e46440e5",
+    "scripts/extract_features.py": "07bc6813afdbdc154d1d82c0b614c633bffbc902922c5ad4ae3d08b7d706e479",
+    "scripts/fetch_weights.py": "b6dedc13166744171ecedfb8c720b2bd35ee4f4bf6beb399866fc243dd3aa253",
+    "scripts/fit_probe.py": "26725c3a4a6ccc119f956c99b91a16226fbe1a6d9033e6cf7018d0ce767d1433",
+    "scripts/make_provenance.py": "90f4469b968ceb611aa203c59285819b7217c0347dc3060d0dd8111eaa695e0c",
+    "scripts/probe_lib.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+    "scripts/probe_torch.py": "72693d85c563db6c76f9d8693d18ee601bc05fd7f2b567961f2a34914a0b1996",
+    "tests/test_probe_torch.py": "be603af1268545a43226344233383903019a36d501ec71da2e0d3864a3e1ba35",
+    "tests/test_saved_features.py": "eefd0ac3916a03e4439b9f01ef4eb19817c706ad12e6dca6e1bc863b7416d13f"
+  },
+  "pt10_code_equals_mac_code": {
+    "scripts/aggregate.py": true,
+    "scripts/build_export.py": true,
+    "scripts/capture_environment.py": true,
+    "scripts/determinism_gpu.py": true,
+    "scripts/extract_features.py": true,
+    "scripts/fetch_weights.py": true,
+    "scripts/fit_probe.py": true,
+    "scripts/make_provenance.py": true,
+    "scripts/probe_lib.py": true,
+    "scripts/probe_torch.py": true,
+    "tests/test_probe_torch.py": true,
+    "tests/test_saved_features.py": true
+  },
+  "pt10_files_not_on_mac": [],
+  "mac_files_not_on_pt10": [
+    "tests/test_lib_and_export.py",
+    "tests/test_outputs.py"
+  ],
+  "features": {
+    "A_convnext_tiny_field.npy": {
+      "sha256": "0f98ed4967cf6f99b977c5f594dfe87b3e5dd0a97a8b1e919e539d1a4eb1fa83",
+      "bytes": 214333568
+    },
+    "A_convnext_tiny_target.npy": {
+      "sha256": "d81930412ef48b089992ef3f91f7ce47a3c5af4386fd8e8987736beb36bd9697",
+      "bytes": 214333568
+    },
+    "A_resnet18_field.npy": {
+      "sha256": "195cbe247bcef409d1f833f30603349fba0bf9aa668606899b45c1cc75f6c67d",
+      "bytes": 142889088
+    },
+    "A_resnet18_target.npy": {
+      "sha256": "ec4eba0dfe33a08aa3fe75493379a39bcf853d940940574744afd7df3af31d30",
+      "bytes": 142889088
+    },
+    "B_convnext_tiny_field.npy": {
+      "sha256": "3eb4aa015dee9bd535650e6bfb1c79275a03bef2488eede45aef835c5fd6e612",
+      "bytes": 215577728
+    },
+    "B_convnext_tiny_target.npy": {
+      "sha256": "3d5223e9cbb3b6a50710ecd1c636e443f532318919576f5fa340209925f5eac4",
+      "bytes": 215577728
+    },
+    "B_resnet18_field.npy": {
+      "sha256": "d459fa0ff15c0bad0bc68ee596f1ff863308091f7a3954c0e964741e63d78ee3",
+      "bytes": 143718528
+    },
+    "B_resnet18_target.npy": {
+      "sha256": "03e61d8ff720c166b4a30d05d13b4f2dbab78bbf9ffe6d8f8367890f9897e9ce",
+      "bytes": 143718528
+    }
+  },
+  "fits": {
+    "n_json": 48,
+    "n_npz": 48,
+    "sha256_of_sorted_per_file_hashes": "ee15ece9270fcc7435e21fb3c00379e9d60db15b2678dd289378c01bb0d4102d"
+  },
+  "outputs_sha256": {
+    "grid_results.csv": "bfdc4db50a908bbb20ee60c66aee83ab0a86ea963e9874132d7178c536678e3a",
+    "results_validation.csv": "c8ab73df06d77b1d880a52edd9c0a40587f9c6b906cb41f49445e7ab8c96bc31",
+    "selected_configs.csv": "14a84e58a260fa9c3111d073340d7d1f248cb0035f83e76a170c5b01393a3d61",
+    "results_tables.md": "13b57a04c7602f97f749bdb8d96370a013ff15259fe17b9dc2838237a01ed92f",
+    "aggregate_summary.json": "fd63009003a9e0627d6065c0072fef8ea1bfbb40ad16dafe40e859822ed8b412",
+    "determinism_gpu.json": "30fcae561c8c9356f9814a0ccf20f1973ec0445bca0ca2cb51816c7f6b00e816",
+    "extraction_summary.json": "480917d8a7f4a47a2fc245aacbb9ecddd78229ab84e0033ce60a60aa5897df8a",
+    "environment.json": "6d6aafa184b49e6fe8822e445685d1070592c26105093d684c766cea6058daf1",
+    "tests_mac.log": "670366ac7714b4e29cf357da11134da1784f5b943a2959db1dac1521e5185848"
+  },
+  "native_reading_supplementary": {
+    "n_json": 48,
+    "n_npz": 48,
+    "sha256": {
+      "grid_results.csv": "1e221f76927fec7d9a71f629ead67b6b7c4fe32a4d5f9f0daa53eb45f9dff1e0",
+      "results_validation.csv": "ad220363f478f3e58ca2f3958d6bd8361ce29f6910fd11a0915b6b36bfd93f5e",
+      "selected_configs.csv": "9007e8b58919f1836cb8dbfe98df12c0d76ae86e499387453ba83f3d761e0fdb",
+      "results_tables.md": "ba4c3bf94c4e295ef0a7f4c9382f4da93879c64d9544fe8ed18babb07900f611",
+      "aggregate_summary.json": "89d3645930302453ad436641a3f0e6ae0bc146359193c59040bc92574a550b20"
+    }
+  },
+  "logs_sha256": {
+    "determinism_gpu.log": "8b953d8bffffea0668a596dcfeca07ba71202c0e4afdb2a33f46982747e443d2",
+    "extract.log": "f9a409a04b5ce55f8033fcc8d20666ce799057e1d8d5a46b1396e07d27d244e2",
+    "fetch_weights.log": "6923e6c549d47cda5383676ff8d2317e0feb64c7e60cb551c02ff038f8057e44",
+    "fit_native.log": "a9cb62869c97a1b490b6b0087dbcaec926b8fb3cfa3ca86825dbc91424461f2e",
+    "fit_primary.log": "fccfefac77ec74dd3b29b1f58213cfa0b92e94ea7a9e9196ab9e8b947131fa62",
+    "tests_pt10.log": "bd02c83ba340174d400f5e90da84f3435dbb8e6c29bd4859bf1ef63ae237b9b9"
+  },
+  "extraction": {
+    "_env": {
+      "torch": "2.5.0+cu124",
+      "device": "NVIDIA GeForce RTX 3090",
+      "flags": {
+        "cudnn.allow_tf32": false,
+        "cuda.matmul.allow_tf32": false,
+        "cudnn.benchmark": false,
+        "cudnn.deterministic": true
+      },
+      "batch_clumps": 25,
+      "shard": 1000,
+      "started": "2026-11-27 23:04:22 +0800"
+    },
+    "B_resnet18": {
+      "n_clumps": 14035,
+      "n_images": 70175,
+      "feature_dim": 512,
+      "seconds_wall_this_run": 14.4,
+      "seconds_compute_all_shards_recorded": 14.0,
+      "peak_gpu_memory_allocated_MiB": 883.5,
+      "peak_gpu_memory_reserved_MiB": 930.0,
+      "nvidia_smi_memory_used_total": "1555 MiB, 24576 MiB",
+      "param_state_sha256_before": "4b0080313e61ec91eec8b2b4d886c405b17981ba3cbfffafdfcbf76683b4ec6b",
+      "param_state_sha256_after": "4b0080313e61ec91eec8b2b4d886c405b17981ba3cbfffafdfcbf76683b4ec6b",
+      "params_unchanged": true,
+      "model_in_eval_mode": true,
+      "field_sha256": "d459fa0ff15c0bad0bc68ee596f1ff863308091f7a3954c0e964741e63d78ee3",
+      "target_sha256": "03e61d8ff720c166b4a30d05d13b4f2dbab78bbf9ffe6d8f8367890f9897e9ce",
+      "field_bytes": 143718528
+    },
+    "B_convnext_tiny": {
+      "n_clumps": 14035,
+      "n_images": 70175,
+      "feature_dim": 768,
+      "seconds_wall_this_run": 64.2,
+      "seconds_compute_all_shards_recorded": 63.6,
+      "peak_gpu_memory_allocated_MiB": 1628.5,
+      "peak_gpu_memory_reserved_MiB": 2384.0,
+      "nvidia_smi_memory_used_total": "3019 MiB, 24576 MiB",
+      "param_state_sha256_before": "959a61fc872cedf54d1d90582af3c95ed31d05c536fe627e4efbc85112514d0f",
+      "param_state_sha256_after": "959a61fc872cedf54d1d90582af3c95ed31d05c536fe627e4efbc85112514d0f",
+      "params_unchanged": true,
+      "model_in_eval_mode": true,
+      "field_sha256": "3eb4aa015dee9bd535650e6bfb1c79275a03bef2488eede45aef835c5fd6e612",
+      "target_sha256": "3d5223e9cbb3b6a50710ecd1c636e443f532318919576f5fa340209925f5eac4",
+      "field_bytes": 215577728
+    },
+    "A_resnet18": {
+      "n_clumps": 13954,
+      "n_images": 69770,
+      "feature_dim": 512,
+      "seconds_wall_this_run": 14.4,
+      "seconds_compute_all_shards_recorded": 14.0,
+      "peak_gpu_memory_allocated_MiB": 891.6,
+      "peak_gpu_memory_reserved_MiB": 934.0,
+      "nvidia_smi_memory_used_total": "1569 MiB, 24576 MiB",
+      "param_state_sha256_before": "4b0080313e61ec91eec8b2b4d886c405b17981ba3cbfffafdfcbf76683b4ec6b",
+      "param_state_sha256_after": "4b0080313e61ec91eec8b2b4d886c405b17981ba3cbfffafdfcbf76683b4ec6b",
+      "params_unchanged": true,
+      "model_in_eval_mode": true,
+      "field_sha256": "195cbe247bcef409d1f833f30603349fba0bf9aa668606899b45c1cc75f6c67d",
+      "target_sha256": "ec4eba0dfe33a08aa3fe75493379a39bcf853d940940574744afd7df3af31d30",
+      "field_bytes": 142889088
+    },
+    "A_convnext_tiny": {
+      "n_clumps": 13954,
+      "n_images": 69770,
+      "feature_dim": 768,
+      "seconds_wall_this_run": 64.7,
+      "seconds_compute_all_shards_recorded": 64.2,
+      "peak_gpu_memory_allocated_MiB": 1626.9,
+      "peak_gpu_memory_reserved_MiB": 2388.0,
+      "nvidia_smi_memory_used_total": "3023 MiB, 24576 MiB",
+      "param_state_sha256_before": "959a61fc872cedf54d1d90582af3c95ed31d05c536fe627e4efbc85112514d0f",
+      "param_state_sha256_after": "959a61fc872cedf54d1d90582af3c95ed31d05c536fe627e4efbc85112514d0f",
+      "params_unchanged": true,
+      "model_in_eval_mode": true,
+      "field_sha256": "0f98ed4967cf6f99b977c5f594dfe87b3e5dd0a97a8b1e919e539d1a4eb1fa83",
+      "target_sha256": "d81930412ef48b089992ef3f91f7ce47a3c5af4386fd8e8987736beb36bd9697",
+      "field_bytes": 214333568
+    }
+  },
+  "determinism_gpu": {
+    "seed": 20261127,
+    "flags": {
+      "cudnn.allow_tf32": false,
+      "cuda.matmul.allow_tf32": false,
+      "cudnn.benchmark": false,
+      "cudnn.deterministic": true
+    },
+    "device": "NVIDIA GeForce RTX 3090",
+    "when": "2026-11-27 23:07:42 +0800",
+    "production_batch_clumps": 25,
+    "n_clumps_per_case": 200,
+    "B_resnet18": {
+      "same_batches_field": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 512000,
+        "feature_max_abs": 10.405823707580566
+      },
+      "same_batches_target": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 512000,
+        "feature_max_abs": 17.493221282958984
+      },
+      "batches_of_7_field": {
+        "max_abs_diff": 1.5735626220703125e-05,
+        "max_abs_diff_over_max_abs_feature": 1.512194196528607e-06,
+        "frac_bit_identical": 0.252373046875,
+        "n_values": 512000,
+        "feature_max_abs": 10.405823707580566
+      },
+      "batches_of_7_target": {
+        "max_abs_diff": 2.86102294921875e-05,
+        "max_abs_diff_over_max_abs_feature": 1.6355037776866258e-06,
+        "frac_bit_identical": 0.513546875,
+        "n_values": 512000,
+        "feature_max_abs": 17.493221282958984
+      }
+    },
+    "B_convnext_tiny": {
+      "same_batches_field": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 768000,
+        "feature_max_abs": 5.696934700012207
+      },
+      "same_batches_target": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 768000,
+        "feature_max_abs": 13.429275512695312
+      },
+      "batches_of_7_field": {
+        "max_abs_diff": 1.430511474609375e-06,
+        "max_abs_diff_over_max_abs_feature": 2.511019609556539e-07,
+        "frac_bit_identical": 0.1021328125,
+        "n_values": 768000,
+        "feature_max_abs": 5.696934700012207
+      },
+      "batches_of_7_target": {
+        "max_abs_diff": 5.7220458984375e-06,
+        "max_abs_diff_over_max_abs_feature": 4.2608746041647495e-07,
+        "frac_bit_identical": 0.044029947916666666,
+        "n_values": 768000,
+        "feature_max_abs": 13.429275512695312
+      }
+    },
+    "A_resnet18": {
+      "same_batches_field": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 512000,
+        "feature_max_abs": 10.482877731323242
+      },
+      "same_batches_target": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 512000,
+        "feature_max_abs": 17.004323959350586
+      },
+      "batches_of_7_field": {
+        "max_abs_diff": 1.9550323486328125e-05,
+        "max_abs_diff_over_max_abs_feature": 1.8649767733063418e-06,
+        "frac_bit_identical": 0.24893359375,
+        "n_values": 512000,
+        "feature_max_abs": 10.482877731323242
+      },
+      "batches_of_7_target": {
+        "max_abs_diff": 3.24249267578125e-05,
+        "max_abs_diff_over_max_abs_feature": 1.9068636210016576e-06,
+        "frac_bit_identical": 0.509169921875,
+        "n_values": 512000,
+        "feature_max_abs": 17.004323959350586
+      }
+    },
+    "A_convnext_tiny": {
+      "same_batches_field": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 768000,
+        "feature_max_abs": 5.6763410568237305
+      },
+      "same_batches_target": {
+        "max_abs_diff": 0.0,
+        "max_abs_diff_over_max_abs_feature": 0.0,
+        "frac_bit_identical": 1.0,
+        "n_values": 768000,
+        "feature_max_abs": 13.337983131408691
+      },
+      "batches_of_7_field": {
+        "max_abs_diff": 1.430511474609375e-06,
+        "max_abs_diff_over_max_abs_feature": 2.5201295346580815e-07,
+        "frac_bit_identical": 0.1028125,
+        "n_values": 768000,
+        "feature_max_abs": 5.6763410568237305
+      },
+      "batches_of_7_target": {
+        "max_abs_diff": 5.245208740234375e-06,
+        "max_abs_diff_over_max_abs_feature": 3.932535143100306e-07,
+        "frac_bit_identical": 0.044083333333333335,
+        "n_values": 768000,
+        "feature_max_abs": 13.337983131408691
+      }
+    }
+  },
+  "environment_pt10": {
+    "captured": "2026-11-27 23:16:24 +0800",
+    "python": "3.10.15 (main, Oct  3 2024, 07:27:34) [GCC 11.2.0]",
+    "executable": "/home/yons/astro-probe-20261127/venv/bin/python",
+    "prefix": "/home/yons/astro-probe-20261127/venv",
+    "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+    "base_interpreter_source": "~/miniconda3/envs/comfyui/bin/python3.10 (venv created with --system-site-packages)",
+    "torch": "2.5.0+cu124",
+    "torchvision": "0.20.0+cu124",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "pandas": "2.2.3",
+    "joblib": "1.4.2",
+    "threadpoolctl": "3.5.0",
+    "cuda_runtime_torch": "12.4",
+    "cudnn": 90100,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_capability": [
+      8,
+      6
+    ],
+    "nvidia_smi": "NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB",
+    "cpu_count": 32,
+    "cpu_model": "model name\t: Intel(R) Core(TM) i9-14900K",
+    "ram": "\u5185\u5b58\uff1a            31           4          17           0           9          26",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libopenblas",
+        "filepath": "/home/yons/miniconda3/envs/comfyui/lib/python3.10/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Prescott"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "/home/yons/miniconda3/envs/comfyui/lib/python3.10/site-packages/scipy.libs/libscipy_openblas-c128ec02.so",
+        "version": "0.3.27.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "/home/yons/miniconda3/envs/comfyui/lib/python3.10/site-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "libgomp",
+        "filepath": "/home/yons/miniconda3/envs/comfyui/lib/python3.10/site-packages/torch/lib/libgomp-a34b3233.so.1",
+        "version": null
+      }
+    ],
+    "venv_local_packages": "pip==23.0.1\nsetuptools==65.5.0",
+    "env_vars": {
+      "TORCH_HOME": "/home/yons/astro-probe-20261127/torch_home",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "JOBLIB_TEMP_FOLDER": "/home/yons/astro-probe-20261127/tmp",
+      "PROBE_WORK": "/home/yons/astro-probe-20261127"
+    }
+  },
+  "environment_mac": {
+    "python": "3.9.18 (main, Sep 11 2023, 08:38:23) \n[Clang 14.0.6 ]",
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.3.0",
+    "platform": "macOS-26.6-x86_64-i386-64bit",
+    "used_for": "export build, tests, aggregation (bootstrap, tables); no GPU work"
+  },
+  "timings": {
+    "fit_seconds_sum_over_all_fits": 1735.6800000000003,
+    "n_fits": 624,
+    "extraction_seconds_per_sample_network": {
+      "B_resnet18": {
+        "wall": 14.4,
+        "compute": 14.0
+      },
+      "B_convnext_tiny": {
+        "wall": 64.2,
+        "compute": 63.6
+      },
+      "A_resnet18": {
+        "wall": 14.4,
+        "compute": 14.0
+      },
+      "A_convnext_tiny": {
+        "wall": 64.7,
+        "compute": 64.2
+      }
+    }
+  },
+  "not_in_this_file": "this file is written before README.md and does not list it"
+}

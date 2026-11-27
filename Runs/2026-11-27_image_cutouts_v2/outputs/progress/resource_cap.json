@@ -1,0 +1,85 @@
+{
+  "request": "Coordinator, 2026-11-27 00:48: keep total CPU (user + system) at or below 85% of the machine for the rest of the job; stop the pool cleanly and restart with 6 workers; measure with top -l 3 -s 2 -n 0; drop to 5 or 4 workers if above 85%; apply to every later step; no other heavy job in parallel; the worker count must not change any output byte.",
+  "cap_percent_user_plus_sys": 85,
+  "machine": "10 cores (4 performance + 6 efficiency), 32 GB",
+  "measurements_percent_of_machine": [
+    {
+      "time": "00:48",
+      "step": "extraction, 9 workers (before the request)",
+      "user": 71.3,
+      "sys": 28.5,
+      "total": 99.8
+    },
+    {
+      "time": "00:50-00:52",
+      "step": "extraction, 6 workers",
+      "samples_total": [
+        73.3,
+        68.9,
+        68.2
+      ],
+      "note": "quiet machine"
+    },
+    {
+      "time": "00:54",
+      "step": "extraction, 6 workers",
+      "user": 67.1,
+      "sys": 26.5,
+      "total": 93.6,
+      "note": "mediaanalysisd (110% of a core) and Finder (30%) also busy: above the cap, so the pool was stopped and restarted with 4 workers"
+    },
+    {
+      "time": "00:55-01:03",
+      "step": "extraction, 4 workers",
+      "samples_total": [
+        75.6,
+        68.8,
+        61.6,
+        59.9,
+        71.9
+      ],
+      "note": "the 75.6 sample includes the verification of 9,280 finished files at start-up; 71.9 was taken while other system processes were busy"
+    },
+    {
+      "time": "01:04",
+      "step": "arrays, 4 workers",
+      "total": 51.4
+    },
+    {
+      "time": "01:08-01:11",
+      "step": "automatic checks, 4 workers",
+      "samples_total": [
+        50.9,
+        49.8,
+        49.8
+      ]
+    },
+    {
+      "time": "01:30",
+      "step": "determinism check, 3 workers",
+      "samples_total": [
+        19.5,
+        20.2
+      ]
+    },
+    {
+      "time": "01:32",
+      "step": "sheets, 1 process",
+      "total_approx": 10
+    }
+  ],
+  "stop_and_restart_procedure": "SIGTERM to the parent and its workers; every FITS is written to *.tmp and renamed, so no partial file is ever in place; no *.tmp was left; manifest_rows.jsonl is append-only (a torn last line is ignored); the restart verified and skipped the finished clumps (CHECKSUM/DATASUM, build fingerprint, policy hashes) and rebuilt the rest",
+  "workers_used": {
+    "extraction": "9, then 6, then 4 (two restarts)",
+    "arrays": 4,
+    "splits": 1,
+    "catalogue_inputs": 1,
+    "normalization": 1,
+    "automatic_checks": 4,
+    "determinism": 3,
+    "pytest": 1,
+    "sheets": 1,
+    "provenance": 1
+  },
+  "worker_count_cannot_change_output": "Each clump is built independently from fixed inputs; the worker count only decides which process builds it. Verified: the production FITS were produced with 9, 6 and 4 workers in longitude order (chunks of 40); determinism_check.py rebuilt 200 random clumps (44 test, 128 train, 28 validation) with 3 workers in shuffled order in chunks of 5 and found all 200 FITS identical (every data array byte for byte, every header card except the CHECKSUM value, which embeds the write time) and all 200 manifest rows identical to the rows written during the build (outputs/determinism_check.json)."
+}

@@ -1,0 +1,271 @@
+sample,task,group,method,label,reference,metric,difference,ci95_lo,ci95_hi
+B,presence,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,log_loss,0.1982722053,0.148078999,0.249726748
+B,presence,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,log_loss,0.2829805011,0.2343162694,0.3312798089
+B,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,log_loss,-0.01275554531,-0.0604793129,0.04763801036
+B,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),log_loss,-0.2110277506,-0.2690893199,-0.1413232655
+B,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,log_loss,0.07195275051,0.02915420169,0.1293999021
+B,presence,headline_shared_train,resnet18,ResNet-18 field+target,constant,log_loss,-0.07161383268,-0.08783418203,-0.05624783829
+B,presence,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),log_loss,-0.269886038,-0.3191352823,-0.2220208495
+B,presence,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,log_loss,0.01309446314,0.001244558684,0.0245604319
+B,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,log_loss,-0.07728963774,-0.09484662057,-0.0606141228
+B,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),log_loss,-0.275561843,-0.3232069054,-0.2275717336
+B,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,log_loss,0.00741865808,-0.005438952592,0.02096142137
+B,presence,headline_shared_train,brightness,brightness-only,constant,log_loss,-0.08470829582,-0.101738859,-0.06744554508
+B,presence,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),log_loss,-0.2829805011,-0.3312798089,-0.2343162694
+B,presence,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),log_loss,-0.1982722053,-0.249726748,-0.148078999
+B,presence,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,log_loss,0.08470829582,0.06744554508,0.101738859
+B,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,log_loss,-0.06385685517,-0.08082737971,-0.04588952412
+B,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),log_loss,-0.2621290604,-0.3088706155,-0.215762014
+B,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,log_loss,0.02085144065,0.007271821626,0.03424189424
+B,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,log_loss,-0.08953935729,-0.1093324953,-0.07062409026
+B,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.2878115626,-0.3345889688,-0.2406988207
+B,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,log_loss,-0.004831061467,-0.01365305332,0.003791721381
+B,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,log_loss,-0.07387049137,-0.09024831502,-0.05819833281
+B,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.2721426966,-0.3214955069,-0.2241614679
+B,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,log_loss,0.01083780445,-0.001199811206,0.02215963701
+B,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,log_loss,-0.07861401823,-0.09642042819,-0.06188027818
+B,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.2768862235,-0.3244015562,-0.228910122
+B,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,log_loss,0.006094277596,-0.00657271805,0.02018272529
+B,presence,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,log_loss,0.1863404541,0.1335979605,0.2416553291
+B,presence,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,log_loss,0.270990661,0.2170789233,0.3218974088
+B,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,log_loss,-0.05090759518,-0.07165457972,-0.0315891519
+B,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),log_loss,-0.2372480493,-0.2828886578,-0.18778753
+B,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,log_loss,0.03374261172,0.01670721602,0.04968487306
+B,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,log_loss,-0.0002626346441,-0.0004473166653,-9.845860728e-05
+B,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),log_loss,-0.1866030888,-0.2418845134,-0.1339265291
+B,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,log_loss,0.08438757225,0.06709003826,0.1013799222
+B,presence,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),log_loss,-0.1863404541,-0.2416553291,-0.1335979605
+B,presence,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,log_loss,0.0846502069,0.06724934658,0.1016680612
+B,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,log_loss,-0.07251251521,-0.08877444724,-0.05694902098
+B,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.2588529693,-0.3104242144,-0.2050260548
+B,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,log_loss,0.01213769169,0.0003662575728,0.02375926598
+B,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,log_loss,-0.07814336516,-0.09585168443,-0.06186054831
+B,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.2644838193,-0.3143041802,-0.2139777935
+B,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,log_loss,0.006506841734,-0.00625833359,0.01963571666
+B,presence,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,log_loss,-0.0846502069,-0.1016680612,-0.06724934658
+B,presence,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),log_loss,-0.270990661,-0.3218974088,-0.2170789233
+B,binary_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,log_loss,-0.08740272036,-0.1160617705,-0.05728401572
+B,binary_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,log_loss,0.01278827723,-0.01706760645,0.04023774262
+B,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,log_loss,-0.07867059161,-0.1069781357,-0.04863947361
+B,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),log_loss,0.008732128748,-0.002631057447,0.02073065271
+B,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,log_loss,0.02152040598,-0.01051785226,0.04963851379
+B,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,constant,log_loss,-0.1040700015,-0.1419064653,-0.06526988237
+B,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),log_loss,-0.01666728116,-0.04637188238,0.01301207221
+B,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,log_loss,-0.003879003931,-0.03588660622,0.02416103326
+B,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,log_loss,-0.1086081777,-0.1485900206,-0.06250939314
+B,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),log_loss,-0.02120545736,-0.05285776914,0.01064622989
+B,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,log_loss,-0.008417180131,-0.04241053285,0.02518233749
+B,binary_class,headline_shared_train,brightness,brightness-only,constant,log_loss,-0.1001909976,-0.1354430924,-0.06050023763
+B,binary_class,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),log_loss,-0.01278827723,-0.04023774262,0.01706760645
+B,binary_class,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),log_loss,0.08740272036,0.05728401572,0.1160617705
+B,binary_class,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,log_loss,0.1001909976,0.06050023763,0.1354430924
+B,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,log_loss,-0.0844956026,-0.121555123,-0.04330825556
+B,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),log_loss,0.002907117761,-0.01732624767,0.02543017286
+B,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,log_loss,0.01569539499,-0.01398595787,0.0439876493
+B,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,log_loss,-0.1170589026,-0.1574090102,-0.07096351584
+B,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.02965618223,-0.05615647528,-0.000532184531
+B,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,log_loss,-0.016867905,-0.03811563168,0.004689897041
+B,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,log_loss,-0.1050507313,-0.1439974903,-0.06691691449
+B,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.01764801092,-0.04716857009,0.01109750113
+B,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,log_loss,-0.004859733689,-0.03698188901,0.02307542915
+B,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,log_loss,-0.1087492073,-0.1478127739,-0.06400038622
+B,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.02134648694,-0.05226108879,0.009691993509
+B,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,log_loss,-0.008558209704,-0.04240773708,0.02558355662
+B,binary_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,log_loss,-0.08844831141,-0.1170796384,-0.0582817942
+B,binary_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,log_loss,0.01194159974,-0.01849897156,0.03925603302
+B,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,log_loss,-0.07971618269,-0.1083853332,-0.0493598976
+B,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),log_loss,0.008732128725,-0.002631057476,0.02073065269
+B,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,log_loss,0.02067372847,-0.01179563291,0.04854260782
+B,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,log_loss,-0.001045591071,-0.001503625978,-0.0005875561641
+B,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),log_loss,0.08740272034,0.05728401575,0.1160617705
+B,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,log_loss,0.09934432008,0.06011246246,0.1344077015
+B,binary_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),log_loss,0.08844831141,0.0582817942,0.1170796384
+B,binary_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,log_loss,0.1003899112,0.06125448194,0.135637237
+B,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,log_loss,-0.1065222085,-0.1424157162,-0.07024147134
+B,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.01807389711,-0.04529869917,0.01077560654
+B,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,log_loss,-0.006132297368,-0.03697698574,0.02085419023
+B,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,log_loss,-0.1114379353,-0.1507416978,-0.06642103672
+B,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.02298962387,-0.05421992325,0.007365060193
+B,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,log_loss,-0.01104802413,-0.04450363189,0.02168870995
+B,binary_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,log_loss,-0.1003899112,-0.135637237,-0.06125448194
+B,binary_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),log_loss,-0.01194159974,-0.03925603302,0.01849897156
+B,mean_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,rmse,-0.03321024251,-0.0471069951,-0.01815238389
+B,mean_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,rmse,0.001001301172,-0.01254463985,0.01368974016
+B,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,rmse,-0.03093517743,-0.04658009049,-0.01409746168
+B,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),rmse,0.002275065081,-0.003773823687,0.008504296053
+B,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,rmse,0.003276366253,-0.01117192901,0.01709554522
+B,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,constant,rmse,-0.03340791525,-0.04766947462,-0.01894355193
+B,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),rmse,-0.0001976727453,-0.01212335494,0.01240439463
+B,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,rmse,0.000803628427,-0.01257102264,0.01323245563
+B,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,rmse,-0.04169545461,-0.05907111404,-0.02447420844
+B,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),rmse,-0.008485212106,-0.02053927155,0.004148701101
+B,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,rmse,-0.007483910934,-0.02184784279,0.005544510124
+B,mean_class,headline_shared_train,brightness,brightness-only,constant,rmse,-0.03421154368,-0.05048015055,-0.01882433904
+B,mean_class,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),rmse,-0.001001301172,-0.01368974016,0.01254463985
+B,mean_class,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),rmse,0.03321024251,0.01815238389,0.0471069951
+B,mean_class,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,rmse,0.03421154368,0.01882433904,0.05048015055
+B,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,rmse,-0.0255986818,-0.03882276881,-0.01227315687
+B,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),rmse,0.00761156071,-0.0001121176215,0.01530026874
+B,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,rmse,0.008612861882,-0.004027706562,0.02078204591
+B,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,rmse,-0.04118456212,-0.05952593553,-0.02481982488
+B,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.007974319612,-0.01955287628,0.002591257496
+B,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,rmse,-0.00697301844,-0.01638137207,0.002435549767
+B,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,rmse,-0.03360337448,-0.04781651156,-0.01885275377
+B,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.0003931319703,-0.01254453747,0.01213720324
+B,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,rmse,0.000608169202,-0.01282493915,0.01302706756
+B,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,rmse,-0.04174382441,-0.05895558077,-0.02434981955
+B,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.008533581897,-0.02073109175,0.003929803939
+B,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,rmse,-0.007532280724,-0.02204888173,0.005786591242
+B,mean_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,rmse,-0.03357984206,-0.04759536231,-0.0185138258
+B,mean_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,rmse,0.001055506981,-0.01303140837,0.01371724759
+B,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,rmse,-0.031304777,-0.04691171481,-0.01449145828
+B,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),rmse,0.002275065059,-0.003773823714,0.008504296048
+B,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,rmse,0.00333057204,-0.01150623128,0.01739928508
+B,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,rmse,-0.0003695995744,-0.0005560414648,-0.0001717385022
+B,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),rmse,0.03321024249,0.01815238383,0.04710699504
+B,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,rmse,0.03426574947,0.01952975504,0.05018542472
+B,mean_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),rmse,0.03357984206,0.0185138258,0.04759536231
+B,mean_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,rmse,0.03463534904,0.01992270076,0.05067582425
+B,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,rmse,-0.03553586423,-0.04937112826,-0.02130034385
+B,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),rmse,-0.001956022166,-0.01357709147,0.01002859581
+B,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,rmse,-0.0009005151849,-0.01370712295,0.01130605424
+B,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,rmse,-0.04319622261,-0.060220542,-0.02608158457
+B,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),rmse,-0.009616380545,-0.02224215978,0.00288840774
+B,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,rmse,-0.008560873564,-0.02266195487,0.004640451459
+B,mean_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,rmse,-0.03463534904,-0.05067582425,-0.01992270076
+B,mean_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),rmse,-0.001055506981,-0.01371724759,0.01303140837
+A,presence,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,log_loss,0.2266659295,0.1729818419,0.2860562051
+A,presence,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,log_loss,0.3104664168,0.2612499664,0.365368848
+A,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,log_loss,-0.04883413329,-0.06862445122,-0.02925317218
+A,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),log_loss,-0.2755000628,-0.3264445736,-0.2305795493
+A,presence,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,log_loss,0.03496635399,0.01902083718,0.05057377381
+A,presence,headline_shared_train,resnet18,ResNet-18 field+target,constant,log_loss,-0.0702280902,-0.08397272108,-0.05512600284
+A,presence,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),log_loss,-0.2968940197,-0.3535620141,-0.2457647519
+A,presence,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,log_loss,0.01357239708,0.001594239835,0.02620456931
+A,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,log_loss,-0.07696016129,-0.09277502337,-0.06144169669
+A,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),log_loss,-0.3036260908,-0.3571793053,-0.2520153417
+A,presence,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,log_loss,0.006840325988,-0.006101524102,0.02048524039
+A,presence,headline_shared_train,brightness,brightness-only,constant,log_loss,-0.08380048727,-0.1013593532,-0.06569458136
+A,presence,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),log_loss,-0.3104664168,-0.365368848,-0.2612499664
+A,presence,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),log_loss,-0.2266659295,-0.2860562051,-0.1729818419
+A,presence,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,log_loss,0.08380048727,0.06569458136,0.1013593532
+A,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,log_loss,-0.0631279911,-0.07963626781,-0.04661655273
+A,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),log_loss,-0.2897939206,-0.3444261271,-0.2393412363
+A,presence,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,log_loss,0.02067249618,0.009067789147,0.0336231156
+A,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,log_loss,-0.08709729442,-0.107831534,-0.06538910626
+A,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.3137632239,-0.3667404226,-0.2643340669
+A,presence,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,log_loss,-0.003296807144,-0.01198182488,0.005673638378
+A,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,log_loss,-0.07241991626,-0.08674336917,-0.05686536871
+A,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.2990858458,-0.3556324668,-0.2479997042
+A,presence,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,log_loss,0.01138057102,-0.0003748441983,0.02381002131
+A,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,log_loss,-0.07817869439,-0.0940951246,-0.06271610879
+A,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.3048446239,-0.3582108536,-0.2534013998
+A,presence,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,log_loss,0.005621792879,-0.007228410457,0.01928883489
+A,presence,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,log_loss,0.1826462599,0.1296579922,0.2376156198
+A,presence,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,log_loss,0.2665099639,0.2158598163,0.3194813077
+A,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,log_loss,-0.05042205695,-0.07082473337,-0.03039365696
+A,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),log_loss,-0.2330683169,-0.2788806127,-0.1871436571
+A,presence,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,log_loss,0.03344164705,0.01744845092,0.05015863236
+A,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,log_loss,-0.0003028946977,-0.000525793575,-7.999582051e-05
+A,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),log_loss,-0.1829491546,-0.2379996554,-0.1298849979
+A,presence,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,log_loss,0.0835608093,0.06555593168,0.1009465365
+A,presence,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),log_loss,-0.1826462599,-0.2376156198,-0.1296579922
+A,presence,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,log_loss,0.083863704,0.06570245143,0.1013103046
+A,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,log_loss,-0.07093713148,-0.08482835882,-0.05579220324
+A,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.2535833914,-0.304934183,-0.2030339761
+A,presence,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,log_loss,0.01292657252,0.0009752618697,0.02548583617
+A,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,log_loss,-0.07724381526,-0.09316756905,-0.0616801617
+A,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.2598900752,-0.3119582276,-0.208995312
+A,presence,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,log_loss,0.006619888741,-0.00624305335,0.02025001306
+A,presence,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,log_loss,-0.083863704,-0.1013103046,-0.06570245143
+A,presence,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),log_loss,-0.2665099639,-0.3194813077,-0.2158598163
+A,binary_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,log_loss,-0.09208156672,-0.1208341286,-0.06353546531
+A,binary_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,log_loss,0.007720710725,-0.01911157742,0.03337291921
+A,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,log_loss,-0.08338748548,-0.1114244112,-0.05612781473
+A,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),log_loss,0.008694081241,-0.002201523141,0.01835846298
+A,binary_class,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,log_loss,0.01641479197,-0.01272506972,0.04486779432
+A,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,constant,log_loss,-0.1023683016,-0.1424383759,-0.05932779516
+A,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),log_loss,-0.01028673493,-0.04059034558,0.02196895608
+A,binary_class,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,log_loss,-0.002566024208,-0.0329158126,0.02865428859
+A,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,log_loss,-0.1103880183,-0.150007621,-0.07005217639
+A,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),log_loss,-0.01830645161,-0.04997257775,0.01308380612
+A,binary_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,log_loss,-0.01058574088,-0.0429647695,0.02202591296
+A,binary_class,headline_shared_train,brightness,brightness-only,constant,log_loss,-0.09980227744,-0.1341582193,-0.0658365915
+A,binary_class,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),log_loss,-0.007720710725,-0.03337291921,0.01911157742
+A,binary_class,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),log_loss,0.09208156672,0.06353546531,0.1208341286
+A,binary_class,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,log_loss,0.09980227744,0.0658365915,0.1341582193
+A,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,log_loss,-0.08591994324,-0.1260609179,-0.0458226071
+A,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),log_loss,0.006161623477,-0.01490106802,0.03017256048
+A,binary_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,log_loss,0.0138823342,-0.01365575594,0.04495699097
+A,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,log_loss,-0.1184560143,-0.1599400319,-0.07625682117
+A,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.02637444759,-0.0508655412,-0.0002725637873
+A,binary_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,log_loss,-0.01865373686,-0.0392224778,0.003712389582
+A,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,log_loss,-0.1034195852,-0.1434918902,-0.06032348638
+A,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.0113380185,-0.04054961924,0.02022519707
+A,binary_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,log_loss,-0.003617307777,-0.03450638325,0.0280226417
+A,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,log_loss,-0.1106410404,-0.1512350881,-0.07022469945
+A,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),log_loss,-0.01855947367,-0.04935657556,0.01265945869
+A,binary_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,log_loss,-0.01083876295,-0.04422396993,0.02249282808
+A,binary_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,log_loss,-0.09081658474,-0.1200561125,-0.06190561966
+A,binary_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,log_loss,0.00964058345,-0.01796600405,0.03518658339
+A,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,log_loss,-0.08292283327,-0.1128872213,-0.05471870728
+A,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),log_loss,0.007893751462,-0.002954705915,0.0181745247
+A,binary_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,log_loss,0.01753433491,-0.01199450886,0.04507078247
+A,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,log_loss,-0.001335768436,-0.001951751803,-0.0007197850688
+A,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),log_loss,0.0894808163,0.06099889494,0.118678601
+A,binary_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,log_loss,0.09912139975,0.0657749253,0.1329575243
+A,binary_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),log_loss,0.09081658474,0.06190561966,0.1200561125
+A,binary_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,log_loss,0.1004571682,0.06645346719,0.1345129395
+A,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,log_loss,-0.105570678,-0.1436129338,-0.06452864401
+A,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.01475409326,-0.04293663981,0.01600961066
+A,binary_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,log_loss,-0.005113509808,-0.03461967869,0.02382667137
+A,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,log_loss,-0.1134413222,-0.1526787331,-0.07370089296
+A,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),log_loss,-0.02262473748,-0.05320797321,0.008398470055
+A,binary_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,log_loss,-0.01298415403,-0.04496837143,0.01826345106
+A,binary_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,log_loss,-0.1004571682,-0.1345129395,-0.06645346719
+A,binary_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),log_loss,-0.00964058345,-0.03518658339,0.01796600405
+A,mean_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),constant,rmse,-0.0348153523,-0.04954139984,-0.02072209666
+A,mean_class,headline_shared_train,cat_lgbm,catalogue LightGBM (frozen),brightness-only,rmse,-0.0003550829884,-0.01320434426,0.01232228755
+A,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),constant,rmse,-0.03504309965,-0.05191800538,-0.01992369275
+A,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),catalogue LightGBM (frozen),rmse,-0.0002277473512,-0.006480475043,0.005686112643
+A,mean_class,headline_shared_train,cat_rf,catalogue random forest (frozen),brightness-only,rmse,-0.0005828303395,-0.0139929469,0.01258052771
+A,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,constant,rmse,-0.03597780165,-0.05023258574,-0.02148176534
+A,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,catalogue LightGBM (frozen),rmse,-0.001162449346,-0.01261423887,0.01076274605
+A,mean_class,headline_shared_train,resnet18,ResNet-18 field+target,brightness-only,rmse,-0.001517532334,-0.01401648299,0.0124138649
+A,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,constant,rmse,-0.04264937065,-0.0595432438,-0.02658412603
+A,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,catalogue LightGBM (frozen),rmse,-0.007834018346,-0.02041346252,0.005569439945
+A,mean_class,headline_shared_train,convnext_tiny,ConvNeXt-Tiny field+target,brightness-only,rmse,-0.008189101334,-0.02192301811,0.006612916686
+A,mean_class,headline_shared_train,brightness,brightness-only,constant,rmse,-0.03446026931,-0.05136481507,-0.01953346673
+A,mean_class,headline_shared_train,brightness,brightness-only,catalogue LightGBM (frozen),rmse,0.0003550829884,-0.01232228755,0.01320434426
+A,mean_class,headline_shared_train,constant,constant (shared-train rate / mean),catalogue LightGBM (frozen),rmse,0.0348153523,0.02072209666,0.04954139984
+A,mean_class,headline_shared_train,constant,constant (shared-train rate / mean),brightness-only,rmse,0.03446026931,0.01953346673,0.05136481507
+A,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",constant,rmse,-0.02675908997,-0.04017898168,-0.01447631097
+A,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",catalogue LightGBM (frozen),rmse,0.008056262335,0.0006653108602,0.0152740488
+A,mean_class,exploratory,combo_catalogue_only,"catalogue only, linear (penalty on shared-val)",brightness-only,rmse,0.007701179347,-0.004636119866,0.01968979372
+A,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),constant,rmse,-0.04189376301,-0.06058769171,-0.02372523396
+A,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.007078410707,-0.01906602929,0.004953608444
+A,mean_class,exploratory,combo_catalogue+brightness,catalogue + brightness-only (penalty on shared-val),brightness-only,rmse,-0.007433493695,-0.01647318861,0.001921890721
+A,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),constant,rmse,-0.03624569523,-0.05057742437,-0.0216286893
+A,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.001430342925,-0.0126892982,0.01019854903
+A,mean_class,exploratory,combo_catalogue+resnet18,catalogue + ResNet-18 field+target (penalty on shared-val),brightness-only,rmse,-0.001785425913,-0.01443489505,0.01238038159
+A,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),constant,rmse,-0.04275311315,-0.05956215722,-0.02676738987
+A,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),catalogue LightGBM (frozen),rmse,-0.007937760843,-0.02046516442,0.005197416153
+A,mean_class,exploratory,combo_catalogue+convnext_tiny,catalogue + ConvNeXt-Tiny field+target (penalty on shared-val),brightness-only,rmse,-0.008292843832,-0.02219401441,0.006423989921
+A,mean_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",constant,rmse,-0.03482720443,-0.04976646199,-0.021127336
+A,mean_class,secondary_not_part_of_comparison,sec_cat_lgbm,"catalogue LightGBM, own full training set",brightness-only,rmse,-6.332417062e-05,-0.01294528459,0.0129919223
+A,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",constant,rmse,-0.03293786006,-0.04958782799,-0.01822880478
+A,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",catalogue LightGBM (frozen),rmse,0.001889344366,-0.004108144091,0.0078302997
+A,mean_class,secondary_not_part_of_comparison,sec_cat_rf,"catalogue random forest, own full training set",brightness-only,rmse,0.001826020196,-0.01149848372,0.01550780121
+A,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),constant,rmse,-0.0005026025691,-0.000763362225,-0.0002264422889
+A,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),catalogue LightGBM (frozen),rmse,0.03432460186,0.02072057609,0.04930427784
+A,mean_class,secondary_not_part_of_comparison,sec_const_cat,constant (catalogue own training rate / mean),brightness-only,rmse,0.03426127769,0.01936810851,0.05129078232
+A,mean_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),catalogue LightGBM (frozen),rmse,0.03482720443,0.021127336,0.04976646199
+A,mean_class,secondary_not_part_of_comparison,sec_const_probe,constant (probe own training rate / mean),brightness-only,rmse,0.03476388026,0.01980400794,0.0518402112
+A,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",constant,rmse,-0.03830055295,-0.05186638529,-0.02455911682
+A,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",catalogue LightGBM (frozen),rmse,-0.003473348528,-0.01455224859,0.007986216941
+A,mean_class,secondary_not_part_of_comparison,sec_resnet18,"ResNet-18 field+target, probe own training set",brightness-only,rmse,-0.003536672699,-0.01537317418,0.01000391823
+A,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",constant,rmse,-0.04412530435,-0.06058875505,-0.02821899339
+A,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",catalogue LightGBM (frozen),rmse,-0.009298099923,-0.02197362233,0.003793234241
+A,mean_class,secondary_not_part_of_comparison,sec_convnext_tiny,"ConvNeXt-Tiny field+target, probe own training set",brightness-only,rmse,-0.009361424094,-0.02284936631,0.004625167468
+A,mean_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",constant,rmse,-0.03476388026,-0.0518402112,-0.01980400794
+A,mean_class,secondary_not_part_of_comparison,sec_brightness,"brightness-only, probe own training set",catalogue LightGBM (frozen),rmse,6.332417062e-05,-0.0129919223,0.01294528459

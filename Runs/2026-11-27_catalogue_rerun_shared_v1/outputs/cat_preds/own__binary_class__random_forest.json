@@ -1,0 +1,41 @@
+{
+ "estimator": "random_forest",
+ "task": "classification",
+ "seed": 42,
+ "jobs": 4,
+ "device": "cpu",
+ "feature_set": "base",
+ "selection": "all",
+ "parameters": {
+  "n_estimators": 100,
+  "min_samples_leaf": 15
+ },
+ "parameter_overrides": {
+  "min_samples_leaf": 15
+ },
+ "missing_treatment": "training_median",
+ "selected_features": [
+  "mass",
+  "temp",
+  "l_bol",
+  "t_bol",
+  "lratio",
+  "surf_dens",
+  "l_bol_over_mass",
+  "f70_1kpc",
+  "f160_1kpc",
+  "f250_1kpc",
+  "f350_1kpc",
+  "f500_1kpc",
+  "color_70_250",
+  "color_250_350"
+ ],
+ "constant_or_unobserved_features": [],
+ "variant": "own",
+ "task_name": "binary_class",
+ "n_train": 2199,
+ "n_predict": 437,
+ "frozen_key": "classification_random_forest",
+ "setting": "leaf15",
+ "fit_predict_seconds": 0.1
+}

@@ -1,0 +1,40 @@
+{
+ "estimator": "lightgbm",
+ "task": "classification",
+ "seed": 42,
+ "jobs": 4,
+ "device": "cuda",
+ "feature_set": "base",
+ "selection": "all",
+ "parameters": {
+  "learning_rate": 0.2,
+  "n_estimators": 800,
+  "num_leaves": 25
+ },
+ "parameter_overrides": {},
+ "missing_treatment": "lightgbm_native",
+ "selected_features": [
+  "mass",
+  "temp",
+  "l_bol",
+  "t_bol",
+  "lratio",
+  "surf_dens",
+  "l_bol_over_mass",
+  "f70_1kpc",
+  "f160_1kpc",
+  "f250_1kpc",
+  "f350_1kpc",
+  "f500_1kpc",
+  "color_70_250",
+  "color_250_350"
+ ],
+ "constant_or_unobserved_features": [],
+ "variant": "shared_A",
+ "task_name": "presence",
+ "n_train": 10229,
+ "n_predict": 1787,
+ "frozen_key": "presence_lightgbm",
+ "setting": "original",
+ "fit_predict_seconds": 2.16
+}

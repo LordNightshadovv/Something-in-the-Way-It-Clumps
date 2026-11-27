@@ -1,0 +1,54 @@
+{
+ "bootstrap": {
+  "B__presence": {
+   "n_val": 1806,
+   "n_resamples": 1000,
+   "seed": 20261127,
+   "n_shared_train": 10274
+  },
+  "B__binary_class": {
+   "n_val": 436,
+   "n_resamples": 1000,
+   "seed": 20261137,
+   "n_shared_train": 2199
+  },
+  "B__mean_class": {
+   "n_val": 436,
+   "n_resamples": 1000,
+   "seed": 20261147,
+   "n_shared_train": 2199
+  },
+  "A__presence": {
+   "n_val": 1787,
+   "n_resamples": 1000,
+   "seed": 20262127,
+   "n_shared_train": 10229
+  },
+  "A__binary_class": {
+   "n_val": 428,
+   "n_resamples": 1000,
+   "seed": 20262137,
+   "n_shared_train": 2187
+  },
+  "A__mean_class": {
+   "n_val": 428,
+   "n_resamples": 1000,
+   "seed": 20262147,
+   "n_shared_train": 2187
+  }
+ },
+ "clipped_catalogue_regression": {
+  "B__mean_class__lightgbm__shared_train": 0,
+  "B__mean_class__random_forest__shared_train": 0,
+  "A__mean_class__lightgbm__shared_train": 0,
+  "A__mean_class__random_forest__shared_train": 0
+ },
+ "alignment_checks": {
+  "B__presence": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal",
+  "B__binary_class": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal",
+  "B__mean_class": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal",
+  "A__presence": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal",
+  "A__binary_class": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal",
+  "A__mean_class": "probe csv == probe npz (selected penalty) within 5e-10; catalogue ids and labels equal"
+ }
+}

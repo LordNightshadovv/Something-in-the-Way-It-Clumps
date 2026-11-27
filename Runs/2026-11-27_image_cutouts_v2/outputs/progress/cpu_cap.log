@@ -1,0 +1,13 @@
+[2026-11-27 00:48] coordinator request: keep total CPU (user+sys) <= 85% of the machine for the rest of the job.
+[2026-11-27 00:48] measured with 9 extraction workers: 71.3% user + 28.5% sys = 99.8% (0.2% idle); 4,739 cutouts done.
+[2026-11-27 00:49] pool stopped with SIGTERM (outputs are written to *.tmp and renamed; no partial FITS in place; no *.tmp left); manifest_rows.jsonl untouched (5,560 rows).
+[2026-11-27 00:50] restarted with --workers 6 (resume logic: 5,560 finished clumps verified and skipped).
+[2026-11-27 00:52] measured with 6 workers (top -l 4 -s 3): 50.3% user + 23.0% sys = 73.3%; 48.4% + 20.5% = 68.9%; 48.5% + 19.7% = 68.2% -> <= 85% (idle ~27-32%).
+Worker count used for every later step: <= 6, no other heavy job in parallel.
+[2026-11-27 00:54] 6-worker pool measured 67.1% user + 26.5% sys = 93.6% at 00:54 (mediaanalysisd 110%, Finder 30% also busy; my 6 workers ~73% each); stopped cleanly (SIGTERM, no *.tmp, 9,280 rows kept); restarted with --workers 4.
+[2026-11-27 00:55-01:03] extraction with 4 workers (top -l 4 -s 4 / -s 3): 59.8+15.8=75.6% (first sample, includes verifying 9,280 skipped files), 60.3+8.5=68.8%, 48.7+12.9=61.6%, 44.7+15.2=59.9%; later 53.8+18.1=71.9% (one sample while other system processes were busy) -> <= 85%.
+[2026-11-27 01:04] arrays stage, 4 workers: 46.0% user + 5.4% sys = 51.4%.
+[2026-11-27 01:08-01:11] automatic checks stage, 4 workers: 31.1+19.8=50.9%, 36.4+13.4=49.8%, 36.4+13.4=49.8%.
+[2026-11-27 01:30] determinism check, 3 workers: 14.6% user + 4.9% sys = 19.5%; 15.7% + 4.5% = 20.2% (short run, 23 s).
+[2026-11-27 01:32] sheets (one process, 28 pages): single process, ~105% of one core (about 10% of the machine).
+Worker counts used: extraction 9 -> 6 -> 4 (restarts), arrays 4, splits/catalogue/normalization 1 (single process), checks 4, determinism 3, tests 1, sheets 1, provenance 1.

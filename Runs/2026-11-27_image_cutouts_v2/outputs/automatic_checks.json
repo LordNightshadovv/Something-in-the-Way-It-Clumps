@@ -1,0 +1,427 @@
+{
+  "title": "Automatic checks, full image-cutout build (builder-side; not the independent check)",
+  "overall_pass": true,
+  "n_clumps_checked": 17596,
+  "build_id": "6fbcbfb5beae63a1",
+  "policy_sha256": {
+    "v1": "33848d38bd5053d0c08d079dacbad0ffa87180a1aca06ae2728c6e3f9772554e",
+    "v1_1": "5745fb593d199971616d966d505ce480fd514e2ff3e04534188ee0df050efc8d",
+    "v1_2_freeze": "e604fb63267fd7bc94709c18dc208c8269bb6ad1e598719c4318418db8719397"
+  },
+  "checks": {
+    "file_opens": {
+      "description": "FITS file opens without error",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "structure": {
+      "description": "13 named HDUs; 50x50; B float32, masks/ELLIPSE/BKGMASK uint8 with values in {0,1}",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "wcs_identical": {
+      "description": "identical WCS keywords and identical pixel->sky arrays in every image extension",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "centre_001arcsec": {
+      "description": "pixel (24.5,24.5) is within 0.01 arcsec of the catalogue PMW position",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "orientation": {
+      "description": "GLON/GLAT-TAN, CDELT1<0, CDELT2>0 (north up, west right); l falls and b rises across the grid",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "pixel_scale_3arcsec": {
+      "description": "adjacent pixel centres 3.0 arcsec apart; opposite pixel edges 150 arcsec apart",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "units_mjy_sr": {
+      "description": "BUNIT == MJy/sr in all five band images",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "mask_equals_finite": {
+      "description": "M_b == isfinite(B_b) exactly; invalid pixels are NaN, never zero",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "single_source_map": {
+      "description": "one source map recorded per band (NSRCMAP==1) equal to the manifest, of the right band",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "single_map_reproduces_pixels": {
+      "description": "re-sampling ONLY the recorded map reproduces every stored pixel and mask (no other map contributed)",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "spot_resample_independent_formula": {
+      "description": "25 valid pixels per band equal an independent manual bilinear sample of the raw recorded map (error vs size of the interpolated inputs < 1e-5)",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {},
+      "max_relative_error_seen": 1.1992840887596056e-07,
+      "pixels_per_band": 25,
+      "pixels_checked": 2199500
+    },
+    "array_hash_duplicates": {
+      "description": "no two clumps (or two band arrays with data) share an array hash",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {},
+      "duplicate_clump_groups": [],
+      "duplicate_band_groups": {},
+      "n_distinct_clump_hashes": 17596,
+      "builder_hash_differs_from_recomputed": []
+    },
+    "fits_checksums": {
+      "description": "CHECKSUM and DATASUM verify in every HDU",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "ellipse_rederived": {
+      "description": "ELLIPSE equals the FWHM ellipse recomputed from header A, B, PA",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "bkgmask_rederived": {
+      "description": "BKGMASK equals the 1.5x target/other-parent geometry recomputed from the full parent table",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "metadata_consistent": {
+      "description": "header centre/FWHM/PA equal the parent table; header and manifest agree (status, maps, counts, background, flags, reasons)",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "policy_sha256": {
+      "description": "header POLSHA / POLSHA11 / POLSHA12 equal the current sha256 of the three policy files; v1 and v1.1 equal the frozen hashes",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "not_empty": {
+      "description": "every band has non-constant, non-zero finite data",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "inclusion_rederived": {
+      "description": "INCL_A / INCL_B / INCL_C, SAMPLE and nesting A<=B<=C re-derived from the stored masks, ELLIPSE and header edge counts",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    },
+    "section_support_rederived": {
+      "description": "SECTION and SECTPASS re-derived from the parent table (centre rule; 150 arcsec + 29.7 arcsec guard support inside the section)",
+      "n_pass": 17596,
+      "n_fail": 0,
+      "passed": true,
+      "failures": {}
+    }
+  },
+  "flags": {
+    "negative_pixel_after_subtraction_70_160": {
+      "all": {
+        "train": 11255,
+        "validation": 2891,
+        "test": 3450,
+        "total": 17596
+      },
+      "A": {
+        "train": 11152,
+        "validation": 2802,
+        "test": 3425,
+        "total": 17379
+      },
+      "B": {
+        "train": 11201,
+        "validation": 2834,
+        "test": 3429,
+        "total": 17464
+      },
+      "C": {
+        "train": 11227,
+        "validation": 2858,
+        "test": 3432,
+        "total": 17517
+      }
+    },
+    "peak_gt_15arcsec_from_centre_350um": {
+      "all": {
+        "train": 5439,
+        "validation": 1460,
+        "test": 1540,
+        "total": 8439
+      },
+      "A": {
+        "train": 5382,
+        "validation": 1409,
+        "test": 1530,
+        "total": 8321
+      },
+      "B": {
+        "train": 5415,
+        "validation": 1435,
+        "test": 1531,
+        "total": 8381
+      },
+      "C": {
+        "train": 5422,
+        "validation": 1445,
+        "test": 1533,
+        "total": 8400
+      }
+    },
+    "peak_gt_15arcsec_from_centre_any_band": {
+      "all": {
+        "train": 9473,
+        "validation": 2512,
+        "test": 2861,
+        "total": 14846
+      },
+      "A": {
+        "train": 9396,
+        "validation": 2438,
+        "test": 2840,
+        "total": 14674
+      },
+      "B": {
+        "train": 9441,
+        "validation": 2469,
+        "test": 2842,
+        "total": 14752
+      },
+      "C": {
+        "train": 9450,
+        "validation": 2484,
+        "test": 2845,
+        "total": 14779
+      }
+    },
+    "extreme_brightness": {
+      "all": {
+        "train": 89,
+        "validation": 53,
+        "test": 17,
+        "total": 159
+      },
+      "A": {
+        "train": 46,
+        "validation": 20,
+        "test": 15,
+        "total": 81
+      },
+      "B": {
+        "train": 68,
+        "validation": 35,
+        "test": 15,
+        "total": 118
+      },
+      "C": {
+        "train": 89,
+        "validation": 53,
+        "test": 17,
+        "total": 159
+      }
+    },
+    "other_parents_in_field": {
+      "all": {
+        "train": 3692,
+        "validation": 1003,
+        "test": 990,
+        "total": 5685
+      },
+      "A": {
+        "train": 3641,
+        "validation": 965,
+        "test": 981,
+        "total": 5587
+      },
+      "B": {
+        "train": 3668,
+        "validation": 984,
+        "test": 981,
+        "total": 5633
+      },
+      "C": {
+        "train": 3678,
+        "validation": 995,
+        "test": 983,
+        "total": 5656
+      }
+    },
+    "band_filled_gt_5pct": {
+      "all": {
+        "train": 3,
+        "validation": 6,
+        "test": 2,
+        "total": 11
+      },
+      "A": {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+        "total": 0
+      },
+      "B": {
+        "train": 0,
+        "validation": 2,
+        "test": 0,
+        "total": 2
+      },
+      "C": {
+        "train": 3,
+        "validation": 6,
+        "test": 2,
+        "total": 11
+      }
+    },
+    "background_insufficient_70_160": {
+      "all": {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+        "total": 0
+      },
+      "A": {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+        "total": 0
+      },
+      "B": {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+        "total": 0
+      },
+      "C": {
+        "train": 0,
+        "validation": 0,
+        "test": 0,
+        "total": 0
+      }
+    },
+    "extreme_brightness_definition": {
+      "rule": "band peak (unsubtracted valid maximum) > median + 4 x 1.4826 MAD of log10(peak) over the TRAINING clumps of sample B (placeholder: the spec gives no threshold; fitted without validation or test pixels)",
+      "per_band": {
+        "70": {
+          "log10_threshold": 5.768344782227841,
+          "threshold_MJy_sr": 586603.6787457458,
+          "median_log10": 2.7598803115571338,
+          "mad_sigma_log10": 0.7521161176676767,
+          "n_training_clumps_B": 11201
+        },
+        "160": {
+          "log10_threshold": 5.254329723896183,
+          "threshold_MJy_sr": 179609.6737084427,
+          "median_log10": 3.174092473479724,
+          "mad_sigma_log10": 0.5200593126041149,
+          "n_training_clumps_B": 11201
+        },
+        "250": {
+          "log10_threshold": 4.331608820936913,
+          "threshold_MJy_sr": 21458.967446600607,
+          "median_log10": 3.1272246973631095,
+          "mad_sigma_log10": 0.30109603089345094,
+          "n_training_clumps_B": 11201
+        },
+        "350": {
+          "log10_threshold": 3.8880312227380323,
+          "threshold_MJy_sr": 7727.361374265145,
+          "median_log10": 2.791771876025025,
+          "mad_sigma_log10": 0.27406483667825177,
+          "n_training_clumps_B": 11201
+        },
+        "500": {
+          "log10_threshold": 3.373325292871737,
+          "threshold_MJy_sr": 2362.2469279513844,
+          "median_log10": 2.3442734246657984,
+          "mad_sigma_log10": 0.2572629670514847,
+          "n_training_clumps_B": 11201
+        }
+      }
+    },
+    "builder_vs_array_flag_disagreements": {
+      "negative_pixel_after_subtraction_70_160": 0,
+      "peak_gt_15arcsec_from_centre_350um": 0,
+      "peak_gt_15arcsec_from_centre_any_band": 0,
+      "other_parents_in_field": 0
+    }
+  },
+  "info": {
+    "n_files_checked": 17596,
+    "sample_counts_all_parents": {
+      "A": 17379,
+      "B": 17464,
+      "C": 17517
+    },
+    "by_section_and_sample": {
+      "validation": {
+        "n": 2891,
+        "A": 2802,
+        "B": 2834,
+        "C": 2858
+      },
+      "train": {
+        "n": 11255,
+        "A": 11152,
+        "B": 11201,
+        "C": 11227
+      },
+      "test": {
+        "n": 3450,
+        "A": 3425,
+        "B": 3429,
+        "C": 3432
+      }
+    },
+    "status_counts": {
+      "included_A": 17379,
+      "included_B_not_A": 85,
+      "excluded_section_support": 79,
+      "included_C_only": 53
+    },
+    "background_insufficient_clumps_70_160": 0,
+    "workers": 4
+  },
+  "elapsed_seconds": 566.5
+}

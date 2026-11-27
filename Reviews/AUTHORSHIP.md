@@ -33,6 +33,26 @@ Scope: authorship metadata only; not a scientific review or endorsement.
 
 - [Image-cutout policy v1.1](../Policies/image_cutout_policy_v1_1.md) and [option B review](2026-11-26_claude_image_cutout_option_b_review.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. User chose option B. Implementation and separate readback by two Claude Sonnet subagents (requested at xhigh effort; delegated per user preference). Internal supervising review by the spec author; not independent scientific validation. Evidence: current chat, spawn, tool and write records, and [evidence](2026-11-25_claude_image_cutout_option_b_evidence/).
 
+## 27 November 2026: Image-cutout specification freeze
+
+- [Image-cutout policy v1.2 freeze record](../Policies/image_cutout_policy_v1_2_freeze.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. The user decided the freeze, option B as main sample and keeping option A. Decision record only; not a review or independent validation. Evidence: current chat and write record.
+
+## 27 November 2026: Full image-cutout build review
+
+- [Full image-cutout build (v2) review](2026-11-27_claude_image_cutouts_v2_review.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. Build by one Claude Sonnet subagent and separate readback by another (both requested at xhigh effort; delegated per user preference). Internal supervising review by the specification author; not independent scientific validation. Evidence: current chat, spawn, tool and write records, and [evidence](2026-11-27_claude_image_cutouts_v2_evidence/).
+
+## 27 November 2026: Image probe plan
+
+- [Image probe plan v1](../Policies/image_probe_plan_v1.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `06e09333-8e5a-477a-97e5-57579d667411`. The user chose the input method, networks, buffer and machine. Plan record written before any result; not a review. Evidence: current chat and write record.
+
+## 27 November 2026: Image probe run
+
+- Image probe run `Runs/2026-11-27_image_probe_v1/` (not a review; listed for attribution): code and execution by a Claude Sonnet subagent (requested at xhigh effort, not verified), session `06e09333-8e5a-477a-97e5-57579d667411`, supervised by Claude Code primary assistant (claude-opus-5-5), which spot-checked scores from saved predictions. Not independently verified. Evidence: run README, provenance and current chat.
+
+## 28 November 2026: Second catalogue result (unchanged pipeline, shared clumps)
+
+- Catalogue re-run on shared clumps `Runs/2026-11-27_catalogue_rerun_shared_v1/` (not a review; listed for attribution): code and execution by a Claude Sonnet subagent (requested at xhigh effort, not verified), session `06e09333-8e5a-477a-97e5-57579d667411`, supervised by Claude Code primary assistant (claude-opus-5-5). User specified the shared-clump design and its labelling: the unchanged 21 November pipeline re-run on clumps shared with the image dataset, no settings changed. README banner and discussion revised 28 Nov by the supervising assistant at the user's request. Validation only; does not replace the 21 November frozen result. Not independently verified. Evidence: run README, provenance and current chat.
+
 ## Required block for new reviews
 
 ```text

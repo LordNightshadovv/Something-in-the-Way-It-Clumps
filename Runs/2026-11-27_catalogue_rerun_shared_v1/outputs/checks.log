@@ -1,0 +1,13 @@
+ok  1  no script contains a test file name, a test partition literal or an allow_test unlock (static scan of code lines)
+ok  2  the partitions this run may name are train and validation only (cr_common.PARTITIONS)
+ok  3  shared sets recomputed from the frozen loader's rows and the image dataset's labels equal the membership file, in order, for every sample, task and partition; the counts table agrees
+ok  4  shared-train and shared-validation clumps are disjoint
+ok  5  per-clump prediction files: ids equal the membership order, unique, no NaN, probabilities in [0, 1], catalogue regression predictions in [1, 2]
+ok  6  340 reported point estimates equal an independent scikit-learn recomputation (< 1e-8)
+ok  7  weighted bootstrap metrics equal the metrics of explicit resamples (6 resamples per sample and task, headline ResNet-18 predictions)
+ok  8  paired-difference point estimates equal the difference of the point estimates
+ok  9  every catalogue refit used the parameters, overrides, seed 42, device and 14 base features recorded in the frozen sweep receipts
+ok 10  frozen data.py, model.py, run.py, score_frozen.py, sweep_cell_d.py equal the snapshot's recorded hashes
+ok 11  probe pipeline check: refits on the probe's own training clumps reproduce its saved validation predictions exactly (max |diff| = 0.0)
+ok 12  reproduction check: five of six frozen models reproduce the 21 November validation predictions to <= 1e-8; presence LightGBM (CUDA) is reported separately
+all 12 checks passed
