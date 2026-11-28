@@ -1,0 +1,324 @@
+{
+ "frozen_sha256": {
+  "data.py": "0d509529f3c623f6c97f54e839cfef20e3fa0bde682766c678d2c95249212da7",
+  "model.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+ },
+ "files": {
+  "membership.csv": {
+   "sha256": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+   "source": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/shared_sets/membership.csv",
+   "rows": 34596
+  },
+  "evo_stats_source": {
+   "path": "Runs/2026-11-02_evo_stats_v1/outputs/cell_D_primary_clump_stats.csv",
+   "sha256": "b68a702159adbd9113433afcd17887cc94aafee6391d07daff493d5ee56d25fa",
+   "rows_kept_after_chunk_filter": 12099
+  },
+  "catalogue_presence_train.csv": {
+   "sha256": "a8afe79e572abd0595c829d147e8de8480960729081f5387d533719ab56e44f5",
+   "rows": 10284,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350",
+    "N_all_entities",
+    "N_count_eligible",
+    "N_classified",
+    "N_eligible_non_excess"
+   ]
+  },
+  "catalogue_presence_validation.csv": {
+   "sha256": "788e2cd01efe0d0551b3dbc9d312eedcc59043a41eee0bab080617487ecfabdc",
+   "rows": 1815,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350",
+    "N_all_entities",
+    "N_count_eligible",
+    "N_classified",
+    "N_eligible_non_excess"
+   ]
+  },
+  "catalogue_binary_class_train.csv": {
+   "sha256": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9",
+   "rows": 2199,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  },
+  "catalogue_binary_class_validation.csv": {
+   "sha256": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+   "rows": 437,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  }
+ },
+ "loader_metadata": {
+  "presence/train": {
+   "partition": "train",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "presence",
+   "target": "has_detected_yso",
+   "feature_set": "base",
+   "complete_physical": true,
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+   },
+   "partition_rows": 11217,
+   "presence_eligible_rows": 10851,
+   "presence_eligible_in_sky_region_rows": 10851,
+   "presence_eligible_in_sky_region_complete_physical_rows": 10284,
+   "rows": 10284,
+   "components": 9954,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 6612,
+    "f160_1kpc": 1945,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 1039,
+    "color_70_250": 6612,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 8085,
+    "1": 2199
+   }
+  },
+  "presence/validation": {
+   "partition": "validation",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "presence",
+   "target": "has_detected_yso",
+   "feature_set": "base",
+   "complete_physical": true,
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+   },
+   "partition_rows": 2855,
+   "presence_eligible_rows": 2774,
+   "presence_eligible_in_sky_region_rows": 2774,
+   "presence_eligible_in_sky_region_complete_physical_rows": 1815,
+   "rows": 1815,
+   "components": 1759,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 1010,
+    "f160_1kpc": 200,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 254,
+    "color_70_250": 1010,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 1378,
+    "1": 437
+   }
+  },
+  "binary_class/train": {
+   "partition": "train",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "classification",
+   "target": "binary_class",
+   "feature_set": "base",
+   "complete_physical": true,
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+   },
+   "partition_rows": 11217,
+   "binary_eligible_rows": 2299,
+   "binary_eligible_in_sky_region_rows": 2299,
+   "binary_eligible_in_sky_region_complete_physical_rows": 2199,
+   "rows": 2199,
+   "components": 2158,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 958,
+    "f160_1kpc": 236,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 221,
+    "color_70_250": 958,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 1282,
+    "1": 917
+   }
+  },
+  "binary_class/validation": {
+   "partition": "validation",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "classification",
+   "target": "binary_class",
+   "feature_set": "base",
+   "complete_physical": true,
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+   },
+   "partition_rows": 2855,
+   "binary_eligible_rows": 571,
+   "binary_eligible_in_sky_region_rows": 571,
+   "binary_eligible_in_sky_region_complete_physical_rows": 437,
+   "rows": 437,
+   "components": 429,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 151,
+    "f160_1kpc": 28,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 62,
+    "color_70_250": 151,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 297,
+    "1": 140
+   }
+  }
+ },
+ "cross_check": {
+  "presence/train": {
+   "rows_equal_to_catalogue_rerun_bundle": true,
+   "rows": 10284
+  },
+  "presence/validation": {
+   "rows_equal_to_catalogue_rerun_bundle": true,
+   "rows": 1815
+  },
+  "binary_class/train": {
+   "rows_equal_to_catalogue_rerun_bundle": true,
+   "rows": 2199
+  },
+  "binary_class/validation": {
+   "rows_equal_to_catalogue_rerun_bundle": true,
+   "rows": 437
+  }
+ },
+ "shared_cohort_rows": {
+  "B/presence/train": 10274,
+  "B/presence/validation": 1806,
+  "B/binary_class/train": 2199,
+  "B/binary_class/validation": 436,
+  "A/presence/train": 10229,
+  "A/presence/validation": 1787,
+  "A/binary_class/train": 2187,
+  "A/binary_class/validation": 428
+ }
+}

@@ -1,0 +1,523 @@
+{
+ "definition": "S4: the pending field-recognition gate of ``Policies/image_cutout_policy_v1.md`` section 9 (Mac, no CNN, no labels).\n\nFor each normalisation variant (v1 = SPIRE unsubtracted, allsub = BKGVAL subtracted in all five bands) the per-image summary\nfeatures (``v2_gate``) of every TRAIN + VALIDATION clump of the sample are computed from the raw arrays with the\ntraining-only constants of that variant (``outputs/normalization_constants_v2.json``) and used to predict the source Hi-GAL\ntile, with and without sky position.  See ``v2_gate`` for the models, the cross-validation and the permutation nulls.\n\nWrites ``field_recognition_gate.json`` and ``field_recognition_gate.md`` to ``--out``.  No label is read (only geometry, the\ntile and the cluster ids); no held-out clump is read (``v2_data``).\nUsage: python field_recognition_gate.py [--samples B] [--variants v1 allsub] [--n-perm 8] [--out outputs]\n",
+ "partitions": [
+  "train",
+  "validation"
+ ],
+ "buffer": 0,
+ "variants": [
+  "v1",
+  "allsub",
+  "nosub"
+ ],
+ "target": "source Hi-GAL tile = field_lon_250 of cutout_manifest.csv (train + validation rows only)",
+ "samples": {
+  "B": {
+   "v1": {
+    "n_clumps": 14035,
+    "n_tiles": 18,
+    "tiles": [
+     11.0,
+     13.2,
+     15.4,
+     17.6,
+     19.8,
+     22.0,
+     24.2,
+     26.4,
+     28.6,
+     30.0,
+     31.563,
+     33.0,
+     35.2,
+     37.4,
+     39.6,
+     41.8,
+     44.0,
+     46.2
+    ],
+    "tiles_dropped_min_count": {},
+    "n_summary_features": 45,
+    "settings": {
+     "classifier": "multinomial logistic regression, L2, C=1.0, standardised, max_iter=500; not tuned",
+     "n_splits": 5,
+     "cv_group_block_deg": 0.5,
+     "perm_block_deg_l_x_b": [
+      0.25,
+      0.5
+     ],
+     "knot_deg": 0.55,
+     "n_perm": 20,
+     "seed": 20261128,
+     "min_per_tile": 20
+    },
+    "n_cv_groups": 302,
+    "models": {
+     "chance": {
+      "accuracy": 0.0539365871036694,
+      "log_loss": 2.9351002204827266
+     },
+     "pos_linear": {
+      "accuracy": 0.6633416458852868,
+      "log_loss": 1.1397283568581802
+     },
+     "pos_spline": {
+      "accuracy": 0.9881011756323477,
+      "log_loss": 0.039435260477267337
+     },
+     "summ_only": {
+      "accuracy": 0.15575347345920912,
+      "log_loss": 2.3671198733535603
+     },
+     "pos_linear+summ": {
+      "accuracy": 0.599501246882793,
+      "log_loss": 1.1007647799641838
+     },
+     "pos_spline+summ": {
+      "accuracy": 0.9861061631635197,
+      "log_loss": 0.0420970472823154
+     },
+     "summ_only[z_summaries_only]": {
+      "accuracy": 0.1494121838261489,
+      "log_loss": 2.377058321242675
+     },
+     "summ_only[brightness_only]": {
+      "accuracy": 0.11820448877805487,
+      "log_loss": 2.5183449489082896
+     }
+    },
+    "effect_of_summaries_given_position": {
+     "pos_linear": {
+      "delta_accuracy": -0.06384039900249372,
+      "delta_log_loss": -0.03896357689399643
+     },
+     "pos_spline": {
+      "delta_accuracy": -0.001995012468827939,
+      "delta_log_loss": 0.0026617868050480623
+     }
+    },
+    "summaries_only_vs_chance": {
+     "accuracy": 0.15575347345920912,
+     "chance_accuracy": 0.0539365871036694,
+     "log_loss": 2.3671198733535603,
+     "chance_log_loss": 2.9351002204827266
+    },
+    "permutation_nulls_pos_spline": {
+     "global_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.006671690418780497,
+       0.004309189015411961,
+       0.004549292715228685,
+       0.006858245781283266,
+       0.005111810307901178,
+       0.0038613167280793226,
+       0.006717788397019024,
+       0.005498218997806149,
+       0.003902561730547635,
+       0.004225632530964717,
+       0.0064409507984636155,
+       0.006412948721047584,
+       0.006398655351131918,
+       0.006288902218747484,
+       0.004954140285469921,
+       0.009009678879972803,
+       0.0051423479906305,
+       0.003399437088092143,
+       0.00672671684830653,
+       0.005068812701918626
+      ],
+      "null_delta_log_loss_mean": 0.005577416875340178,
+      "null_delta_log_loss_sd": 0.0013747758069138473,
+      "null_delta_accuracy_mean": -0.002768079800498724,
+      "observed_delta_log_loss": 0.0026617868050480623,
+      "observed_delta_accuracy": -0.001995012468827939,
+      "observed_minus_null_mean_delta_log_loss": -0.0029156300702921157,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.047619047619047616
+     },
+     "within_block_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.010967387313578339,
+       0.00819861526891355,
+       0.006077605663976769,
+       0.012753434883029761,
+       0.00651260479200607,
+       0.007746751719205448,
+       0.01066058216348844,
+       0.008187066635529386,
+       0.012865047652019831,
+       0.006470788692944235,
+       0.007311720582515523,
+       0.008986678064402488,
+       0.005285997887936461,
+       0.006152263794632018,
+       0.010755544461368866,
+       0.009574034432399257,
+       0.009216854211010019,
+       0.011466039785306414,
+       0.00947511124206709,
+       0.008203164005510577
+      ],
+      "null_delta_log_loss_mean": 0.008843364662592026,
+      "null_delta_log_loss_sd": 0.0022280136204622003,
+      "null_delta_accuracy_mean": -0.004552903455646562,
+      "observed_delta_log_loss": 0.0026617868050480623,
+      "observed_delta_accuracy": -0.001995012468827939,
+      "observed_minus_null_mean_delta_log_loss": -0.0061815778575439635,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.047619047619047616
+     }
+    },
+    "l_from_summaries": {
+     "rmse_deg": 6.4687613221121225,
+     "baseline_rmse_deg": 10.294458418261325,
+     "r2": 0.6051471772436225
+    },
+    "interpretation_note": "The tile is a deterministic function of position, so pos_spline already identifies it with accuracy 0.988 (chance 0.054); the headroom for the summaries is 0.012.  Report only; no threshold is applied or tuned (policy section 9).",
+    "fraction_clumps_all_five_bands_same_tile": 0.965016031350196,
+    "seconds_summaries": 4.9,
+    "seconds_total": 159.2
+   },
+   "allsub": {
+    "n_clumps": 14035,
+    "n_tiles": 18,
+    "tiles": [
+     11.0,
+     13.2,
+     15.4,
+     17.6,
+     19.8,
+     22.0,
+     24.2,
+     26.4,
+     28.6,
+     30.0,
+     31.563,
+     33.0,
+     35.2,
+     37.4,
+     39.6,
+     41.8,
+     44.0,
+     46.2
+    ],
+    "tiles_dropped_min_count": {},
+    "n_summary_features": 45,
+    "settings": {
+     "classifier": "multinomial logistic regression, L2, C=1.0, standardised, max_iter=500; not tuned",
+     "n_splits": 5,
+     "cv_group_block_deg": 0.5,
+     "perm_block_deg_l_x_b": [
+      0.25,
+      0.5
+     ],
+     "knot_deg": 0.55,
+     "n_perm": 20,
+     "seed": 20261128,
+     "min_per_tile": 20
+    },
+    "n_cv_groups": 302,
+    "models": {
+     "chance": {
+      "accuracy": 0.0539365871036694,
+      "log_loss": 2.9351002204827266
+     },
+     "pos_linear": {
+      "accuracy": 0.6633416458852868,
+      "log_loss": 1.1397283568581802
+     },
+     "pos_spline": {
+      "accuracy": 0.9881011756323477,
+      "log_loss": 0.039435260477267337
+     },
+     "summ_only": {
+      "accuracy": 0.09476309226932668,
+      "log_loss": 2.827095072799423
+     },
+     "pos_linear+summ": {
+      "accuracy": 0.5722835767723549,
+      "log_loss": 1.1639508047452383
+     },
+     "pos_spline+summ": {
+      "accuracy": 0.9843249020306377,
+      "log_loss": 0.045221124981944215
+     },
+     "summ_only[z_summaries_only]": {
+      "accuracy": 0.09540434627716424,
+      "log_loss": 2.8183100552717133
+     },
+     "summ_only[brightness_only]": {
+      "accuracy": 0.06925543284645529,
+      "log_loss": 2.892132866976222
+     }
+    },
+    "effect_of_summaries_given_position": {
+     "pos_linear": {
+      "delta_accuracy": -0.0910580691129319,
+      "delta_log_loss": 0.024222447887058074
+     },
+     "pos_spline": {
+      "delta_accuracy": -0.0037762736017099563,
+      "delta_log_loss": 0.005785864504676878
+     }
+    },
+    "summaries_only_vs_chance": {
+     "accuracy": 0.09476309226932668,
+     "chance_accuracy": 0.0539365871036694,
+     "log_loss": 2.827095072799423,
+     "chance_log_loss": 2.9351002204827266
+    },
+    "permutation_nulls_pos_spline": {
+     "global_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.00762556671525999,
+       0.007183611868861704,
+       0.006547197414919062,
+       0.008601181599242266,
+       0.004530533066074198,
+       0.0067393164169234285,
+       0.009264751754677898,
+       0.008355646946161387,
+       0.0052212354633626445,
+       0.005098423581842988,
+       0.006552217537075272,
+       0.008293935713646408,
+       0.008402257489701075,
+       0.007402554550784479,
+       0.008238351696380222,
+       0.00930432194879107,
+       0.006536273854086977,
+       0.005129550158365984,
+       0.00850475218148089,
+       0.00554203126302584
+      ],
+      "null_delta_log_loss_mean": 0.007153685561033188,
+      "null_delta_log_loss_sd": 0.001479415228495688,
+      "null_delta_accuracy_mean": -0.0032062700391877084,
+      "observed_delta_log_loss": 0.005785864504676878,
+      "observed_delta_accuracy": -0.0037762736017099563,
+      "observed_minus_null_mean_delta_log_loss": -0.0013678210563563093,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.2857142857142857
+     },
+     "within_block_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.008782370508538404,
+       0.008400298409769802,
+       0.0066263483633576745,
+       0.01261489196473086,
+       0.009763262999326235,
+       0.010325066765928426,
+       0.010215354489363115,
+       0.011521463441416073,
+       0.010829660246709581,
+       0.00903038259379961,
+       0.010457632701593472,
+       0.009228232950101334,
+       0.007744407935826307,
+       0.0077836936817201885,
+       0.009859647727962037,
+       0.011655281597236736,
+       0.011389702962862382,
+       0.011084597762040738,
+       0.01192831467971376,
+       0.008703868026627884
+      ],
+      "null_delta_log_loss_mean": 0.00989722399043123,
+      "null_delta_log_loss_sd": 0.0015939264467177982,
+      "null_delta_accuracy_mean": -0.004627716423227618,
+      "observed_delta_log_loss": 0.005785864504676878,
+      "observed_delta_accuracy": -0.0037762736017099563,
+      "observed_minus_null_mean_delta_log_loss": -0.004111359485754352,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.047619047619047616
+     }
+    },
+    "l_from_summaries": {
+     "rmse_deg": 9.476328881966095,
+     "baseline_rmse_deg": 10.294458418261325,
+     "r2": 0.15262969217881073
+    },
+    "interpretation_note": "The tile is a deterministic function of position, so pos_spline already identifies it with accuracy 0.988 (chance 0.054); the headroom for the summaries is 0.012.  Report only; no threshold is applied or tuned (policy section 9).",
+    "fraction_clumps_all_five_bands_same_tile": 0.965016031350196,
+    "seconds_summaries": 5.2,
+    "seconds_total": 151.7
+   },
+   "nosub": {
+    "n_clumps": 14035,
+    "n_tiles": 18,
+    "tiles": [
+     11.0,
+     13.2,
+     15.4,
+     17.6,
+     19.8,
+     22.0,
+     24.2,
+     26.4,
+     28.6,
+     30.0,
+     31.563,
+     33.0,
+     35.2,
+     37.4,
+     39.6,
+     41.8,
+     44.0,
+     46.2
+    ],
+    "tiles_dropped_min_count": {},
+    "n_summary_features": 45,
+    "settings": {
+     "classifier": "multinomial logistic regression, L2, C=1.0, standardised, max_iter=500; not tuned",
+     "n_splits": 5,
+     "cv_group_block_deg": 0.5,
+     "perm_block_deg_l_x_b": [
+      0.25,
+      0.5
+     ],
+     "knot_deg": 0.55,
+     "n_perm": 20,
+     "seed": 20261128,
+     "min_per_tile": 20
+    },
+    "n_cv_groups": 302,
+    "models": {
+     "chance": {
+      "accuracy": 0.0539365871036694,
+      "log_loss": 2.9351002204827266
+     },
+     "pos_linear": {
+      "accuracy": 0.6633416458852868,
+      "log_loss": 1.1397283568581802
+     },
+     "pos_spline": {
+      "accuracy": 0.9881011756323477,
+      "log_loss": 0.039435260477267337
+     },
+     "summ_only": {
+      "accuracy": 0.33231207695048093,
+      "log_loss": 1.9347183174138183
+     },
+     "pos_linear+summ": {
+      "accuracy": 0.7206270039187745,
+      "log_loss": 0.9025698482402981
+     },
+     "pos_spline+summ": {
+      "accuracy": 0.9857499109369433,
+      "log_loss": 0.044029705910766936
+     },
+     "summ_only[z_summaries_only]": {
+      "accuracy": 0.2793017456359102,
+      "log_loss": 2.032338683252761
+     },
+     "summ_only[brightness_only]": {
+      "accuracy": 0.16280726754542216,
+      "log_loss": 2.364398676921139
+     }
+    },
+    "effect_of_summaries_given_position": {
+     "pos_linear": {
+      "delta_accuracy": 0.05728535803348778,
+      "delta_log_loss": -0.23715850861788212
+     },
+     "pos_spline": {
+      "delta_accuracy": -0.0023512646954043648,
+      "delta_log_loss": 0.0045944454334996
+     }
+    },
+    "summaries_only_vs_chance": {
+     "accuracy": 0.33231207695048093,
+     "chance_accuracy": 0.0539365871036694,
+     "log_loss": 1.9347183174138183,
+     "chance_log_loss": 2.9351002204827266
+    },
+    "permutation_nulls_pos_spline": {
+     "global_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.0044449725245326935,
+       0.005236424308575224,
+       0.004730566450818284,
+       0.005406969173997654,
+       0.00403464945211051,
+       0.003065326515143192,
+       0.005483719539574772,
+       0.005554363489750788,
+       0.004101574233481592,
+       0.005536696465765545,
+       0.0042244397164069095,
+       0.005535640458263588,
+       0.004905580471909504,
+       0.004771095093253144,
+       0.005111580931157274,
+       0.006168461431722581,
+       0.0025249963674499956,
+       0.004945274183297703,
+       0.004223528541822286,
+       0.003359319073811297
+      ],
+      "null_delta_log_loss_mean": 0.0046682589211422265,
+      "null_delta_log_loss_sd": 0.0009308557220975869,
+      "null_delta_accuracy_mean": -0.0025970787317420472,
+      "observed_delta_log_loss": 0.0045944454334996,
+      "observed_delta_accuracy": -0.0023512646954043648,
+      "observed_minus_null_mean_delta_log_loss": -7.381348764262663e-05,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.42857142857142855
+     },
+     "within_block_permutation": {
+      "n_perm": 20,
+      "null_delta_log_loss": [
+       0.008207210481688147,
+       0.0047979332293914476,
+       0.00510490331896251,
+       0.007413279651725065,
+       0.005294906082999637,
+       0.006131951418727653,
+       0.007255263561596607,
+       0.006578967641263048,
+       0.006480745579752915,
+       0.002106867333719148,
+       0.006423820050221629,
+       0.005680291591911774,
+       0.006366886256903126,
+       0.007086133028757886,
+       0.008855235271955343,
+       0.00725338695284284,
+       0.006620924772917605,
+       0.006641310252527087,
+       0.006611248535245487,
+       0.007070785695347817
+      ],
+      "null_delta_log_loss_mean": 0.006399102535422839,
+      "null_delta_log_loss_sd": 0.0014026142565483955,
+      "null_delta_accuracy_mean": -0.0030495190594940933,
+      "observed_delta_log_loss": 0.0045944454334996,
+      "observed_delta_accuracy": -0.0023512646954043648,
+      "observed_minus_null_mean_delta_log_loss": -0.0018046571019232393,
+      "p_value_definition": "(1 + #{null delta_log_loss <= observed delta_log_loss}) / (1 + n_perm): the chance that summaries shuffled as named do at least as well as the real summaries when added to the position model (small = the real summaries carry clump-specific tile information); the smallest attainable value is 1 / (1 + n_perm)",
+      "p_value_log_loss": 0.09523809523809523
+     }
+    },
+    "l_from_summaries": {
+     "rmse_deg": 6.072716668882881,
+     "baseline_rmse_deg": 10.294458418261325,
+     "r2": 0.652016196658858
+    },
+    "interpretation_note": "The tile is a deterministic function of position, so pos_spline already identifies it with accuracy 0.988 (chance 0.054); the headroom for the summaries is 0.012.  Report only; no threshold is applied or tuned (policy section 9).",
+    "fraction_clumps_all_five_bands_same_tile": 0.965016031350196,
+    "seconds_summaries": 4.7,
+    "seconds_total": 159.4
+   }
+  }
+ },
+ "inputs": {
+  "constants_sha256": "04ed441e49307c782617d45699a439a49841e2f23f59049df8057715bdbbd415"
+ },
+ "seconds": 470.5
+}

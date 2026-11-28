@@ -1,0 +1,457 @@
+{
+ "run": "Runs/2026-11-28_tabular_fair_comparison_v1",
+ "created": "2026-11-28 21:29:26 +0800",
+ "python": "3.9.18",
+ "frozen_scripts_expected_sha256": {
+  "data.py": "0d509529f3c623f6c97f54e839cfef20e3fa0bde682766c678d2c95249212da7",
+  "model.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+ },
+ "files": {
+  "README.md": "0b7a0f8d78b526bd30796049f4c583502fc24f69f0d3a7b8b35bd74498d7dcc7",
+  "outputs/PLAN.md": "3ff3a2a48171bdf30eea32ca130df0371bd6321f4483a4b052d21c9faa44f40d",
+  "outputs/audit/audit_summary.json": "6c384a4b2c93705e394caa8292c704191a14d5b1c3dc43ff0e14e6da64da7a97",
+  "outputs/audit/cohort_counts.csv": "e2c60ec454c82ae314e92e89593dc08b12b1a3431d027212a643dcaeea63373b",
+  "outputs/audit/cohort_funnel.csv": "f2e945d8dff6b8c66e57efb3f56e57a4e77823144023b88ac71eb0df079d5a8a",
+  "outputs/audit/missingness_by_split.csv": "51f189d2c311927fc7768056422e7966f6cc6d6b236f15d299a9c169795f51ec",
+  "outputs/audit/missingness_focus.csv": "289568086c433f2476e95507dea2e9a3332ac984b27deb7edb90c3393f437d46",
+  "outputs/audit/p1_counts.csv": "30abfa951683b551202312833b91dc3fd10a97308284a7882396f59fd109516c",
+  "outputs/audit/week9_selection_table.csv": "100de5b62070b6fab7b98e8db9df7490208170b51d3560c23462f9ec18235cec",
+  "outputs/audit/week9_sweep_validation_metrics.csv": "ebc5a22f7bc4a43d8aa0760611e6cd6a580301ec58b60dfdf130b65c4d103450",
+  "outputs/inputs/bundle_manifest.json": "36b87aa1397f95d3d44bb5321eae4b4a9670daf192e088f51f643edb97348280",
+  "outputs/inputs/catalogue_binary_class_train.csv": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9",
+  "outputs/inputs/catalogue_binary_class_validation.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+  "outputs/inputs/catalogue_presence_train.csv": "a8afe79e572abd0595c829d147e8de8480960729081f5387d533719ab56e44f5",
+  "outputs/inputs/catalogue_presence_validation.csv": "788e2cd01efe0d0551b3dbc9d312eedcc59043a41eee0bab080617487ecfabdc",
+  "outputs/inputs/membership.csv": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+  "outputs/smoke/preds/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": "4b1db911ab2dc278df230369dc6f2d406795114db8e10bf2d4cd1cc7ab55a128",
+  "outputs/smoke/preds/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.json": "4414921aa405996b1acb99587d5375c83fb333714c322abb563ad26b42d0f91c",
+  "outputs/smoke/preds/B__presence__full__p1-none__linear_l2_plain__log_median_standardise__sNA.csv": "4ef58d90a2c49a58d7e616ec4cfd8225f83dfcf827f8517ce35edc9da41d417e",
+  "outputs/smoke/preds/B__presence__full__p1-none__linear_l2_plain__log_median_standardise__sNA.json": "0a64e225772505c9bf067878cf67c4426da47c8ab852746f27b31baa6c5a7ca8",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s103.csv": "5b14a77d74cc91bb8c87286f05f5ebd257ff3df45e8519601535c67271e0fb72",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s103.json": "a7c516a5f7b53233cf1b5c41538d7acd762d78f6f4db23bbefc0c3846dd25d97",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s17.csv": "32acb1028e86294a4b7555800e13dde02a8c58bff444140a408fd81d41585d4e",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s17.json": "ac1733671223b32ffe3aafefef7c7544ced0598f4e433c914f1d2bf9de7d954e",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s42.csv": "27c4d5d5517b119fc8e08d28f89427d0de6d29dd347b68e1920eaaa831708dff",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_frozen__native__s42.json": "87f7a39a73f50322d71eb0707de3fccb2c61c95bd06a8eb7f0933ddd4f77dd30",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s103.csv": "19eeb5d4d1e880464a7d0f9c6bfec6406eccc4e435c97be931ac1bd7970652a0",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s103.json": "39542d65b5b0078dae88cf9c87abd888482246acc9186764ac9932b9f8a5cbf8",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s17.csv": "d860ea8a492d295455b922631a6a3872be076d92a85c2edd2c630c495846b192",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s17.json": "0b2fc8fb7c466ab1bb48e7b2c90e88d26bd6e230038f6a4c2bbb84f0cc44e4a1",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s42.csv": "d062ac3079fba21510acb930133ebfd63634b879c722be5cac8795c80eb2f0dd",
+  "outputs/smoke/preds/B__presence__full__p1-none__rf_logloss_optimal__native__s42.json": "631dbb3d0c393cec694a8a09c8e9b9b373a14b579ee6018e385f8fff9a11c549",
+  "outputs/smoke/results/aggregated_metrics.csv": "9ff22d5a56a37eeeef46119ea891977b0b729cece9d614d11d9ed7c0fb45f9bb",
+  "outputs/smoke/results/image_probe_v1_own_training_on_shared_validation_B_presence.csv": "2d2834519cefa17259a757cdaa6a4bf4372de6848bd2cdc077bc83872e5c7ea4",
+  "outputs/smoke/results/image_probe_v1_recorded_own_validation_B_presence.csv": "26e48aa18ecdc1979b95a20e1b5b9a0ce072c4aa335ec7a8a2dca5ed2dacf3cc",
+  "outputs/smoke/results/m2_logloss_optimal_vs_frozen_mean3.csv": "39ad3ef591752f4399c36e35b385541bdcad0775347cc8749407e604ec60d4b6",
+  "outputs/smoke/results/m2_logloss_optimal_vs_frozen_seed42.csv": "d88685f8b4656b29b7e906a4921c88ff05e6b4b0bab9f550a5496aeb12da007c",
+  "outputs/smoke/results/m4_feature_set_ablation.csv": "488840115f055fd8e21a4ebcc7d7b025d290b01859a9d6cb777c21d6ac8dde59",
+  "outputs/smoke/results/per_seed_metrics.csv": "d717d6af23a34ede1f5eb55929c1020faa25c3d239650c868a03d01e28a6720b",
+  "outputs/smoke/results/results.md": "5096904b42714f10181293f34a0c1e6f88d85919cf1614bcc0c865e257026584",
+  "outputs/smoke/results/side_by_side_B_presence_mean3.csv": "5eb269f11befb6326785fe1afb969148aafff4a4ca30df85897e443011fa317f",
+  "outputs/smoke/results/side_by_side_B_presence_seed42.csv": "df9daf4536228aabf7e061cdde649580ad76bca9593e9f7349b039318dd57122",
+  "outputs/tests.log": "0d36f201915707d1881cde1cf35f4861741236a455b73f760270cee1c4b5c1f4",
+  "scripts/00_audit_inputs.py": "5c5488f19aea8062fb9982425567be00ca2482f7a397f235f86e71422fd87538",
+  "scripts/01_build_bundle.py": "f5e7b991abe8d6ca2616ddb6df021fd5893bd962b3bc25d374069e4c926d2859",
+  "scripts/02_fit_tabular.py": "4cb8fe00d0928b9f9c297d12b2ef4626a2343f2aa991b774647d7357034b2219",
+  "scripts/03_aggregate.py": "24f4217d29a90b327a13ddc33d14d5d0a20412f7899849e8868fad09be435ddb",
+  "scripts/05_provenance.py": "31de3e6b2209b19006c345344ea86792e59d1b451277ead7a528c8e594f0eca6",
+  "scripts/tfc_cohort.py": "30645944c52ee2fea1ef93bba8ab75a400652f27212aeeda61aaa158eb0d7a82",
+  "scripts/tfc_common.py": "19d4ceba4e7d2659d62a66a799e12a52df5686c6e5f626b8f21adaeb56048f39",
+  "scripts/tfc_compare.py": "0b70512c272369165315975fd971f7963ae64a3222b5d41ba74eaf60d4985d2e",
+  "scripts/tfc_features.py": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+  "scripts/tfc_linear.py": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070",
+  "scripts/tfc_metrics.py": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669",
+  "scripts/tfc_models.py": "5222e35f17cdcb585c679b1ea7e28924ee7c410e6dca57b0e6b7b9be1986eb56",
+  "scripts/tfc_preprocess.py": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913",
+  "scripts/tfc_week9.py": "01f2f85e163ee427f7412b07a518262e7d23ddfd8184ebedfe89c49666b2542d",
+  "tests/conftest.py": "b027cdae73f3eff5d243343016188cfbd96e9ac70a713f98b853e9caf88a93e3",
+  "tests/test_feature_sets.py": "cb1bd25e9455bb93b50b64f3f438fa3cb8afdd9b3c4c3c4faf8f083537dea666",
+  "tests/test_lgbm_params.py": "4912beeb2d73a7e765dc9d42bad821a7b3f9aae1e9024f6fa460dc036dd9d937",
+  "tests/test_log_loss_definitions.py": "1f31bac60fb6035f3c2d977ed9628f6fd2fe6aa7eec213f3657b848353404277",
+  "tests/test_metrics_and_hooks.py": "0b5ccfcdcba70b623d3bfd4bb5b066563d9639619ae21072cb2a8f5cfbc05356",
+  "tests/test_missingness.py": "7b89fd5ce0b11e3fe5c649b59057f9d6dc68c0781bfe704b9d0fbe3b69f94eb6",
+  "tests/test_p1_sensitivity.py": "3a59d93de7ec5c5f7fefa7a02c20f03f361c32ac6d3628e624f3aaf0c838e826",
+  "tests/test_path_containment.py": "533950909166848cd7e3a0ce6ffea613a2d0ba824bdb32266c202051e53d47f3",
+  "tests/test_pipeline_end_to_end.py": "0ef8ebbe0060edf509dc3d3c1fbe162a8aeec4f8b800370743372066bdab2b6b",
+  "tests/test_plan_authorship.py": "41391d4e01f9f3e3218ae42d83bd135503229895bd410afc385b6f4f05fb2bac",
+  "tests/test_seed_aggregation.py": "9417d4bda9a8026b9233448960dccd6828b81e5cbf9b223014d31afba6d08bc9",
+  "tests/test_test_discipline.py": "113771f89214570493871fd95bc99edf8245e9d6e5d4a5db9fccaf07e69d330f",
+  "tests/test_ties.py": "9e00a8585256e9278f8ab8402efedcb46ca2fe7949326172f7166710b967d3cb",
+  "tests_gpu/test_lightgbm_fits.py": "307c92f4243727f5bdc6fc0eeb0fc5dc0527821b9eadbcca7c27094c17291cc2"
+ },
+ "upstream_inputs_read": {
+  "Runs/2026-11-21_week9_maruccia/scripts/data.py": {
+   "sha256": "0d509529f3c623f6c97f54e839cfef20e3fa0bde682766c678d2c95249212da7",
+   "why": "frozen loader, imported unchanged"
+  },
+  "Runs/2026-11-21_week9_maruccia/scripts/model.py": {
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+   "why": "frozen model code, imported unchanged"
+  },
+  "Runs/2026-11-21_week9_maruccia/scripts/sweep_cell_d.py": {
+   "sha256": "261686966460422003a784185703e5a8dc1ccbcf38aada699ca3921b44992a00",
+   "why": "frozen grid, parsed (not imported)"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/sweep.json": {
+   "sha256": "dae4175f43a76311541c911adebb0bb22f45c8e06cfb1e22f8afdf413bac5707",
+   "why": "frozen presence selection receipt"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/sweep.json": {
+   "sha256": "af77ec4440186d3228c12a688957cf096588062bd0c62ef0ccac39e028bebaf5",
+   "why": "frozen classification selection receipt"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": {
+   "sha256": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+   "why": "read (hash-checked) by the frozen loader"
+  },
+  "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": {
+   "sha256": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+   "why": "read (hash-checked) by the frozen loader"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/shared_sets/membership.csv": {
+   "sha256": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+   "why": "shared cohort membership"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/membership.csv": {
+   "sha256": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+   "why": "membership as copied to pt10"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/predictions/B__presence_shared_validation_predictions.csv": {
+   "sha256": "4368897fc27d34df0a7ae2435053796a8a865ab12c17933aa508f5f1829265cb",
+   "why": "image comparators"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/predictions/A__presence_shared_validation_predictions.csv": {
+   "sha256": "518053f09db87657ad30e62e81773604cc5fc88090b9c549782466581f6c68b8",
+   "why": "image comparators"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/predictions/B__binary_class_shared_validation_predictions.csv": {
+   "sha256": "dfce8ccf8fef82b694efc8673ee5df7aa538fcd5f17c6caae663cfd681ceb77b",
+   "why": "image comparators"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/predictions/A__binary_class_shared_validation_predictions.csv": {
+   "sha256": "7a700d67043a738a5505d9cdfc6b821f947e7620e0eba111fbdf2bf8982aabd7",
+   "why": "image comparators"
+  },
+  "Runs/2026-11-27_image_probe_v1/outputs/results_validation.csv": {
+   "sha256": "c8ab73df06d77b1d880a52edd9c0a40587f9c6b906cb41f49445e7ab8c96bc31",
+   "why": "probe's recorded validation scores"
+  },
+  "Runs/2026-11-02_evo_stats_v1/outputs/cell_D_primary_clump_stats.csv": {
+   "sha256": "b68a702159adbd9113433afcd17887cc94aafee6391d07daff493d5ee56d25fa",
+   "why": "N_classified / N_eligible_non_excess (read in chunks, filtered to train/validation ids)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/own__presence__random_forest.csv": {
+   "sha256": "b46cb7dfbb86a3b7665bde2d23d1feba9aaff7c2e6318894cc3251118f0405f5",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/own__presence__lightgbm.csv": {
+   "sha256": "194b97c7f033e0e52d53255a38c85a153002ef4a1d02b7c10a940c27b95b0071",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/own__binary_class__random_forest.csv": {
+   "sha256": "37a0208829bb5fc1153336fba7d04beec5c98df54922cf584b5b9e495f36f89d",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/own__binary_class__lightgbm.csv": {
+   "sha256": "754e720879222e1e1f4797c83d7a0af2a9ad484e7313bf28b2b7291db5e9ab2b",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__presence__random_forest.csv": {
+   "sha256": "790987d4d97bf1dbf9f015d916c7728502d7d43daffa7a2fd84808e3de47911f",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__presence__lightgbm.csv": {
+   "sha256": "d1939b0adfe30ccd04fa1e2b3c551724f993ab0e687eb23ca22792f6e0fefa84",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__binary_class__random_forest.csv": {
+   "sha256": "3fda5cee31acbb0ab00c6b779a143f8e99521f377e1ad00d5dc71ee2744ca064",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__binary_class__lightgbm.csv": {
+   "sha256": "e1551fa06326fd853e4cfa3479151bb7180238afe930cae5f05a778283d698ca",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_A__presence__random_forest.csv": {
+   "sha256": "6d74b51ab7773e42cf4f211b7240845c8f3f6f0f810f9884d7a26cffe3ffe445",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_A__presence__lightgbm.csv": {
+   "sha256": "e68f904ee59a5874f8ad8e6d647c144a6a2ece7b0466209a983ee5937c30a421",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_A__binary_class__random_forest.csv": {
+   "sha256": "c6515e062e08079b0f72eb26e9a1722571f632499a577f180177b1e4431b6159",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_A__binary_class__lightgbm.csv": {
+   "sha256": "0a20f7df721efaafc82ceed6e6b808c0e3654593458e084d87beb56f4b750dcc",
+   "why": "tie-flip audit (validation predictions)"
+  },
+  "Runs/2026-11-27_image_probe_v1/outputs/val_predictions_A_presence.csv": {
+   "sha256": "b44376d83309f79885460b6e929165191ad948763c2df62be4fa2cf97fbdd7be",
+   "why": "probe's own-training validation predictions"
+  },
+  "Runs/2026-11-27_image_probe_v1/outputs/val_predictions_A_binary_class.csv": {
+   "sha256": "c3df0f3d2c303c075ddb6fdeb981a96d031092f33875cc7ff3228704873f19fd",
+   "why": "probe's own-training validation predictions"
+  },
+  "Runs/2026-11-27_image_probe_v1/outputs/val_predictions_B_presence.csv": {
+   "sha256": "8f639e058df0685e4257de1b0b344884c28dd5f23578c72dd94c824ceb6f3401",
+   "why": "probe's own-training validation predictions"
+  },
+  "Runs/2026-11-27_image_probe_v1/outputs/val_predictions_B_binary_class.csv": {
+   "sha256": "c788dfb3e4acc6de283e9ab5a7f3e4de9132bae9a63036ad39d32a6c85677130",
+   "why": "probe's own-training validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_original_103.csv": {
+   "sha256": "4e2e08fd8c37ade0366f5a76d83bdeba2e91faddc95b75131d1fd2c4eaed3491",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_original_17.csv": {
+   "sha256": "0319581452feb25128c128f250ed00276e539df3a9ae89c54473889362082ad8",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_original_42.csv": {
+   "sha256": "d199ada4a1ff9c0dae0fe294e91cbf80634ffaa4e5e1b16c9cb698bfdfc936fb",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_rate_005_103.csv": {
+   "sha256": "66cd74d5ceeb1e38e785baa734ae50f0155fdbf78bf893f88c9475ce1d74e551",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_rate_005_17.csv": {
+   "sha256": "5d913968318e55105dcad0637b465907702e7720ca03b0fefd52649f64611a5c",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_rate_005_42.csv": {
+   "sha256": "8c27d7e3d5364068a1d627d63866089efff13cfa50a1b88db1020471e8a12f3e",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_shallow_103.csv": {
+   "sha256": "c1b08c1ef56dead67a881ec884b0a828fe221233d01183fe1cd68c961684578b",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_shallow_17.csv": {
+   "sha256": "8f576ec774a4a90d1efaf3aadb55cb3c62d1da99c0c5897cec9c78f3f79b1488",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_shallow_42.csv": {
+   "sha256": "241a23fa317f8153cd202affe892c9e5f4aa8c4a72ab5bd8a2ff046441f6a8a0",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_short_103.csv": {
+   "sha256": "04a5bcd0aaddef8977985d10872bade22f41cc94374371839dc5b2bcce0e7e09",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_short_17.csv": {
+   "sha256": "111fd17a89b41effdd2cfbdd8bd5b9873473007ac628e993019ef9ba695f24fc",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_short_42.csv": {
+   "sha256": "799a68848d1bbe33fe3b48becd81254e864d4f115a80a2faee943dfee0daf715",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_small_103.csv": {
+   "sha256": "64fa3e82faef25e7361b232df815bb690a9d4009a7e893c293f78dc3f4a7d7dd",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_small_17.csv": {
+   "sha256": "507e94ba8c8039da2287a6f4f3634bba3270cb44e07217a33a6222a7619dbe91",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_lightgbm_small_42.csv": {
+   "sha256": "e774a28e437ba7c927b48776b90a627432148ac56f03024867bf14d777c15da8",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf15_103.csv": {
+   "sha256": "dbac1740bc694c699b6e87057b77aa3a25d63a703dcd22cb12c8105b7b429a24",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf15_17.csv": {
+   "sha256": "bc0094dca2ee7c1097bef14e0ab6951492de6b4cc52cb2e4198c503b60e01990",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf15_42.csv": {
+   "sha256": "ad965d2f927c6379d93e3d08481d68f3082febdfb2a2cf07adff1117fd9e5360",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_103.csv": {
+   "sha256": "a89f318f3db340cf7ded2969070b0b5179efb222f53eaedd0e3d38a7853955b5",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_17.csv": {
+   "sha256": "2558dfc52fb30a6eefcc2f1fc3d084a87799a071df7c6fdb9be9cff0dc252187",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_42.csv": {
+   "sha256": "b4d11f80a5fb2947d0ec22cba83ef2c58b0a323d5bf3035524eaae274b046b33",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_sqrt_103.csv": {
+   "sha256": "508a5c33084f38f52d89ed1f960a66f37a8e4b1e7999a88f757b80125513d56d",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_sqrt_17.csv": {
+   "sha256": "6831a8451b4fefb6d6793c38c3b0d5578c2e86903f312a3114bfa3dccc6e19fe",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_leaf5_sqrt_42.csv": {
+   "sha256": "1148948ddb31f3da1ecf34b7d2834520128f256cc091bc3749167ca0c8ac8647",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_original_103.csv": {
+   "sha256": "42c158faa6870bb195e891c6766794c943b712a0ce83270c1a592923377bfa35",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_original_17.csv": {
+   "sha256": "3a55f70fb962c1d25e544da4f1b328907e30060dfc5592f072fcec646cee75c0",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_presence_v1/presence_random_forest_original_42.csv": {
+   "sha256": "51e403c1204f6fbfe6bb83dddd8dfc751f1de9973280d3956bcfe9b1a92020b0",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_original_103.csv": {
+   "sha256": "4da10531ae8734b69086dcb2587bb6714d44655f3753b6ddbdf0d689cac5d718",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_original_17.csv": {
+   "sha256": "c670adb0af33385554d73f49b4dd41fd6ab4b8de778963727306b3b96bfbebc8",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_original_42.csv": {
+   "sha256": "b117898860aa744e9ebd41c3833115ebcbe5e24e74b4ecc426ebb09bea933726",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_rate_005_103.csv": {
+   "sha256": "0c9849b842b5c026002d7560be00396c56f2400e049eb286d5745143a6b9c2d2",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_rate_005_17.csv": {
+   "sha256": "e246a7f9b943374c3a9f7d3d2b82aeba58f3a0ad937d090946578b786fa58edc",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_rate_005_42.csv": {
+   "sha256": "382c650f5b5cb6ba8e13b79f7ee27d1923d7a0b869d78bcf5105f67ef05e575d",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_shallow_103.csv": {
+   "sha256": "65d2b62b096ac6bd209541c199c755444e920d26d2b21fa51effb5bfe684e4c2",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_shallow_17.csv": {
+   "sha256": "ee3c843a459982e9474fd786af199dc0a10e5fb19d077342e2f2f5ac7e24e9cf",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_shallow_42.csv": {
+   "sha256": "0e634fcc55a3297323971a7d26cb90e1156e6810027cd9f497024c3e1d7d5acb",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_short_103.csv": {
+   "sha256": "f9d38d85eed9fcd3d87b6172ccfe27307db027a23e7e7f04c7450288c38751ab",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_short_17.csv": {
+   "sha256": "5cc2488cbd482991ef5fa40ec5399e9e61a150022e775a2936fc4e685b1eb5cf",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_short_42.csv": {
+   "sha256": "2daec4a85467bcece0a48692b6b2d0fadb015a705ef0a388dd1747bddf82d77d",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_small_103.csv": {
+   "sha256": "93ef1f3199754f750b3ea5c0ccce78f34ef94a91833c97d061383e8bd570b244",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_small_17.csv": {
+   "sha256": "0bf83dbedddd707c5a6dc75fe85323bdbeeff29ecb976673cbc2834a3b98e859",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_lightgbm_small_42.csv": {
+   "sha256": "18e724398835086b100cc3d4398723c3db94e8e4ea11bfa08fa243532fe349be",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf15_103.csv": {
+   "sha256": "3d26088b6c29308238fbc02bab37581a4569111ea64132c3949b4a075cb537b0",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf15_17.csv": {
+   "sha256": "ae8ecee8eecfe2cf6abcc92b6f7334fd210891384f674441df37efdf64e231e7",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf15_42.csv": {
+   "sha256": "6a038c1e5c3f8ef1f5cc75906f11fad0d76f38fb38013a27e944526deb3c6c13",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_103.csv": {
+   "sha256": "859edfdde08f75e9ca9bdc9190d7ab17f7091ebb60edf42fbac69bff9a29bc21",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_17.csv": {
+   "sha256": "edb0d5b43035a135f70413fa76689001e2dd66c36e58bf2b76019b713f347347",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_42.csv": {
+   "sha256": "04b5da1132b1b3e778c6dec987c39304d3f3f78462874bb591d5c769ec7feed4",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_sqrt_103.csv": {
+   "sha256": "9fd901e93cd2a31289df4e7cea45c1f0d6220e74449566796e18726cab92532d",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_sqrt_17.csv": {
+   "sha256": "321f00a3c5bb7d7275802a1a82421c2cadca31110f92a25a13da9fe942e3e96b",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_leaf5_sqrt_42.csv": {
+   "sha256": "97445a3a04c6131ecc50f9970d045b19112789b80f9b8c335823457e36cc046b",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_original_103.csv": {
+   "sha256": "fca1129077f9f4b7c83a2bd8e08fe1a2f644d4c4e89ea42f1f1a179969e6a3c2",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_original_17.csv": {
+   "sha256": "519900d6a274f1ae744a7e89302246a6ccaf7f4bbd9dd91605032c7e572fb6bb",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/classification_random_forest_original_42.csv": {
+   "sha256": "4dfc41c9c5c0ef49c0765a96518511dce925cf3bd1396b0836d306c491274570",
+   "why": "week-9 sweep validation predictions"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_train_buffer_0arcmin.csv": {
+   "sha256": "5c67c972b8026694e058cd5a4a901de19266c5b0a139c2a038c0dfb2cb62f171",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": {
+   "sha256": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_train_buffer_0arcmin.csv": {
+   "sha256": "8ba0ec1ad9404658358d305a2f40a8b72d8188c53b0b8dc8214164f84f58e29f",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": {
+   "sha256": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_validation_buffer_0arcmin.csv": {
+   "sha256": "36af6b554998b1674a9090eb1c562846a53fc649dbc2ba750870a986127d5cbd",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": {
+   "sha256": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_validation_buffer_0arcmin.csv": {
+   "sha256": "5fef13b09a545eefe6c554607241607452a294d187be76a67f939db5ec59b577",
+   "why": "read by the frozen loader (train / validation only)"
+  },
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": {
+   "sha256": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f",
+   "why": "read by the frozen loader (train / validation only)"
+  }
+ },
+ "note": "provenance.json does not list itself; test partition files are not among the inputs"
+}

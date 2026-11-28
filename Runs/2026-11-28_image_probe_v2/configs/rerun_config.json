@@ -1,0 +1,31 @@
+{
+  "_comment": "Configuration matrix of the later rerun of image probe v2 (train and validation only). Every entry is switchable: remove a tier, a value or a control and the extraction / fit / aggregation steps follow. 'variants': v1 = BKGVAL subtracted at 70+160 um only (image_probe_v1), allsub = all five bands, nosub = no band background-subtracted (all stored values before arcsinh/z). 'reps' are repr_plans.REPS. 'ln' = ConvNeXt-Tiny LayerNorm mode (none = v1; pooled = the head's LayerNorm2d on the pooled vector; map = LayerNorm2d on every cell before pooling). 'areas': none | logN (log N_ellipse appended) | logN_free (same, column x100 after standardisation = effectively unpenalised). Controls: bright_ell = v1's 20 brightness features, bright_field = the 10 field-only (ellipse-free) features, area_only = log N alone.",
+  "tasks": ["presence", "binary_class", "mean_class"],
+  "tiers": {
+    "core": {
+      "samples": ["B", "A"], "buffers": [0],
+      "variants": ["v1", "allsub", "nosub"], "reps": ["gray"], "nets": ["resnet18", "convnext_tiny"], "ln": ["none"],
+      "featsets": ["field", "field_target"], "areas": ["none", "logN", "logN_free"],
+      "controls": ["bright_ell", "bright_field", "area_only"], "control_variants": ["v1", "allsub", "nosub"],
+      "control_areas": ["none", "logN", "logN_free"]
+    },
+    "ln_ablation": {
+      "samples": ["B"], "buffers": [0],
+      "variants": ["v1", "allsub"], "reps": ["gray"], "nets": ["convnext_tiny"], "ln": ["pooled", "map"],
+      "featsets": ["field", "field_target"], "areas": ["none", "logN"]
+    },
+    "rep_ablation": {
+      "samples": ["B"], "buffers": [0],
+      "variants": ["v1", "allsub"], "reps": ["gray_clip", "gray_imagenet", "rgb2", "rgb2_clip", "rgb2_imagenet"],
+      "nets": ["resnet18", "convnext_tiny"], "ln": ["none"], "featsets": ["field_target"], "areas": ["none", "logN"]
+    },
+    "buffer": {
+      "samples": ["B"], "buffers": [1, 5],
+      "variants": ["v1", "allsub", "nosub"], "reps": ["gray"], "nets": ["resnet18", "convnext_tiny"], "ln": ["none"],
+      "featsets": ["field_target"], "areas": ["none"],
+      "controls": ["bright_ell", "bright_field"], "control_variants": ["v1", "allsub", "nosub"], "control_areas": ["none"]
+    }
+  },
+  "bootstrap": {"n_boot": 1000, "block_deg": 0.5, "schemes": ["iid", "cluster", "tile", "block"], "primary": "cluster"},
+  "ridge_mean_class": {"primary": "clipped", "also_report": "unclipped"}
+}
