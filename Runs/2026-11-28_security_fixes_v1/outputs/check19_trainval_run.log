@@ -1,0 +1,32 @@
+131 train/validation clumps with support pass and >=1 invalid pixel (of 14146 train/validation clumps)
+read 131 cutout files, 655 (clump, band) pairs with valid pixels; 1s
+  tile 20/81 HiGAL_l17.600_160um_image.fits  2s
+  tile 40/81 HiGAL_l26.400_160um_image.fits  2s
+  tile 60/81 HiGAL_l33.000_500um_image.fits  3s
+  tile 80/81 HiGAL_l44.000_500um_image.fits  3s
+  tile 81/81 HiGAL_l44.000_70um_image.fits  3s
+{
+ "n_clumps_checked": 131,
+ "n_clump_bands_with_valid_pixels": 655,
+ "band_level_agreement": {
+  "independent_vs_header_NEDGE_equal": 655,
+  "independent_vs_header_NINTER_equal": 655,
+  "independent_vs_v03_rule_table_n_edge_equal": 655,
+  "independent_vs_v03_rule_table_n_interior_equal": 655,
+  "pairs_without_v03_value": 0,
+  "v03_chosen_map_differs_from_header_SRCFILE": 0,
+  "pairs_violating_mask_necessary_bounds": 0,
+  "grid_pixels_where_independent_weight_validity_differs_from_stored_mask": 0,
+  "first_header_mismatches": [],
+  "first_rule_table_mismatches": []
+ },
+ "clump_level_agreement": {
+  "inclusion_flags_independent_equal_header": 131,
+  "inclusion_flags_from_v03_rule_table_equal_header": 131,
+  "inclusion_flags_from_header_cards_equal_header (original check #19 logic)": 131,
+  "INCL_B_true_in_header": 81,
+  "INCL_B_true_independent": 81,
+  "clumps_with_any_disagreement": []
+ }
+}
+nice -n 10 /Users/vold/opt/anaconda3/bin/python3 -B   4.31s user 0.31s system 104% cpu 4.419 total

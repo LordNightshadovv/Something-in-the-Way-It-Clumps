@@ -1,0 +1,61 @@
+{
+  "recorded": "2026-11-28",
+  "recorded_by": "Claude Code, Claude Sonnet subagent (claude-sonnet-5-5 per subagent environment), parent session 370456ee-1698-4ac0-bca7-58d32681e106; remediation item S3; authorship block in README.md",
+  "purpose": "Retroactive SHA-256 lock of the 2026-11-21 cell D neural run. The 15 files existed before this record (all share modification time 2026-11-26 22:33 local; that is not creation evidence). Hashes were taken BEFORE any change on 2026-11-28.",
+  "pre_change_sha256": {
+    "classification_test.csv": "92e985305e16d40bf40380fc9a5fdb9b44348b89e501ab26f05dd27cab71df97",
+    "classification_trials.csv": "fbe30c9427cf8fe85cf66725bdedf29c28a2432946b5696d7e2824ba2d784595",
+    "classification_validation.csv": "6211dcf2d1d71cf60b4c5f0ffec833c1d97561b3779e75e9c97e078a263051f8",
+    "classification_winner.npz": "ad1ed3c7c6c477bd2b0469af13ff15047a847db66528435dc862b3fca736fb22",
+    "evaluate.py": "bbdddf27e097f77a75d11b2ec043bcced2459a9b78a9e9ddd9dca7eca0cccae3",
+    "metrics.csv": "253772eba3737d790ffec33f4e452cd964e4286a33bbf33f42d866a7cbfb5baa",
+    "presence_test.csv": "6fa9f99300a29991412044afa81196bd1b0f708861de9ec59767e07855867f41",
+    "presence_trials.csv": "8f2b1c5f5e1c115ed91d5d30e53aec55fba1246e1c0a2d80a4a23b0bccc8ee3d",
+    "presence_validation.csv": "0b0fd78fe776387048072c00dc57eaeca02f4f31df24788ee9cbed660fc6a36d",
+    "presence_winner.npz": "1bc57bc002a44204f757e24be5e158f86f603189878bac29d717178392de02ca",
+    "regression_test.csv": "4cb4f875317b977d5152f74e0334cc136b1bc046db3054335a932a5c78197420",
+    "regression_trials.csv": "c18360f25c04d7053b06a686d64a53fa39310bf70b9d057a7ae9ee3dbfae124a",
+    "regression_validation.csv": "4196b3b7d32040c6c8b1918bc473cf10e68cdff6c730dc8f0dc9967c3672d980",
+    "regression_winner.npz": "18d2bf5b39383aa852f7c40de8996cc4eb0b537f1654843cb36ad6b54c186477",
+    "train.py": "0df52d9f564ffa18ea447011b35dda30e425c8cfc1325162305dd9853d49fb78"
+  },
+  "post_change": {
+    "evaluate.py": {
+      "original_sha256": "bbdddf27e097f77a75d11b2ec043bcced2459a9b78a9e9ddd9dca7eca0cccae3",
+      "edited_sha256": "ce2d092d6cbdcbe7328cb17265ef7e1d4c65e570f694a2ebf4a8b8501bcb7af1",
+      "change": "non-overwriting output guard only (resolve_output_dir / existing_outputs / write_new_csv / --force-new-output-dir); scoring logic and metrics unchanged",
+      "note": "backup/manifest.json (commit bc5128d4) still records the original hash; backup/verify_snapshot.py will report this path until that manifest is refreshed"
+    }
+  },
+  "added_2026_11_28_sha256": {
+    "README.md": "9f717506a5190a0d2f418e1a8eb055b2ebf884a4bf935a3b45ed27a23f327b6a",
+    "extended_validation_metrics.py": "7a4a9c46b41c40ffe24f950fd5c18b3327d4b3a3f09c16d44d95da7b5c52b790",
+    "metrics_extended_validation.csv": "d5bc0291a215ff1d0499d2f80a32335c50d922f541c654a10d170c6516bece16"
+  },
+  "unchanged_since_record": [
+    "classification_test.csv",
+    "classification_trials.csv",
+    "classification_validation.csv",
+    "classification_winner.npz",
+    "metrics.csv",
+    "presence_test.csv",
+    "presence_trials.csv",
+    "presence_validation.csv",
+    "presence_winner.npz",
+    "regression_test.csv",
+    "regression_trials.csv",
+    "regression_validation.csv",
+    "regression_winner.npz",
+    "train.py"
+  ],
+  "never_to_be_modified": [
+    "metrics.csv",
+    "{task}_validation.csv",
+    "{task}_test.csv",
+    "{task}_trials.csv",
+    "{task}_winner.npz",
+    "train.py"
+  ],
+  "test_partition": "test predictions were not opened by the 2026-11-28 additions; extended test metrics are not computed pending explicit user authorisation",
+  "this_file": "FROZEN.json is not self-hashed"
+}

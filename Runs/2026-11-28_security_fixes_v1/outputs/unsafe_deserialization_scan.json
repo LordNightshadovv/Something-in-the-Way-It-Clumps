@@ -1,0 +1,269 @@
+{
+ "scanned_roots": [
+  "Runs",
+  "Policies",
+  "Maps & Catalog",
+  "Reviews",
+  "backup"
+ ],
+ "excluded": [
+  ".git",
+  "Model Backups",
+  "__pycache__",
+  "node_modules"
+ ],
+ "method": "AST scan of every .py for pickle/joblib/torch.load/yaml.load/read_pickle calls, allow_pickle=True and shell=True; .npz member headers read WITHOUT loading or unpickling any array (names containing 'test' skipped)",
+ "call_findings": [
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b02_candidate_table.py",
+   "line": 15,
+   "call": "import pickle",
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b02_candidate_table.py",
+   "line": 115,
+   "call": "pickle.load",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b02_candidate_table.py",
+   "line": 127,
+   "call": "pickle.dump",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b06_extracted_cutouts.py",
+   "line": 13,
+   "call": "import pickle",
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b06_extracted_cutouts.py",
+   "line": 191,
+   "call": "pickle.load",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_option_b_evidence/b06_extracted_cutouts.py",
+   "line": 195,
+   "call": "pickle.dump",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_pilot_evidence/s02_collect_pilot_interp.py",
+   "line": 9,
+   "call": "import pickle",
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_pilot_evidence/s02_collect_pilot_interp.py",
+   "line": 65,
+   "call": "pickle.dump",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_pilot_evidence/s03_checks_abcd.py",
+   "line": 11,
+   "call": "import pickle",
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-25_claude_image_cutout_pilot_evidence/s03_checks_abcd.py",
+   "line": 30,
+   "call": "pickle.load",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-27_claude_image_cutouts_v2_evidence/v02_candidate_table.py",
+   "line": 15,
+   "call": "import pickle",
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-27_claude_image_cutouts_v2_evidence/v02_candidate_table.py",
+   "line": 115,
+   "call": "pickle.load",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Reviews/2026-11-27_claude_image_cutouts_v2_evidence/v02_candidate_table.py",
+   "line": 127,
+   "call": "pickle.dump",
+   "kwargs": {},
+   "scope_note": "out of scope (Reviews/ is not edited); scratch/evidence script"
+  },
+  {
+   "file": "Runs/2026-11-21_week9_maruccia/scripts/run.py",
+   "line": 113,
+   "call": "joblib.load",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-21_week9_maruccia/scripts/run.py",
+   "line": 133,
+   "call": "joblib.dump",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-21_week9_maruccia/scripts/score_frozen.py",
+   "line": 29,
+   "call": "joblib.load",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-21_week9_maruccia/scripts/sweep_cell_d.py",
+   "line": 76,
+   "call": "joblib.dump",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-21_week9_maruccia/tests/test_regression.py",
+   "line": 37,
+   "call": "joblib.load",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-25_image_cutout_option_b_v1/scripts/rule_b_all.py",
+   "line": 28,
+   "call": "import pickle",
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-25_image_cutout_option_b_v1/scripts/rule_b_all.py",
+   "line": 349,
+   "call": "pickle.load",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-25_image_cutout_option_b_v1/scripts/rule_b_all.py",
+   "line": 362,
+   "call": "pickle.dump",
+   "kwargs": {},
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/04_reproduction_check.py",
+   "line": 94,
+   "call": "allow_pickle=True",
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-27_image_probe_v1/scripts/capture_environment.py",
+   "line": 27,
+   "call": "subprocess shell=True",
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-27_image_probe_v1/scripts/extract_features.py",
+   "line": 48,
+   "call": "torch.load",
+   "kwargs": {
+    "weights_only": true
+   },
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-27_image_probe_v1/scripts/make_provenance.py",
+   "line": 63,
+   "call": "subprocess shell=True",
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-27_image_probe_v1/tests/test_saved_features.py",
+   "line": 47,
+   "call": "torch.load",
+   "kwargs": {
+    "weights_only": true
+   },
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-28_image_probe_v2/scripts/extract_features_v2.py",
+   "line": 61,
+   "call": "torch.load",
+   "kwargs": {
+    "weights_only": true
+   },
+   "scope_note": "run script"
+  },
+  {
+   "file": "Runs/2026-11-28_security_fixes_v1/patched/catalogue_rerun_shared_v1/safe_npz.py",
+   "line": 79,
+   "call": "allow_pickle=True",
+   "scope_note": "patched copy / test fixture (this run)"
+  },
+  {
+   "file": "Runs/2026-11-28_security_fixes_v1/patched/image_probe_v1/fetch_weights.py",
+   "line": 75,
+   "call": "torch.load",
+   "kwargs": {
+    "weights_only": true
+   },
+   "scope_note": "patched copy / test fixture (this run)"
+  },
+  {
+   "file": "Runs/2026-11-28_security_fixes_v1/tests/test_rule_b_cache.py",
+   "line": 60,
+   "call": "import pickle",
+   "scope_note": "patched copy / test fixture (this run)"
+  },
+  {
+   "file": "Runs/2026-11-28_security_fixes_v1/tests/test_rule_b_cache.py",
+   "line": 66,
+   "call": "pickle.dumps",
+   "kwargs": {},
+   "scope_note": "patched copy / test fixture (this run)"
+  },
+  {
+   "file": "Runs/2026-11-28_security_fixes_v1/tests/test_rule_b_cache.py",
+   "line": 70,
+   "call": "pickle.dumps",
+   "kwargs": {},
+   "scope_note": "patched copy / test fixture (this run)"
+  }
+ ],
+ "pkl_or_pickle_files_on_disk": [],
+ "joblib_files_on_disk_count": 10,
+ "npz_files_header_scanned": 168,
+ "npz_files_skipped_name_contains_test": 0,
+ "npz_members_with_object_dtype": [
+  {
+   "file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds_repeats/shared_B__presence__lightgbm_repeats.npz",
+   "member": "clump_id.npy",
+   "dtype": "object",
+   "shape": [
+    1806
+   ]
+  },
+  {
+   "file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds_repeats/own__presence__lightgbm_repeats.npz",
+   "member": "clump_id.npy",
+   "dtype": "object",
+   "shape": [
+    1815
+   ]
+  },
+  {
+   "file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds_repeats/shared_A__presence__lightgbm_repeats.npz",
+   "member": "clump_id.npy",
+   "dtype": "object",
+   "shape": [
+    1787
+   ]
+  }
+ ]
+}

@@ -1,0 +1,879 @@
+{
+  "written": "2026-11-28 19:32:46 +0800",
+  "run": "Runs/2026-11-28_security_fixes_v1",
+  "session": "370456ee-1698-4ac0-bca7-58d32681e106 (parent; from the scratchpad path)",
+  "authoring": "Claude Code, Claude Sonnet subagent (claude-sonnet-5-5 per subagent environment); see README.md",
+  "revisions": [
+    {
+      "date": "2026-11-28",
+      "by": "Claude Sonnet subagent (initial version)",
+      "what": "initial run, 71 tests"
+    },
+    {
+      "date": "2026-11-28",
+      "by": "second Claude Sonnet subagent (fix pass)",
+      "what": "strict p > 0.5 accuracy in the patched 04; single read for hash and unpickling in safe_npz (TOCTOU); check #19 source-validity cache copied into outputs/check19_cache with SHA-256 and size of every file recorded here; tools/make_manifest.py added; README and tests.log updated"
+    }
+  ],
+  "original_scripts_unmodified_sha256 (re-hashed at manifest time; each equals the hash printed in README.md)": {
+    "Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/02b_presence_gpu_repeats.py": "c8f725f0c056dd3099aa9bd79f74237b8da028605e4300265a88bbbf238648b2",
+    "Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/04_reproduction_check.py": "5372a9c61b210be7783d3a94862770839bc9bd8cc9f8667e37e62aca0989587d",
+    "Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/08_provenance.py": "2ae93c0641de53b441f60d069b5c0fd0bd025ec0524df86059f95e1387493ea3",
+    "Runs/2026-11-25_image_cutout_option_b_v1/scripts/rule_b_all.py": "636001e4fd5a819476182ba48e804de3bad1a2855ed5eeaf3976b635b21eea97",
+    "Runs/2026-11-27_image_probe_v1/scripts/fetch_weights.py": "b6dedc13166744171ecedfb8c720b2bd35ee4f4bf6beb399866fc243dd3aa253",
+    "Runs/2026-11-27_image_probe_v1/scripts/capture_environment.py": "af2dd65a2a52e0b207f9f378890ff9f3cb3700e4062c70db6f9535d22c6b23a6",
+    "Runs/2026-11-26_tabpfn_v2/scripts/common.py": "05b7e93542b988f52cc58478c68d744fef123c73a71a5e6b5c49b00eb968053d",
+    "Runs/2026-11-27_image_cutouts_v2/scripts/run_checks_v2.py": "e6418652a9c87fa6e1dabf99ee17bda044a4a1a7c94831ff59284652652ef3f6",
+    "Runs/2026-11-27_image_cutouts_v2/scripts/catalogue_assembly.py": "d2d206822a626de8df547ff6f410d4edcdf6658ee233ca3c3520ee1755557431"
+  },
+  "cell_D_neural_original_evaluate_py_sha256": "bbdddf27e097f77a75d11b2ec043bcced2459a9b78a9e9ddd9dca7eca0cccae3",
+  "files_created_in_this_run_dir_sha256 (all files except MANIFEST.sha256 and provenance.json)": {
+    "Runs/2026-11-28_security_fixes_v1/README.md": "038dbc7ba88eca28a7c1c92be8c42b4e116b1c0b345a1a98f904549d91783ca9",
+    "Runs/2026-11-28_security_fixes_v1/outputs/04_reproduction_check/reproduction_check.json": "57bdefe1b350ef43e8deb83a9fcfdb125da3b2f969988572a216dd7fd59273af",
+    "Runs/2026-11-28_security_fixes_v1/outputs/08_provenance/provenance_patched.json": "7b55ff588688c485220231f6cd7369c1d6e5713151fdbb16a2f11287e0507059",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/CACHE_MANIFEST.json": "89c77e0c1dcc166c65c1112559e599fe838f2cb679372825adb7ff99f7a4271a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l030_250um_image.npz": "de2dc98d9f5cb12d1fa3edafb9a4dd2251f736112d206a37e1c0f1080488eac8",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l030_350um_image.npz": "3dac83a027703e29ef01ebc91abf40fc4dad4a7ea9d5704ff3b17fb15d9df4ee",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l030_500um_image.npz": "1241917cbd35bd3f9f203e86df9551c6f5bdbaf10970dda132803cc6b0cb4694",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l08.800_160um_image.npz": "69faa19067cd4abffceb0afbd877dca4bf3fc23133ffca3c83b6da20ff2f1311",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l08.800_250um_image.npz": "aceef2d762e29fe86045e62228474cdafde2e46acabc0f846214d8eb96c4b03c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l08.800_350um_image.npz": "109d495732b31e457790cf91cdd14b9d33defb951777cf25b1f2f171e59b8879",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l08.800_500um_image.npz": "c7bea138d4bce053b0e9995bd2fe510dd1cb80d7b8d0ec691c627d7d98f60ee2",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l08.800_70um_image.npz": "2613ade5b180858d971f7596048c6bc81d2701482c95210528c803c9e3eac90d",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l11.000_160um_image.npz": "61919700fa44cccbcbccb03b034ceafa3ab0829b2929e40df949dca352f71ba6",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l11.000_250um_image.npz": "f940e74274efd56898c2a6c80b6dbef38dc04ebadbbec3f7f449536f94c10c24",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l11.000_350um_image.npz": "829efd4309bf1101fd3be2e1b5f882264ac51fabedf8f632c6ba490ba25a42ff",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l11.000_500um_image.npz": "e6dcc5bca0ede3e430bf39d1a5a4e5b825f626ff25b30856812fef38feefad51",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l11.000_70um_image.npz": "d209c6a49ae8d9283927866eb95d953c95cee7167b64f6ac9d7a6badd56f7c8c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l13.200_160um_image.npz": "1de20bbbc2ed2b8e408b4cd519d3b6694e5c431b1828e38a96182844a4f5ebae",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l13.200_250um_image.npz": "ad977833937d34052547f8dd9eea83e7d95f3310c715ec54410ed07de8e6627e",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l13.200_350um_image.npz": "cea60dcca2c2d381fd9f55de743174d695fb5b528bfcbc081eb4187be791590a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l13.200_500um_image.npz": "b47175fc93e3252f1c5da36e679fb20b43c801c0bb6658c659d76e8ca57fee1c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l13.200_70um_image.npz": "93ebf77b51bd1ccadfd02a66872521c98c66986803bc26ceea21f5e4ba155285",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l15.400_160um_image.npz": "f1ac406f366efc2a3af1d671772b477145d0b80243c7e1cd9411c6f46083856a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l15.400_250um_image.npz": "fa3f1edf894c67d9e2fc147e170cca5a810f8e363e4bf3ca287ad2fa59e0e40b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l15.400_350um_image.npz": "b17565b6105f8995c56c0063264c675beb6bff81cf46d755f8aeac8da9df5133",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l15.400_500um_image.npz": "585a586f7ad0eb64e89fc59f2c017f32fe0cec18f8d730cb0abbd02bf1dde894",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l15.400_70um_image.npz": "43b1055bd34ea7dda4960171299ee5614f023c7913729b2e800707cdfed46930",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l17.600_160um_image.npz": "ff5a41aeedb4d0e05c5c7b2a6653d9ea3f02cb8f03ff9ac5d177d65b5b01b2d5",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l17.600_250um_image.npz": "8f06dab8e8a46efe8677155c531987be3a510d673fa0a8ededfaeef6acb87cfe",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l17.600_350um_image.npz": "8f012bbc28c138ad6db2d53f2672543895993a184c5383bc27ec616eb2609db4",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l17.600_500um_image.npz": "2da29ab68fb4bf31161cf70634dc02393d36fc8e10a08db0caca9c4cdbca08b0",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l17.600_70um_image.npz": "123c5f2710058209758a6fcb75888e9972d5fb59e629397741a908f755c6b98b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l19.800_160um_image.npz": "95210594097283e3e650a4b53f863e47c5cfa763564a80dc7eece04bc83bf8d1",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l19.800_250um_image.npz": "e82bb747a26c70a0539affbecc73a04d325d1354a9bdefa43bd593119c7d66ac",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l19.800_350um_image.npz": "1ad00291414256e70ce55164573b8466cd45f3133483eb4dca4ca43797c114ed",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l19.800_500um_image.npz": "4b3a991a23f8eb797c014083add5791b752d50c4d86c583dcd89cedc8cc65435",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l19.800_70um_image.npz": "27ac69fc1c5857bad7dca62bae5862dfe2d1196d3ab58776a2339b295e8918c7",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l22.000_160um_image.npz": "06806992e360f65a5bef79ee9ccbb23ebb1a434b503268ed2f957f48256138fa",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l22.000_250um_image.npz": "0b70cf6aa8fa9a7c3d318cf81d598bf9ef7c839b35162677e1bf7464c228adfe",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l22.000_350um_image.npz": "17a2b0efb05f474415369969a04fbba59eff6c4579849a592c6bd76ee77baa22",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l22.000_500um_image.npz": "841769c792587f81f19977e8588ab5d979a4e29356001e923415f59242abef07",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l22.000_70um_image.npz": "35e3e0cd533ee82d153aae6f85cf97ddb95fffbbeec75ef5f984fe50c1fdc2ae",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l24.200_160um_image.npz": "e6fc9903fa0d1118cb00669c611e189c056e7061e7d0f3a277657b4b00ebe8ab",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l24.200_250um_image.npz": "ef513872ab3a496d0f96bb3ddfc1a585b3cffab56c22d7333203d4237e224a94",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l24.200_350um_image.npz": "926561fe14c6cde2ca13257a1c9f07b4ec1b68f458bc488e5155c23224d3a1ac",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l24.200_500um_image.npz": "01c3e561c23dc5caf61a9e0486373ad9db31ee29baa80189a6a8a8d7689a0197",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l24.200_70um_image.npz": "59e885ce6783edefd925eda3d1d5a63d70266739370a8104a0828678127ff695",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l26.400_160um_image.npz": "12c123e42901fa3df2562e352f405a88a70fa72915d784e56d387b2ce890629e",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l26.400_250um_image.npz": "55c3c10f7dcffd1ca85cd21202c00f5b9df40f4b1a14e45cd846cc046f148eba",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l26.400_350um_image.npz": "efbc2ab9cd8e948a68b4356bccb56c6057151dae193abb4b3849b06920fa5950",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l26.400_500um_image.npz": "90e00ab8c0fc9a35ba8a054c19dbcc0ecb7a845f827a2b041612596205bbd324",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l26.400_70um_image.npz": "a858f26855b10ae2290df4798f7f36d14be402324c01012445b1a1ae50c72c87",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l28.600_160um_image.npz": "85562a46bfedbcb9fd62bc3c61480baa5b9860c352eef882b693db62f091aa05",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l28.600_250um_image.npz": "58df1ab710b0b68afadfce134d8d9a2b5c6c0a066237c3fb6ad65b7a5b5e4877",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l28.600_350um_image.npz": "05aa07ff5e9bfc61dda032d7578154b229ecae303862434e674fcc3b76b764cc",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l28.600_500um_image.npz": "fbeff7dda9780a274a9ce13915451d452734c2bf420bafd8c5e4a9d77f9e487f",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l28.600_70um_image.npz": "5de89cda4cff4136ecf3ecc7e544ed6cd108ad70eaf9586fe38cd2e8a9b5c30c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l30.000_160um_image.npz": "c515676f258b35535eb2c7ddb07e872aa4b69e1b0e2c501154037d963a1d6dfb",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l30.000_70um_image.npz": "c79902a371e8b676a79f6275623f14dc3cde01e1b43aa869ac5fd918eff8a62c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l31.563_160um_image.npz": "6d949e9e04ebefcfc6700445d055fa52af40effec148dcaf8bfc0b9e1388d547",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l31.563_250um_image.npz": "6e9631c7198acc8b8f2a1f0ace85fb6343f867c4006decb25374f3e16740add8",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l31.563_350um_image.npz": "69c9ebc18df7b658d0efcbde564dbcafdf5c148d2cbd380a8bf9102851da9ff3",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l31.563_500um_image.npz": "68dc57bc9c2c8eb7bf7d71229cc2a54a86831af17232f345a3add986b23f92de",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l31.563_70um_image.npz": "ad0ee332f138d9ec0a063b6ad19b891d92903396ed2809ca6554b03b86c60970",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l33.000_160um_image.npz": "20530d51b9c44747dd2dcd751d553e815ca9d3a03dfa6bac383f2816a3bd9002",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l33.000_250um_image.npz": "0096a06f197ff113067fc18326f0ea5b59d3826f4a69bf73a8c46eff1a91eea3",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l33.000_350um_image.npz": "c9bc59f551a7b23eb4968daa07dbf331e7467ae232e0f18e26dbf8b2e8d48fd9",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l33.000_500um_image.npz": "ac706bdf5713b45ad40294f689cca1270d33f160670de99a06544fe1139f1931",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l33.000_70um_image.npz": "11d97ab9d3cad1c97a8213b2bb17d14d08b13d98798b2e03638a22bca88851c4",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l35.200_160um_image.npz": "32ecf5f56f78c902ad4da0f241911ef7af6e6400ecf321dbd143246f5d719261",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l35.200_250um_image.npz": "13cf324bd465ebb75fb5a506745379f06583bfc00bdcb56fb7386153ef9836f7",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l35.200_350um_image.npz": "b77c7cf3cbd428a1d258b877c23236c10dc6e5482ef1dffe0a1ff52a22812e27",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l35.200_500um_image.npz": "850848f34e50ff65ffd57365f66b1edde6dba0dc8997b33dec3b787811a49485",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l35.200_70um_image.npz": "fbb8671889b18bdd3b5ba1e9c385fb891a73eca6d7862a64033be0d1f407a199",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l37.400_160um_image.npz": "b7aa021cdab5f0c6af89d92fc57245e68c27f78ef50629862788366794e15a2a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l37.400_250um_image.npz": "1ca4e78fff36e4186865c2d67ce9dea709ce1730e97f69cd69085a97acd04c0f",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l37.400_350um_image.npz": "55aad8b71eb57c871f4fb2b9478639d8a43d83e104a50f5d5eb9e859f23c6613",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l37.400_500um_image.npz": "24834d6fd3b9c87bd8b8dfc4622fc2b5740ca5932df9c02994551925921af310",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l37.400_70um_image.npz": "1da9d6576b9876f3327e471c4a2e1095640a2d1abe7e0ba047f3568c0edffd13",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l39.600_160um_image.npz": "9bea3e5b3c5351bb31f29dd654ca3040c280ddf710548af4539db5ced957ed1e",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l39.600_250um_image.npz": "fa8539689681df85e6f34b17172e3eb80e8513a1d912fccf31c56da873289eaa",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l39.600_350um_image.npz": "c713e2813bb04ed74db449e1e30278c04da90f59777f462e88fc304997663c84",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l39.600_500um_image.npz": "2b14ad4e35f999376057afe78006cd0d37700df7964ad279335241a5ae1249ae",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l39.600_70um_image.npz": "384f97a90826380813b6a7240eca140b9014e0faf367ac03da16d3f4a95d9989",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l41.800_160um_image.npz": "9d19c691c7baa0099f387ed9948c58e411568832b316be76895a006987ff6231",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l41.800_250um_image.npz": "46c0d9e898d4a47e261765a52d73c0093761db1058c615af1f32c4ad52feb8dd",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l41.800_350um_image.npz": "54c00d6cc75198569b884f3569c3a66ba1c072f609741bb22071560f373c839c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l41.800_500um_image.npz": "0ee7393a3cb7aa01fa4fdd2682138ec88ac692f5d4a77dcac9d42d39abcb45e2",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l41.800_70um_image.npz": "26a10704b344509da1a8e7854d43744a3d3ef546bacd2cf5ff6ebf7528ffbc24",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l44.000_160um_image.npz": "91f46cc6fa0d6c02e4a8e8d12bc02488827146121daac7f08aa36ab8ac4a3c10",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l44.000_250um_image.npz": "93738e8dd29cb73df51618ac3df997a4275451919e362e0f0e77e8dbb1d8be69",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l44.000_350um_image.npz": "93a71d7a0594655a33ef6f721c801f775dbe47428ab358073843e5111f0383bd",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l44.000_500um_image.npz": "fb611f777d5a08330cd815921ee19d3312cafc90c66fedccb6422ee7b79dd0a8",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l44.000_70um_image.npz": "65c867e1e43ad833a80865b21a855bcc34cd594b23050c38c723540ff74cf11c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l46.200_160um_image.npz": "8f9dcdc69334c1caac834492875b673efb114477f1585e77f17111096b0bb151",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l46.200_250um_image.npz": "7882b8b126eb39da6b41a13e1cd7cbb5ab796f0ad31cca2b56eddbebb0bb5f4d",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l46.200_350um_image.npz": "58cc903d11d4ce6125e66d52edf03324c572f902483fa45585cca810a96ef2a8",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l46.200_500um_image.npz": "bfbec0d128ce7aee7b1fc1c18256c9099d1553b8a633be96a1408435c7a197ef",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l46.200_70um_image.npz": "be221d1ab060be7f3260d6fdca85e1804a8434996d6bd293dfe0e2d6cca7e7e9",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l48.400_160um_image.npz": "3dc19f9ccd1936f0469b0c5ca4639c856488bf31fc9879525851972dbfdd91ad",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l48.400_250um_image.npz": "0962a504661a06df9da8c330575d71db4144f91937a0541ab43ee25beaa3b279",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l48.400_350um_image.npz": "6d800fd39c77740a985759a8a698676d166616f471942a3553f71a850ab8ae57",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l48.400_500um_image.npz": "98cee26bf0824a7b4bb7fed6ddb26feb4d612182181842ca812bf88c2d3feb1d",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l48.400_70um_image.npz": "a476c58afa697a838d9d225584e3bce14bb5b6aa0d703b458895e29e2e92921c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l50.600_160um_image.npz": "41aa71de0e9ed70a20acb358670a7556cb14db8800b7154cbe92f5be351e1953",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l50.600_250um_image.npz": "db99c3235db6b32bbab7e031b912aede6312f212441971c7da8a6186e3a6557b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l50.600_350um_image.npz": "c3d80a267a7a5166a30ac6d73578bdd107ba137461deaf7667751ac4d31d265b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l50.600_500um_image.npz": "46367c3d1b380d8e76a412fc9b8b83dd1b88d225c8262b2bbc9e2790bfa8e9ea",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l50.600_70um_image.npz": "ecdfa169916b0c4abb3ab977f5ca86f300cbcf80ad779e6966ab7f6dfcfe23f8",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l52.800_160um_image.npz": "eaef74baaf15d037ed0e435aa2359fc435d2c73e8434ac79629cbcd448a16891",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l52.800_250um_image.npz": "e2368b462c9c93ec57d2ea5519edbe358d3bb1d79464fabf7d9896ae5b27fde4",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l52.800_350um_image.npz": "b464edc86ae997c3f498069822128c5ad2711fdb0b1b659d74a2e4dd674ce7b5",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l52.800_500um_image.npz": "7a993fc63199aa93fcac8a4550ec67c3b31e86b3ee08188dd1cee362b88332f7",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l52.800_70um_image.npz": "41e3bb1cdcaa600c9c29d016f3308635f5d60499cfdcb11ec2b808efb4ccc560",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l55.000_160um_image.npz": "b946ceb28eafc283ae10a3a72dd83dced2c18550de46863166694523eb8b5125",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l55.000_250um_image.npz": "945ccd54d26799987056dc4ae4de4a33910b7a47ca12ab9940205c4d4682fde0",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l55.000_350um_image.npz": "e82ac6b4d7c8be7cc7ea2119d159510c0089e7bfed1159b7fc4deabd999a9904",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l55.000_500um_image.npz": "5081d1d2224e41d59dc601ddf51640ec820f8e20fc70c203447d61a21cb31f0b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l55.000_70um_image.npz": "c55bc03966d78a751b6b2254f79fae1cbbd5299ec844864db99fdb99e3b11f6a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l57.200_160um_image.npz": "bdd042da35496e2f6438efcd5723155354af2b7c0a646f6e325d39bcfa5576fc",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l57.200_250um_image.npz": "876ea5bd083787dd7da2d88c1c58920c45fef170dd0a8bf32143eb647a36c3f3",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l57.200_350um_image.npz": "bf48892ea6e55ed936631f18eba298319d2e3e40da83a6e2ca4dd716caecb4c5",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l57.200_500um_image.npz": "b7186a7a5960a60572a75793771374eb34f2e2170d6a07d655c96932f9de8763",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l57.200_70um_image.npz": "0dba8fa954ab32f92318da0c55bb81f1afe9dd27442bee0b03711dfd61c3e56a",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l59.000_160um_image.npz": "de9512505f7d0947e26ab2e7b6493ac7fe6739a3d1a32ac367ab0b0c088771d6",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l59.000_250um_image.npz": "c3ff2f42bd6a916ead37b3598d41266803125c7c5ecebe1a2ad96f0a8ef07a74",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l59.000_350um_image.npz": "d6e4cabe078896afd366a6580ac3ee08112f7a071fcdec9e132fa3fc8ec35d43",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l59.000_500um_image.npz": "53b9f15ce6c5c2d57a0a4b51df8cbf5c21e34f294cd7a2cb0f2a918f106216b5",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l59.000_70um_image.npz": "02b930e9195639ea2ed13a39316af5afbce695a068d0183eac3ab6fdbf328db6",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l60.250_160um_image.npz": "1017fb7a2416f5e2bf6aa34760ac73ee7cf3b165ae47247a21979e216eae5a81",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l60.250_250um_image.npz": "a0118000e4f1d29cd2fac32eaed8e895057e0911918bccff7c0914fb866e3145",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l60.250_350um_image.npz": "2dce90c57fd9a40fefceefcb282cd5b4c414c103186dba7f670665cc39794529",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l60.250_500um_image.npz": "61f77d73baa66a1eddab226180302a5c8a5b4ff56576bdba8fd0b10b930628e1",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache/valid_HiGAL_l60.250_70um_image.npz": "217f0a86b21bc4671424c087bac0fd5c5b067df00ab6c6cc39d6f6ec9ca1294d",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_fault_injection.json": "d388c6a5aeccbcd64ea50f6e1e00a99e325b1ba95572bc91ef273cd50268dd31",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_trainval_agreement.json": "d03cfbc734be7714a9ec0896cc9d33755c783595e93f961dceebba59f3717e0b",
+    "Runs/2026-11-28_security_fixes_v1/outputs/check19_trainval_run.log": "f68f5a7dedb0cb332abe6887ace188f95330adac521ea9bb4590f7b4e1f1bdf1",
+    "Runs/2026-11-28_security_fixes_v1/outputs/run_checks_v2_trainval/automatic_checks_restricted.json": "167abe8fc21274e318f6af81cd718408d0022be949f54834977e887c51b1d570",
+    "Runs/2026-11-28_security_fixes_v1/outputs/run_checks_v2_trainval/run_checks.log": "43c383a79eff4112a1a6a8dd265e23000fd75f66ff804bedac1ff4fba0980af6",
+    "Runs/2026-11-28_security_fixes_v1/outputs/run_checks_v2_trainval.stdout.log": "856dd7a18524572032927abc8b5f5b95d6e03d7af495065ad33ccb0ed2578b4c",
+    "Runs/2026-11-28_security_fixes_v1/outputs/tests.log": "65b365ecbd469dee5555f123fe50195fb4b30babcf17ea12d8005665d49575c5",
+    "Runs/2026-11-28_security_fixes_v1/outputs/unsafe_deserialization_scan.json": "4ba56aa8809f4db1f7fbb16367a0e22516818824ab708ef6093168ed824fe8a6",
+    "Runs/2026-11-28_security_fixes_v1/patched/catalogue_rerun_shared_v1/02b_presence_gpu_repeats.py": "7d4fba068183b2d5e9114e838ee709a10a5e4ac3998aff84fa5cc6ae6fac25b4",
+    "Runs/2026-11-28_security_fixes_v1/patched/catalogue_rerun_shared_v1/04_reproduction_check.py": "e94c7a9fb93badeefd0dcfcb19e9a03322cb2e466cc919ff043c5ac3e37c847e",
+    "Runs/2026-11-28_security_fixes_v1/patched/catalogue_rerun_shared_v1/08_provenance.py": "de173a8dfe88ccc14ed9fadfdc19a417db88e9f46a2a525d4dad9fe3d2105dd1",
+    "Runs/2026-11-28_security_fixes_v1/patched/catalogue_rerun_shared_v1/safe_npz.py": "b24c00b91c4d5fd78e6cb111245c1e9c05def646fef375a498b836f745e74375",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutout_option_b_v1/rule_b_all.py": "ac97396bfc2f92cba26073b048e46a114d0bd0859ee91442aa04412a3b55fa6d",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutout_option_b_v1/safe_cache.py": "90c684f0dcf26f48400dba4bac641aab6e2e58ba5bc6f094d8e1711f8cb9ff0e",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/catalogue_assembly.py": "91ce34cf66101e9ae7780857ce32f506ead9de6827873a86dd54474735ad409f",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/check19_cache.py": "c702eb2342beb5f394d617bf4e52b2a84fcd779caa319d7f7d2c5da29425ecff",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/check19_independent.py": "4e5dfae391c8dc308915d00e66eef33adf8858165a3483abb04a434e2bd848a2",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/fault_injection_check19.py": "b5b20e0e6ce88504b7e7482a552bc450196f221cdf065c75d68581900b6e3c16",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/run_check19_trainval.py": "a85e4c35205c1ec1e5763db0c46452c6e2b520528ec68eccae92b6a9fc9f9d26",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_cutouts_v2/run_checks_v2.py": "a9c60b91425b1b67af637c720e506bf54db3863031b5b7aeced705d947adb2fb",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_probe_v1/capture_environment.py": "4fcb8c09c2eb111309724d12832cb969893444abb693dac63abc17f10560f341",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_probe_v1/fetch_weights.py": "06607818628e93430fb5b2cdd4725a23994306c996e3e8b9004331b6fb263d7c",
+    "Runs/2026-11-28_security_fixes_v1/patched/image_probe_v1/weight_pinning.py": "cb9bb9a4997dcef2139b8b1c3208c89dda2464d29b56733a41201c8a8fbffb8b",
+    "Runs/2026-11-28_security_fixes_v1/patched/tabpfn_v2/tabpfn_v2_safe.py": "c94e2b4242361e0c788de57bfc1413497c714649463d91b2d53ccb0242d78421",
+    "Runs/2026-11-28_security_fixes_v1/tests/conftest.py": "b1a610b4ef029ca50d50b096dd2543db776f60752540426d1be6cfae274a457c",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_capture_and_provenance.py": "915decb0bb7ab6565cf755fc10befdfc33c1d05d1a48ce2ba7d7aa856ad7cd92",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_catalogue_assembly_deltas.py": "1a8ee0fec5a0f9ec1e4bcd86f362c1cf478d7ad20e138d23e07deb1a1545af4f",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_cell_d_guard.py": "6e082855347d903634431a881889bcbe5937941f6e6e029a3b336f8ba4471035",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_check19.py": "d1520ea0376223152bde89578f3f26e6289668ad2a2275b4360d0214ada189d7",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_check19_cache.py": "88b6c9d5527c7141d66061f91d0b33129ca010c1a6daa6e08ff6c5d08a64962a",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_reproduction_check_accuracy.py": "6ded330daaab437108530ac800be4d6279e6fc53459f36efc7b5841fc222f044",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_rule_b_cache.py": "814e1fbcebe596d810bf0b26e14a27daa33cd7c8cc214bd67774d457a77bf482",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_safe_npz.py": "0eed9dc7503496ecd66555f8ba1b6da7b6f7536be537c1d020dfe516f2fde443",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_tabpfn_wrapper.py": "758e86a27486b9fe596751f7c95f502ee4fe3227323d0c9797429e01c2266ea9",
+    "Runs/2026-11-28_security_fixes_v1/tests/test_weight_pinning.py": "2d1dc5238f38f85c71e43519a25d5e96fffc2d869c027bcbafe7433d63f07472",
+    "Runs/2026-11-28_security_fixes_v1/tools/make_manifest.py": "8ae814ca08bcfb82cc7c9a8e1e516cf48cdcf51651970a09512a7b11615a8f84"
+  },
+  "files_created_or_changed_outside_this_run_dir_sha256": {
+    "Runs/2026-11-21_cell_D_neural/README.md": "9f717506a5190a0d2f418e1a8eb055b2ebf884a4bf935a3b45ed27a23f327b6a",
+    "Runs/2026-11-21_cell_D_neural/FROZEN.json": "69ae334e1e9cf96ac2c46722a323e6da13d0f70da80c71ac0f5aed9f3116d161",
+    "Runs/2026-11-21_cell_D_neural/evaluate.py": "ce2d092d6cbdcbe7328cb17265ef7e1d4c65e570f694a2ebf4a8b8501bcb7af1",
+    "Runs/2026-11-21_cell_D_neural/extended_validation_metrics.py": "7a4a9c46b41c40ffe24f950fd5c18b3327d4b3a3f09c16d44d95da7b5c52b790",
+    "Runs/2026-11-21_cell_D_neural/metrics_extended_validation.csv": "d5bc0291a215ff1d0499d2f80a32335c50d922f541c654a10d170c6516bece16"
+  },
+  "check19_source_validity_cache": {
+    "what": "source-validity caches (valid_<tile>.npz) read by the check #19 evidence of this run",
+    "directory_in_this_run": "Runs/2026-11-28_security_fixes_v1/outputs/check19_cache",
+    "source_directory_at_time_of_use": "/private/tmp/claude-502/-Users-vold-Documents-Learning-Learning-Center-Out-of-School-Academic-Research---Brainstormed-Topics-Astro-x-AI/06e09333-8e5a-477a-97e5-57579d667411/scratchpad/full/cache",
+    "note": "Source: the builder's validity cache of the 2026-11-27 session 06e09333-8e5a-477a-97e5-57579d667411 (its scratchpad directory full/cache), the directory the 2026-11-28 check #19 runs were given as --cache-dir (evidence: the command lines of the earlier subagent that wrote this run, saved in the parent session's subagent transcript; not recorded in any file of this run before). A later task description named scratchpad/indep_v2/cache under a different project directory name: that directory holds 390 .npy files of the independent readback (<tile>_valid.npy, _ext4.npy, _ext8.npy), a different format that run_check19_trainval.py cannot read, so it was not used. That this cache is the evidence source was verified by re-running run_check19_trainval.py from it: the output equals the saved outputs/check19_trainval_agreement.json except elapsed_seconds.",
+    "n_files": 130,
+    "total_bytes": 116029637,
+    "n_opened_by_run_check19_trainval": 81,
+    "ext8_files_in_source_not_copied_and_not_read_by_this_run": {
+      "count": 130,
+      "total_bytes": 115671817
+    },
+    "files": {
+      "valid_HiGAL_l030_250um_image.npz": {
+        "sha256": "de2dc98d9f5cb12d1fa3edafb9a4dd2251f736112d206a37e1c0f1080488eac8",
+        "bytes": 570049,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l030_350um_image.npz": {
+        "sha256": "3dac83a027703e29ef01ebc91abf40fc4dad4a7ea9d5704ff3b17fb15d9df4ee",
+        "bytes": 208782,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l030_500um_image.npz": {
+        "sha256": "1241917cbd35bd3f9f203e86df9551c6f5bdbaf10970dda132803cc6b0cb4694",
+        "bytes": 108613,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l08.800_160um_image.npz": {
+        "sha256": "69faa19067cd4abffceb0afbd877dca4bf3fc23133ffca3c83b6da20ff2f1311",
+        "bytes": 1925518,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l08.800_250um_image.npz": {
+        "sha256": "aceef2d762e29fe86045e62228474cdafde2e46acabc0f846214d8eb96c4b03c",
+        "bytes": 580018,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l08.800_350um_image.npz": {
+        "sha256": "109d495732b31e457790cf91cdd14b9d33defb951777cf25b1f2f171e59b8879",
+        "bytes": 212204,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l08.800_500um_image.npz": {
+        "sha256": "c7bea138d4bce053b0e9995bd2fe510dd1cb80d7b8d0ec691c627d7d98f60ee2",
+        "bytes": 110370,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l08.800_70um_image.npz": {
+        "sha256": "2613ade5b180858d971f7596048c6bc81d2701482c95210528c803c9e3eac90d",
+        "bytes": 1926039,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l11.000_160um_image.npz": {
+        "sha256": "61919700fa44cccbcbccb03b034ceafa3ab0829b2929e40df949dca352f71ba6",
+        "bytes": 1923562,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l11.000_250um_image.npz": {
+        "sha256": "f940e74274efd56898c2a6c80b6dbef38dc04ebadbbec3f7f449536f94c10c24",
+        "bytes": 580018,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l11.000_350um_image.npz": {
+        "sha256": "829efd4309bf1101fd3be2e1b5f882264ac51fabedf8f632c6ba490ba25a42ff",
+        "bytes": 212366,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l11.000_500um_image.npz": {
+        "sha256": "e6dcc5bca0ede3e430bf39d1a5a4e5b825f626ff25b30856812fef38feefad51",
+        "bytes": 110485,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l11.000_70um_image.npz": {
+        "sha256": "d209c6a49ae8d9283927866eb95d953c95cee7167b64f6ac9d7a6badd56f7c8c",
+        "bytes": 1922611,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l13.200_160um_image.npz": {
+        "sha256": "1de20bbbc2ed2b8e408b4cd519d3b6694e5c431b1828e38a96182844a4f5ebae",
+        "bytes": 1919642,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l13.200_250um_image.npz": {
+        "sha256": "ad977833937d34052547f8dd9eea83e7d95f3310c715ec54410ed07de8e6627e",
+        "bytes": 579216,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l13.200_350um_image.npz": {
+        "sha256": "cea60dcca2c2d381fd9f55de743174d695fb5b528bfcbc081eb4187be791590a",
+        "bytes": 212206,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l13.200_500um_image.npz": {
+        "sha256": "b47175fc93e3252f1c5da36e679fb20b43c801c0bb6658c659d76e8ca57fee1c",
+        "bytes": 110370,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l13.200_70um_image.npz": {
+        "sha256": "93ebf77b51bd1ccadfd02a66872521c98c66986803bc26ceea21f5e4ba155285",
+        "bytes": 1919183,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l15.400_160um_image.npz": {
+        "sha256": "f1ac406f366efc2a3af1d671772b477145d0b80243c7e1cd9411c6f46083856a",
+        "bytes": 1917202,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l15.400_250um_image.npz": {
+        "sha256": "fa3f1edf894c67d9e2fc147e170cca5a810f8e363e4bf3ca287ad2fa59e0e40b",
+        "bytes": 578915,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l15.400_350um_image.npz": {
+        "sha256": "b17565b6105f8995c56c0063264c675beb6bff81cf46d755f8aeac8da9df5133",
+        "bytes": 211710,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l15.400_500um_image.npz": {
+        "sha256": "585a586f7ad0eb64e89fc59f2c017f32fe0cec18f8d730cb0abbd02bf1dde894",
+        "bytes": 110134,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l15.400_70um_image.npz": {
+        "sha256": "43b1055bd34ea7dda4960171299ee5614f023c7913729b2e800707cdfed46930",
+        "bytes": 1917234,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l17.600_160um_image.npz": {
+        "sha256": "ff5a41aeedb4d0e05c5c7b2a6653d9ea3f02cb8f03ff9ac5d177d65b5b01b2d5",
+        "bytes": 1913779,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l17.600_250um_image.npz": {
+        "sha256": "8f06dab8e8a46efe8677155c531987be3a510d673fa0a8ededfaeef6acb87cfe",
+        "bytes": 580805,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l17.600_350um_image.npz": {
+        "sha256": "8f012bbc28c138ad6db2d53f2672543895993a184c5383bc27ec616eb2609db4",
+        "bytes": 212843,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l17.600_500um_image.npz": {
+        "sha256": "2da29ab68fb4bf31161cf70634dc02393d36fc8e10a08db0caca9c4cdbca08b0",
+        "bytes": 110713,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l17.600_70um_image.npz": {
+        "sha256": "123c5f2710058209758a6fcb75888e9972d5fb59e629397741a908f755c6b98b",
+        "bytes": 1914791,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l19.800_160um_image.npz": {
+        "sha256": "95210594097283e3e650a4b53f863e47c5cfa763564a80dc7eece04bc83bf8d1",
+        "bytes": 1910827,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l19.800_250um_image.npz": {
+        "sha256": "e82bb747a26c70a0539affbecc73a04d325d1354a9bdefa43bd593119c7d66ac",
+        "bytes": 577863,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l19.800_350um_image.npz": {
+        "sha256": "1ad00291414256e70ce55164573b8466cd45f3133483eb4dca4ca43797c114ed",
+        "bytes": 211557,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l19.800_500um_image.npz": {
+        "sha256": "4b3a991a23f8eb797c014083add5791b752d50c4d86c583dcd89cedc8cc65435",
+        "bytes": 110022,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l19.800_70um_image.npz": {
+        "sha256": "27ac69fc1c5857bad7dca62bae5862dfe2d1196d3ab58776a2339b295e8918c7",
+        "bytes": 1911836,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l22.000_160um_image.npz": {
+        "sha256": "06806992e360f65a5bef79ee9ccbb23ebb1a434b503268ed2f957f48256138fa",
+        "bytes": 1909355,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l22.000_250um_image.npz": {
+        "sha256": "0b70cf6aa8fa9a7c3d318cf81d598bf9ef7c839b35162677e1bf7464c228adfe",
+        "bytes": 579982,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l22.000_350um_image.npz": {
+        "sha256": "17a2b0efb05f474415369969a04fbba59eff6c4579849a592c6bd76ee77baa22",
+        "bytes": 212191,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l22.000_500um_image.npz": {
+        "sha256": "841769c792587f81f19977e8588ab5d979a4e29356001e923415f59242abef07",
+        "bytes": 110478,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l22.000_70um_image.npz": {
+        "sha256": "35e3e0cd533ee82d153aae6f85cf97ddb95fffbbeec75ef5f984fe50c1fdc2ae",
+        "bytes": 1910369,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l24.200_160um_image.npz": {
+        "sha256": "e6fc9903fa0d1118cb00669c611e189c056e7061e7d0f3a277657b4b00ebe8ab",
+        "bytes": 1906405,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l24.200_250um_image.npz": {
+        "sha256": "ef513872ab3a496d0f96bb3ddfc1a585b3cffab56c22d7333203d4237e224a94",
+        "bytes": 578633,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l24.200_350um_image.npz": {
+        "sha256": "926561fe14c6cde2ca13257a1c9f07b4ec1b68f458bc488e5155c23224d3a1ac",
+        "bytes": 212025,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l24.200_500um_image.npz": {
+        "sha256": "01c3e561c23dc5caf61a9e0486373ad9db31ee29baa80189a6a8a8d7689a0197",
+        "bytes": 110361,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l24.200_70um_image.npz": {
+        "sha256": "59e885ce6783edefd925eda3d1d5a63d70266739370a8104a0828678127ff695",
+        "bytes": 1906444,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l26.400_160um_image.npz": {
+        "sha256": "12c123e42901fa3df2562e352f405a88a70fa72915d784e56d387b2ce890629e",
+        "bytes": 1901519,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l26.400_250um_image.npz": {
+        "sha256": "55c3c10f7dcffd1ca85cd21202c00f5b9df40f4b1a14e45cd846cc046f148eba",
+        "bytes": 575974,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l26.400_350um_image.npz": {
+        "sha256": "efbc2ab9cd8e948a68b4356bccb56c6057151dae193abb4b3849b06920fa5950",
+        "bytes": 210904,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l26.400_500um_image.npz": {
+        "sha256": "90e00ab8c0fc9a35ba8a054c19dbcc0ecb7a845f827a2b041612596205bbd324",
+        "bytes": 109788,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l26.400_70um_image.npz": {
+        "sha256": "a858f26855b10ae2290df4798f7f36d14be402324c01012445b1a1ae50c72c87",
+        "bytes": 1902525,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l28.600_160um_image.npz": {
+        "sha256": "85562a46bfedbcb9fd62bc3c61480baa5b9860c352eef882b693db62f091aa05",
+        "bytes": 1899558,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l28.600_250um_image.npz": {
+        "sha256": "58df1ab710b0b68afadfce134d8d9a2b5c6c0a066237c3fb6ad65b7a5b5e4877",
+        "bytes": 575434,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l28.600_350um_image.npz": {
+        "sha256": "05aa07ff5e9bfc61dda032d7578154b229ecae303862434e674fcc3b76b764cc",
+        "bytes": 210583,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l28.600_500um_image.npz": {
+        "sha256": "fbeff7dda9780a274a9ce13915451d452734c2bf420bafd8c5e4a9d77f9e487f",
+        "bytes": 109674,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l28.600_70um_image.npz": {
+        "sha256": "5de89cda4cff4136ecf3ecc7e544ed6cd108ad70eaf9586fe38cd2e8a9b5c30c",
+        "bytes": 1900073,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l30.000_160um_image.npz": {
+        "sha256": "c515676f258b35535eb2c7ddb07e872aa4b69e1b0e2c501154037d963a1d6dfb",
+        "bytes": 1883468,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l30.000_70um_image.npz": {
+        "sha256": "c79902a371e8b676a79f6275623f14dc3cde01e1b43aa869ac5fd918eff8a62c",
+        "bytes": 1883020,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l31.563_160um_image.npz": {
+        "sha256": "6d949e9e04ebefcfc6700445d055fa52af40effec148dcaf8bfc0b9e1388d547",
+        "bytes": 996966,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l31.563_250um_image.npz": {
+        "sha256": "6e9631c7198acc8b8f2a1f0ace85fb6343f867c4006decb25374f3e16740add8",
+        "bytes": 311374,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l31.563_350um_image.npz": {
+        "sha256": "69c9ebc18df7b658d0efcbde564dbcafdf5c148d2cbd380a8bf9102851da9ff3",
+        "bytes": 115418,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l31.563_500um_image.npz": {
+        "sha256": "68dc57bc9c2c8eb7bf7d71229cc2a54a86831af17232f345a3add986b23f92de",
+        "bytes": 61158,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l31.563_70um_image.npz": {
+        "sha256": "ad0ee332f138d9ec0a063b6ad19b891d92903396ed2809ca6554b03b86c60970",
+        "bytes": 997272,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l33.000_160um_image.npz": {
+        "sha256": "20530d51b9c44747dd2dcd751d553e815ca9d3a03dfa6bac383f2816a3bd9002",
+        "bytes": 1894180,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l33.000_250um_image.npz": {
+        "sha256": "0096a06f197ff113067fc18326f0ea5b59d3826f4a69bf73a8c46eff1a91eea3",
+        "bytes": 575404,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l33.000_350um_image.npz": {
+        "sha256": "c9bc59f551a7b23eb4968daa07dbf331e7467ae232e0f18e26dbf8b2e8d48fd9",
+        "bytes": 210892,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l33.000_500um_image.npz": {
+        "sha256": "ac706bdf5713b45ad40294f689cca1270d33f160670de99a06544fe1139f1931",
+        "bytes": 109782,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l33.000_70um_image.npz": {
+        "sha256": "11d97ab9d3cad1c97a8213b2bb17d14d08b13d98798b2e03638a22bca88851c4",
+        "bytes": 1895185,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l35.200_160um_image.npz": {
+        "sha256": "32ecf5f56f78c902ad4da0f241911ef7af6e6400ecf321dbd143246f5d719261",
+        "bytes": 1849589,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l35.200_250um_image.npz": {
+        "sha256": "13cf324bd465ebb75fb5a506745379f06583bfc00bdcb56fb7386153ef9836f7",
+        "bytes": 563135,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l35.200_350um_image.npz": {
+        "sha256": "b77c7cf3cbd428a1d258b877c23236c10dc6e5482ef1dffe0a1ff52a22812e27",
+        "bytes": 206559,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l35.200_500um_image.npz": {
+        "sha256": "850848f34e50ff65ffd57365f66b1edde6dba0dc8997b33dec3b787811a49485",
+        "bytes": 107603,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l35.200_70um_image.npz": {
+        "sha256": "fbb8671889b18bdd3b5ba1e9c385fb891a73eca6d7862a64033be0d1f407a199",
+        "bytes": 1850593,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l37.400_160um_image.npz": {
+        "sha256": "b7aa021cdab5f0c6af89d92fc57245e68c27f78ef50629862788366794e15a2a",
+        "bytes": 1870360,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l37.400_250um_image.npz": {
+        "sha256": "1ca4e78fff36e4186865c2d67ce9dea709ce1730e97f69cd69085a97acd04c0f",
+        "bytes": 569520,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l37.400_350um_image.npz": {
+        "sha256": "55aad8b71eb57c871f4fb2b9478639d8a43d83e104a50f5d5eb9e859f23c6613",
+        "bytes": 208797,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l37.400_500um_image.npz": {
+        "sha256": "24834d6fd3b9c87bd8b8dfc4622fc2b5740ca5932df9c02994551925921af310",
+        "bytes": 108518,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l37.400_70um_image.npz": {
+        "sha256": "1da9d6576b9876f3327e471c4a2e1095640a2d1abe7e0ba047f3568c0edffd13",
+        "bytes": 1871857,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l39.600_160um_image.npz": {
+        "sha256": "9bea3e5b3c5351bb31f29dd654ca3040c280ddf710548af4539db5ced957ed1e",
+        "bytes": 1866976,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l39.600_250um_image.npz": {
+        "sha256": "fa8539689681df85e6f34b17172e3eb80e8513a1d912fccf31c56da873289eaa",
+        "bytes": 567111,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l39.600_350um_image.npz": {
+        "sha256": "c713e2813bb04ed74db449e1e30278c04da90f59777f462e88fc304997663c84",
+        "bytes": 207990,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l39.600_500um_image.npz": {
+        "sha256": "2b14ad4e35f999376057afe78006cd0d37700df7964ad279335241a5ae1249ae",
+        "bytes": 108174,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l39.600_70um_image.npz": {
+        "sha256": "384f97a90826380813b6a7240eca140b9014e0faf367ac03da16d3f4a95d9989",
+        "bytes": 1867485,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l41.800_160um_image.npz": {
+        "sha256": "9d19c691c7baa0099f387ed9948c58e411568832b316be76895a006987ff6231",
+        "bytes": 1864548,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l41.800_250um_image.npz": {
+        "sha256": "46c0d9e898d4a47e261765a52d73c0093761db1058c615af1f32c4ad52feb8dd",
+        "bytes": 566311,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l41.800_350um_image.npz": {
+        "sha256": "54c00d6cc75198569b884f3569c3a66ba1c072f609741bb22071560f373c839c",
+        "bytes": 207514,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l41.800_500um_image.npz": {
+        "sha256": "0ee7393a3cb7aa01fa4fdd2682138ec88ac692f5d4a77dcac9d42d39abcb45e2",
+        "bytes": 108058,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l41.800_70um_image.npz": {
+        "sha256": "26a10704b344509da1a8e7854d43744a3d3ef546bacd2cf5ff6ebf7528ffbc24",
+        "bytes": 1865067,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l44.000_160um_image.npz": {
+        "sha256": "91f46cc6fa0d6c02e4a8e8d12bc02488827146121daac7f08aa36ab8ac4a3c10",
+        "bytes": 1858743,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l44.000_250um_image.npz": {
+        "sha256": "93738e8dd29cb73df51618ac3df997a4275451919e362e0f0e77e8dbb1d8be69",
+        "bytes": 565789,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l44.000_350um_image.npz": {
+        "sha256": "93a71d7a0594655a33ef6f721c801f775dbe47428ab358073843e5111f0383bd",
+        "bytes": 207358,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l44.000_500um_image.npz": {
+        "sha256": "fb611f777d5a08330cd815921ee19d3312cafc90c66fedccb6422ee7b79dd0a8",
+        "bytes": 107946,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l44.000_70um_image.npz": {
+        "sha256": "65c867e1e43ad833a80865b21a855bcc34cd594b23050c38c723540ff74cf11c",
+        "bytes": 1860713,
+        "opened_by_run_check19_trainval": true
+      },
+      "valid_HiGAL_l46.200_160um_image.npz": {
+        "sha256": "8f9dcdc69334c1caac834492875b673efb114477f1585e77f17111096b0bb151",
+        "bytes": 1857792,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l46.200_250um_image.npz": {
+        "sha256": "7882b8b126eb39da6b41a13e1cd7cbb5ab796f0ad31cca2b56eddbebb0bb5f4d",
+        "bytes": 564722,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l46.200_350um_image.npz": {
+        "sha256": "58cc903d11d4ce6125e66d52edf03324c572f902483fa45585cca810a96ef2a8",
+        "bytes": 206877,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l46.200_500um_image.npz": {
+        "sha256": "bfbec0d128ce7aee7b1fc1c18256c9099d1553b8a633be96a1408435c7a197ef",
+        "bytes": 107831,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l46.200_70um_image.npz": {
+        "sha256": "be221d1ab060be7f3260d6fdca85e1804a8434996d6bd293dfe0e2d6cca7e7e9",
+        "bytes": 1857824,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l48.400_160um_image.npz": {
+        "sha256": "3dc19f9ccd1936f0469b0c5ca4639c856488bf31fc9879525851972dbfdd91ad",
+        "bytes": 1769591,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l48.400_250um_image.npz": {
+        "sha256": "0962a504661a06df9da8c330575d71db4144f91937a0541ab43ee25beaa3b279",
+        "bytes": 538776,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l48.400_350um_image.npz": {
+        "sha256": "6d800fd39c77740a985759a8a698676d166616f471942a3553f71a850ab8ae57",
+        "bytes": 197889,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l48.400_500um_image.npz": {
+        "sha256": "98cee26bf0824a7b4bb7fed6ddb26feb4d612182181842ca812bf88c2d3feb1d",
+        "bytes": 103096,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l48.400_70um_image.npz": {
+        "sha256": "a476c58afa697a838d9d225584e3bce14bb5b6aa0d703b458895e29e2e92921c",
+        "bytes": 1769638,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l50.600_160um_image.npz": {
+        "sha256": "41aa71de0e9ed70a20acb358670a7556cb14db8800b7154cbe92f5be351e1953",
+        "bytes": 1777146,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l50.600_250um_image.npz": {
+        "sha256": "db99c3235db6b32bbab7e031b912aede6312f212441971c7da8a6186e3a6557b",
+        "bytes": 540855,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l50.600_350um_image.npz": {
+        "sha256": "c3d80a267a7a5166a30ac6d73578bdd107ba137461deaf7667751ac4d31d265b",
+        "bytes": 198512,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l50.600_500um_image.npz": {
+        "sha256": "46367c3d1b380d8e76a412fc9b8b83dd1b88d225c8262b2bbc9e2790bfa8e9ea",
+        "bytes": 103545,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l50.600_70um_image.npz": {
+        "sha256": "ecdfa169916b0c4abb3ab977f5ca86f300cbcf80ad779e6966ab7f6dfcfe23f8",
+        "bytes": 1777178,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l52.800_160um_image.npz": {
+        "sha256": "eaef74baaf15d037ed0e435aa2359fc435d2c73e8434ac79629cbcd448a16891",
+        "bytes": 1874725,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l52.800_250um_image.npz": {
+        "sha256": "e2368b462c9c93ec57d2ea5519edbe358d3bb1d79464fabf7d9896ae5b27fde4",
+        "bytes": 570314,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l52.800_350um_image.npz": {
+        "sha256": "b464edc86ae997c3f498069822128c5ad2711fdb0b1b659d74a2e4dd674ce7b5",
+        "bytes": 208959,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l52.800_500um_image.npz": {
+        "sha256": "7a993fc63199aa93fcac8a4550ec67c3b31e86b3ee08188dd1cee362b88332f7",
+        "bytes": 108862,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l52.800_70um_image.npz": {
+        "sha256": "41e3bb1cdcaa600c9c29d016f3308635f5d60499cfdcb11ec2b808efb4ccc560",
+        "bytes": 1875724,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l55.000_160um_image.npz": {
+        "sha256": "b946ceb28eafc283ae10a3a72dd83dced2c18550de46863166694523eb8b5125",
+        "bytes": 1777609,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l55.000_250um_image.npz": {
+        "sha256": "945ccd54d26799987056dc4ae4de4a33910b7a47ca12ab9940205c4d4682fde0",
+        "bytes": 541892,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l55.000_350um_image.npz": {
+        "sha256": "e82ac6b4d7c8be7cc7ea2119d159510c0089e7bfed1159b7fc4deabd999a9904",
+        "bytes": 198982,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l55.000_500um_image.npz": {
+        "sha256": "5081d1d2224e41d59dc601ddf51640ec820f8e20fc70c203447d61a21cb31f0b",
+        "bytes": 103659,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l55.000_70um_image.npz": {
+        "sha256": "c55bc03966d78a751b6b2254f79fae1cbbd5299ec844864db99fdb99e3b11f6a",
+        "bytes": 1779062,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l57.200_160um_image.npz": {
+        "sha256": "bdd042da35496e2f6438efcd5723155354af2b7c0a646f6e325d39bcfa5576fc",
+        "bytes": 1776190,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l57.200_250um_image.npz": {
+        "sha256": "876ea5bd083787dd7da2d88c1c58920c45fef170dd0a8bf32143eb647a36c3f3",
+        "bytes": 541628,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l57.200_350um_image.npz": {
+        "sha256": "bf48892ea6e55ed936631f18eba298319d2e3e40da83a6e2ca4dd716caecb4c5",
+        "bytes": 198671,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l57.200_500um_image.npz": {
+        "sha256": "b7186a7a5960a60572a75793771374eb34f2e2170d6a07d655c96932f9de8763",
+        "bytes": 103545,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l57.200_70um_image.npz": {
+        "sha256": "0dba8fa954ab32f92318da0c55bb81f1afe9dd27442bee0b03711dfd61c3e56a",
+        "bytes": 1777163,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l59.000_160um_image.npz": {
+        "sha256": "de9512505f7d0947e26ab2e7b6493ac7fe6739a3d1a32ac367ab0b0c088771d6",
+        "bytes": 1880561,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l59.000_250um_image.npz": {
+        "sha256": "c3ff2f42bd6a916ead37b3598d41266803125c7c5ecebe1a2ad96f0a8ef07a74",
+        "bytes": 569003,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l59.000_350um_image.npz": {
+        "sha256": "d6e4cabe078896afd366a6580ac3ee08112f7a071fcdec9e132fa3fc8ec35d43",
+        "bytes": 208486,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l59.000_500um_image.npz": {
+        "sha256": "53b9f15ce6c5c2d57a0a4b51df8cbf5c21e34f294cd7a2cb0f2a918f106216b5",
+        "bytes": 108634,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l59.000_70um_image.npz": {
+        "sha256": "02b930e9195639ea2ed13a39316af5afbce695a068d0183eac3ab6fdbf328db6",
+        "bytes": 1880593,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l60.250_160um_image.npz": {
+        "sha256": "1017fb7a2416f5e2bf6aa34760ac73ee7cf3b165ae47247a21979e216eae5a81",
+        "bytes": 983227,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l60.250_250um_image.npz": {
+        "sha256": "a0118000e4f1d29cd2fac32eaed8e895057e0911918bccff7c0914fb866e3145",
+        "bytes": 307838,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l60.250_350um_image.npz": {
+        "sha256": "2dce90c57fd9a40fefceefcb282cd5b4c414c103186dba7f670665cc39794529",
+        "bytes": 114404,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l60.250_500um_image.npz": {
+        "sha256": "61f77d73baa66a1eddab226180302a5c8a5b4ff56576bdba8fd0b10b930628e1",
+        "bytes": 60580,
+        "opened_by_run_check19_trainval": false
+      },
+      "valid_HiGAL_l60.250_70um_image.npz": {
+        "sha256": "217f0a86b21bc4671424c087bac0fd5c5b067df00ab6c6cc39d6f6ec9ca1294d",
+        "bytes": 983863,
+        "opened_by_run_check19_trainval": false
+      }
+    }
+  },
+  "environment": {
+    "python": "3.9.18 (main, Sep 11 2023, 08:38:23) \n[Clang 14.0.6 ]",
+    "platform": "macOS-26.6-x86_64-i386-64bit"
+  },
+  "not_in_this_file": "its own hash; MANIFEST.sha256 hash"
+}

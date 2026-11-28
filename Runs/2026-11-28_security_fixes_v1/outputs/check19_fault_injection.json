@@ -1,0 +1,50 @@
+{
+  "description": "Fault injection for check #19 (S4): a header that lies about map-edge pixels in a self-consistent way.\n\nTakes real train/validation cutouts that option B excludes only because of map-edge pixels (INCL_B False, reason ``map_edge``), writes\ncopies to a temporary directory, rewrites the copies' header cards so that they are internally consistent AND wrong\n(NEDGE = 0, NINTER = NINVALID, INCL_B = True, SAMPLE = B, REASNB = included) and runs ``check_one`` of\n  (1) the ORIGINAL run_checks_v2.py (check #19 trusts NEDGE), and\n  (2) the PATCHED run_checks_v2.py (independent derivation).\nExpected: the original passes ``inclusion_rederived`` for the lying copy, the patched copy fails it.  The real cutouts and the frozen\noutputs are only read; the copies live in a temporary directory that is deleted at the end.  Train/validation clumps only.\n",
+  "clumps": [
+    {
+      "clump_id": 5113,
+      "cards_rewritten_band_edge_interior_before": {
+        "160": [
+          2,
+          3
+        ]
+      },
+      "original_inclusion_rederived_passes": true,
+      "original_message": "",
+      "patched_inclusion_rederived_passes": false,
+      "patched_message": "A False/False B False/True C True/True sample C/B | NEDGE/NINTER cards differ from the independent derivation: 160:indep(2,3)!=cards(0,5)"
+    },
+    {
+      "clump_id": 6023,
+      "cards_rewritten_band_edge_interior_before": {
+        "70": [
+          19,
+          4
+        ],
+        "160": [
+          31,
+          8
+        ]
+      },
+      "original_inclusion_rederived_passes": true,
+      "original_message": "",
+      "patched_inclusion_rederived_passes": false,
+      "patched_message": "A False/False B False/True C True/True sample C/B | NEDGE/NINTER cards differ from the independent derivation: 70:indep(19,4)!=cards(0,23);160:indep(31,8)!=cards(0,39)"
+    },
+    {
+      "clump_id": 7356,
+      "cards_rewritten_band_edge_interior_before": {
+        "160": [
+          3,
+          26
+        ]
+      },
+      "original_inclusion_rederived_passes": true,
+      "original_message": "",
+      "patched_inclusion_rederived_passes": false,
+      "patched_message": "A False/False B False/True C True/True sample C/B | NEDGE/NINTER cards differ from the independent derivation: 160:indep(3,26)!=cards(0,29)"
+    }
+  ],
+  "original_passes_all_lying_copies": true,
+  "patched_fails_all_lying_copies": true
+}
