@@ -3,6 +3,16 @@
 exercised end to end on synthetic fits by ``tests/test_pipeline_synthetic.py``.
 
 Reads  ``<fits>/*.json|npz`` (``fit_probe_v2.py``) and ``<export>/b{buffer}/{S}_{index,labels}.csv`` (export meta only).
+Label version (round 3): ``--label-version`` (default: the ``label_version`` key of ``configs/rerun_config.json``, v3.2).  Every
+``{S}_labels.csv`` read is checked against the export manifest and the pinned hash of the version, and every fit must carry the same
+version (``v2_labels``; fail closed).  The reproduction check against image probe v1 compares only the tasks whose labels did not
+change between v3.1 and v3.2 (binary class, mean class) when the version is v3.2: v1's presence results were fitted on v3.1 labels.
+Primary background variant (2026-11-29): ``primary_variant`` of the config (``v2_labels.resolve_primary_variant``; the user chose ``allsub``;
+``v1`` and ``nosub`` stay as comparison variants).  Every row of ``results_validation_v2.csv`` / ``paired_differences_v2.csv`` /
+``side_by_side_norm.csv`` carries ``is_primary_variant``; the markdown tables list the primary variant first and label it ``primary``; the
+background-variant differences are oriented primary minus comparison (``norm_allsub_minus_v1``, ``norm_allsub_minus_nosub``), then among the
+comparison variants (``norm_nosub_minus_v1``); the summary records the primary variant.  Nothing is selected or scored differently: the
+primary variant changes labels and orientation only.
 Writes ``results_validation_v2.csv``, ``paired_differences_v2.csv``, ``side_by_side_norm.csv``, ``grid_results_v2.csv``,
 ``edge_flags_v2.csv``, ``val_predictions_v2_{S}_b{b}_{task}.csv``, ``aggregate_summary_v2.json`` and ``results_tables_v2.md``.
 
@@ -38,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import v2_metrics as M     # noqa: E402  (strict p > 0.5 hard labels)
 import v2_gate as G           # noqa: E402
+import v2_labels as LB        # noqa: E402
 import v2_lib as V            # noqa: E402
 
 RUN = HERE.parent
@@ -87,10 +98,12 @@ class Entry:
         return f"{s.net} {FS_LABEL[s.featset]} [{s.variant}, {s.rep}, ln={s.ln}, area={s.area}]"
 
 
-def load_fits(fits_dir: Path, v1_grid_only: bool = False) -> List[dict]:
+def load_fits(fits_dir: Path, v1_grid_only: bool = False, label_version: Optional[str] = None) -> List[dict]:
     recs = []
     for jf in sorted(Path(fits_dir).glob("*.json")):
         r = json.loads(jf.read_text())
+        if label_version is not None:
+            LB.check_version_matches(r.get("label_version"), label_version, f"fit {jf.name}")
         z = np.load(jf.with_suffix(".npz"))
         r["_pred"] = z["val_pred_raw"]
         r["_lam"] = np.asarray(z["lam"], dtype=np.float64)
@@ -102,7 +115,9 @@ def load_fits(fits_dir: Path, v1_grid_only: bool = False) -> List[dict]:
     return recs
 
 
-def group_meta(export_dir: Path, sample: str, buffer: int):
+def group_meta(export_dir: Path, sample: str, buffer: int, label_version: Optional[str] = None):
+    if label_version is not None:
+        LB.verify_export_pair(export_dir, sample, buffer, label_version)         # the labels file must be the one of the version
     d = Path(export_dir) / f"b{buffer}"
     ix = pd.read_csv(d / f"{sample}_index.csv")
     lab = pd.read_csv(d / f"{sample}_labels.csv")
@@ -118,23 +133,35 @@ def entry_stats(task: str, yva: np.ndarray, e: Entry, weights: Dict[str, np.ndar
 
 
 def aggregate(fits_dir, export_dir, out_dir, n_boot: int = DEFAULT_N_BOOT, block_deg: float = 0.5, v1_grid_only: bool = False,
-              tag: str = "") -> dict:
+              tag: str = "", label_version: Optional[str] = None, primary_variant: Optional[str] = None) -> dict:
+    """``label_version``: required (a real version of the config, or ``"synthetic"`` in the unit tests); None resolves the config key.
+    ``primary_variant``: the primary background variant (None resolves the config key, ``v2_labels.resolve_primary_variant``); it must
+    occur among the fits.  It marks and orients the outputs; it changes no selection, score or interval."""
+    label_version = label_version if label_version is not None else LB.resolve_label_version()
+    primary = LB.check_primary_variant(primary_variant) if primary_variant is not None else LB.resolve_primary_variant()
     t0 = time.time()
     fits_dir, export_dir, out_dir = Path(fits_dir), Path(export_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    recs = load_fits(fits_dir, v1_grid_only)
+    recs = load_fits(fits_dir, v1_grid_only, label_version)
+    if not any(r["spec"]["variant"] == primary for r in recs):
+        raise LB.PrimaryVariantError(f"primary_variant {primary!r} does not occur among the {len(recs)} fits of {fits_dir}: "
+                                     f"nothing to mark as primary (variants present: {sorted({r['spec']['variant'] for r in recs})})")
+    norm_cmp = LB.norm_comparisons(primary)
     groups: Dict[tuple, List[dict]] = {}
     for r in recs:
         sp = r["spec"]
         groups.setdefault((sp["sample"], sp["buffer"], sp["task"]), []).append(r)
-    summary = {"n_configs": len(recs), "n_boot": n_boot, "v1_grid_only": v1_grid_only, "block_deg": block_deg,
+    summary = {"label_version": label_version, "primary_variant": primary, "comparison_variants": list(LB.comparison_variants(primary)),
+               "norm_comparisons": [{"comparison": c, "orientation": f"{a} - {b}"} for a, b, c in norm_cmp],
+               "primary_variant_recorded_in_fits": sorted({str(r.get("primary_variant") or "unrecorded") for r in recs}),
+               "n_configs": len(recs), "n_boot": n_boot, "v1_grid_only": v1_grid_only, "block_deg": block_deg,
                "max_abs_discrepancy_stored_vs_recomputed": 0.0, "groups": {}}
     grid_rows, res_rows, pair_rows, edge_rows = [], [], [], []
     all_entries: Dict[tuple, Entry] = {}
     val_ids_of: Dict[tuple, str] = {}
     for (S, b, task), rs in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1], V.TASKS.index(kv[0][2]))):
         kind, main = V.TASK_KIND[task], V.TASK_MAIN_METRIC[task]
-        ix, lab = group_meta(export_dir, S, b)
+        ix, lab = group_meta(export_dir, S, b, label_version)
         elig = lab[f"eligible_{task}"].to_numpy(bool) & lab[task].notna().to_numpy()
         tr = np.flatnonzero((ix.partition == "train").to_numpy() & elig)
         va = np.flatnonzero((ix.partition == "validation").to_numpy() & elig)
@@ -187,7 +214,7 @@ def aggregate(fits_dir, export_dir, out_dir, n_boot: int = DEFAULT_N_BOOT, block
         # rows
         for e in entries:
             row = {"sample": S, "buffer": b, "task": task, "mode": e.mode, "label": e.label, "n_train": len(tr), "n_val": len(va),
-                   "main_metric": main}
+                   "main_metric": main, "is_primary_variant": e.spec is not None and e.spec.variant == primary}
             if e.spec is None:
                 row.update(family="constant", variant="", rep="", net="constant", ln="", featset="", area="", n_features=0, low_dim=False,
                            selected_penalty=np.nan, penalty_index=-1, at_grid_edge=False, edge_side="", selected_unregularised=False,
@@ -213,7 +240,7 @@ def aggregate(fits_dir, export_dir, out_dir, n_boot: int = DEFAULT_N_BOOT, block
     def add_pair(e: Entry, ref: Entry, comparison: str):
         main = V.TASK_MAIN_METRIC[e.task]
         row = {"sample": e.sample, "buffer": e.buffer, "task": e.task, "mode": e.mode, "comparison": comparison,
-               "config": e.label, "ref_config": ref.label + (f" (buffer {ref.buffer})" if ref.buffer != e.buffer else ""),
+               "is_primary_variant": e.spec is not None and e.spec.variant == primary, "config": e.label, "ref_config": ref.label + (f" (buffer {ref.buffer})" if ref.buffer != e.buffer else ""),
                "metric": main, "diff": e.point[main] - ref.point[main]}
         for sc in V.SCHEMES:
             lo, hi = V.interval(e.boot[sc][main] - ref.boot[sc][main])
@@ -241,15 +268,11 @@ def aggregate(fits_dir, export_dir, out_dir, n_boot: int = DEFAULT_N_BOOT, block
                     ref = get(S, b, task, mode, ("control", "none", "", ctrl_net, "none", "", ar))
                 if ref is not None:
                     add_pair(e, ref, name)
-        if s.variant == "allsub":
-            for rvar, cname in (("v1", "norm_allsub_minus_v1"), ("nosub", "norm_allsub_minus_nosub")):
+        for var, rvar, cname in norm_cmp:                 # primary - each comparison variant, then among the comparison variants
+            if s.variant == var:
                 ref = get(S, b, task, mode, (s.family, rvar, s.rep, s.net, s.ln, s.featset, s.area))
                 if ref is not None:
                     add_pair(e, ref, cname)
-        if s.variant == "nosub":
-            ref = get(S, b, task, mode, (s.family, "v1", s.rep, s.net, s.ln, s.featset, s.area))
-            if ref is not None:
-                add_pair(e, ref, "norm_nosub_minus_v1")
         if s.area != "none":
             ref = get(S, b, task, mode, (s.family, s.variant, s.rep, s.net, s.ln, s.featset, "none"))
             if ref is not None:
@@ -279,13 +302,13 @@ def aggregate(fits_dir, export_dir, out_dir, n_boot: int = DEFAULT_N_BOOT, block
     pairs.to_csv(out_dir / f"paired_differences_v2{tag}.csv", index=False, float_format="%.10g")
     pd.DataFrame(grid_rows).to_csv(out_dir / f"grid_results_v2{tag}.csv", index=False, float_format="%.10g")
     pd.DataFrame(edge_rows).to_csv(out_dir / f"edge_flags_v2{tag}.csv", index=False)
-    side = pairs[pairs.comparison.isin(["norm_allsub_minus_v1", "norm_nosub_minus_v1", "norm_allsub_minus_nosub"])]
+    side = side_by_side(pairs, primary)
     side.to_csv(out_dir / f"side_by_side_norm{tag}.csv", index=False, float_format="%.10g")
     summary.update(n_result_rows=int(len(res)), n_paired_rows=int(len(pairs)), n_edge_selections=int(len(edge_rows)),
                    n_edge_selections_cnn=int(sum(1 for r in edge_rows if r["n_features"] > V.LOW_DIM_MAX_FEATURES)),
                    seconds=round(time.time() - t0, 1))
     (out_dir / f"aggregate_summary_v2{tag}.json").write_text(json.dumps(summary, indent=2))
-    (out_dir / f"results_tables_v2{tag}.md").write_text(write_tables(res, pairs))
+    (out_dir / f"results_tables_v2{tag}.md").write_text(write_tables(res, pairs, primary))
     return summary
 
 
@@ -295,18 +318,50 @@ def fmt(v, lo=None, hi=None, d=4):
     return f"{v:.{d}f} [{lo:.{d}f}, {hi:.{d}f}]"
 
 
-def write_tables(res: pd.DataFrame, pairs: pd.DataFrame) -> str:
+def side_by_side(pairs: pd.DataFrame, primary: str) -> pd.DataFrame:
+    """The background-variant differences of ``pairs`` (``norm_*``), primary-oriented rows first (``norm_allsub_minus_v1``,
+    ``norm_allsub_minus_nosub``), then the differences among the comparison variants; the order inside a block is unchanged."""
+    rank = {c: i for i, (_, _, c) in enumerate(LB.norm_comparisons(primary))}
+    side = pairs[pairs.comparison.isin(list(rank))]
+    return side.iloc[np.argsort(side.comparison.map(rank).to_numpy(), kind="stable")] if len(side) else side
+
+
+def variant_role(variant: str, primary: str) -> str:
+    """``primary`` / ``comparison`` for a background variant, ``-`` for rows that do not depend on one (the constant, the log N control)."""
+    return "primary" if variant == primary else ("comparison" if variant in LB.KNOWN_VARIANTS else "-")
+
+
+def order_rows_primary_first(sub: pd.DataFrame, primary: str) -> pd.DataFrame:
+    """Rows of one (sample, buffer, task) table: configurations keep the order of their first appearance; the rows of one configuration
+    that differ only in the background variant are listed primary variant first, then the comparison variants in ``KNOWN_VARIANTS`` order."""
+    keys = list(zip(sub.family, sub.net, sub.rep, sub.ln, sub.featset, sub.area, sub["mode"]))
+    first: Dict[tuple, int] = {}
+    for k in keys:
+        first.setdefault(k, len(first))
+    vrank = {primary: 0, **{v: i + 1 for i, v in enumerate(LB.comparison_variants(primary))}}
+    variants = sub.variant.tolist()
+    order = sorted(range(len(sub)), key=lambda i: (first[keys[i]], vrank.get(variants[i], 99)))
+    return sub.iloc[order]
+
+
+def write_tables(res: pd.DataFrame, pairs: pd.DataFrame, primary: Optional[str] = None) -> str:
     """Compact headline tables: per sample / buffer / task, every configuration with its cluster interval (primary), the iid interval
-    and the grid-edge flag; then the allsub - v1 side-by-side differences."""
-    lines = []
+    and the grid-edge flag, the primary background variant first and labelled ``primary``; then the side-by-side differences, oriented
+    primary minus comparison variant (``allsub - v1``, ``allsub - nosub``), then among the comparison variants."""
+    primary = LB.check_primary_variant(primary) if primary is not None else LB.resolve_primary_variant()
+    comps = LB.comparison_variants(primary)
+    lines = [f"**Primary background variant: `{primary}`** (`primary_variant` of `configs/rerun_config.json`); comparison variants: "
+             + ", ".join(f"`{c}`" for c in comps) + ".  Rows are marked `primary` / `comparison` in the `role` column; within a configuration the primary "
+             "variant is listed first; differences are oriented primary minus comparison variant.\n"]
     for (S, b, task), sub in res.groupby(["sample", "buffer", "task"], sort=False):
         main = sub.main_metric.iloc[0]
+        sub = order_rows_primary_first(sub, primary)
         lines.append(f"### Sample {S}, buffer {b} arcmin, task {task} (validation clumps {int(sub.n_val.iloc[0]):,}; training {int(sub.n_train.iloc[0]):,})\n")
-        lines.append(f"| configuration | mode | features | penalty | {main} [95% CI, cluster bootstrap] | iid CI | tile CI | block CI |")
-        lines.append("|---|---|---:|---:|---|---|---|---|")
+        lines.append(f"| configuration | role | mode | features | penalty | {main} [95% CI, cluster bootstrap] | iid CI | tile CI | block CI |")
+        lines.append("|---|---|---|---:|---:|---|---|---|---|")
         for _, r in sub.iterrows():
             pen = "-" if np.isnan(r.selected_penalty) else ("unreg" if r.selected_unregularised else f"{r.selected_penalty:.3g}") + ("*" if r.at_grid_edge and not r.selected_unregularised else "")
-            lines.append("| " + " | ".join([r.label, r["mode"] or "-", str(int(r.n_features)) if r.n_features else "-", pen,
+            lines.append("| " + " | ".join([r.label, variant_role(r.variant, primary), r["mode"] or "-", str(int(r.n_features)) if r.n_features else "-", pen,
                                             fmt(r[main], r[f"{main}_lo"], r[f"{main}_hi"]),
                                             f"[{r[f'{main}_lo_iid']:.4f}, {r[f'{main}_hi_iid']:.4f}]",
                                             f"[{r[f'{main}_lo_tile']:.4f}, {r[f'{main}_hi_tile']:.4f}]",
@@ -314,26 +369,32 @@ def write_tables(res: pd.DataFrame, pairs: pd.DataFrame) -> str:
         lines.append("")
     lines.append("`*` selected penalty at the first or last grid value (unreg = the unregularised option).  Intervals: 1,000 resamples; cluster = whole "
                  "shared_entity_component_id clusters (primary), iid = clumps one by one (v1), tile = whole Hi-GAL tiles, block = whole sky cells.\n")
-    side = pairs[pairs.comparison.isin(["norm_allsub_minus_v1", "norm_nosub_minus_v1", "norm_allsub_minus_nosub"])]
+    side = side_by_side(pairs, primary)
     if len(side):
-        lines.append("### Side by side across normalisation variants (v1, allsub, nosub; same architecture; negative = lower error/loss for first variant)\n")
-        lines.append("| sample | buffer | task | mode | comparison | configuration | diff [95% CI, cluster] | iid CI | tile CI | block CI |")
-        lines.append("|---|---:|---|---|---|---|---|---|---|---|")
+        names = {c: f"{a} - {b}" for a, b, c in LB.norm_comparisons(primary)}
+        lines.append(f"### Side by side across background variants (primary `{primary}`, comparisons {', '.join(f'`{c}`' for c in comps)}; same architecture; "
+                     "diff = first variant minus second; negative = lower error / loss for the first variant)\n")
+        lines.append("| sample | buffer | task | mode | comparison | orientation | configuration | diff [95% CI, cluster] | iid CI | tile CI | block CI |")
+        lines.append("|---|---:|---|---|---|---|---|---|---|---|---|")
         for _, r in side.iterrows():
-            lines.append(f"| {r['sample']} | {r.buffer} | {r.task} | {r['mode'] or '-'} | {r.comparison} | {r.config} | {fmt(r['diff'], r.lo_cluster, r.hi_cluster)} | "
+            orient = names[r.comparison] + (" (primary - comparison)" if r.is_primary_variant else " (comparison - comparison)")
+            lines.append(f"| {r['sample']} | {r.buffer} | {r.task} | {r['mode'] or '-'} | {r.comparison} | {orient} | {r.config} | {fmt(r['diff'], r.lo_cluster, r.hi_cluster)} | "
                          f"[{r.lo_iid:.4f}, {r.hi_iid:.4f}] | [{r.lo_tile:.4f}, {r.hi_tile:.4f}] | [{r.lo_block:.4f}, {r.hi_block:.4f}] |")
         lines.append("")
     return "\n".join(lines)
 
 
-def reproduction_check_vs_v1(results_v1_csv: Path, res: pd.DataFrame) -> dict:
-    """Compare the v1 variant (gray, area none, buffer 0, clipped / classification, v1-grid-only aggregation) with the saved v1 results."""
+def reproduction_check_vs_v1(results_v1_csv: Path, res: pd.DataFrame, tasks=None) -> dict:
+    """Compare the v1 variant (gray, area none, buffer 0, clipped / classification, v1-grid-only aggregation) with the saved v1 results.
+    ``tasks``: restrict the comparison to these tasks (v3.2: binary class and mean class, whose labels are those of round 2)."""
     v1 = pd.read_csv(results_v1_csv)
     worst, rows = 0.0, []
     for _, r in v1.iterrows():
         if r.config == "constant":
             continue
         sample, task = r["sample"], r.task
+        if tasks is not None and task not in tasks:
+            continue
         main = r.main_metric
         if r.config.startswith("brightness-only (variant"):
             m = res[(res["sample"] == sample) & (res.task == task) & (res.family == "control") & (res.net == "bright_ell") & (res.variant == "allsub") & (res.buffer == 0)]
@@ -367,11 +428,18 @@ def main() -> None:
     ap.add_argument("--v1-grid-only", action="store_true", help="restrict the penalty grid to v1's 13 values (reproduction check)")
     ap.add_argument("--compare-v1", type=Path, default=None, help="results_validation.csv of image probe v1 (with --v1-grid-only)")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--label-version", choices=list(LB.VERSIONS), default=None,
+                    help="default: the label_version key of configs/rerun_config.json (v3.2 in round 3)")
     a = ap.parse_args()
-    s = aggregate(a.fits, a.export, a.out, a.n_boot, a.block_deg, a.v1_grid_only, a.tag)
+    version = LB.resolve_label_version(explicit=a.label_version)
+    primary = LB.resolve_primary_variant()
+    s = aggregate(a.fits, a.export, a.out, a.n_boot, a.block_deg, a.v1_grid_only, a.tag, version, primary)
     if a.compare_v1:
         res = pd.read_csv(a.out / f"results_validation_v2{a.tag}.csv")
-        rc = reproduction_check_vs_v1(a.compare_v1, res)
+        # v1's presence results were fitted on the v3.1 labels: under v3.2 only the tasks with unchanged labels can reproduce them
+        tasks = None if version == "v3.1" else ("binary_class", "mean_class")
+        rc = reproduction_check_vs_v1(a.compare_v1, res, tasks)
+        rc["label_version"], rc["tasks_compared"] = version, list(tasks) if tasks else "all"
         (a.out / f"reproduction_check_vs_v1{a.tag}.json").write_text(json.dumps(rc, indent=2))
         s["reproduction_check_vs_v1"] = {k: rc[k] for k in ("n_compared", "max_abs_diff_main_metric")}
     print(json.dumps(s, indent=2))

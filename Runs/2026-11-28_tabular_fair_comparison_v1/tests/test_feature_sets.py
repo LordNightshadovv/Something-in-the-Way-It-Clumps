@@ -72,7 +72,7 @@ def test_bundle_never_carries_them_and_assembly_x_does():
             frame = K.load_bundle_frame(task, part)
             assert not set(frame.columns) & FORBIDDEN
             assert set(F.BASE_FEATURES) <= set(frame.columns)
-    assembly = set(pd.read_csv(C.ASSEMBLY_V2 / "X_train_buffer_0arcmin.csv", nrows=0).columns)
+    assembly = set(pd.read_csv(C.assembly_dir() / "X_train_buffer_0arcmin.csv", nrows=0).columns)
     assert FORBIDDEN <= assembly            # the raw assembly table DOES contain them; the loader's selection drops them
 
 

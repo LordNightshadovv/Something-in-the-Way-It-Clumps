@@ -1,0 +1,13 @@
+Is ~/astro-probe-20261127/venv suitable for the image_probe_v2 GPU tests (Runs/2026-11-28_image_probe_v2/tests_gpu/)?  Yes, nothing needs installing.
+
+  python 3.10.15 (venv --system-site-packages over ~/miniconda3/envs/comfyui), torch 2.5.0+cu124, torchvision 0.20.0, pytest 8.3.4,
+  numpy 1.26.4, scikit-learn 1.5.2, scipy 1.14.1, pandas 2.2.3, CUDA available (RTX 3090, driver 570.124.06).
+  The two real-network test groups build torchvision ResNet-18 / ConvNeXt-Tiny with RANDOM weights (no download); the v1-extraction
+  comparison imports ~/astro-probe-20261127/scripts/probe_torch.py (present).  ImageNet weights cached under
+  ~/astro-probe-20261127/torch_home/hub/checkpoints (resnet18-f37072fd.pth, convnext_tiny-983f1562.pth) were not needed and nothing was downloaded.
+  Only scripts/, configs/ and tests_gpu/ of the v2 run were copied (to ~/astro-r2save-20261129/probe_v2_gputests/); the v2 run directory was not modified,
+  and nothing was written under ~/astro-probe-20261127 (tests ran with -p no:cacheprovider, bytecode writing off).
+
+  Command:  cd ~/astro-r2save-20261129/probe_v2_gputests && TORCH_HOME=$HOME/astro-probe-20261127/torch_home \
+            ~/astro-probe-20261127/venv/bin/python -I -m pytest tests_gpu -p no:cacheprovider -v -rA
+  Result:   24 passed, 0 failed, 0 skipped in 6.6 s (env/image_probe_v2_gpu_tests.log; 12 of the tests are parametrised over cpu and cuda).

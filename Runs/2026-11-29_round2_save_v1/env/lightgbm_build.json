@@ -1,0 +1,81 @@
+{
+ "summary": "Round 2's catalogue fits ran in ~/astro-week9-pilot-20261121/runtime (Python 3.11.18 venv on miniconda3 env 'logos'); LightGBM 4.6.0 with a hand-built CUDA lib_lightgbm.so (sha256 77f73279...). The new venv uses the same Python base, the same wheels, and that exact binary.",
+ "round2_runtime": {
+  "python": "3.11.18",
+  "path": "/home/yons/astro-week9-pilot-20261121/runtime",
+  "base_interpreter": "/home/yons/miniconda3/envs/logos/bin/python3.11",
+  "recorded_in": [
+   "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/env_catalogue.json",
+   "Models/round1_original_cellD_2026-11-21/frozen_snapshot/training_environment.txt"
+  ],
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "scipy": "1.11.4",
+  "scikit-learn": "1.3.0",
+  "lightgbm": "4.6.0",
+  "joblib": "1.2.0",
+  "Boruta": "0.4.3",
+  "lib_lightgbm_so_sha256": "77f732793f3b723b64d461f4458e65207f58f628d0d41f04264ce7aff4abaad9",
+  "lib_bytes": 22552264,
+  "note": "Round 1 (21 Nov) and round 2 (27 Nov) both recorded this same binary hash. The pip wheel of LightGBM 4.6.0 (manylinux) has NO CUDA support; device_type='cuda' needs a build from source with -DUSE_CUDA=ON.",
+  "how_the_cuda_lib_was_built": {
+   "log": "/home/yons/astro-week9-pilot-20261121/native-build.log",
+   "source": "~/astro-week9-pilot-20261121/lightgbm-4.6.0 (the 4.6.0 sdist, tar.gz 1.7 MB)",
+   "toolchain": "cmake 3.28.3, gcc/g++ 13.3.0, nvcc 12.8.93 (CUDA 12.8), -DUSE_CUDA=ON, CUDA_ARCHITECTURES 86-real (RTX 3090 = sm_86); target _lightgbm; the resulting lib was placed in runtime/lib/python3.11/site-packages/lightgbm/lib/ (the pip install of the manylinux wheel supplied the python files)",
+   "driver": "570.124.06 (CUDA 12.8 runtime capability)"
+  }
+ },
+ "new_venv": {
+  "path": "/home/yons/astro-r2save-20261129/venv",
+  "python": "3.11.18 (created with ~/miniconda3/envs/logos/bin/python -m venv, the same base interpreter)",
+  "packages_installed_from": "the wheel directory ~/astro-week9-pilot-20261121/astro-week9-linux-wheels (pip --no-index --find-links; read only): numpy 1.26.3, pandas 2.1.4, scipy 1.11.4, scikit-learn 1.3.0, joblib 1.2.0, Boruta 0.4.3, python-dateutil 4.0.0, pytz 2026.6, tzdata 2026.6, threadpoolctl 3.8.0; plus pytest 8.3.4 (+ iniconfig, packaging, pluggy) from PyPI for the tests",
+  "lightgbm": {
+   "step_1_pip_source_build": "pip install --no-deps --no-binary=lightgbm --config-settings=cmake.define.USE_CUDA=ON --config-settings=cmake.define.CMAKE_CUDA_ARCHITECTURES=86 lightgbm==4.6.0 (PyPI sdist, scikit-build-core 0.10.7; log: env/lightgbm_build_log_excerpt.txt). Built and worked, but LightGBM's CMake overrode the architecture list (60..120, 13 targets), giving a 125 MB lib_lightgbm.so, sha256 6cd58a1d... (kept at ~/astro-r2save-20261129/lightgbm_pipbuild/lib_lightgbm.so).",
+   "step_2_exact_binary": "the round-2 lib_lightgbm.so (sha256 77f73279..., 22.5 MB) was copied over it, so that this venv trains with the byte-identical binary of rounds 1 and 2. The python files of the two lightgbm packages are identical (diff -r).",
+   "final_lib_sha256": "77f732793f3b723b64d461f4458e65207f58f628d0d41f04264ce7aff4abaad9",
+   "pip_freeze_difference_from_round2_runtime": "only pytest, iniconfig, packaging, pluggy (env/pip_freeze_diff.txt)"
+  }
+ },
+ "cuda_support": {
+  "wheel_has_cuda": false,
+  "cuda_functional_test": "LGBMRegressor / LGBMClassifier device_type='cuda' trains on the RTX 3090 in the new venv (env/check_env_output.json)",
+  "cuda_is_nondeterministic": "two identical CUDA fits of a 200-round binary model differ by ~1.2e-9; the frozen presence model (800 rounds, 25 leaves) by up to 0.12 (round 2: cat_determinism.json)",
+  "equivalence_to_round2": "20 repeated CUDA fits of the frozen own/presence LightGBM in the new venv: validation log loss 0.74433 +- 0.00034 vs round 2's 20 repeats 0.74421 +- 0.00029 (difference 0.37 pooled sd); within-set max |prediction difference| 0.1238 in both, new-vs-round-2 max 0.1238 (env/presence_cuda_spread_check.json)",
+  "pip_built_lib_equivalence": {
+   "description": "the multi-architecture pip-built lib (sha 6cd58a1d...) loaded through PYTHONPATH, frozen class-task and presence models, own and shared_B cohorts, vs the saved round-2 predictions",
+   "results": {
+    "r2_catalogue_own_binary_class_lightgbm": {
+     "verification_status": "ok",
+     "max_abs_diff_vs_round2": 3.922212721274576e-09
+    },
+    "r2_catalogue_shared_B_binary_class_lightgbm": {
+     "verification_status": "ok",
+     "max_abs_diff_vs_round2": 3.782927415763027e-09
+    },
+    "r2_catalogue_own_mean_class_lightgbm": {
+     "verification_status": "ok",
+     "max_abs_diff_vs_round2": 2.040953628323905e-09
+    },
+    "r2_catalogue_shared_B_mean_class_lightgbm": {
+     "verification_status": "ok",
+     "max_abs_diff_vs_round2": 2.271792531871597e-09
+    },
+    "r2_catalogue_own_presence_lightgbm": {
+     "verification_status": "reported",
+     "max_abs_diff_vs_round2": 0.0860337896009179
+    },
+    "r2_catalogue_shared_B_presence_lightgbm": {
+     "verification_status": "reported",
+     "max_abs_diff_vs_round2": 0.08680911989258
+    }
+   }
+  }
+ },
+ "cpu_deterministic_lightgbm": {
+  "works_in_the_same_venv": true,
+  "settings": "device_type='cpu', deterministic=True, force_col_wise=True (the frozen model.py helper uses exactly these for device cpu)",
+  "bit_identical_across_repeats_and_n_jobs_1_4_8": true,
+  "source": "env/check_env_output.json; tests/test_catalogue_save.py::test_cpu_lightgbm_is_deterministic_across_runs"
+ },
+ "probe_stack_note": "The round-2 linear probes (image probe v1 and the catalogue re-run's refits) ran with scikit-learn 1.5.2 / scipy 1.14.1 / numpy 1.26.4 (the astro-probe venv, environment.json), not with the catalogue runtime. Refitting them with scikit-learn 1.3.0 / scipy 1.11.4 (the Mac, or the catalogue venv) changes the lbfgs path and the logistic predictions by up to 6e-3 (ridge: exact); on the probe venv they reproduce round 2 bit for bit. Stage 2 of the save-run therefore runs with ~/astro-probe-20261127/venv/bin/python (read-only use)."
+}

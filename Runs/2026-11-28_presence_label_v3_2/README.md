@@ -1,4 +1,4 @@
-# Presence labels v3.2 (DRAFT: awaiting user sign-off)
+# Presence labels v3.2 (SIGNED OFF 2026-11-29; frozen)
 
 Authoring agent/tool: Claude Code, desktop app (Code tab), Claude Sonnet subagent spawned by the primary assistant.
 Model / reasoning effort: claude-sonnet-5-5 (as stated in the subagent's environment; not independently verified) / requested xhigh by the supervisor; the effective setting was not verified.
@@ -7,10 +7,13 @@ Source chat/session: 370456ee-1698-4ac0-bca7-58d32681e106 (parent session).
 Contributors and roles: Claude Sonnet subagent wrote the policy draft, the builder (copied from the v3.1 builder and modified), the tests, this README and ran everything in this directory. The user directed P3 (class-conflict entities count as presence-positive; mean and binary class untouched; UKIDSS-only null rule preserved) in the 2026-11-28 remediation prompt, drafted by Antigravity (session 5916cdc6-4e1b-4583-b79a-1dac6cea9f1e) from its independent audit at the user's request. The Claude primary assistant relayed the brief. The v3.1 implementation credit (Codex subagent `/root/presence_revision`, gpt-6.2-sol, high) stays with the [frozen v3.1 run](../2026-11-21_presence_label_v3_1/README.md), from which `scripts/presence_label_v3_2.py` is derived.
 Independence: same-agent drafting, implementation, tests and verification. Not an independent review and not a scientific validation.
 Attribution evidence: spawn brief and write records of the current session. Model identifier from the subagent's own environment statement. `Reviews/AUTHORSHIP.md` was not edited (this task may write only inside the new run, policy and diagnostics paths); the supervisor should add the index entry.
-Revision history: 2026-11-28, Claude Sonnet subagent: initial version.
+Revision history: 2026-11-28, Claude Sonnet subagent: initial version. 2026-11-29, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; requested xhigh, not verified), spawned by the Claude Code primary assistant (claude-opus-5-5, session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`): recorded the user's sign-off (decision: "sign off version 3.2", same session), re-ran this run's test suite (24 passed), recomputed every output from the frozen inputs and confirmed all ten files byte-identical to the published ones, and wrote `FROZEN.json` (SHA-256 of `outputs/`, `scripts/`, `tests/`, `config.json` and the signed-off policy). Edited in this README only: the title status, the status banner, this revision entry, the "DRAFT" notice in the Files section and an update note in the last Limits bullet. **No output, script, test or config byte changed.**
 
-> **Status: DRAFT. Not frozen. Awaiting user sign-off on [Policy v3.2](../../Policies/yso_classification_policy_v3_2.md).**
-> These outputs are new files. No v3.1 file, frozen run, model-ready assembly or model was changed, and no model was trained or scored on these labels. Downstream work keeps using the v3.1 labels until the user signs off.
+> **Status: SIGNED OFF by the user on 2026-11-29 and FROZEN** (`FROZEN.json`, recorded 2026-11-29, reason "user sign-off"). [Policy v3.2](../../Policies/yso_classification_policy_v3_2.md) was signed off in session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`; its rule text is unchanged from the draft (the sections "Decision requested" to the sign-off checklist, and "Limits", are byte-identical to the committed draft). Round 3 consumes these labels (model-ready assembly v3: `Runs/2026-11-29_model_ready_assembly_v3/`; image catalogue inputs: `Runs/2026-11-29_image_catalogue_inputs_v3_2/`). Round 2 and its save-run stay on v3.1.
+> The outputs below are exactly the 2026-11-28 outputs (re-verified on 2026-11-29). No v3.1 file, frozen run or model was changed, and no model was trained or scored on these labels at the time of freezing.
+> `outputs/provenance.json` records the draft-time SHA-256 of the policy and of this README; both were edited on 2026-11-29 (status text only) and `FROZEN.json` holds the post-sign-off hashes. Every other hash in `provenance.json` was re-checked on 2026-11-29 and matches.
+>
+> Original draft status (kept for the record): DRAFT. Not frozen. Awaiting user sign-off.
 
 ## What changed, and what did not
 
@@ -43,7 +46,7 @@ The builder was copied from the v3.1 builder (`Runs/2026-11-21_presence_label_v3
 ## Files
 
 - `scripts/presence_label_v3_2.py`, `config.json` (expected counts, audit figures, authorship, v3.1 script hash), `tests/`.
-- `outputs/cell_{A-D}_presence_labels.csv`: 17,596 rows per cell. All v3.1 columns in the v3.1 order, then `N_conflict_class_entities`, `N_conflict_class_eligible_entities`, `N_conflict_other_entities`, `N_YSO_presence`. **DRAFT: do not use as training labels until the policy is signed off.**
+- `outputs/cell_{A-D}_presence_labels.csv`: 17,596 rows per cell. All v3.1 columns in the v3.1 order, then `N_conflict_class_entities`, `N_conflict_class_eligible_entities`, `N_conflict_other_entities`, `N_YSO_presence`. Signed off 2026-11-29; these are the presence labels for round 3 (frozen, see `FROZEN.json`).
 - `outputs/v3_1_to_v3_2_transitions_by_clump.csv`: every clump whose primary label, S3 label or null reason differs from v3.1 (cell, clump, v3.1 and v3.2 label, reason and S3, `primary_transition`, `s3_transition`, class-conflict and other-conflict counts). `outputs/transition_summary.csv` groups them.
 - `outputs/presence_summary.csv` (v3.2 and v3.1 counts side by side, plus the historical S0/S1), `outputs/zero_to_null_by_clump.csv` (the 13 UKIDSS-only clumps, as in v3.1), `outputs/verification.json`, `outputs/run_summary.json`, `outputs/provenance.json` (SHA-256 of every input, script, test and output, and of the v3.1 files), `outputs/tests.log`.
 
@@ -67,4 +70,4 @@ nice -n 10 /Users/vold/opt/anaconda3/bin/python3 Runs/2026-11-28_presence_label_
 - The S3 definition is an interpretation: the remediation prompt says S3 must never flip conflict-only clumps to 0; this run applies that to class-conflict clumps and leaves S3's flipping of the other three conflict labels intact, because otherwise S3 would equal the primary label. The policy lists this as a sign-off item.
 - A presence 1 from a class-conflict entity has null `mean_class` and `binary_class`, so those rows stay out of the class tasks. Counting the extra positives raises the presence base rate slightly (Cell D training rows, buffer 0: 21.19% → 21.39%; validation: 20.58% → 20.73%; see `../2026-11-28_upstream_label_diagnostics_v1/outputs/p3_v3_2_presence_rows_train_validation.csv`).
 - No scientific validation, completeness, physical-membership or model-performance claim is made. The class-conflict positives are two selections that share 2MASS-linked inputs agreeing, not independent confirmation.
-- The model-ready assembly would need a new version to consume these labels. That was not built.
+- The model-ready assembly would need a new version to consume these labels. That was not built in this run. [Update 2026-11-29: built as `Runs/2026-11-29_model_ready_assembly_v3/`.]

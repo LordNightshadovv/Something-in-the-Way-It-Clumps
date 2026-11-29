@@ -4,7 +4,8 @@ LightGBM is not installed on the Mac, so `tests/` only checks the parameter dict
 (`tests/test_lgbm_params.py`).  These tests fit the real library.  `import lightgbm` is deliberately a plain import: on a
 machine without it, collection FAILS loudly instead of skipping.
 
-Run on pt10, from the run directory (the bundle `outputs/inputs/` and `frozen/model.py` copied next to `scripts/`):
+Run on pt10, from the run directory (the bundles `outputs/inputs_v3_2/` (default label version v3.2) and `outputs/inputs/` (v3.1,
+for the week-9 reproduction), `outputs/audit/week9_sweep_validation_metrics.csv` and `frozen/model.py` copied next to `scripts/`):
 
     OMP_NUM_THREADS=4 python -B -m pytest -p no:cacheprovider tests_gpu -q                 # CPU + CUDA
     OMP_NUM_THREADS=4 python -B -m pytest -p no:cacheprovider tests_gpu -q -k "not cuda"   # a box without a CUDA build
@@ -29,17 +30,41 @@ RUN = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(RUN / "scripts"))
 
+import json                                                         # noqa: E402
+
 import tfc_cohort as K                                              # noqa: E402
 import tfc_common as C                                              # noqa: E402
 import tfc_metrics as T                                             # noqa: E402
+import tfc_modelio as MIO                                           # noqa: E402
 import tfc_models as M                                              # noqa: E402
 from tfc_features import BASE_FEATURES                              # noqa: E402
 
 
 def cohort(task="presence", sample="B"):
+    """The shared cohort of the default label version (v3.2: sample B presence 10,302 / 1,809)."""
     tr = K.shared_frame(sample, task, "train")
     va = K.shared_frame(sample, task, "validation")
     return tr, va
+
+
+def test_saved_lightgbm_reloads_from_native_text_and_from_joblib(tmp_path):
+    """Round 3 saves every LightGBM fit as native text AND joblib: both must give back the fitted model's probabilities."""
+    tr, va = cohort()
+    model, meta = M.fit_lightgbm(tr[list(BASE_FEATURES)], tr.y.to_numpy(), tr.component, "shallow", 42, "cpu", jobs=4)
+    stem = "B__presence__full__p1-none__lgbm_logloss_optimal__native__s42"
+    saved = MIO.save_tree(model, {**meta, "n_train": len(tr), "family": "lightgbm"}, tmp_path, stem, family="lightgbm")
+    MIO.write_sidecar(tmp_path, stem, saved, label_version="v3.2", label_receipt={}, inputs_sha256={}, code_sha256={}, versions={},
+                      run_id="gpu-test", smoke=True)
+    MIO.write_manifest(tmp_path)
+    man = MIO.read_manifest(tmp_path)
+    X = va[list(BASE_FEATURES)]
+    p = model.predict_proba(X)[:, 1]
+    back = MIO.load_tree(tmp_path / f"{stem}.joblib", man[f"{stem}.joblib"])
+    np.testing.assert_array_equal(back.predict_proba(X)[:, 1], p)
+    booster = lightgbm.Booster(model_file=str(tmp_path / f"{stem}.lgbm.txt"))
+    side = json.loads((tmp_path / f"{stem}.json").read_text())
+    z = MIO.apply_transform_params(side["transform"], X)
+    np.testing.assert_allclose(booster.predict(z), p, rtol=0, atol=1e-12)
 
 
 @pytest.mark.parametrize("setting", ["shallow", "original"])
@@ -64,7 +89,9 @@ def test_predict_equals_the_strict_rule():
 @pytest.mark.parametrize("setting,tolerance", [("shallow", 5e-3), ("original", 2e-2)])
 def test_cpu_path_reproduces_the_week9_saved_validation_log_loss(setting, tolerance):
     """Original week-9 cohort (all eligible clumps, not the shared one): train 10,284 rows, validation 1,815 rows."""
-    tr, va = K.load_bundle_frame("presence", "train"), K.load_bundle_frame("presence", "validation")
+    # the week-9 sweep was run on the v3.1 cohort (1,815 validation clumps): use the v3.1 bundle (`outputs/inputs`, copied to pt10 too)
+    tr = K.load_bundle_frame("presence", "train", label_version="v3.1")
+    va = K.load_bundle_frame("presence", "validation", label_version="v3.1")
     model, _ = M.fit_lightgbm(tr[list(BASE_FEATURES)], tr.y.to_numpy(), tr.component, setting, 42, "cpu", jobs=4)
     p = model.predict_proba(va[list(BASE_FEATURES)])[:, 1]
     audit_csv = C.OUT / "audit" / "week9_sweep_validation_metrics.csv"

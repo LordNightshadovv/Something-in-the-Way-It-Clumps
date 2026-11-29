@@ -1,0 +1,7 @@
+15:44:38 env: {'python': '3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]', 'numpy': '1.26.3', 'pandas': '2.1.4', 'scikit-learn': '1.3.0', 'lightgbm': '4.6.0', 'joblib': '1.2.0'}
+15:44:38 lib_lightgbm.so sha256: 77f732793f3b723b64d461f4458e65207f58f628d0d41f04264ce7aff4abaad9
+15:44:39 own       binary_class lightgbm      n_train=  2199 n_val=  437 device=cuda shallow     0.2s  vs round 2: ok         max|diff|=2.204e-09 log_loss refit 0.561337 round2 0.561337
+15:44:39 own       binary_class random_forest n_train=  2199 n_val=  437 device=cpu leaf15      0.1s  vs round 2: ok         max|diff|=2.220e-16 log_loss refit 0.569251 round2 0.569251
+15:44:41 own       presence     lightgbm      n_train= 10284 n_val= 1815 device=cuda original    2.2s  vs round 2: reported   max|diff|=8.603e-02 log_loss refit 0.744234 round2 0.744160
+15:44:42 own       presence     random_forest n_train= 10284 n_val= 1815 device=cpu original    0.5s  vs round 2: ok         max|diff|=0.000e+00 log_loss refit 0.504371 round2 0.504371
+15:44:42 wrote 4 models to smoke/catalogue/models; manifest smoke/catalogue/catalogue_manifest.json

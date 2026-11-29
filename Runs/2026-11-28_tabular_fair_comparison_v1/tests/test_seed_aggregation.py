@@ -76,7 +76,7 @@ def test_round_trip_through_sidecar_files(tmp_path):
             p = np.clip(0.3 + rng.normal(0, 0.1, 200) + 0.2 * y, 0.01, 0.99)
             meta = dict(sample="B", task="presence", comparator=comp, family="random_forest", setting="original",
                         feature_set="full", p1_mode="none", preprocessing="native", seed=seed, repeat=0,
-                        seed_invariant=False, n_train=1000, n_val=200, device="cpu")
+                        seed_invariant=False, n_train=1000, n_val=200, device="cpu", label_version="v3.2")
             stem = P.pred_stem(meta)
             pd.DataFrame({"clump_id": np.arange(200).astype(str), "y": y, "probability_class_1": p,
                           "predicted": (p > 0.5).astype(int)}).to_csv(tmp_path / f"{stem}.csv", index=False, float_format="%.17g")

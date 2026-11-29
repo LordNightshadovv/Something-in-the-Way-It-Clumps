@@ -1,0 +1,65 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /home/yons/astro-r2save-20261129/venv/bin/python
+rootdir: /home/yons/astro-r2save-20261129
+collecting ... collected 43 items
+
+tests/test_catalogue_save.py::test_random_forest_models_are_saved_verified_and_reproducible PASSED [  2%]
+tests/test_catalogue_save.py::test_a_wrong_reference_is_a_failure_and_overwrite_is_refused PASSED [  4%]
+tests/test_catalogue_save.py::test_saved_forest_predicts_like_the_in_memory_model PASSED [  6%]
+tests/test_catalogue_save.py::test_input_pins_are_enforced_on_real_names PASSED [  9%]
+tests/test_catalogue_save.py::test_tampered_frozen_model_is_rejected PASSED [ 11%]
+tests/test_catalogue_save.py::test_lightgbm_models_native_text_and_cpu_override PASSED [ 13%]
+tests/test_catalogue_save.py::test_cpu_lightgbm_is_deterministic_across_runs PASSED [ 16%]
+tests/test_catalogue_save.py::test_policy_table PASSED                   [ 18%]
+tests/test_discipline.py::test_no_script_names_a_test_partition PASSED   [ 20%]
+tests/test_discipline.py::test_guard_helpers PASSED                      [ 23%]
+tests/test_discipline.py::test_partitions_come_from_the_round2_common_module SKIPPED [ 25%]
+tests/test_discipline.py::test_default_save_targets_are_the_round2_model_dirs PASSED [ 27%]
+tests/test_discipline.py::test_scripts_hold_no_write_target_under_the_original_runs_or_round1_models PASSED [ 30%]
+tests/test_discipline.py::test_decoy_test_files_are_never_opened PASSED  [ 32%]
+tests/test_discipline.py::test_every_npz_writer_refuses_pickles PASSED   [ 34%]
+tests/test_discipline.py::test_refuse_overwrite PASSED                   [ 37%]
+tests/test_finalize_registry.py::test_dry_run_writes_nothing_and_a_partial_set_cannot_be_frozen PASSED [ 39%]
+tests/test_finalize_registry.py::test_frozen_json_is_written_once_and_lists_every_file_with_its_hash PASSED [ 41%]
+tests/test_finalize_registry.py::test_unexpected_file_and_failed_manifest_block_the_freeze PASSED [ 44%]
+tests/test_finalize_registry.py::test_a_missing_reference_or_mismatch_blocks_a_real_freeze PASSED [ 46%]
+tests/test_finalize_registry.py::test_registry_saved_round2_rows SKIPPED [ 48%]
+tests/test_finalize_registry.py::test_registry_flag_needs_frozen_json_and_default_is_unchanged SKIPPED [ 51%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[02_catalogue_fit.py] SKIPPED [ 53%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[03_probe_refit.py] SKIPPED [ 55%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[cr_common.py] SKIPPED [ 58%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[fit_probe.py] SKIPPED [ 60%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[frozen_model.py] SKIPPED [ 62%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[probe_lib.py] SKIPPED [ 65%]
+tests/test_originals.py::test_pinned_inputs_equal_the_round2_provenance_and_the_files SKIPPED [ 67%]
+tests/test_originals.py::test_fit_one_and_predict_are_the_round2_functions SKIPPED [ 69%]
+tests/test_originals.py::test_subsetting_matches_the_round2_script_text SKIPPED [ 72%]
+tests/test_originals.py::test_probe_estimators_are_constructed_as_in_round2 SKIPPED [ 74%]
+tests/test_originals.py::test_preprocess_catalogue_equals_the_round2_function SKIPPED [ 76%]
+tests/test_originals.py::test_train_stats_equal_probe_lib_standardize SKIPPED [ 79%]
+tests/test_originals.py::test_cfg_label_and_selection_rule_equal_the_probe_aggregate SKIPPED [ 81%]
+tests/test_originals.py::test_selected_configs_of_the_real_probe_run_are_reproduced_from_the_fit_jsons SKIPPED [ 83%]
+tests/test_originals.py::test_real_alias_map_covers_the_18_refit_probe_own_entries SKIPPED [ 86%]
+tests/test_probe_save.py::test_all_three_groups_are_saved_and_match_the_references_exactly PASSED [ 88%]
+tests/test_probe_save.py::test_saved_arrays_alone_reproduce_the_validation_prediction PASSED [ 90%]
+tests/test_probe_save.py::test_combo_recipe_from_raw_catalogue_rows PASSED [ 93%]
+tests/test_probe_save.py::test_other_scikit_learn_stack_is_reported_not_failed PASSED [ 95%]
+tests/test_probe_save.py::test_overwrite_is_refused_and_only_filter_works PASSED [ 97%]
+tests/test_probe_save.py::test_a_test_partition_in_the_index_is_rejected PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_discipline.py:58: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_finalize_registry.py:109: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_finalize_registry.py:144: needs the repository checkout (originals under Runs/)
+SKIPPED [6] tests/test_originals.py:26: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:33: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:48: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:65: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:82: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:103: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:121: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:133: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:155: needs the repository checkout (originals under Runs/)
+SKIPPED [1] tests/test_originals.py:169: needs the repository checkout (originals under Runs/)
+======================== 25 passed, 18 skipped in 8.43s ========================
+exit status: 0

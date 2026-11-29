@@ -21,6 +21,8 @@ sys.dont_write_bytecode = True
 
 import numpy as np
 
+import tfc_labels as L
+
 # --- locations --------------------------------------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 RUN = HERE.parent
@@ -31,7 +33,6 @@ except IndexError:                                   # a shallow work directory 
     _default_root = RUN
 ROOT = Path(os.environ.get("TFC_ROOT", str(_default_root)))
 OUT = RUN / "outputs"
-INPUTS = OUT / "inputs"                      # the bundle built by 01_build_bundle.py (copied to pt10 for the GPU fits)
 FROZEN_DIR = RUN / "frozen"                  # optional copy of the frozen week-9 scripts (pt10); else the repository's
 
 WEEK9 = ROOT / "Runs" / "2026-11-21_week9_maruccia"
@@ -39,7 +40,34 @@ WEEK9_SCRIPTS = WEEK9 / "scripts"
 CATRERUN = ROOT / "Runs" / "2026-11-27_catalogue_rerun_shared_v1"
 PROBE_RUN = ROOT / "Runs" / "2026-11-27_image_probe_v1"
 EVO_OUT = ROOT / "Runs" / "2026-11-02_evo_stats_v1" / "outputs"
-ASSEMBLY_V2 = ROOT / "Runs" / "2026-11-21_model_ready_assembly_v2" / "outputs"
+
+
+# --- label-version dependent locations (`tfc_labels` holds the switch and the receipts) -----------------------------------------
+# v3.1 keeps the legacy names (outputs/inputs, audit, preds, results, smoke); v3.2 uses the same names with the suffix `_v3_2`,
+# so predictions, bundles and tables of two label versions can never share a directory.
+def assembly_dir(version=None) -> Path:
+    """The assembly the frozen loader reads for `version` (v3.2: assembly v3; v3.1: assembly v2)."""
+    return ROOT / L.receipt(version)["assembly_rel"]
+
+
+def _versioned(name: str, version=None) -> Path:
+    return OUT / f"{name}{L.suffix(version)}"
+
+
+def inputs_dir(version=None) -> Path:        # the bundle built by 01_build_bundle.py (copied to pt10 for the GPU fits)
+    return _versioned("inputs", version)
+
+
+def audit_dir(version=None) -> Path:
+    return _versioned("audit", version)
+
+
+def preds_dir(version=None) -> Path:
+    return _versioned("preds", version)
+
+
+def results_dir(version=None) -> Path:
+    return _versioned("results", version)
 
 # SHA-256 of the frozen week-9 scripts this run imports (equal to Model Backups/2026-11-21_week9_pretest_v1/SHA256.json)
 FROZEN_SHA256 = {
@@ -125,17 +153,24 @@ def frozen_path(name: str) -> Path:
     raise FileNotFoundError(f"frozen script {name} not found in {FROZEN_DIR} or {WEEK9_SCRIPTS}")
 
 
-def load_frozen(name: str):
-    """Import the frozen `data.py` / `model.py` unchanged; refuse if its SHA-256 differs from the recorded one."""
+def load_frozen(name: str, label_version=None):
+    """Import the frozen `data.py` / `model.py` unchanged; refuse if its SHA-256 differs from the recorded one.
+
+    The frozen loader hard-codes assembly v2 (label version v3.1).  Every time `data` is handed out, its two path / hash
+    constants are set from the receipt of `label_version` (default: the active one) by `tfc_labels.apply_to_loader`, which also
+    checks the assembly summary on disk; the module object is shared, so this is repeated on every call."""
     path = frozen_path(f"{name}.py")
     got = sha256_file(path)
     if got != FROZEN_SHA256[f"{name}.py"]:
         raise ValueError(f"{path} is not the frozen {name}.py (sha256 {got})")
     key = f"_tfc_frozen_{name}"
     if key in sys.modules:
-        return sys.modules[key]
-    spec = importlib.util.spec_from_file_location(key, path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[key] = module
-    spec.loader.exec_module(module)
+        module = sys.modules[key]
+    else:
+        spec = importlib.util.spec_from_file_location(key, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[key] = module
+        spec.loader.exec_module(module)
+    if name == "data":
+        L.apply_to_loader(module, ROOT, label_version)
     return module

@@ -40,6 +40,7 @@ def test_fit_stage_writes_matched_seeds_and_skips_the_alias_comparator(fitted):
     assert "herschel_only" in aliases and "rf_logloss_optimal@binary_class" in aliases
     one = json.loads(next(preds.glob("A__binary_class__full__p1-none__rf_frozen__native__s42.json")).read_text())
     assert one["n_val"] == 428 and one["n_train"] == 2187 and one["setting"] == "leaf15"
+    assert one["label_version"] == "v3.2" and one["label_receipt"]["assembly_summary_sha256"].startswith("b6cb1d74")
     assert one["n_predict_vs_strict_disagreements"] == 0
     d = pd.read_csv(preds / "A__binary_class__full__p1-none__rf_frozen__native__s42.csv")
     assert list(d.columns) == ["clump_id", "y", "probability_class_1", "predicted"] and len(d) == 428
@@ -78,7 +79,7 @@ def test_aggregate_stage_reports_both_aggregations_and_the_image_rows(fitted):
     for table in (agg, sbs, pd.read_csv(res / "per_seed_metrics.csv"), abl):
         assert "log_loss_sklearn_eps" in table.columns
     assert (agg.log_loss_sklearn_eps >= agg.log_loss - 1e-12).all()      # the smaller clip never lowers the loss of a wrong prediction
-    assert "log_loss_sklearn_eps" in (res / "results.md").read_text().splitlines()[4]
+    assert "log_loss_sklearn_eps" in next(l for l in (res / "results.md").read_text().splitlines() if l.startswith("| model |"))
 
 
 def test_p1_modes_flow_through_both_stages(tmp_path):
@@ -87,10 +88,20 @@ def test_p1_modes_flow_through_both_stages(tmp_path):
         "rf_logloss_optimal", "--p1-modes", "none", "n_classified", "n_eligible_non_excess", "--jobs", 2, "--out-dir", preds)
     meta = {m: json.loads(next(preds.glob(f"A__presence__full__p1-{m}__rf_logloss_optimal__native__s42.json")).read_text())
             for m in ("none", "n_classified", "n_eligible_non_excess")}
-    assert meta["none"]["n_train"] == 10229 and meta["none"]["n_val"] == 1787
-    assert meta["n_classified"]["n_train"] == 10229 - 558 and meta["n_classified"]["n_val"] == 1787 - 126
-    assert meta["n_eligible_non_excess"]["n_train"] == 10229 - 618 and meta["n_eligible_non_excess"]["n_val"] == 1787 - 137
+    # label version v3.2 (default): sample A presence 10,257 / 1,790 (v3.1: 10,229 / 1,787); the P1 exclusions only remove y = 0 rows,
+    # so their counts (558 / 126 / 618 / 137) are the same under both versions
+    assert all(m["label_version"] == "v3.2" for m in meta.values())
+    assert meta["none"]["n_train"] == 10257 and meta["none"]["n_val"] == 1790
+    assert meta["n_classified"]["n_train"] == 10257 - 558 and meta["n_classified"]["n_val"] == 1790 - 126
+    assert meta["n_eligible_non_excess"]["n_train"] == 10257 - 618 and meta["n_eligible_non_excess"]["n_val"] == 1790 - 137
     run("03_aggregate.py", "--preds-dir", preds, "--out-dir", res)
+    md = (res / "results.md").read_text()
+    assert "Label version: **v3.2**" in md and "ROUND-2 outputs" in md and "round2_intersection" in md
+    assert json.loads((res / "run_metadata.json").read_text())["label_version"] == "v3.2"
+    inter = pd.read_csv(res / "side_by_side_A_presence_seed42_round2_intersection.csv")
+    assert (inter.n_val == 1787).all() and {"ResNet-18 field+target (image probe)", "random forest, log_loss-optimal"} <= set(inter.model)
+    main = pd.read_csv(res / "side_by_side_A_presence_seed42.csv").set_index("model")
+    assert main.loc["random forest, log_loss-optimal", "n_val"] == 1790 and main.loc["ResNet-18 field+target (image probe)", "n_val"] == 1787
     p1 = pd.read_csv(res / "p1_sensitivity.csv")
     assert set(p1.p1_mode) == {"none", "n_classified", "n_eligible_non_excess"}
     for col in ("val_base_rate", "constant_log_loss", "log_loss_skill_vs_constant",

@@ -19,7 +19,13 @@ Test discipline: only ``v2_data`` is used to open data files; it refuses any par
 section's rows at read time (geometry only; no label, ids or per-partition file of that section is named anywhere).  The
 verification below compares the v1 variant with the ORIGINAL loader ``load_inputs(partition in {train, validation})`` bit for bit.
 
-Usage: python build_export_v2.py --out <export_dir> [--dry-run] [--pairs B:0 A:0 B:1 B:5] [--variants v1 allsub]
+Label version (round 3).  The presence / class labels of ``{S}_labels.csv`` come from the label files of ``label_version`` (config key of
+``configs/rerun_config.json``: v3.2 by default, ``--label-version v3.1`` for the round-2 labels), through ``v2_data.DataSource`` (every
+label file is checked against its receipt before it is read).  The manifest records the version and the receipt, and the SHA-256 of
+each written ``{S}_labels.csv`` must equal the pin of that version in ``v2_labels.RECEIPTS`` (``--allow-unpinned`` only to learn a new
+pin on a dry run).  Everything else of the export is label-independent and unchanged.  The export holds train and validation clumps only.
+
+Usage: python build_export_v2.py --out <export_dir> [--dry-run] [--pairs B:0 A:0 B:1 B:5] [--variants v1 allsub] [--label-version v3.2]
 """
 from __future__ import annotations
 
@@ -40,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import probe_lib_v1 as PL    # noqa: E402
 import v2_data as D          # noqa: E402
+import v2_labels as LB       # noqa: E402
 import v2_lib as V           # noqa: E402
 import v2_norm as N          # noqa: E402
 import v2_upstream as UP     # noqa: E402
@@ -135,7 +142,8 @@ def build_pair(src: D.DataSource, sample: str, buffer: int, variants: Sequence[s
                          "X_bitwise_equal_to_original_loader": bool(np.array_equal(li.X, mine)),
                          "max_abs_difference": float(np.max(np.abs(li.X.astype(np.float64) - mine.astype(np.float64)))) if li.X.size else 0.0}
             del li
-    info = {"sample": sample, "buffer": buffer, "n": int(n), "n_train": int((part_arr == "train").sum()),
+    elig = {p: int((lab["eligible_presence"].to_numpy(bool) & (part_arr == p)).sum()) for p in ("train", "validation")}
+    info = {"sample": sample, "buffer": buffer, "n": int(n), "presence_eligible": elig, "n_train": int((part_arr == "train").sum()),
             "n_validation": int((part_arr == "validation").sum()), "n_clusters": int(idx.cluster_id.nunique()),
             "n_tiles": int(idx.tile.nunique()), "max_glon_deg": float(idx.pmw_glon_deg.max()),
             "n_clumps_l_ge_47": int((idx.pmw_glon_deg >= MAX_GLON_TRAIN_VAL).sum()),
@@ -160,9 +168,14 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--verify-parts", nargs="+", default=None, help="partitions compared with the original loader (default: validation in a dry run, train and validation otherwise)")
     ap.add_argument("--manifest-name", default="export_manifest.json")
+    ap.add_argument("--label-version", choices=list(LB.VERSIONS), default=None,
+                    help="default: the label_version key of configs/rerun_config.json (v3.2 in round 3)")
+    ap.add_argument("--allow-unpinned", action="store_true", help="learn the pin of a new export (dry runs): do not require a pinned labels hash")
     a = ap.parse_args()
     t0 = time.time()
-    src = D.DataSource()
+    version = LB.resolve_label_version(explicit=a.label_version)
+    src = D.DataSource(labels=LB.LabelSource.for_version(version))
+    print(f"label_version {version}: labels from {src.label_source.root}", flush=True)
     pins = {k: UP.verify(k) for k in ("Runs/2026-11-27_image_cutouts_v2/scripts/model_input_v2.py",
                                       "Runs/2026-11-27_image_cutouts_v2/outputs/arrays/index.csv",
                                       "Runs/2026-11-27_image_cutouts_v2/outputs/normalization_constants.json",
@@ -193,7 +206,19 @@ def main() -> None:
             nest[f"A_subset_of_B_buffer_{b}"] = bool(sets[("A", b)] <= sets[("B", b)])
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != a.manifest_name)
     hashes = {str(p.relative_to(out)): {"sha256": PL.sha256_file(p), "bytes": p.stat().st_size} for p in files}
-    man = {"built": time.strftime("%Y-%m-%d %H:%M:%S %z"), "dry_run": bool(a.dry_run), "partitions": list(D.PARTS),
+    pins = LB.RECEIPTS[version]["export_labels_sha256"]
+    label_check = {}
+    for S, b in pairs:                       # the labels file of every pair must be the one of the label version (fail closed)
+        rel, key = f"b{b}/{S}_labels.csv", LB.export_pair_key(S, b)
+        got, pin = hashes[rel]["sha256"], pins.get(key)
+        label_check[key] = {"sha256": got, "pinned": pin, "equals_pin": (got == pin) if pin else None}
+        if pin is None and not a.allow_unpinned:
+            raise LB.LabelReceiptError(f"label_version {version}: no pinned labels hash for {key} (got {got}); run a dry run with --allow-unpinned, "
+                                       f"check it, and record it in v2_labels.RECEIPTS")
+        if pin is not None and got != pin:
+            raise LB.LabelReceiptError(f"label_version {version}: {rel} has sha256 {got}, the receipt says {pin}")
+    man = {"built": time.strftime("%Y-%m-%d %H:%M:%S %z"), "dry_run": bool(a.dry_run), "label_version": version,
+           "label_receipt": src.label_source.describe(), "labels_check": label_check, "partitions": list(D.PARTS),
            "variants": list(a.variants), "pairs": a.pairs, "samples": infos, "nesting": nest,
            "test_discipline": {"partitions_opened": list(D.PARTS),
                                "max_glon_deg_over_export": max(i["max_glon_deg"] for i in infos),

@@ -158,3 +158,12 @@ Added by Claude Sonnet 5.5 (this chat's assistant), after checking saved Claude 
 ## 29 November 2026: Models folder and rounds record
 
 - [Models/ROUNDS.md](../Models/ROUNDS.md) (not a review; listed for attribution): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`. Provenance and methods record of the three model rounds, the post-hoc and leakage account, and the test protocol for rounds 2 and 3; the user set the framing questions and the test-scoring position. Dated evidence gathered read-only by a Claude Sonnet subagent of the same session (requested at xhigh effort, not verified). `Models/README.md`, `Models/registry.csv`, `Models/tools/build_registry.py` and the folder reorganisation were done by that subagent and checked by the primary. Not independent: the same session supervised round 2. Evidence: current chat, spawn, tool and write records.
+
+## 29 November 2026: v3.2 sign-off, v3.2 datasets, round-2 save-run, round-3 pipeline updates
+
+All listed for attribution (not reviews). Claude Code primary assistant (claude-opus-5-5, reasoning effort not verified), session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`, recorded the user's sign-off of [policy v3.2](../Policies/yso_classification_policy_v3_2.md) and spot-checked each subagent's outputs (label diffs on train/validation, byte identity of non-label files, export label counts, smoke logs). Implementation by three Claude Sonnet subagents (claude-sonnet-5-5 as stated in their environments; effort requested xhigh, not verified). Not independently verified.
+- `Runs/2026-11-28_presence_label_v3_2/FROZEN.json` and README status update; `Runs/2026-11-29_model_ready_assembly_v3/`; `Runs/2026-11-29_image_catalogue_inputs_v3_2/` (first subagent).
+- `Runs/2026-11-29_round2_save_v1/` (pt10 environment, image probe v2 GPU tests, round-2 save-run scripts and smoke; `--round2-saved` option in `Models/tools/build_registry.py`) (second subagent).
+- Label-version switch, model saving, README fix and v3.2 export in `Runs/2026-11-28_tabular_fair_comparison_v1/` and `Runs/2026-11-28_image_probe_v2/` (third subagent); original authorship of those runs unchanged.
+- `allsub` marked as the primary background variant of `Runs/2026-11-28_image_probe_v2/` (`v1` and `nosub` kept as comparisons; user decision) and the `Models/ROUNDS.md` update recording round 2 on v3.1 and round 3 on v3.2 (fourth subagent; `ROUNDS.md` edit by the primary).
+Evidence: current chat, spawn, tool and write records.

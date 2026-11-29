@@ -10,7 +10,10 @@ label file, ids file or per-partition table of the held-out section is ever name
 Columns used
   * ``arrays/index.csv``      clump_id, row, section, pmw_glon_deg, pmw_glat_deg           (rows of train/validation only)
   * ``catalogue_inputs/S/ids_{part}_buffer_{b}arcmin.csv``  clump_id                    (the loader's rows, in order)
-  * ``catalogue_inputs/S/y_{part}_buffer_{b}arcmin.csv``    cell-D labels and eligibility (the three tasks)
+  * ``<label root>/S/y_{part}_buffer_{b}arcmin.csv``        cell-D labels and eligibility (the three tasks).  The label root is the one
+                              of the ``label_version`` of ``configs/rerun_config.json`` (v3.2: ``Runs/2026-11-29_image_catalogue_inputs_v3_2``;
+                              v3.1: ``Runs/2026-11-27_image_cutouts_v2``); every label file is checked against the receipt of the version
+                              before it is read (``v2_labels``, fail closed).  ``catalogue_inputs/S/ids_*`` stays in the dataset run (byte-identical)
   * ``splits/S/{part}_buffer_{b}arcmin.csv``  shared_entity_component_id, spatial_section  (cluster id of the bootstrap)
   * ``cutout_manifest.csv``   field_lon_{band}   (source Hi-GAL tile = ``field_lon_250``; agreement across bands recorded)
 """
@@ -29,6 +32,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import v2_upstream as UP   # noqa: E402
+import v2_labels as LB     # noqa: E402
 
 PARTS: Tuple[str, ...] = ("train", "validation")
 BUFFERS = (0, 1, 5)
@@ -57,8 +61,20 @@ def guard_part(part: str) -> str:
 
 @dataclass
 class DataSource:
-    """Location of the dataset run (``Runs/2026-11-27_image_cutouts_v2``)."""
+    """Location of the dataset run (``Runs/2026-11-27_image_cutouts_v2``: arrays, manifest, splits, constants, ids files) and of the
+    label files (``labels``: default = the ``label_version`` of ``configs/rerun_config.json``, v3.2 in round 3)."""
     run: Path = UP.DATA_RUN
+    labels: Optional[LB.LabelSource] = None
+
+    @property
+    def label_source(self) -> LB.LabelSource:
+        if self.labels is None:
+            self.labels = LB.LabelSource.from_config()
+        return self.labels
+
+    @property
+    def label_version(self) -> str:
+        return self.label_source.version
 
     @property
     def out(self) -> Path:
@@ -72,7 +88,8 @@ class DataSource:
         return self.out / "catalogue_inputs" / sample / f"ids_{guard_part(part)}_buffer_{int(buffer)}arcmin.csv"
 
     def y_path(self, sample: str, buffer: int, part: str) -> Path:
-        return self.out / "catalogue_inputs" / sample / f"y_{guard_part(part)}_buffer_{int(buffer)}arcmin.csv"
+        """The label file of the label version (NOT ``<run>/outputs/catalogue_inputs``, which holds the v3.1 labels)."""
+        return self.label_source.y_path(sample, buffer, guard_part(part))
 
     def split_path(self, sample: str, buffer: int, part: str) -> Path:
         return self.out / "splits" / sample / f"{guard_part(part)}_buffer_{int(buffer)}arcmin.csv"
@@ -123,6 +140,7 @@ def load_labels(src: DataSource, sample: str, buffer: int, part: str, ids: np.nd
     cols = ["clump_id"]
     for col, mask in TASKS.values():
         cols += [f"cell_{CELL}__{col}", f"cell_{CELL}__{mask}"]
+    src.label_source.verify_y_file(sample, buffer, part)                       # fail closed: the file must be the one of the label version
     y = pd.read_csv(src.y_path(sample, buffer, part), usecols=cols)
     if not np.array_equal(y.clump_id.to_numpy(np.int64), np.asarray(ids, dtype=np.int64)):
         raise ValueError("label rows do not follow the ids file")
@@ -130,6 +148,7 @@ def load_labels(src: DataSource, sample: str, buffer: int, part: str, ids: np.nd
     for task, (col, mask) in TASKS.items():
         out[task] = y[f"cell_{CELL}__{col}"].to_numpy(float)
         out[f"eligible_{task}"] = y[f"cell_{CELL}__{mask}"].astype(bool).to_numpy()
+    src.label_source.verify_counts(sample, buffer, part, int(out["eligible_presence"].sum()))
     return out
 
 

@@ -2,10 +2,12 @@
 """Cohorts: the shared train / validation rows of sample B and sample A, and the optional P1 sensitivity mode.
 
 Shared cohort = clumps eligible for BOTH the frozen catalogue loader (task label, sky region, seven physical features) and
-the image dataset (`Runs/2026-11-27_image_cutouts_v2`, sample B or A).  The membership is read verbatim (read-only) from
-`Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/shared_sets/membership.csv`; the feature rows come from the frozen loader
-(train and validation only).  `01_build_bundle.py` writes a self-contained bundle (`outputs/inputs/`) so that the fits can
-run on a machine without the repository (pt10).
+the image dataset (`Runs/2026-11-27_image_cutouts_v2`, sample B or A).  The membership is read verbatim (read-only) from the file
+of the label version (v3.2: `Runs/2026-11-29_image_catalogue_inputs_v3_2/outputs/shared_membership_v3_2.csv`; v3.1: the catalogue
+re-run's `outputs/shared_sets/membership.csv`; hash-checked against `tfc_labels`); the feature rows come from the frozen loader
+(train and validation only), pointed at the assembly of the label version by `tfc_labels` (fail closed).  `01_build_bundle.py`
+writes a self-contained bundle (`outputs/inputs_v3_2/`, legacy `outputs/inputs/` for v3.1) so that the fits can run on a machine
+without the repository (pt10); every read of a bundle re-verifies it against the receipt of the label version.
 
 P1 sensitivity (audit P1, optional): Cell D `has_detected_yso == 0` clumps whose evidence base is empty,
   mode `n_classified`          : y == 0 and N_classified == 0            (no source passed the quality gates)
@@ -24,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 import tfc_common as C
+import tfc_labels as L
 from tfc_features import BASE_FEATURES, assert_no_forbidden
 
 P1_MODES = ("none", "n_classified", "n_eligible_non_excess")
@@ -33,13 +36,19 @@ BUNDLE_META_COLUMNS = ("clump_id", "y", "component")
 
 
 # --- the frozen loader, train / validation only ---------------------------------------------------------------------
-def load_catalogue_rows(partition: str, task: str, allow_test: bool = False):
-    """Rows of the frozen loader (cell D, buffer 0, base features, complete_physical, sky region) for one task."""
+def load_catalogue_rows(partition: str, task: str, allow_test: bool = False, label_version=None):
+    """Rows of the frozen loader (cell D, buffer 0, base features, complete_physical, sky region) for one task.
+
+    The loader is pointed at the assembly of `label_version` (default: active) and what it returns is checked against the
+    receipt (`tfc_labels.verify_loader_meta`); a loader that read other labels raises `LabelReceiptError`."""
     C.check_partition(partition, allow_test)
-    data = C.load_frozen("data")
+    version = L.resolve(label_version)
+    data = C.load_frozen("data", version)
     cat_task = C.TASK_TO_CAT[task]
     X, y, ids, groups, meta = data.load_split(C.ROOT, partition, C.CELL, C.BUFFER, feature_set="base",
                                               complete_physical=True, task=cat_task)
+    L.verify_loader_meta(meta, version, partition, "presence" if task == "presence" else "other")
+    meta = {**meta, "label_version": version}
     assert tuple(X.columns) == BASE_FEATURES, "the frozen loader's columns changed"
     assert_no_forbidden(X.columns, "frozen loader output")
     frame = X.copy()
@@ -49,8 +58,12 @@ def load_catalogue_rows(partition: str, task: str, allow_test: bool = False):
     return frame, meta
 
 
-def read_membership(path=None) -> pd.DataFrame:
-    path = Path(path) if path else C.CATRERUN / "outputs" / "shared_sets" / "membership.csv"
+def read_membership(path=None, label_version=None) -> pd.DataFrame:
+    """The shared-cohort membership.  Without `path` it is the file of the label version, checked against its receipt hash."""
+    if path is None:
+        path = L.membership_path(C.ROOT, label_version)
+        L.verify_membership_file(path, label_version)
+    path = Path(path)
     m = pd.read_csv(path, dtype={"clump_id": str})
     bad = sorted(set(m["partition"]) - set(C.PARTITIONS))
     if bad:
@@ -72,27 +85,32 @@ def read_evo_stats(allowed_ids, path=None) -> pd.DataFrame:
 
 
 # --- bundle ------------------------------------------------------------------------------------------------------------
-def bundle_path(task: str, partition: str, bundle_dir=None) -> Path:
+def bundle_path(task: str, partition: str, bundle_dir=None, label_version=None) -> Path:
     C.check_partition(partition)
-    return Path(bundle_dir or C.INPUTS) / f"catalogue_{task}_{partition}.csv"
+    return Path(bundle_dir or C.inputs_dir(label_version)) / f"catalogue_{task}_{partition}.csv"
 
 
-def load_bundle_frame(task: str, partition: str, bundle_dir=None) -> pd.DataFrame:
-    """The loader rows of a task/partition from the bundle, floats read back exactly (round-trip)."""
-    path = bundle_path(task, partition, bundle_dir)
+def load_bundle_frame(task: str, partition: str, bundle_dir=None, label_version=None, verify: bool = True) -> pd.DataFrame:
+    """The loader rows of a task/partition from the bundle, floats read back exactly (round-trip).
+
+    `verify` (default True) re-checks the whole bundle against the receipt of the label version first, so a bundle of the other
+    version (or an edited file) cannot be read; only `01_build_bundle.py` turns it off, while it is still writing the bundle."""
+    if verify:
+        L.verify_bundle(bundle_dir or C.inputs_dir(label_version), label_version)
+    path = bundle_path(task, partition, bundle_dir, label_version)
     frame = pd.read_csv(path, dtype={"clump_id": str, "component": str}, float_precision="round_trip")
     assert_no_forbidden(frame.columns, f"bundle {path.name}")
     return frame
 
 
 def shared_frame(sample: str, task: str, partition: str, *, bundle_dir=None, membership=None,
-                 p1_mode: str = "none") -> pd.DataFrame:
+                 p1_mode: str = "none", label_version=None, verify: bool = True) -> pd.DataFrame:
     """Rows of one (sample, task, partition) shared cohort, optionally with the P1 exclusion applied."""
     if sample not in C.SAMPLES:
         raise ValueError(sample)
-    frame = load_bundle_frame(task, partition, bundle_dir)
+    frame = load_bundle_frame(task, partition, bundle_dir, label_version, verify=verify)
     if membership is None:
-        membership = pd.read_csv(Path(bundle_dir or C.INPUTS) / "membership.csv", dtype={"clump_id": str})
+        membership = pd.read_csv(Path(bundle_dir or C.inputs_dir(label_version)) / "membership.csv", dtype={"clump_id": str})
     ids = membership[(membership["sample"] == sample) & (membership["task"] == task) & (membership["partition"] == partition)]
     keep = frame.clump_id.isin(set(ids.clump_id))
     out = frame[keep].reset_index(drop=True)

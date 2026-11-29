@@ -1,0 +1,131 @@
+{
+  "frozen": "2026-11-29",
+  "reason": "user sign-off",
+  "run": "2026-11-28_presence_label_v3_2",
+  "recorded_by": "Claude Code, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; requested xhigh, not verified), spawned by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9. Authorship block of the run: README.md.",
+  "user_decision": "Policy v3.2 signed off by the user on 2026-11-29 in session 0e292da3-fc25-47b4-8541-9c6bec4d61b9 (\"sign off version 3.2\"); the policy was approved as a whole in one instruction. See Policies/yso_classification_policy_v3_2.md (status banner and revision history).",
+  "policy": {
+    "path": "Policies/yso_classification_policy_v3_2.md",
+    "sha256": "ab1a61205f435e574af00e829a144dafafb226b886e0dd5e3aa89fcd1486f87d",
+    "note": "Signed-off text. Only the title status, the status banner, the revision lines and the sign-off checklist ticks differ from the committed draft (HEAD sha256 e62f423c3a898ddc233fe95f15c04f0d15233dbe4a4bbe96ccc8f9ace4773e6f). The sections 'Decision requested' through 'Sign-off checklist for the user' (definitions, presence rule, S3, expected impact, verification) and 'Limits' were compared byte for byte with the committed draft: identical."
+  },
+  "pre_freeze_verification_2026_11_29": {
+    "tests_rerun": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -v -rA --no-header Runs/2026-11-28_presence_label_v3_2/tests",
+      "result": "24 passed in 174.99s (0:02:54)",
+      "tests_passed": 24,
+      "skipped_or_failed": 0,
+      "log_sha256_of_rerun_log": "e843f6e10c4f40ea10feb28ff58ecda9232a2c24d01345d65975abbc452f74fa",
+      "log_location_note": "the re-run log was not written into outputs/ (outputs are frozen as published; outputs/tests.log is the 2026-11-28 log); the passed test ids are listed here",
+      "passed_test_ids": [
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_carried_mean_mismatch_still_fails",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_class_conflict_count_columns_validate",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_class_conflict_entity_is_presence_positive_and_s3_is_never_zero",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_class_conflict_without_glimpse_or_wise_detection_is_an_input_error",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_conflict_class_without_eligibility_is_unresolved_not_positive",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_labels_differ_from_the_v3_1_rule_only_for_clumps_with_a_class_conflict_entity",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_mean_class_binary_class_and_counts_are_untouched",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_other_conflict_labels_still_withhold_and_s3_still_flips_them",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RuleTests::test_ukidss_only_clump_stays_null_guardrail",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::TransitionTests::test_transition_table_lists_exactly_the_changed_clumps",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::AssociationTests::test_recorded_source_counts_are_per_parent",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::ConfigTests::test_config_is_self_consistent_and_records_the_guardrail",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py::RealInputTests::test_all_cells_match_expected_counts_v3_1_columns_and_the_ukidss_only_guardrail",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_accepted_primary_yso_without_glimpse_or_wise_fails",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_carried_check_joins_by_id_and_rejects_missing_id",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_carried_mean_mismatch_fails_even_when_presence_counts_match",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_carried_null_mask_and_frozen_value_mismatch_fail",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_primary_rules_and_s3_on_full_synthetic_parent_set",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::PresenceTests::test_run_does_not_publish_on_carried_integrity_failure",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::AssociationTests::test_missing_detection_association_or_entity_link_fails",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::AssociationTests::test_native_id_disagreement_fails_even_with_matching_entity_links",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::AssociationTests::test_recorded_source_counts_are_per_parent_and_merge_overlapping_sources",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::AssociationTests::test_unknown_detection_survey_and_duplicate_native_keys_fail",
+        "PASSED Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py::AssociationTests::test_unknown_surveys_and_invalid_association_keys_fail"
+      ]
+    },
+    "outputs_recomputed_and_compared": {
+      "method": "every output except provenance.json and tests.log recomputed from the frozen inputs with the run's own functions, in the order of presence_label_v3_2.run(), into a scratch directory; SHA-256 compared with the published file; nothing was written under Runs/",
+      "all_identical": true,
+      "files": {
+        "cell_A_presence_labels.csv": {
+          "sha256": "28a569ad82d8f3079cc1db3afabb9884dbab53836fba0bf0b118ea6a4f431643",
+          "recomputed_identical": true
+        },
+        "cell_B_presence_labels.csv": {
+          "sha256": "e910ff73c56aa4c742a2311bbd344a68515b3bebe94f0dc7162cfd8a37a51d95",
+          "recomputed_identical": true
+        },
+        "cell_C_presence_labels.csv": {
+          "sha256": "4ec60775b25d1fa712680015e025286b26f580cdf1f1c07ae424223cb8507a6f",
+          "recomputed_identical": true
+        },
+        "cell_D_presence_labels.csv": {
+          "sha256": "447eae998d5a81961cb536de8b9a955323aa7cab420881dbd4174bda278418f7",
+          "recomputed_identical": true
+        },
+        "presence_summary.csv": {
+          "sha256": "7ccbdd41fb56ae7cdef9487e189328d676af7cd2c33bb20884be19c597a2cfd5",
+          "recomputed_identical": true
+        },
+        "zero_to_null_by_clump.csv": {
+          "sha256": "f61d5ef92938f24facf6148c54cc8212c5e707cda30c63ee3d75d718b54b0b99",
+          "recomputed_identical": true
+        },
+        "v3_1_to_v3_2_transitions_by_clump.csv": {
+          "sha256": "ed1d42ba1f36bff1ad2750dde2868391d6ab2ceb6c6a5864271a1f3529439c83",
+          "recomputed_identical": true
+        },
+        "transition_summary.csv": {
+          "sha256": "a13f60902f6757a211e5a0f77509a8d70abbfd91c5db16f9b6de3eee65d5b3d3",
+          "recomputed_identical": true
+        },
+        "verification.json": {
+          "sha256": "6bdc5f8b53451afb8ee426ab9a26aa1eecccd847a1db4cd8e6d902ef87c7ed74",
+          "recomputed_identical": true
+        },
+        "run_summary.json": {
+          "sha256": "62bb3d8afd20078b72b4c3d22b781b12f667b1888b99d12a46c498a6266ba0df",
+          "recomputed_identical": true
+        }
+      }
+    },
+    "verification_json_status": "all_match",
+    "provenance_json_hashes_rechecked": {
+      "entries_checked": 83,
+      "mismatches_other_than_the_two_below": 0,
+      "superseded_by_this_record": {
+        "Policies/yso_classification_policy_v3_2.md": {
+          "provenance_draft_sha256": "e62f423c3a898ddc233fe95f15c04f0d15233dbe4a4bbe96ccc8f9ace4773e6f",
+          "frozen_sha256": "ab1a61205f435e574af00e829a144dafafb226b886e0dd5e3aa89fcd1486f87d",
+          "why": "status text and sign-off recorded on 2026-11-29; rule text unchanged"
+        },
+        "Runs/2026-11-28_presence_label_v3_2/README.md": {
+          "provenance_draft_sha256": "d3c19765e5fb0e98ce2851b52ea1dc159821e3e16f378a7b5ec7f8e6d3388aa6",
+          "frozen_sha256": "fa550fa2ca75d7739c4c1195de73e7a05d8aeac80adf6134d47ae06e85af6eee",
+          "why": "status banner, title status and revision history edited on 2026-11-29; outputs unchanged"
+        }
+      }
+    }
+  },
+  "sha256_scope": "every file under outputs/, scripts/ and tests/, plus config.json (this file is not self-hashed). README.md is listed separately because its status and revision history may still be edited; its hash at freeze time is recorded here.",
+  "files_sha256": {
+    "Runs/2026-11-28_presence_label_v3_2/outputs/cell_A_presence_labels.csv": "28a569ad82d8f3079cc1db3afabb9884dbab53836fba0bf0b118ea6a4f431643",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/cell_B_presence_labels.csv": "e910ff73c56aa4c742a2311bbd344a68515b3bebe94f0dc7162cfd8a37a51d95",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/cell_C_presence_labels.csv": "4ec60775b25d1fa712680015e025286b26f580cdf1f1c07ae424223cb8507a6f",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/cell_D_presence_labels.csv": "447eae998d5a81961cb536de8b9a955323aa7cab420881dbd4174bda278418f7",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/presence_summary.csv": "7ccbdd41fb56ae7cdef9487e189328d676af7cd2c33bb20884be19c597a2cfd5",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/provenance.json": "0bdf3332d4e37c573c02a0961666fe404a064f597268e1b21afac6d72effcb6a",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/run_summary.json": "62bb3d8afd20078b72b4c3d22b781b12f667b1888b99d12a46c498a6266ba0df",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/tests.log": "a3bd33124134065f21d73d304526a45054068602d493622534b493912d4b84a1",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/transition_summary.csv": "a13f60902f6757a211e5a0f77509a8d70abbfd91c5db16f9b6de3eee65d5b3d3",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/v3_1_to_v3_2_transitions_by_clump.csv": "ed1d42ba1f36bff1ad2750dde2868391d6ab2ceb6c6a5864271a1f3529439c83",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/verification.json": "6bdc5f8b53451afb8ee426ab9a26aa1eecccd847a1db4cd8e6d902ef87c7ed74",
+    "Runs/2026-11-28_presence_label_v3_2/outputs/zero_to_null_by_clump.csv": "f61d5ef92938f24facf6148c54cc8212c5e707cda30c63ee3d75d718b54b0b99",
+    "Runs/2026-11-28_presence_label_v3_2/scripts/presence_label_v3_2.py": "d70a42f27dfefd11a5ff9f23f860ecc262fa005f56614549ef6ee0d1794b6d7a",
+    "Runs/2026-11-28_presence_label_v3_2/tests/test_presence_label_v3_2.py": "30715529f0b95c49bd3bfdeffc29be872636ace6d2fa35271a1bae98982973c8",
+    "Runs/2026-11-28_presence_label_v3_2/tests/test_v3_1_suite_against_v3_2.py": "58b9ca9b92999c3b9b701f1c39bb74fa712f753067e07a7d76ba7987221ccffb",
+    "Runs/2026-11-28_presence_label_v3_2/config.json": "14ce5d83a3cc4eba5aad48222457baf80a8751ae9baebe0f15449e566ed652df"
+  },
+  "readme_sha256_at_freeze": "fa550fa2ca75d7739c4c1195de73e7a05d8aeac80adf6134d47ae06e85af6eee"
+}

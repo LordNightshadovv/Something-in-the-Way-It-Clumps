@@ -1,0 +1,319 @@
+{
+ "run": "2026-11-29_round2_save_v1",
+ "stage": "probe_save",
+ "created": "2026-11-29 15:44:56 +0800",
+ "labels_version": "v3.1",
+ "test_partition_opened": false,
+ "partitions_used": [
+  "train",
+  "validation"
+ ],
+ "n_models": 9,
+ "any_check_failed": false,
+ "failed": [],
+ "environment": {
+  "captured": "2026-11-29 15:44:48 +0800",
+  "python": "3.9.18 (main, Sep 11 2023, 08:38:23) \n[Clang 14.0.6 ]",
+  "executable": "/Users/vold/opt/anaconda3/bin/python3",
+  "platform": "macOS-26.6-x86_64-i386-64bit",
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "scipy": "1.11.4",
+  "scikit-learn": "1.3.0",
+  "lightgbm": null,
+  "joblib": "1.2.0",
+  "OMP_NUM_THREADS": "2",
+  "nvidia_smi": null
+ },
+ "stack_matches_round2_probe_environment": false,
+ "round2_probe_stack": {
+  "numpy": "1.26.4",
+  "scikit-learn": "1.5.2",
+  "scipy": "1.14.1"
+ },
+ "inputs_sha256": {
+  "A_brightness.npy": "6173f4618ac9ee92e639e345656d18ada527aeea0c0c7e78df0150bcac6113a4",
+  "A_brightness_allsub.npy": "8699e4b8a969fb816d53cfcef4185cdb984dd3f4ee98ce42d67e594c27e8c185",
+  "B_brightness.npy": "b03ee88accb84b31a645a971dfb0171686e78cc71fe1836b8b470e3c462ff4df",
+  "B_brightness_allsub.npy": "60cfa580a51fe2a313c0080830a2e6d9fefeeb02f1b39f076d66d98308cfee6b",
+  "B_validity.npy": "46567dd6af1cd9dd77aa6bb0905621eddf9cc72ffb4be3a6602466b0fae2466d",
+  "B_index.csv": "44a29ab9248c5a63a33cc98f0e98413aadde730cad238f172db33e692ef21f53",
+  "B_labels.csv": "700a933cece95ebee46f1ae9477823baf352518fb9a7116acadaba3bea220120",
+  "A_index.csv": "5d41a2b639d4b434dafd3538014e3119a822d4d0b83aa28407ebb30369320b19",
+  "A_labels.csv": "674e2da8d9c6804b788431db39e065ec2e6f7b31b04253e2e41c25f8f7c8a388",
+  "membership.csv": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+  "catalogue_presence_train.csv": "4dfaa92780b1ccdedbc99484b48ae332a512dd562b1213a2e4d576b30851e665",
+  "catalogue_presence_validation.csv": "ac41566b7cf6d8ba124f11fde7eaeff2de1126794711a9050940742b45e2f201",
+  "catalogue_binary_class_train.csv": "7887973180cabe2e27a8e52711fdd09220405d841cff9888f4d63f2394d55d46",
+  "catalogue_binary_class_validation.csv": "5cd66a62d3d9a3cf437bedb3e995489834586cf3746e01f2e4b023bd797b1669",
+  "catalogue_mean_class_train.csv": "6751bab49a88faeb3ded9ecf3d14976957178873c2619efb2814b4ec26a09a15",
+  "catalogue_mean_class_validation.csv": "0129911ebd7b64fb9fe361831bcc8dfb0654471c2a7c4c2c174316e81a9aca3d"
+ },
+ "feature_files_sha256": {
+  "B_brightness.npy": "b03ee88accb84b31a645a971dfb0171686e78cc71fe1836b8b470e3c462ff4df",
+  "B_brightness_allsub.npy": "60cfa580a51fe2a313c0080830a2e6d9fefeeb02f1b39f076d66d98308cfee6b",
+  "B_validity.npy": "46567dd6af1cd9dd77aa6bb0905621eddf9cc72ffb4be3a6602466b0fae2466d",
+  "B_convnext_tiny_field.npy": "3eb4aa015dee9bd535650e6bfb1c79275a03bef2488eede45aef835c5fd6e612",
+  "B_convnext_tiny_target.npy": "3d5223e9cbb3b6a50710ecd1c636e443f532318919576f5fa340209925f5eac4",
+  "B_resnet18_field.npy": "d459fa0ff15c0bad0bc68ee596f1ff863308091f7a3954c0e964741e63d78ee3",
+  "B_resnet18_target.npy": "03e61d8ff720c166b4a30d05d13b4f2dbab78bbf9ffe6d8f8367890f9897e9ce",
+  "A_brightness.npy": "6173f4618ac9ee92e639e345656d18ada527aeea0c0c7e78df0150bcac6113a4",
+  "A_brightness_allsub.npy": "8699e4b8a969fb816d53cfcef4185cdb984dd3f4ee98ce42d67e594c27e8c185",
+  "A_resnet18_field.npy": "195cbe247bcef409d1f833f30603349fba0bf9aa668606899b45c1cc75f6c67d",
+  "A_resnet18_target.npy": "ec4eba0dfe33a08aa3fe75493379a39bcf853d940940574744afd7df3af31d30",
+  "A_convnext_tiny_field.npy": "0f98ed4967cf6f99b977c5f594dfe87b3e5dd0a97a8b1e919e539d1a4eb1fa83",
+  "A_convnext_tiny_target.npy": "d81930412ef48b089992ef3f91f7ce47a3c5af4386fd8e8987736beb36bd9697"
+ },
+ "code_sha256": {
+  "02_probe_save.py": "eece293413f3b4c3155416d2fc4b12b8d095b66ca789f9951711caa9dba34a3d",
+  "r2s_common.py": "fd873fff22eca8fc63568938de374d2b5e811f1a8eb6bfba05cd01b024960073",
+  "probe_lib.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+  "cr_common.py": "a40f6516a61ec577451845c9dbf52707073f669e2354f908242c59e3e35480f9"
+ },
+ "max_abs_diff_vs_round2_overall": 0.0056102402895494285,
+ "models": {
+  "B__brightness__brightness__none__binary_class": {
+   "group": "v1",
+   "file": {
+    "name": "B__brightness__brightness__none__binary_class.npz",
+    "sha256": "16d1d3911444ede62c492f3e09aec2ac6cb57862af7bb2ef7e648f0c6aa7563d",
+    "bytes": 7816,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.0056102402895494285,
+   "n_train": 2300,
+   "penalty": 0.001,
+   "also_registered_as": [
+    "refit_probe_own__B__binary_class__brightness"
+   ]
+  },
+  "B__convnext_tiny__field__validity__binary_class": {
+   "group": "v1",
+   "file": {
+    "name": "B__convnext_tiny__field__validity__binary_class.npz",
+    "sha256": "735df3a958f22b9a71ded31a00fdb748bba4426eca3aad49f3e1e0b858b9bcf1",
+    "bytes": 99520,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.0005241469249204211,
+   "n_train": 2300,
+   "penalty": 1.0,
+   "also_registered_as": []
+  },
+  "B__resnet18__field_target__none__presence": {
+   "group": "v1",
+   "file": {
+    "name": "B__resnet18__field_target__none__presence.npz",
+    "sha256": "ea87a12a86f690ebd3ebae15b2c641646c4f0d9e2f95b2ca32caaeef5208ce8d",
+    "bytes": 147696,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.0018912384389381809,
+   "n_train": 10835,
+   "penalty": 1.0,
+   "also_registered_as": [
+    "refit_probe_own__B__presence__resnet18"
+   ]
+  },
+  "combo_catalogue_only__B__presence": {
+   "group": "combo",
+   "file": {
+    "name": "combo_catalogue_only__B__presence.npz",
+    "sha256": "b329c7d2a2b725c1aac49405d474ea0e119af35fe23f92c1e9bc7b5a553041df",
+    "bytes": 17932,
+    "keys": [
+     "cat_median",
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.001991238781523269,
+   "n_train": 10274,
+   "penalty": 0.0001,
+   "also_registered_as": []
+  },
+  "refit_shared__B__binary_class__resnet18": {
+   "group": "shared",
+   "file": {
+    "name": "refit_shared__B__binary_class__resnet18.npz",
+    "sha256": "fc09aaeac0c3d1a0944293f1561bd4fdddd45a56d2d5352435a5cbc0a200e6fb",
+    "bytes": 129152,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.0003672319097119403,
+   "n_train": 2199,
+   "penalty": 1.0,
+   "also_registered_as": []
+  },
+  "combo_catalogue+brightness__B__binary_class": {
+   "group": "combo",
+   "file": {
+    "name": "combo_catalogue+brightness__B__binary_class.npz",
+    "sha256": "f47ceab500e54babf82e214b43192b83a2af311be18ab231ec9a3eb7df5c1cfd",
+    "bytes": 7452,
+    "keys": [
+     "cat_median",
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.004685236722763886,
+   "n_train": 2199,
+   "penalty": 0.00031622776601683794,
+   "also_registered_as": []
+  },
+  "A__resnet18__field_target__none__mean_class": {
+   "group": "v1",
+   "file": {
+    "name": "A__resnet18__field_target__none__mean_class.npz",
+    "sha256": "ad5043c2dd1520c35d93125c2a41865180dfbc6436b6d77a787b15510b17062d",
+    "bytes": 130152,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 2.886579864025407e-15,
+   "n_train": 2286,
+   "penalty": 10.0,
+   "also_registered_as": [
+    "refit_probe_own__A__mean_class__resnet18"
+   ]
+  },
+  "refit_shared__A__presence__brightness": {
+   "group": "shared",
+   "file": {
+    "name": "refit_shared__A__presence__brightness.npz",
+    "sha256": "afba32e5bfc1a622d9c0890700c70e3af4d1840e669140ec75b096d518600f8c",
+    "bytes": 17560,
+    "keys": [
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.005603844129039026,
+   "n_train": 10229,
+   "penalty": 0.0001,
+   "also_registered_as": []
+  },
+  "combo_catalogue+convnext_tiny__A__mean_class": {
+   "group": "combo",
+   "file": {
+    "name": "combo_catalogue+convnext_tiny__A__mean_class.npz",
+    "sha256": "d78ce3bbc466e1d6ce9bd7b140a8197c77bdf8ef154dda393414423962ee40a3",
+    "bytes": 191228,
+    "keys": [
+     "cat_median",
+     "coef",
+     "intercept",
+     "is_logistic",
+     "mu",
+     "n_iter",
+     "n_train",
+     "penalty",
+     "penalty_index",
+     "sd",
+     "sk_param",
+     "val_pred"
+    ]
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 1.3322676295501878e-15,
+   "n_train": 2187,
+   "penalty": 10.0,
+   "also_registered_as": []
+  }
+ }
+}

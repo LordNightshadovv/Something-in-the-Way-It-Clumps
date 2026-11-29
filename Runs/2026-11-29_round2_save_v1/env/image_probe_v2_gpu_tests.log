@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.15, pytest-8.3.4, pluggy-1.5.0 -- /home/yons/astro-probe-20261127/venv/bin/python
+rootdir: /home/yons/astro-r2save-20261129/probe_v2_gputests
+plugins: anyio-4.6.2.post1, hydra-core-1.3.2
+collecting ... collected 24 items
+
+tests_gpu/test_probe_torch_v2.py::test_gray_images_equal_v1_band_images_fake[cpu] PASSED [  4%]
+tests_gpu/test_probe_torch_v2.py::test_gray_images_equal_v1_band_images_fake[cuda] PASSED [  8%]
+tests_gpu/test_probe_torch_v2.py::test_rgb2_images_are_the_declared_stacks_fake[cpu] PASSED [ 12%]
+tests_gpu/test_probe_torch_v2.py::test_rgb2_images_are_the_declared_stacks_fake[cuda] PASSED [ 16%]
+tests_gpu/test_probe_torch_v2.py::test_clip_and_imagenet_images_stay_in_range_fake PASSED [ 20%]
+tests_gpu/test_probe_torch_v2.py::test_extract_modes_follow_the_torchvision_head_fake[cpu] PASSED [ 25%]
+tests_gpu/test_probe_torch_v2.py::test_extract_modes_follow_the_torchvision_head_fake[cuda] PASSED [ 29%]
+tests_gpu/test_probe_torch_v2.py::test_full_mask_target_equals_field_and_one_cell_mask_agrees_between_pooled_and_map_fake[cpu] PASSED [ 33%]
+tests_gpu/test_probe_torch_v2.py::test_full_mask_target_equals_field_and_one_cell_mask_agrees_between_pooled_and_map_fake[cuda] PASSED [ 37%]
+tests_gpu/test_probe_torch_v2.py::test_extract_is_deterministic_eval_only_and_leaves_parameters_unchanged_fake[cpu] PASSED [ 41%]
+tests_gpu/test_probe_torch_v2.py::test_extract_is_deterministic_eval_only_and_leaves_parameters_unchanged_fake[cuda] PASSED [ 45%]
+tests_gpu/test_probe_torch_v2.py::test_unknown_layer_norm_mode_is_rejected_fake PASSED [ 50%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[resnet18-cpu] PASSED [ 54%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[resnet18-cuda] PASSED [ 58%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[convnext_tiny-cpu] PASSED [ 62%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[convnext_tiny-cuda] PASSED [ 66%]
+tests_gpu/test_probe_torch_v2.py::test_real_convnext_pooled_mode_is_the_networks_own_head_normalisation[cpu] PASSED [ 70%]
+tests_gpu/test_probe_torch_v2.py::test_real_convnext_pooled_mode_is_the_networks_own_head_normalisation[cuda] PASSED [ 75%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[resnet18-cpu] PASSED [ 79%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[resnet18-cuda] PASSED [ 83%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[convnext_tiny-cpu] PASSED [ 87%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[convnext_tiny-cuda] PASSED [ 91%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_feature_determinism_on_one_device[resnet18] PASSED [ 95%]
+tests_gpu/test_probe_torch_v2.py::test_real_networks_feature_determinism_on_one_device[convnext_tiny] PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests_gpu/test_probe_torch_v2.py::test_gray_images_equal_v1_band_images_fake[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_gray_images_equal_v1_band_images_fake[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_rgb2_images_are_the_declared_stacks_fake[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_rgb2_images_are_the_declared_stacks_fake[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_clip_and_imagenet_images_stay_in_range_fake
+PASSED tests_gpu/test_probe_torch_v2.py::test_extract_modes_follow_the_torchvision_head_fake[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_extract_modes_follow_the_torchvision_head_fake[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_full_mask_target_equals_field_and_one_cell_mask_agrees_between_pooled_and_map_fake[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_full_mask_target_equals_field_and_one_cell_mask_agrees_between_pooled_and_map_fake[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_extract_is_deterministic_eval_only_and_leaves_parameters_unchanged_fake[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_extract_is_deterministic_eval_only_and_leaves_parameters_unchanged_fake[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_unknown_layer_norm_mode_is_rejected_fake
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[resnet18-cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[resnet18-cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[convnext_tiny-cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_gray_features_reproduce_v1_extraction[convnext_tiny-cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_convnext_pooled_mode_is_the_networks_own_head_normalisation[cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_convnext_pooled_mode_is_the_networks_own_head_normalisation[cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[resnet18-cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[resnet18-cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[convnext_tiny-cpu]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_all_representations_run_and_leave_the_weights_alone[convnext_tiny-cuda]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_feature_determinism_on_one_device[resnet18]
+PASSED tests_gpu/test_probe_torch_v2.py::test_real_networks_feature_determinism_on_one_device[convnext_tiny]
+============================== 24 passed in 6.61s ==============================
+exit status: 0

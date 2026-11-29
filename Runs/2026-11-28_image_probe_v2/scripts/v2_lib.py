@@ -154,6 +154,38 @@ def standardize_with_area(Ftr: np.ndarray, Fva: np.ndarray, Ltr: Optional[np.nda
     return ztr, zva
 
 
+def standardization_params(Ftr: Optional[np.ndarray], Ltr: Optional[np.ndarray], area: str) -> Tuple[np.ndarray, np.ndarray, float]:
+    """The training statistics ``standardize_with_area`` uses: (mean, std with 0 -> 1, area scale) of the columns of
+    ``[F, log N]`` (``log N`` last, if the area option has it).  Computed with the same calls on the same array, so they are
+    bit-identical to the ones inside ``standardize_with_area``; saved with every head so that a saved model can be applied."""
+    if area not in AREA_SCALE:
+        raise ValueError(area)
+    if AREA_SCALE[area] is None:
+        if Ftr is None or Ftr.shape[1] == 0:
+            raise ValueError("no feature column")
+        M = Ftr
+    else:
+        L = np.asarray(Ltr, dtype=np.float64).reshape(-1, 1)
+        M = L if Ftr is None or Ftr.shape[1] == 0 else np.concatenate([Ftr, L], axis=1)
+    mu = M.mean(axis=0, dtype=np.float64)
+    sd = M.std(axis=0, dtype=np.float64)
+    return mu, np.where(sd > 0, sd, 1.0), float(AREA_SCALE[area] or 1.0)
+
+
+def apply_standardization(F: Optional[np.ndarray], L: Optional[np.ndarray], mu: np.ndarray, sd: np.ndarray, area: str,
+                          area_scale: float) -> np.ndarray:
+    """Standardise rows with saved training statistics, exactly as ``standardize_with_area`` does for the validation rows."""
+    if AREA_SCALE[area] is None:
+        X = F
+    else:
+        L = np.asarray(L, dtype=np.float64).reshape(-1, 1)
+        X = L if F is None or F.shape[1] == 0 else np.concatenate([F, L], axis=1)
+    z = ((X.astype(np.float64) - mu) / sd).copy()
+    if AREA_SCALE[area] is not None:
+        z[:, -1] *= area_scale
+    return z
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # M5: bootstrap
 # --------------------------------------------------------------------------------------------------------------------

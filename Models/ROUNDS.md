@@ -9,9 +9,15 @@ Evidence level: file contents, in-file timestamps and git history as cited. Sess
 
 | Round | Folder | What changed | Why | Test partition |
 |---|---|---|---|---|
-| 1 | `round1_original_cellD_2026-11-21/` | First models: cell D, zero buffer, 14 catalogue features | First benchmark | Scored on 21 Nov (trees, neural, hand-written) and 26 Nov (TabPFN) |
-| 2 | `round2_shared_clumps_2026-11-27/` | **Only the clumps.** Restricted to clumps that also have a usable image (no holes in the target ellipse) | So that catalogue and image models are compared on the same objects | Not scored |
-| 3 | `round3_post_antigravity/` | Preprocessing and fairness fixes (SPIRE background, selection metric, penalty grid, determinism, tie rule, missingness) | Bugs and unfair comparisons found by an independent code audit on 28 Nov | Not scored; not yet trained |
+| 1 | `round1_original_cellD_2026-11-21/` | First models: cell D, zero buffer, 14 catalogue features, presence labels v3.1 | First benchmark | Scored on 21 Nov (trees, neural, hand-written) and 26 Nov (TabPFN) |
+| 2 | `round2_shared_clumps_2026-11-27/` | **Only the clumps.** Restricted to clumps that also have a usable image (no holes in the target ellipse). Labels stay v3.1 | So that catalogue and image models are compared on the same objects | Not scored |
+| 3 | `round3_post_antigravity/` | Presence labels v3.2, plus preprocessing and fairness fixes (SPIRE background in all five bands as the primary image variant, selection metric, penalty grid, determinism, tie rule, missingness) | The v3.2 label rule (signed off 29 Nov) and bugs and unfair comparisons found by an independent code audit on 28 Nov | Not scored; not yet trained |
+
+**The progression is a debugging line, not a search for better test scores** (user's framing, 29 Nov). Each step fixes a documented problem:
+
+- **Round 1 → 2 fixes the image holes.** Some clumps have no usable image, so they can't be in a matched comparison, and the catalogue models are retrained on the shared clumps. Nothing else changes, including the labels.
+- **Round 2 → 3 adopts the v3.2 presence rule and the anti-gravity fixes.** v3.2 stops withholding the presence label from clumps whose only YSO evidence is a GLIMPSE/AllWISE disagreement about Class I vs Class II. Both catalogues call it a YSO, so presence is 1. In cell D this adds 28 train and 5 validation labels and changes nothing for mean or binary class.
+- **Why round 2 stays on v3.1.** Round 2 is a re-run of a recorded v3.1 analysis, and its save-run is checked against the saved round-2 predictions. The user decided against a separate v3.2 version of round 2 to keep the line simple (29 Nov). Consequence: the round 2 → 3 step changes the presence labels and the code fixes together, so for presence the two effects aren't separated. For binary and mean class the labels are identical, so the step isolates the fixes.
 
 The short version of the scientific position:
 
@@ -133,3 +139,4 @@ Rounds 2 and 3 have to be test-scored eventually: published comparisons use test
 ## Revision history
 
 - 2026-11-29: first version (this author).
+- 2026-11-29 (later), same author: recorded the user's decisions: round 3 uses presence labels v3.2 (policy signed off), round 2 stays on v3.1, `allsub` is the primary image variant with `v1` and `nosub` as comparisons; added the debugging-progression framing to section 1.

@@ -121,12 +121,18 @@ def test_held_out_file_names_are_refused_by_the_readers(tmp_path):
         assert W.sweep_files(task) and all("test" not in p.name for *_, p in W.sweep_files(task))
 
 
-def test_bundle_and_membership_contain_only_train_and_validation():
-    m = pd.read_csv(C.INPUTS / "membership.csv")
+@pytest.mark.parametrize("version", ["v3.2", "v3.1"])
+def test_bundle_and_membership_contain_only_train_and_validation(version):
+    m = pd.read_csv(C.inputs_dir(version) / "membership.csv")
     assert set(m["partition"]) == {"train", "validation"}
-    produced = sorted(p.name for p in C.INPUTS.glob("*.csv"))
+    produced = sorted(p.name for p in C.inputs_dir(version).glob("*.csv"))
     assert produced == sorted(["catalogue_presence_train.csv", "catalogue_presence_validation.csv",
                                "catalogue_binary_class_train.csv", "catalogue_binary_class_validation.csv", "membership.csv"])
     for task in C.TASKS:
-        tr, va = K.load_bundle_frame(task, "train"), K.load_bundle_frame(task, "validation")
+        tr, va = K.load_bundle_frame(task, "train", label_version=version), K.load_bundle_frame(task, "validation", label_version=version)
         assert not set(tr.clump_id) & set(va.clump_id) and not set(tr.component) & set(va.component)
+
+
+def test_the_v3_2_membership_and_the_label_receipts_name_only_train_and_validation():
+    m = K.read_membership()                                                    # default: the membership of the active label version
+    assert set(m["partition"]) == {"train", "validation"}

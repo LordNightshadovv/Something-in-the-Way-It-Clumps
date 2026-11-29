@@ -1,0 +1,130 @@
+{
+ "run": "2026-11-29_round2_save_v1",
+ "stage": "catalogue_save",
+ "created": "2026-11-29 15:44:42 +0800",
+ "labels_version": "v3.1",
+ "test_partition_opened": false,
+ "partitions_used": [
+  "train",
+  "validation"
+ ],
+ "n_models": 4,
+ "device_override": null,
+ "any_check_failed": false,
+ "environment": {
+  "captured": "2026-11-29 15:44:38 +0800",
+  "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+  "executable": "/home/yons/astro-r2save-20261129/venv/bin/python",
+  "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "scipy": "1.11.4",
+  "scikit-learn": "1.3.0",
+  "lightgbm": "4.6.0",
+  "joblib": "1.2.0",
+  "OMP_NUM_THREADS": null,
+  "lib_lightgbm_so_sha256": "77f732793f3b723b64d461f4458e65207f58f628d0d41f04264ce7aff4abaad9",
+  "nvidia_smi": "NVIDIA GeForce RTX 3090, 570.124.06"
+ },
+ "inputs_sha256": {
+  "frozen_configs.json": "2277ca7e7aab3fa0f6e518170fcc7a56f170e73e5c31f942a7da878ef4900ec6",
+  "membership.csv": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+  "catalogue_binary_class_train.csv": "7887973180cabe2e27a8e52711fdd09220405d841cff9888f4d63f2394d55d46",
+  "catalogue_binary_class_validation.csv": "5cd66a62d3d9a3cf437bedb3e995489834586cf3746e01f2e4b023bd797b1669",
+  "catalogue_presence_train.csv": "4dfaa92780b1ccdedbc99484b48ae332a512dd562b1213a2e4d576b30851e665",
+  "catalogue_presence_validation.csv": "ac41566b7cf6d8ba124f11fde7eaeff2de1126794711a9050940742b45e2f201"
+ },
+ "input_pins_verified": true,
+ "code_sha256": {
+  "01_catalogue_save.py": "fabad93179d33ee120f7062addcf3ee56cdfe6b2fa3c0a58f4f61f4f7e79b1cb",
+  "r2s_common.py": "fd873fff22eca8fc63568938de374d2b5e811f1a8eb6bfba05cd01b024960073",
+  "frozen_model.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "cr_common.py": "a40f6516a61ec577451845c9dbf52707073f669e2354f908242c59e3e35480f9"
+ },
+ "models": {
+  "r2_catalogue_own_binary_class_lightgbm": {
+   "stem": "own__binary_class__lightgbm",
+   "files": {
+    "joblib": {
+     "name": "own__binary_class__lightgbm.joblib",
+     "sha256": "722fe3a8676de617af22cdb87ffe364d5eedcdce6fcfeb1595de89ee24cf1923",
+     "bytes": 97317
+    },
+    "lightgbm_text": {
+     "name": "own__binary_class__lightgbm.lgbm.txt",
+     "sha256": "8dde06b6e746694d76b65cb7913607b8ce597cad284d3e346d685a36dcc8f435",
+     "bytes": 93430
+    }
+   },
+   "verification_status": "ok",
+   "max_abs_diff_vs_round2": 2.203853544102685e-09,
+   "checks": {
+    "native_text_vs_in_memory": "ok",
+    "joblib_reload_vs_in_memory": "ok"
+   },
+   "n_train": 2199,
+   "n_validation": 437,
+   "device": "cuda"
+  },
+  "r2_catalogue_own_binary_class_random_forest": {
+   "stem": "own__binary_class__random_forest",
+   "files": {
+    "joblib": {
+     "name": "own__binary_class__random_forest.joblib",
+     "sha256": "547b3922c004fc1bc83d193ac3b88713afb2688753e54888955bcf15b55d0aa2",
+     "bytes": 1177781
+    }
+   },
+   "verification_status": "ok",
+   "max_abs_diff_vs_round2": 2.220446049250313e-16,
+   "checks": {
+    "joblib_reload_vs_in_memory": "ok"
+   },
+   "n_train": 2199,
+   "n_validation": 437,
+   "device": "cpu"
+  },
+  "r2_catalogue_own_presence_lightgbm": {
+   "stem": "own__presence__lightgbm",
+   "files": {
+    "joblib": {
+     "name": "own__presence__lightgbm.joblib",
+     "sha256": "84eba462cac68ebdb991447049d96b7455297168b3480fbbacd554de7c5f9728",
+     "bytes": 2250453
+    },
+    "lightgbm_text": {
+     "name": "own__presence__lightgbm.lgbm.txt",
+     "sha256": "96e41d2af0c41104ed61e13d73fcaeb9a3dfa9393924803e3a43612f2fcf409e",
+     "bytes": 2246570
+    }
+   },
+   "verification_status": "reported",
+   "max_abs_diff_vs_round2": 0.08603379884665713,
+   "checks": {
+    "native_text_vs_in_memory": "ok",
+    "joblib_reload_vs_in_memory": "ok"
+   },
+   "n_train": 10284,
+   "n_validation": 1815,
+   "device": "cuda"
+  },
+  "r2_catalogue_own_presence_random_forest": {
+   "stem": "own__presence__random_forest",
+   "files": {
+    "joblib": {
+     "name": "own__presence__random_forest.joblib",
+     "sha256": "59d3dc14545de935fa2a767a66cb136c1bf0bb8843463261477b14defd9ca585",
+     "bytes": 23227861
+    }
+   },
+   "verification_status": "ok",
+   "max_abs_diff_vs_round2": 0.0,
+   "checks": {
+    "joblib_reload_vs_in_memory": "ok"
+   },
+   "n_train": 10284,
+   "n_validation": 1815,
+   "device": "cpu"
+  }
+ }
+}

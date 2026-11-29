@@ -10,10 +10,14 @@
   6. missingness of every feature by sample / task / partition (audit M6b)
   7. P1 sensitivity row counts
   8. shared-cohort row counts against the catalogue re-run's README
-Writes outputs/audit/*.  Run:  python -B scripts/00_audit_inputs.py
+Writes outputs/audit_v3_2/* (label version v3.2, default) or outputs/audit/* (v3.1, the legacy 2026-11-28 audit).
+Run:  python -B scripts/00_audit_inputs.py [--label-version v3.1]
+Items 2 to 4 audit the week-9 sweep and the round-2 saved predictions, which do not depend on the label version; items 5 to 8 read
+the bundle and the loader of the chosen version.
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 import time
@@ -28,17 +32,14 @@ import pandas as pd
 import tfc_common as C
 import tfc_cohort as K
 import tfc_features as F
+import tfc_labels as LV
 import tfc_models as M
 import tfc_week9 as W
 from tfc_metrics import tie_flip_report
 
-AUDIT = C.OUT / "audit"
-EXPECTED_ROWS = {   # catalogue re-run README, "Shared clumps"
-    ("B", "presence", "train"): 10274, ("B", "presence", "validation"): 1806,
-    ("B", "binary_class", "train"): 2199, ("B", "binary_class", "validation"): 436,
-    ("A", "presence", "train"): 10229, ("A", "presence", "validation"): 1787,
-    ("A", "binary_class", "train"): 2187, ("A", "binary_class", "validation"): 428,
-}
+# shared-cohort sizes per label version: the receipts of `tfc_labels` (v3.1: catalogue re-run README, "Shared clumps";
+# v3.2: README of the v3.2 catalogue-input run, "Effect on the shared clump cohorts")
+EXPECTED_BY_VERSION = {v: {tuple(k.split("/")): n for k, n in LV.RECEIPTS[v]["shared_rows"].items()} for v in LV.LABEL_VERSIONS}
 REPORTED_FLIPS = {"B": 19, "A": 14}     # audit M6: exact-0.50 ties of the saved validation predictions
 
 
@@ -47,11 +48,18 @@ def log(*a):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--label-version", choices=list(LV.LABEL_VERSIONS), default=LV.DEFAULT_LABEL_VERSION)
+    ap.add_argument("--out-dir", type=Path, default=None, help="default: outputs/audit_v3_2 (v3.2) or outputs/audit (v3.1)")
+    a = ap.parse_args()
+    version = LV.set_active(a.label_version)
+    AUDIT = a.out_dir or C.audit_dir(version)
     AUDIT.mkdir(parents=True, exist_ok=True)
-    result = {}
+    bundle_receipt = LV.verify_bundle(C.inputs_dir(version), version)             # fail closed
+    result = {"label_version": version, "label_receipt": bundle_receipt}
 
     # 1 + 2 ---------------------------------------------------------------------------------------------------------
-    C.load_frozen("data"), C.load_frozen("model")
+    C.load_frozen("data", version), C.load_frozen("model")
     result["frozen_script_sha256_verified"] = C.FROZEN_SHA256
     metrics = pd.concat([W.sweep_metrics(t) for t in C.TASKS], ignore_index=True)
     metrics.to_csv(C.new_file(AUDIT / "week9_sweep_validation_metrics.csv"), index=False, float_format="%.10g")
@@ -133,14 +141,14 @@ def main():
     log("tie flips B/A:", flips["shared_B/presence/random_forest"]["n_flipped_by_ge"], flips["shared_A/presence/random_forest"]["n_flipped_by_ge"])
 
     # 5 -------------------------------------------------------------------------------------------------------------------
-    assembly_cols = list(pd.read_csv(C.ASSEMBLY_V2 / "X_train_buffer_0arcmin.csv", nrows=0).columns)
+    assembly_cols = list(pd.read_csv(C.assembly_dir(version) / "X_train_buffer_0arcmin.csv", nrows=0).columns)
     data_src = (C.frozen_path("data.py")).read_text()
     audit = {
         "assembly_X_columns_header_only": assembly_cols,
         "forbidden_columns_present_in_assembly_X": sorted(set(assembly_cols) & F.FORBIDDEN_FEATURES),
         "frozen_loader_source_mentions_forbidden": sorted(c for c in F.FORBIDDEN_FEATURES
                                                          if re.search(rf"[\"']{c}[\"']", data_src)),
-        "frozen_loader_feature_columns": list(C.load_frozen("data").BASE_FEATURES),
+        "frozen_loader_feature_columns": list(C.load_frozen("data", version).BASE_FEATURES),
         "feature_sets": {k: {"columns": list(F.get_feature_set(k)), "n": len(F.get_feature_set(k)),
                              "forbidden_present": sorted(set(F.get_feature_set(k)) & F.FORBIDDEN_FEATURES),
                              "note": F.SET_NOTES[k]} for k in F.FEATURE_SETS},
@@ -153,20 +161,20 @@ def main():
     assert all(not v["forbidden_present"] for v in audit["feature_sets"].values())
     for task in C.TASKS:
         for part in C.PARTITIONS:
-            cols = list(K.load_bundle_frame(task, part).columns)
+            cols = list(K.load_bundle_frame(task, part, label_version=version).columns)
             audit["bundle_columns"][f"{task}/{part}"] = cols
             F.assert_no_forbidden(cols, f"bundle {task}/{part}")
             assert set(F.BASE_FEATURES) <= set(cols)
     result["feature_audit"] = audit
 
     # 6 + 7 + 8 ---------------------------------------------------------------------------------------------------------------
-    mem = pd.read_csv(C.INPUTS / "membership.csv", dtype={"clump_id": str})
+    mem = pd.read_csv(C.inputs_dir(version) / "membership.csv", dtype={"clump_id": str})
     rows_m, rows_p1, rows_c = [], [], []
     for task in C.TASKS:
         for part in C.PARTITIONS:
-            frames = {"loader (all eligible)": K.load_bundle_frame(task, part)}
+            frames = {"loader (all eligible)": K.load_bundle_frame(task, part, label_version=version)}
             for s in C.SAMPLES:
-                frames[f"shared {s}"] = K.shared_frame(s, task, part, membership=mem)
+                frames[f"shared {s}"] = K.shared_frame(s, task, part, membership=mem, label_version=version)
             for name, f in frames.items():
                 for c in F.BASE_FEATURES:
                     rows_m.append({"cohort": name, "task": task, "partition": part, "feature": c, "n": len(f),
@@ -176,7 +184,7 @@ def main():
                 rows_c.append({"cohort": name, "task": task, "partition": part, "rows": len(f),
                                "positives": int((f.y == 1).sum()), "rate": float(f.y.mean()),
                                "components": int(f.component.nunique())})
-    for (s, task, part), n in EXPECTED_ROWS.items():
+    for (s, task, part), n in {(k[0], k[1], k[2]): n for k, n in EXPECTED_BY_VERSION[version].items()}.items():
         got = [r for r in rows_c if r["cohort"] == f"shared {s}" and r["task"] == task and r["partition"] == part][0]["rows"]
         assert got == n, (s, task, part, got, n)
     pd.DataFrame(rows_m).to_csv(C.new_file(AUDIT / "missingness_by_split.csv"), index=False, float_format="%.6g")
@@ -194,7 +202,7 @@ def main():
     def cohort_row(cohort, task, part):
         return [r for r in rows_c if r["cohort"] == cohort and r["task"] == task and r["partition"] == part][0]
 
-    manifest = __import__("json").loads((C.INPUTS / "bundle_manifest.json").read_text())
+    manifest = __import__("json").loads((C.inputs_dir(version) / "bundle_manifest.json").read_text())
     funnel = []
     for task in C.TASKS:
         key = {"presence": "presence_eligible", "binary_class": "binary_eligible"}[task]

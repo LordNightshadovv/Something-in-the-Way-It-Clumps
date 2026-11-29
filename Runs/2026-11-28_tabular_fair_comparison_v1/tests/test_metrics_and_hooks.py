@@ -34,8 +34,9 @@ def test_invalid_probabilities_are_refused():
 
 
 def test_image_comparators_reproduce_the_catalogue_rerun_headline_on_identical_clumps():
-    va = K.shared_frame("B", "presence", "validation")
-    img = P.image_metrics_table("B", "presence", va.clump_id.tolist(), va.y.to_numpy())
+    """Round-2 numbers: the v3.1 cohort (legacy bundle `outputs/inputs`), where the comparators cover the cohort exactly."""
+    va = K.shared_frame("B", "presence", "validation", label_version="v3.1")
+    img = P.image_metrics_table("B", "presence", va.clump_id.tolist(), va.y.to_numpy(), label_version="v3.1")
     got = img.set_index("comparator")
     assert got.loc["resnet18", "log_loss"] == pytest.approx(0.4832584062, abs=2e-9)
     assert got.loc["convnext_tiny", "log_loss"] == pytest.approx(0.4776, abs=5e-5)
@@ -45,6 +46,32 @@ def test_image_comparators_reproduce_the_catalogue_rerun_headline_on_identical_c
     # row order of the cohort and of the prediction file agree, labels equal
     raw = P.load_image_comparators("B", "presence")
     assert raw.clump_id.tolist() == va.clump_id.tolist() and np.array_equal(raw.y.to_numpy(float), va.y.to_numpy(float))
+
+
+def test_under_v3_2_the_round2_image_rows_are_scored_on_the_intersection_on_clump_id():
+    """v3.2 adds 3 presence-positive validation clumps to sample B (1,806 -> 1,809): the round-2 comparators cover the 1,806."""
+    va = K.shared_frame("B", "presence", "validation")
+    assert len(va) == 1809
+    img = P.image_metrics_table("B", "presence", va.clump_id.tolist(), va.y.to_numpy())
+    assert (img.n == 1806).all() and img.source.str.contains("round 2, v3.1 labels").all() and img.source.str.contains("1806 of 1809").all()
+    old = P.image_metrics_table("B", "presence", K.shared_frame("B", "presence", "validation", label_version="v3.1").clump_id.tolist(),
+                                K.shared_frame("B", "presence", "validation", label_version="v3.1").y.to_numpy(), label_version="v3.1")
+    for col in ("log_loss", "average_precision", "roc_auc", "brier"):          # the same clumps, the same numbers
+        np.testing.assert_allclose(img[col].to_numpy(), old[col].to_numpy(), rtol=0, atol=1e-15)
+    # an old clump missing from the round-2 source is refused; so is a missing clump that was NOT added since round 2
+    ids, y = va.clump_id.tolist(), va.y.to_numpy()
+    r2 = P.round2_clump_ids("B", "presence")
+    added = [i for i in ids if i not in r2]
+    assert len(added) == 3 and (va.set_index("clump_id").loc[added, "y"] == 1).all()
+    with pytest.raises(ValueError, match="were not added since round 2"):
+        P.intersect_on_clump_id(ids, y, [c for c in ids if c != ids[0] and c in r2], "B", "presence", "v3.2")
+    assert len(P.intersect_on_clump_id(ids, y, [c for c in ids if c in r2], "B", "presence", "v3.2")) == 1806
+    with pytest.raises(ValueError, match="were not added since round 2"):                  # v3.1: no clump may be missing
+        P.intersect_on_clump_id(ids, y, [c for c in ids if c in r2], "B", "presence", "v3.1")
+    y_bad = y.copy()
+    y_bad[ids.index(added[0])] = 0
+    with pytest.raises(ValueError, match="y != 1"):
+        P.intersect_on_clump_id(ids, y_bad, [c for c in ids if c in r2], "B", "presence", "v3.2")
 
 
 def _external_csv(tmp_path, ids, y, name="ext.csv", col="p_v2"):
@@ -100,13 +127,17 @@ def test_week9_sweep_identifies_the_logloss_optimal_settings_from_saved_validati
 
 
 def test_probe_own_training_numbers_are_reported_separately_and_match_the_rerun_secondary_rows():
-    va = K.shared_frame("B", "presence", "validation")
-    own = P.probe_own_predictions_on_shared_clumps("B", "presence", va.clump_id.tolist(), va.y.to_numpy()).set_index("comparator")
+    va = K.shared_frame("B", "presence", "validation", label_version="v3.1")
+    own = P.probe_own_predictions_on_shared_clumps("B", "presence", va.clump_id.tolist(), va.y.to_numpy(),
+                                                   label_version="v3.1").set_index("comparator")
     # catalogue re-run README, "Secondary notes", sample B presence
     assert own.loc["resnet18", "log_loss"] == pytest.approx(0.4827, abs=5e-5)
     assert own.loc["convnext_tiny", "log_loss"] == pytest.approx(0.4770, abs=5e-5)
     assert own.loc["brightness", "log_loss"] == pytest.approx(0.4705, abs=5e-5)
     assert (own.n == 1806).all()
+    va32 = K.shared_frame("B", "presence", "validation")                       # v3.2: 1,809 clumps; the probe's file lacks the 3 added ones
+    own32 = P.probe_own_predictions_on_shared_clumps("B", "presence", va32.clump_id.tolist(), va32.y.to_numpy()).set_index("comparator")
+    assert (own32.n == 1806).all() and own32.loc["resnet18", "log_loss"] == own.loc["resnet18", "log_loss"]
     head = P.probe_own_validation_headline("B", "presence").set_index("comparator")
     assert head.loc["resnet18", "log_loss"] == pytest.approx(0.4433489914, abs=1e-9)     # probe's recorded headline
     assert (head.n_val_probe_own == 2754).all() and (head.n_train_probe_own == 10835).all()

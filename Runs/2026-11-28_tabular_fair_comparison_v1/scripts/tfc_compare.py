@@ -7,6 +7,13 @@ seed-42 value (the protocol the frozen trees were reported with) and as the mean
 neural and TabPFN runs).  A comparator that has no seed (constant, brightness-only control, image probes, the linear
 models) is flagged `seed_invariant` and contributes the same fit to both aggregations.  A seeded comparator with a
 missing seed is an error, never a silent mean over fewer.
+
+Label versions (round 3).  Saved predictions carry the `label_version` they were fitted with; `collect_per_seed` refuses a sidecar of
+another version than the one being aggregated (a sidecar without the key is a pre-switch round-2 file: v3.1).  The image
+comparators of the catalogue re-run (constant, brightness, the two probes) are ROUND-2 outputs fitted and scored with v3.1 labels:
+under v3.2 their presence cohort is smaller (v3.2 adds clumps whose label moves from null to 1), so they are scored on the clumps
+common to both cohorts (`intersect_on_clump_id`: the missing ones must be exactly the clumps added since round 2, all with y = 1,
+else it raises), and `restrict` rescored tabular tables give the like-for-like comparison on that intersection.
 """
 from __future__ import annotations
 
@@ -21,6 +28,7 @@ import numpy as np
 import pandas as pd
 
 import tfc_common as C
+import tfc_labels as L
 from tfc_metrics import METRICS, EXTRA_METRICS, REPORT_METRICS, score_binary
 
 KEY = ["sample", "task", "comparator", "family", "setting", "feature_set", "p1_mode", "preprocessing"]
@@ -42,26 +50,41 @@ def pred_stem(meta: dict) -> str:
             f"__{meta['preprocessing']}__s{meta['seed']}{rep}")
 
 
-def metrics_from_prediction_file(csv_path) -> dict:
-    """Metrics of one saved prediction file, using its EXPLICIT `predicted` column as the hard label."""
+def metrics_from_prediction_file(csv_path, restrict_ids=None) -> dict:
+    """Metrics of one saved prediction file, using its EXPLICIT `predicted` column as the hard label.  `restrict_ids`: score only
+    those clumps (every one of them must be in the file)."""
     d = pd.read_csv(csv_path, dtype={"clump_id": str}, float_precision="round_trip")
+    if restrict_ids is not None:
+        keep = d["clump_id"].isin(set(restrict_ids))
+        if int(keep.sum()) != len(set(restrict_ids)):
+            raise ValueError(f"{Path(csv_path).name}: {len(set(restrict_ids)) - int(keep.sum())} requested clumps are not in the file")
+        d = d[keep]
     yhat = d["predicted"].to_numpy() if "predicted" in d.columns else None
     return score_binary(d["y"].to_numpy(), d["probability_class_1"].to_numpy(), yhat)
 
 
-def collect_per_seed(preds_dir) -> pd.DataFrame:
-    """One row per saved fit: its sidecar metadata plus metrics recomputed from the csv."""
+def collect_per_seed(preds_dir, label_version=None, restrict=None) -> pd.DataFrame:
+    """One row per saved fit: its sidecar metadata plus metrics recomputed from the csv.
+
+    `label_version` (default: active): a sidecar fitted with another version raises `LabelReceiptError`.
+    `restrict` {(sample, task): clump ids}: those fits are scored on the listed clumps only (rows carry `n_val` of the subset); fits of
+    the P1 sensitivity modes, which have their own (smaller) cohort, are never restricted."""
+    version = L.resolve(label_version)
     rows = []
     for meta_path in sorted(Path(preds_dir).glob("*.json")):
         csv_path = meta_path.with_suffix(".csv")
         if not csv_path.exists():                     # run-level notes (aliases, CUDA spread) have no prediction file
             continue
         meta = json.loads(meta_path.read_text())
-        s = metrics_from_prediction_file(csv_path)
+        got = meta.get("label_version", "v3.1")       # a sidecar of the pre-switch harness (2026-11-28) is a v3.1 file
+        if got != version:
+            raise L.LabelReceiptError(f"{meta_path.name} was fitted with label_version {got}, this aggregation is {version}")
+        ids = (restrict or {}).get((meta.get("sample"), meta.get("task"))) if meta.get("p1_mode", "none") == "none" else None   # P1 fits have their own cohort
+        s = metrics_from_prediction_file(csv_path, ids)
         rows.append({**{k: meta.get(k) for k in KEY}, "seed": meta.get("seed"), "repeat": meta.get("repeat", 0),
                      "seed_invariant": bool(meta.get("seed_invariant", False)), "n_train": meta.get("n_train"),
-                     "n_val": meta.get("n_val"), "train_base_rate": meta.get("train_base_rate"),
-                     "val_base_rate": meta.get("val_base_rate"), "device": meta.get("device"), **s})
+                     "n_val": meta.get("n_val") if ids is None else len(ids), "train_base_rate": meta.get("train_base_rate"),
+                     "val_base_rate": meta.get("val_base_rate"), "device": meta.get("device"), "label_version": got, **s})
     if not rows:
         raise FileNotFoundError(f"no prediction sidecars in {preds_dir}")
     return pd.DataFrame(rows)
@@ -111,6 +134,38 @@ def aggregate_matched_seeds(per_seed: pd.DataFrame, seeds=C.SEEDS, main_seed: in
 # --- image-probe comparators on the identical validation clumps ------------------------------------------------------------
 def image_prediction_path(sample: str, task: str) -> Path:
     return C.CATRERUN / "outputs" / "predictions" / f"{sample}__{task}_shared_validation_predictions.csv"
+
+
+def round2_clump_ids(sample: str, task: str, partition: str = "validation") -> set:
+    """Clump ids of the round-2 (label version v3.1) shared cohort, from the catalogue re-run's membership file (hash-checked)."""
+    path = L.membership_path(C.ROOT, "v3.1")
+    L.verify_membership_file(path, "v3.1")
+    m = pd.read_csv(path, dtype={"clump_id": str})
+    return set(m[(m["sample"] == sample) & (m["task"] == task) & (m["partition"] == partition)].clump_id)
+
+
+def intersect_on_clump_id(shared_ids, shared_y, source_ids, sample: str, task: str, label_version=None):
+    """Positions (in `shared_ids`) of the clumps that a round-2 source covers, for comparing round-2 outputs with the cohort of
+    `label_version`.  Under v3.1 the source must cover the cohort exactly.  Under v3.2 the clumps the source lacks must be exactly
+    those added since round 2 (not in the round-2 membership) and all have y = 1; anything else raises.  Returns an index array."""
+    version = L.resolve(label_version)
+    shared_ids = list(shared_ids)
+    have = set(source_ids)
+    missing = [i for i, c in enumerate(shared_ids) if c not in have]
+    if version == "v3.1":
+        allowed = []
+    else:
+        r2 = round2_clump_ids(sample, task)
+        allowed = [i for i, c in enumerate(shared_ids) if c not in r2]
+    if not set(missing) <= set(allowed):
+        raise ValueError(f"{sample}/{task}: {len(set(missing) - set(allowed))} clumps of the cohort are missing from the round-2 source and "
+                         f"were not added since round 2")
+    if len(have - set(shared_ids)):
+        raise ValueError(f"{sample}/{task}: the round-2 source has {len(have - set(shared_ids))} clumps outside the cohort")
+    y = np.asarray(shared_y, dtype=float)
+    if missing and not (y[missing] == 1).all():
+        raise ValueError(f"{sample}/{task}: a clump added since round 2 has y != 1")
+    return np.asarray([i for i in range(len(shared_ids)) if i not in set(missing)], dtype=int)
 
 
 def load_image_comparators(sample: str, task: str, path=None) -> pd.DataFrame:
@@ -175,23 +230,37 @@ def load_external_comparator(label: str, path, column, shared_ids, shared_y) -> 
     return d[column].astype(float).rename(label)
 
 
-def image_metrics_table(sample: str, task: str, shared_ids, shared_y, external=()) -> pd.DataFrame:
-    """Metrics of the image comparators (and external ones) on exactly the shared validation clumps."""
+def image_metrics_table(sample: str, task: str, shared_ids, shared_y, external=(), label_version=None, subset_ids=None) -> pd.DataFrame:
+    """Metrics of the image comparators (and external ones).
+
+    The catalogue re-run's comparators are round-2 outputs (v3.1 labels): they are scored on the clumps they share with the cohort
+    (all of it under v3.1; under v3.2 the cohort minus the clumps added since round 2, `intersect_on_clump_id`) and the row's `n`
+    says how many.  External comparators (image_probe_v2 ...) must cover EXACTLY the cohort; `subset_ids` (optional) then scores
+    them on that subset only, for the like-for-like table on the round-2 intersection."""
+    version = L.resolve(label_version)
+    shared_ids, shared_y = list(shared_ids), np.asarray(shared_y)
     img = load_image_comparators(sample, task)
-    if list(img["clump_id"]) != list(shared_ids):
-        img = img.set_index("clump_id").loc[list(shared_ids)].reset_index()
-    if not np.array_equal(img["y"].to_numpy(float), np.asarray(shared_y, float)):
+    keep = intersect_on_clump_id(shared_ids, shared_y, img["clump_id"], sample, task, version)
+    ids_in = [shared_ids[i] for i in keep]
+    img = img.set_index("clump_id").loc[ids_in].reset_index()
+    if not np.array_equal(img["y"].to_numpy(float), np.asarray(shared_y, float)[keep]):
         raise ValueError("image comparator labels differ from the shared cohort's")
+    note = "" if len(keep) == len(shared_ids) else f"; round-2 clumps only: {len(keep)} of {len(shared_ids)} clumps of the {version} cohort"
     rows = []
     for key, (label, _) in IMAGE_COMPARATORS.items():
         s = score_binary(img["y"].to_numpy(), img[key].to_numpy())
         rows.append({"sample": sample, "task": task, "comparator": key, "label": label, "source": "catalogue_rerun_shared_v1 "
-                     "(refit on shared-train)", "seed_invariant": True, **s})
+                     f"(round 2, v3.1 labels, refit on shared-train){note}", "seed_invariant": True, **s})
+    pos = None if subset_ids is None else [shared_ids.index(c) for c in subset_ids]
     for label, path, column in external:
         p = load_external_comparator(label, path, column, shared_ids, shared_y)
-        s = score_binary(np.asarray(shared_y), p.to_numpy())
+        y_e, p_e = np.asarray(shared_y), p.to_numpy()
+        if pos is not None:
+            y_e, p_e = y_e[pos], p_e[pos]
+        s = score_binary(y_e, p_e)
         rows.append({"sample": sample, "task": task, "comparator": f"external:{label}", "label": label,
-                     "source": f"external hook: {Path(path).name}", "seed_invariant": True, **s})
+                     "source": f"external hook: {Path(path).name}" + ("" if pos is None else f"; subset of {len(pos)} clumps"),
+                     "seed_invariant": True, **s})
     return pd.DataFrame(rows)
 
 
@@ -310,14 +379,18 @@ def probe_own_validation_headline(sample: str, task: str, path=None) -> pd.DataF
     return pd.DataFrame(rows)
 
 
-def probe_own_predictions_on_shared_clumps(sample: str, task: str, shared_ids, shared_y, path=None) -> pd.DataFrame:
-    """The probe's saved validation predictions (fitted on the probe's OWN training clumps) restricted to the shared
-    validation clumps, scored with this run's metrics (secondary: not a shared-train refit)."""
+def probe_own_predictions_on_shared_clumps(sample: str, task: str, shared_ids, shared_y, path=None, label_version=None) -> pd.DataFrame:
+    """The probe's saved validation predictions (fitted on the probe's OWN training clumps, v3.1 labels) restricted to the shared
+    validation clumps, scored with this run's metrics (secondary: not a shared-train refit).  Under v3.2 the clumps added since
+    round 2 are absent from the probe's file and are left out (`intersect_on_clump_id`); the rows' `n` says how many remain."""
     path = Path(path) if path else C.PROBE_RUN / "outputs" / f"val_predictions_{sample}_{task}.csv"
     d = pd.read_csv(path, dtype={"clump_id": str}, float_precision="round_trip").set_index("clump_id")
-    missing = set(shared_ids) - set(d.index)
+    shared_ids, shared_y = list(shared_ids), np.asarray(shared_y)
+    have = set(d.index)
+    missing = [c for c in shared_ids if c not in have]
     if missing:
-        raise ValueError(f"{len(missing)} shared validation clumps are absent from {path.name}")
+        keep = intersect_on_clump_id(shared_ids, shared_y, [c for c in shared_ids if c in have], sample, task, label_version)
+        shared_ids, shared_y = [shared_ids[i] for i in keep], shared_y[keep]
     d = d.loc[list(shared_ids)]
     if np.max(np.abs(d["y"].to_numpy(float) - np.asarray(shared_y, float))) > 5e-10:     # the probe's csv is rounded to 10 decimals
         raise ValueError("labels of the probe's predictions differ from the shared cohort's")

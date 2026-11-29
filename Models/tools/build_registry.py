@@ -4,6 +4,9 @@
 Usage (from anywhere; paths resolve from this file):
     python3 Models/tools/build_registry.py            # verify, then (re)write Models/registry.csv
     python3 Models/tools/build_registry.py --check    # verify and compare with the committed registry.csv; write nothing
+    python3 Models/tools/build_registry.py --round2-saved [--check]
+                                                      # AFTER the round-2 save-run (Runs/2026-11-29_round2_save_v1) and its FROZEN.json:
+                                                      # register the saved round-2 models instead of the "not_saved" rows (off by default)
 
 What it verifies (exit status 1 on any failure, nothing is written on failure):
   * every weight file stored under Models/ is byte-identical (SHA-256 and size) to its source under Runs/;
@@ -12,7 +15,8 @@ What it verifies (exit status 1 on any failure, nothing is written on failure):
   * external hashes (TabPFN checkpoints, ImageNet backbones) are read from the run files that record them and
     cross-checked against the second run record where one exists;
   * every file under Models/ larger than 5 MiB is git-ignored (such files travel in a release asset set);
-  * every "not_saved" row points at an existing evidence file in Runs/.
+  * every "not_saved" row points at an existing evidence file in Runs/;
+  * with --round2-saved: every file listed in Models/round2_shared_clumps_2026-11-27/FROZEN.json exists and still has its recorded SHA-256 and size.
 
 It never loads, unpickles or executes a model file: only bytes are read. Standard library only.
 """
@@ -45,6 +49,8 @@ W9 = "Runs/2026-11-21_week9_maruccia"
 TABPFN = "Runs/2026-11-26_tabpfn_v2/outputs"
 P1 = "Runs/2026-11-27_image_probe_v1/outputs"
 CR = "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs"
+R2 = "Models/round2_shared_clumps_2026-11-27"
+R2_FROZEN = f"{R2}/FROZEN.json"         # written by Runs/2026-11-29_round2_save_v1/scripts/03_finalize.py --write-frozen
 
 # ---------------------------------------------------------------------------------------------------------
 # Declarative spec.  Task names are normalised to presence / binary_class / mean_class everywhere
@@ -119,6 +125,7 @@ class Builder:
         self.rows: list[dict] = []
         self.errors: list[str] = []
         self.verified_copies = 0
+        self.round2_registered: set[str] = set()
 
     def err(self, msg: str):
         self.errors.append(msg)
@@ -145,6 +152,34 @@ class Builder:
         self.rows.append(row(round=rnd, model_id=model_id, family=family, task=task, cohort=cohort,
                              models_path=models_path, source_path=source_path, sha256=h_m, bytes=b_m,
                              storage=RELEASE_PENDING if big else "git", status=status, notes=notes))
+
+    # -- round 2 models written by the save-run (not copies of anything in Runs/) -------------------------
+    def saved_round2(self, *, model_id, family, task, cohort, source_path, entry, notes):
+        """A round-2 model whose weights were saved by Runs/2026-11-29_round2_save_v1.  The file must exist and hash to the value
+        FROZEN.json recorded when the models were frozen; every further file of the entry (native text, sidecar) is checked too."""
+        mp = entry["models_path"]
+        if not (ROOT / source_path).exists():
+            self.err(f"missing evidence file: {source_path}")
+        bad = False
+        for relpath, rec in entry["files"].items():
+            fp = ROOT / relpath
+            if not fp.is_file():
+                self.err(f"missing saved round-2 file: {relpath}")
+                bad = True
+            elif sha256_file(fp) != rec["sha256"] or fp.stat().st_size != rec["bytes"]:
+                self.err(f"saved round-2 file changed since FROZEN.json: {relpath}")
+                bad = True
+        if mp not in entry["files"]:
+            self.err(f"FROZEN.json entry of {model_id} does not list its main file {mp}")
+            bad = True
+        if bad:
+            return
+        main = entry["files"][mp]
+        self.round2_registered.add(model_id)
+        self.rows.append(row(round="2", model_id=model_id, family=family, task=task, cohort=cohort, models_path=mp,
+                             source_path=source_path, sha256=main["sha256"], bytes=main["bytes"],
+                             storage=RELEASE_PENDING if main["bytes"] > BIG_BYTES else "git", status="validation_only",
+                             notes=notes + " " + entry.get("registry_note", "")))
 
     # -- external ---------------------------------------------------------------------------------------
     def external(self, *, rnd, model_id, family, task, cohort, source_path, sha, nbytes, status, notes):
@@ -181,7 +216,21 @@ def parse_tabpfn(b: Builder):
     return out
 
 
-def build() -> Builder:
+def load_round2_frozen() -> dict:
+    """Models/round2_shared_clumps_2026-11-27/FROZEN.json -> {registry model_id: entry}; exits with a clear message if it is absent."""
+    p = ROOT / R2_FROZEN
+    if not p.is_file():
+        raise SystemExit(f"--round2-saved needs {R2_FROZEN}, written by the save-run's 03_finalize.py --write-frozen (not found)")
+    data = json.loads(p.read_text())
+    if data.get("round") != 2 or data.get("test_partition_opened") is not False or "models" not in data:
+        raise SystemExit(f"{R2_FROZEN} is not a round-2 FROZEN.json (round / test_partition_opened / models)")
+    if data.get("partial"):
+        print(f"WARNING: {R2_FROZEN} is PARTIAL (a smoke run): only the models it lists are registered; do not commit the result", file=sys.stderr)
+    return data["models"]
+
+
+def build(round2_saved: dict | None = None) -> Builder:
+    """round2_saved: {model_id: FROZEN.json entry} to register the saved round-2 models; None keeps the 'not_saved' rows."""
     b = Builder()
 
     # ---- frozen snapshot sanity (SHA256.json, symlink) ----------------------------------------------------
@@ -278,6 +327,13 @@ def build() -> Builder:
         b.err(f"expected 18 cat_preds json files, found {len(cat_json)}")
     for p in cat_json:
         cohort, task, fam = p.stem.split("__")
+        if round2_saved and f"r2_catalogue_{cohort}_{task}_{fam}" in round2_saved:
+            b.saved_round2(model_id=f"r2_catalogue_{cohort}_{task}_{fam}", family=fam, task=task, cohort=cohort, source_path=rel(p),
+                           entry=round2_saved[f"r2_catalogue_{cohort}_{task}_{fam}"],
+                           notes=("Refit by Runs/2026-11-29_round2_save_v1 with the frozen round-1 configuration and seed 42 (labels v3.1) "
+                                  "on the inputs of Runs/2026-11-27_catalogue_rerun_shared_v1, then saved (joblib pickle: load only after "
+                                  "checking this SHA-256; LightGBM models also as native text). Validation only."))
+            continue
         b.unsaved(rnd="2", model_id=f"r2_catalogue_{cohort}_{task}_{fam}", family=fam, task=task, cohort=cohort,
                   source_path=rel(p), storage="not_saved", status="validation_only",
                   notes=("Fitted in Runs/2026-11-27_catalogue_rerun_shared_v1 but the model object was not saved; only validation predictions and "
@@ -290,6 +346,13 @@ def build() -> Builder:
         meta = json.loads(p.read_text())
         sample, net, fset, validity, task = p.stem.split("__")
         fam = "ridge_probe" if task == "mean_class" else "logistic_probe"
+        if round2_saved and f"r2_probe_v1_{p.stem}" in round2_saved:
+            b.saved_round2(model_id=f"r2_probe_v1_{p.stem}", family=fam, task=task, cohort=f"image_{sample}", source_path=rel(p),
+                           entry=round2_saved[f"r2_probe_v1_{p.stem}"],
+                           notes=(f"net={net}, feature_set={fset}, validity={validity}. Refit by Runs/2026-11-29_round2_save_v1 at the penalty "
+                                  "selected in image probe v1 on the probe's own training clumps and saved as numeric .npz (coef, intercept, "
+                                  "mu, sd; np.load(allow_pickle=False)). Validation only."))
+            continue
         b.unsaved(rnd="2", model_id=f"r2_probe_v1_{p.stem}", family=fam, task=task, cohort=f"image_{sample}",
                   source_path=rel(p), storage="not_saved", status="validation_only",
                   notes=(f"net={net}, feature_set={fset}, validity={validity}. Only the validation predictions for each penalty on the grid and "
@@ -304,9 +367,20 @@ def build() -> Builder:
         task = [x for x in parts if x in ("presence", "binary_class", "mean_class")][0]
         fam = "ridge_probe" if task == "mean_class" else "logistic_probe"
         sample = [x for x in parts if x in ("A", "B")][0]
+        if round2_saved and f"r2_catrerun_{p.stem}" in round2_saved:
+            b.saved_round2(model_id=f"r2_catrerun_{p.stem}", family=fam, task=task, cohort=f"shared_{sample}", source_path=rel(p),
+                           entry=round2_saved[f"r2_catrerun_{p.stem}"],
+                           notes=("Probe refit of Runs/2026-11-27_catalogue_rerun_shared_v1 repeated by Runs/2026-11-29_round2_save_v1 and "
+                                  "saved as numeric .npz (coef, intercept, mu, sd; np.load(allow_pickle=False)). Validation only."))
+            continue
         b.unsaved(rnd="2", model_id=f"r2_catrerun_{p.stem}", family=fam, task=task, cohort=f"shared_{sample}",
                   source_path=rel(p), storage="not_saved", status="validation_only",
                   notes="Probe refit on the shared clumps in Runs/2026-11-27_catalogue_rerun_shared_v1; only predictions kept, weights not saved.")
+
+    if round2_saved:
+        unknown = sorted(set(round2_saved) - b.round2_registered)
+        if unknown:
+            b.err(f"FROZEN.json lists {len(unknown)} model(s) the registry has no round-2 row for (or whose files failed verification): {unknown[:5]}")
 
     # ---- round 3: placeholders (not yet trained) -----------------------------------------------------------
     for key, fam, desc in ROUND3_CATALOGUE:
@@ -353,9 +427,12 @@ def render(rows: list[dict]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="verify and compare with the existing registry.csv; write nothing")
+    ap.add_argument("--round2-saved", action="store_true",
+                    help="register the saved round-2 models listed in Models/round2_shared_clumps_2026-11-27/FROZEN.json "
+                         "(after the save-run) instead of the 'not_saved' rows; default off")
     args = ap.parse_args()
 
-    b = build()
+    b = build(load_round2_frozen() if args.round2_saved else None)
     check_models_tree(b)
     if b.errors:
         print("VERIFICATION FAILED:", file=sys.stderr)

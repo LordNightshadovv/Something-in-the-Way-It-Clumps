@@ -1,4 +1,4 @@
-# YSO label policy v3.2 — class-conflict entities count as presence-positive (DRAFT)
+# YSO label policy v3.2 — class-conflict entities count as presence-positive (SIGNED OFF 2026-11-29)
 
 Authoring agent/tool: Claude Code, desktop app (Code tab), Claude Sonnet subagent spawned by the primary assistant.
 Model / reasoning effort: claude-sonnet-5-5 (as stated in the subagent's environment) / requested xhigh by the supervisor; the effective setting was not verified.
@@ -7,9 +7,11 @@ Source chat/session: 370456ee-1698-4ac0-bca7-58d32681e106 (parent session).
 Contributors and roles: Claude Sonnet subagent drafted this amendment and implemented and ran the supporting run `Runs/2026-11-28_presence_label_v3_2/`. The user directed the P3 direction (class-conflict entities count as presence-positive; mean and binary class untouched; the UKIDSS-only null rule preserved) in the 2026-11-28 remediation prompt, which Antigravity drafted from its independent audit at the user's request (Antigravity session 5916cdc6-4e1b-4583-b79a-1dac6cea9f1e). The Claude primary assistant (session above) relayed the task brief.
 Independence: same-agent drafting and implementation; not an independent review and not a scientific validation.
 Attribution evidence: spawn brief and write records of the current session; model identifier taken from the subagent's own environment statement, not independently verified.
-Revision history: 2026-11-28, Claude Sonnet subagent: initial draft.
+Revision history: 2026-11-28, Claude Sonnet subagent: initial draft. 2026-11-29, Claude Code primary assistant (claude-opus-5-5, session 0e292da3-fc25-47b4-8541-9c6bec4d61b9): recorded the user's sign-off; rule text unchanged.
 
-> **Status: DRAFT — AWAITING USER SIGN-OFF. Not frozen. Not authorized for downstream use.**
+> **Status: SIGNED OFF by the user on 2026-11-29** (in Claude Code session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`: "sign off version 3.2"). Authorized for downstream use: a model-ready assembly v3 and the round-3 training runs consume these labels. Round 2 (and its save-run) stays on v3.1, because it is a re-run of a v3.1 analysis. The run outputs are frozen by a hash record written after sign-off (see the run README). The rule text below is unchanged from the 2026-11-28 draft.
+>
+> Original draft status (kept for the record): DRAFT — AWAITING USER SIGN-OFF.
 > Nothing in `Runs/2026-11-28_presence_label_v3_2/` replaces v3.1 outputs or any frozen file. Until the user signs off, the model-ready assembly and every model run keep using the v3.1 labels. No model has been trained or scored on the v3.2 labels.
 
 ## Decision requested
@@ -89,10 +91,10 @@ Downstream consequence, if signed off: the presence-eligible row count rises by 
 
 ## Sign-off checklist for the user
 
-- [ ] Approve counting count-eligible `classification_conflict_class` entities as presence-positive (rule 1).
-- [ ] Confirm the S3 reading above (class-conflict clumps never 0; other conflict-only clumps still flipped by S3).
-- [ ] Confirm that `N_YSO`, `mean_class` and `binary_class` stay untouched.
-- [ ] Decide whether to authorize a model-ready assembly v3 consuming these labels (not done).
+- [x] Approve counting count-eligible `classification_conflict_class` entities as presence-positive (rule 1).
+- [x] Confirm the S3 reading above (class-conflict clumps never 0; other conflict-only clumps still flipped by S3).
+- [x] Confirm that `N_YSO`, `mean_class` and `binary_class` stay untouched.
+- [x] Decide whether to authorize a model-ready assembly v3 consuming these labels: authorized 2026-11-29 (the user asked for the training pipelines to move to v3.2).
 
 ## Limits
 
@@ -101,3 +103,4 @@ No physical-membership claim, completeness claim or model result is implied. Bot
 ## Revision history
 
 - 2026-11-28, Claude Sonnet subagent: initial v3.2 draft.
+- 2026-11-29, Claude Code primary assistant: user sign-off recorded (status, checklist); no rule changed. The user approved the policy as a whole in one instruction; the four checklist items were ticked on that basis.

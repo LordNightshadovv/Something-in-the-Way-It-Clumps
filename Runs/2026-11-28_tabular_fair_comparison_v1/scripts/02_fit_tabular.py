@@ -10,6 +10,16 @@ Feature sets: full, no_midir_derived (== herschel_only), herschel_photometry_onl
 Outputs: <out-dir>/<stem>.csv (clump_id, y, probability_class_1, predicted) and <stem>.json (sidecar).  Nothing is
 overwritten (`--resume` re-uses finished files).  Train and validation only; no held-out file exists in the bundle.
 
+Label version (round 3).  `--label-version v3.2` (the default, `tfc_labels.DEFAULT_LABEL_VERSION`) or `v3.1` (round 2, for
+comparison).  The bundle directory is checked against the receipt of that version BEFORE anything is fitted (fail closed: a bundle
+of the other version, an edited file or a missing manifest stops the run), and every sidecar records the version and the receipt.
+Directories default per version: v3.2 `outputs/inputs_v3_2`, `outputs/preds_v3_2`; v3.1 the legacy `outputs/inputs`, `outputs/preds`.
+
+Models.  Every fitted model is saved (`tfc_modelio`): LightGBM as native text AND joblib, forests as joblib, linear models as
+allow_pickle-free `.npz`, each with a json sidecar, plus `manifest.csv` (SHA-256 per file).  Default directory
+`Models/round3_post_antigravity/catalogue/<run-id>/` for a real run (default `--out-dir`); `--smoke` or a non-default `--out-dir`
+writes `<out-dir>/saved_models` instead, and `--smoke` refuses any directory named `Models`.
+
 Examples (see outputs/PLAN.md):
   python -B scripts/02_fit_tabular.py --comparators rf_frozen rf_logloss_optimal linear_l2_plain linear_l2_missing_ind
   python -B scripts/02_fit_tabular.py --comparators lgbm_frozen lgbm_logloss_optimal --device cpu --jobs 4      # pt10
@@ -36,7 +46,9 @@ import tfc_common as C
 import tfc_cohort as K
 import tfc_compare as P
 import tfc_features as F
+import tfc_labels as LV
 import tfc_linear as L
+import tfc_modelio as MIO
 import tfc_models as M
 from tfc_metrics import n_ties
 
@@ -99,13 +111,38 @@ def main():
     ap.add_argument("--cuda-repeats", type=int, default=1, help="repeats per (config, seed); >= 3 required for cuda")
     ap.add_argument("--cpu-repeats", type=int, default=1, help="CPU determinism check: >1 asserts bit-identical repeats")
     ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--bundle-dir", type=Path, default=C.INPUTS)
-    ap.add_argument("--out-dir", type=Path, default=C.OUT / "preds")
+    ap.add_argument("--label-version", choices=list(LV.LABEL_VERSIONS), default=LV.DEFAULT_LABEL_VERSION,
+                    help="presence-label version: v3.2 (round 3, default) or v3.1 (round 2); the bundle must be of this version")
+    ap.add_argument("--bundle-dir", type=Path, default=None, help="default: outputs/inputs_v3_2 (v3.2) or outputs/inputs (v3.1)")
+    ap.add_argument("--out-dir", type=Path, default=None, help="default: outputs/preds_v3_2 (v3.2) or outputs/preds (v3.1)")
     ap.add_argument("--resume", action="store_true", help="skip jobs whose files exist instead of refusing")
+    ap.add_argument("--smoke", action="store_true", help="a smoke run: needs an explicit --out-dir, refuses a 'Models' directory")
+    ap.add_argument("--models-dir", type=Path, default=None, help="where to save the fitted models (see the module docstring)")
+    ap.add_argument("--run-id", default=None, help="name of the model directory below Models/.../catalogue/")
+    ap.add_argument("--no-save-models", action="store_true", help="do not save models (smoke runs / non-default --out-dir only)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
+    version = LV.set_active(a.label_version)
+    out_dir_is_default = a.out_dir is None
+    if a.smoke and out_dir_is_default:
+        sys.exit("--smoke needs an explicit --out-dir (smoke results never go to the default prediction directory)")
+    if a.no_save_models and out_dir_is_default and not a.smoke:
+        sys.exit("--no-save-models is refused for a run into the default prediction directory: every fitted model of a real run is saved")
+    a.bundle_dir = a.bundle_dir or C.inputs_dir(version)
+    a.out_dir = a.out_dir or C.preds_dir(version)
+    if a.smoke and a.out_dir.resolve() in (C.preds_dir("v3.2").resolve(), C.preds_dir("v3.1").resolve()):
+        sys.exit("--smoke may not write into a default prediction directory (outputs/preds_v3_2, outputs/preds): use a scratch --out-dir")
+    run_id = a.run_id or MIO.default_run_id(version)
+    save_models = not a.no_save_models
+    models_dir = MIO.resolve_models_dir(a.models_dir, smoke=a.smoke, out_dir=a.out_dir, out_dir_is_default=out_dir_is_default,
+                                        run_id=run_id) if save_models else None
+
     n_repeats = M.require_cuda_repeats(a.device, a.cuda_repeats if a.device == "cuda" else a.cpu_repeats)
+    label_receipt = LV.verify_bundle(a.bundle_dir, version)                       # fail closed: wrong / edited bundle stops here
+    log(f"label_version {version}: bundle {a.bundle_dir} verified against the receipt "
+        f"(assembly summary {label_receipt['assembly_summary_sha256'][:12]}..., membership {label_receipt['membership_sha256'][:12]}...)")
+    inputs_sha = {**label_receipt["bundle_files"], "bundle_manifest.json": label_receipt["bundle_manifest_sha256"]}
     sets, notes = canonical_sets(a.feature_sets)
     for s in sets:
         F.get_feature_set(s)                                 # forbidden-column assertion
@@ -137,6 +174,7 @@ def main():
                                         continue
                                     jobs.append((sample, task, comp, fs, p1, seed, rep))
     log(f"{len(jobs)} fits planned; aliases: {notes}")
+    log("models: " + (f"saved to {models_dir}" if save_models else "NOT saved (--no-save-models)"))
     if a.dry_run:
         for j in jobs[:12]:
             print(j)
@@ -163,13 +201,14 @@ def main():
             cache[key] = (tr, va)
         return cache[key]
 
-    pending_repeats, determinism = {}, {}
+    pending_repeats, determinism, n_saved = {}, {}, 0
     for sample, task, comp, fs, p1, seed, rep in jobs:
         tr, va = frames(sample, task, p1)
         meta = job_meta(sample, task, comp, fs, p1, seed if seed is not None else 0, rep,
                         n_train=int(len(tr)), n_val=int(len(va)), train_base_rate=float(tr.y.mean()),
                         val_base_rate=float(va.y.mean()), features=list(F.get_feature_set(fs)),
-                        device=a.device if M.COMPARATOR_FAMILY.get(comp) == "lightgbm" else "cpu", jobs=a.jobs)
+                        device=a.device if M.COMPARATOR_FAMILY.get(comp) == "lightgbm" else "cpu", jobs=a.jobs,
+                        label_version=version, label_receipt=label_receipt, smoke=bool(a.smoke))
         meta["seed"] = None if meta["seed_invariant"] else int(seed)
         stem = P.pred_stem({**meta, "seed": meta["seed"] if meta["seed"] is not None else "NA"})
         csv_path, json_path = a.out_dir / f"{stem}.csv", a.out_dir / f"{stem}.json"
@@ -182,6 +221,9 @@ def main():
                     continue
         if csv_path.exists() or json_path.exists():
             if a.resume and csv_path.exists() and json_path.exists():
+                if save_models and not (models_dir / f"{stem}.json").exists():
+                    raise RuntimeError(f"{stem}: predictions exist but no saved model in {models_dir}: it was fitted without saving; "
+                                       "use a new --out-dir (every fitted model of a real run must be saved)")
                 log("skip (exists)", stem)
                 continue
             raise FileExistsError(f"{stem} exists; use --resume or choose a new --out-dir")
@@ -218,11 +260,21 @@ def main():
                     raise RuntimeError(f"CPU LightGBM is not deterministic for {stem}: max diff "
                                        f"{np.max(np.abs(pending_repeats[key] - p)):.3g}")
                 continue                                       # repeats beyond the first are checks, not outputs
+        if save_models:                       # models first: a prediction file on disk implies that its model is saved
+            saved = (MIO.save_linear(model, meta, models_dir, stem, overwrite=a.resume) if comp in L.VARIANTS else
+                     MIO.save_tree(model, meta, models_dir, stem, family=meta["family"], overwrite=a.resume))
+            MIO.write_sidecar(models_dir, stem, saved, label_version=version, label_receipt=label_receipt, inputs_sha256=inputs_sha,
+                              code_sha256=hashes, versions=ver, run_id=run_id, smoke=a.smoke, overwrite=a.resume)
+            n_saved += 1
         out = pd.DataFrame({"clump_id": va.clump_id.to_numpy(), "y": va.y.to_numpy().astype(int),
                             "probability_class_1": p, "predicted": yhat})
         out.to_csv(csv_path, index=False, float_format="%.17g")
         C.write_json(json_path, meta)
         log(f"{stem}  n_train={len(tr)} n_val={len(va)} {meta['fit_predict_seconds']}s ties={meta['n_exact_ties']}")
+
+    if save_models:
+        manifest = MIO.write_manifest(models_dir)
+        log(f"saved {n_saved} models to {models_dir}; manifest {manifest} ({len(MIO.read_manifest(models_dir))} files)")
 
     if determinism:
         path = a.out_dir / "cpu_determinism_check.json"

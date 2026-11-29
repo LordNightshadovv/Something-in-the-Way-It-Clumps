@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.18, pytest-7.4.0, pluggy-1.0.0 -- /Users/vold/opt/anaconda3/bin/python3
+rootdir: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-29_round2_save_v1
+plugins: anyio-4.2.0
+collecting ... collected 43 items
+
+tests/test_catalogue_save.py::test_random_forest_models_are_saved_verified_and_reproducible PASSED [  2%]
+tests/test_catalogue_save.py::test_a_wrong_reference_is_a_failure_and_overwrite_is_refused PASSED [  4%]
+tests/test_catalogue_save.py::test_saved_forest_predicts_like_the_in_memory_model PASSED [  6%]
+tests/test_catalogue_save.py::test_input_pins_are_enforced_on_real_names PASSED [  9%]
+tests/test_catalogue_save.py::test_tampered_frozen_model_is_rejected PASSED [ 11%]
+tests/test_catalogue_save.py::test_lightgbm_models_native_text_and_cpu_override SKIPPED [ 13%]
+tests/test_catalogue_save.py::test_cpu_lightgbm_is_deterministic_across_runs SKIPPED [ 16%]
+tests/test_catalogue_save.py::test_policy_table PASSED                   [ 18%]
+tests/test_discipline.py::test_no_script_names_a_test_partition PASSED   [ 20%]
+tests/test_discipline.py::test_guard_helpers PASSED                      [ 23%]
+tests/test_discipline.py::test_partitions_come_from_the_round2_common_module PASSED [ 25%]
+tests/test_discipline.py::test_default_save_targets_are_the_round2_model_dirs PASSED [ 27%]
+tests/test_discipline.py::test_scripts_hold_no_write_target_under_the_original_runs_or_round1_models PASSED [ 30%]
+tests/test_discipline.py::test_decoy_test_files_are_never_opened PASSED  [ 32%]
+tests/test_discipline.py::test_every_npz_writer_refuses_pickles PASSED   [ 34%]
+tests/test_discipline.py::test_refuse_overwrite PASSED                   [ 37%]
+tests/test_finalize_registry.py::test_dry_run_writes_nothing_and_a_partial_set_cannot_be_frozen PASSED [ 39%]
+tests/test_finalize_registry.py::test_frozen_json_is_written_once_and_lists_every_file_with_its_hash PASSED [ 41%]
+tests/test_finalize_registry.py::test_unexpected_file_and_failed_manifest_block_the_freeze PASSED [ 44%]
+tests/test_finalize_registry.py::test_a_missing_reference_or_mismatch_blocks_a_real_freeze PASSED [ 46%]
+tests/test_finalize_registry.py::test_registry_saved_round2_rows PASSED  [ 48%]
+tests/test_finalize_registry.py::test_registry_flag_needs_frozen_json_and_default_is_unchanged PASSED [ 51%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[02_catalogue_fit.py] PASSED [ 53%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[03_probe_refit.py] PASSED [ 55%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[cr_common.py] PASSED [ 58%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[fit_probe.py] PASSED [ 60%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[frozen_model.py] PASSED [ 62%]
+tests/test_originals.py::test_pinned_code_hashes_match_the_repository_files[probe_lib.py] PASSED [ 65%]
+tests/test_originals.py::test_pinned_inputs_equal_the_round2_provenance_and_the_files PASSED [ 67%]
+tests/test_originals.py::test_fit_one_and_predict_are_the_round2_functions PASSED [ 69%]
+tests/test_originals.py::test_subsetting_matches_the_round2_script_text PASSED [ 72%]
+tests/test_originals.py::test_probe_estimators_are_constructed_as_in_round2 PASSED [ 74%]
+tests/test_originals.py::test_preprocess_catalogue_equals_the_round2_function PASSED [ 76%]
+tests/test_originals.py::test_train_stats_equal_probe_lib_standardize PASSED [ 79%]
+tests/test_originals.py::test_cfg_label_and_selection_rule_equal_the_probe_aggregate PASSED [ 81%]
+tests/test_originals.py::test_selected_configs_of_the_real_probe_run_are_reproduced_from_the_fit_jsons PASSED [ 83%]
+tests/test_originals.py::test_real_alias_map_covers_the_18_refit_probe_own_entries PASSED [ 86%]
+tests/test_probe_save.py::test_all_three_groups_are_saved_and_match_the_references_exactly PASSED [ 88%]
+tests/test_probe_save.py::test_saved_arrays_alone_reproduce_the_validation_prediction PASSED [ 90%]
+tests/test_probe_save.py::test_combo_recipe_from_raw_catalogue_rows PASSED [ 93%]
+tests/test_probe_save.py::test_other_scikit_learn_stack_is_reported_not_failed PASSED [ 95%]
+tests/test_probe_save.py::test_overwrite_is_refused_and_only_filter_works PASSED [ 97%]
+tests/test_probe_save.py::test_a_test_partition_in_the_index_is_rejected PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_catalogue_save.py:117: LightGBM is installed on pt10 (round-2 venv), not on the Mac
+SKIPPED [1] tests/test_catalogue_save.py:143: could not import 'lightgbm': No module named 'lightgbm'
+======================== 41 passed, 2 skipped in 8.40s =========================
+exit status: 0
