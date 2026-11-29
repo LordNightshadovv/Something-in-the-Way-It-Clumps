@@ -8,6 +8,7 @@ The included backup contains survey catalogues, cross-matching and YSO classific
 
 - `Maps & Catalog/`: catalogue inputs, preprocessing scripts and outputs.
 - `Runs/`: recorded pipeline runs and their documentation.
+- [Models](Models/README.md): trained and frozen model weights by round, a registry with SHA-256 hashes (`Models/registry.csv`), and `Models/tools/build_registry.py` to rebuild and verify it. `Model Backups/` is now only a compatibility symlink.
 - `Policies/`: matching and classification choices.
 - `Reviews/`: reviews with their existing authorship and provenance.
 - [Explainer Notes & Visuals](<Explainer Notes & Visuals/README.md>): learning notes and scientific diagrams, including the YSO foundations syllabus and galactic sky explorer.
@@ -18,17 +19,21 @@ The included backup contains survey catalogues, cross-matching and YSO classific
 
 Included files above 5 MiB are stored in the private GitHub release `workspace-backup-2026-11-01`, in split gzip-compressed tar archives. Smaller files are tracked in Git. The manifest in `backup/manifest.json` records paths, sizes, SHA-256 hashes and storage locations. Existing scientific files were copied without rewriting their contents.
 
-The release holds two asset sets: `clean-2026-11-06` (the original large files) and `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates). Both are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
+The release holds three asset sets: `clean-2026-11-06` (the original large files), `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates) and `2026-11-29` (the three large random-forest files at their new `Models/` paths; prepared locally on 2026-11-29, upload pending). All are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
 
 ```sh
 mkdir -p /tmp/astro-release-download
 gh release download workspace-backup-2026-11-01 --repo LordNightshadovv/Something-in-the-Way-It-Clumps --dir /tmp/astro-release-download
 (cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-clean-2026-11-06)
 (cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-26)
+(cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-29)
 cat /tmp/astro-release-download/workspace-large-files-clean-2026-11-06.tar.gz.part* | tar -xz -f -
-cat /tmp/astro-release-download/workspace-large-files-2026-11-26.tar.gz.part* | tar -xz -f -
+cat /tmp/astro-release-download/workspace-large-files-2026-11-26.tar.gz.part* | tar -xz --exclude 'Model Backups/*' -f -
+cat /tmp/astro-release-download/workspace-large-files-2026-11-29.tar.gz.part* | tar -xz -f -
 python3 backup/verify_snapshot.py
 ```
+
+Order and the `--exclude 'Model Backups/*'` flag matter. Since 2026-11-29 `Model Backups/2026-11-21_week9_pretest_v1` is a relative symlink into `Models/round1_original_cellD_2026-11-21/frozen_snapshot`, and the `2026-11-26` archive still holds three random-forest files at the old `Model Backups/...` paths. The default macOS `tar` (bsdtar 3.5.3) refuses to extract through a symlink: those three entries fail with "Cannot extract through symlink" and tar exits with status 1 (all other entries are still extracted). The flag skips them; the `2026-11-29` set restores the same bytes at the new paths, and the old paths resolve through the symlink. Tested on 2026-11-29 in a scratch tree: with the flag both sets extract with exit status 0 and the three files match their originals. The `2026-11-26` archive's other `Runs/` copies of those three files are unaffected. `tar -xzP` would write through the symlink instead, but it also disables bsdtar's other path protections, so the exclusion is preferred. The `--exclude` flag is also accepted by GNU tar (not tested here).
 
 GitHub's automatically generated source ZIP alone does **not** contain the large files. Download the release assets as well. Keep the repository private: it contains research working material.
 
@@ -38,6 +43,8 @@ Backup preparation: Codex, 2026-11-01. Original authorship of research files rem
 
 Backup refreshed 2026-11-26 by Claude Code (Sonnet subagent); raw Hi-GAL/DS9 maps and the 17,596 spatial cutouts are not in the backup.
 
+`Models/` and the `2026-11-29` asset set were added 2026-11-29 by Claude Code (Sonnet subagent) for the primary assistant. The frozen week-9 snapshot was moved there with its contents byte-unchanged; `backup/manifest.json` keeps its old `Model Backups/` entries (they verify through the symlink) and adds entries for the new paths. `backup/upload-verification.json` does not yet record the `2026-11-29` upload.
+
 Two existing review directory symlinks retain their original absolute targets. On another computer, these links may need relinking to the corresponding directories within the restored workspace; the target directories themselves are included.
 
-Backup records: `backup/manifest.json` rows for release files carry a `release_asset_set` field; `backup/release-assets.json` lists the split parts of both asset sets; `backup/upload-verification.json` keeps the original 2026-11-06 receipt at the top level and records later uploads in its `later_uploads` list. The manifest does not list `README.md` or `backup/` files themselves.
+Backup records: `backup/manifest.json` rows for release files carry a `release_asset_set` field; `backup/release-assets.json` lists the split parts of every asset set; `backup/upload-verification.json` keeps the original 2026-11-06 receipt at the top level and records later uploads in its `later_uploads` list. The manifest does not list `README.md` or `backup/` files themselves.

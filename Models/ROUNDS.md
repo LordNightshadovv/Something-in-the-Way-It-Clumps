@@ -1,0 +1,135 @@
+# Why there are three rounds of models, and what we can and cannot claim about them
+
+Author: Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified), session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`, 2026-11-29.
+Contributors: dated evidence collected by a Claude Sonnet subagent of the same session (requested at xhigh effort, not verified), read-only. The user set the framing questions (why three rounds; whether they are post hoc or leaky) and the test-scoring position in section 5.
+Independence: not independent. The author's session supervised the round-2 runs and the planning for round 3. This is a provenance and methods record, not an external review.
+Evidence level: file contents, in-file timestamps and git history as cited. Session transcripts were not opened. Claims marked **unverified** have no dated record behind them.
+
+## 1. Summary
+
+| Round | Folder | What changed | Why | Test partition |
+|---|---|---|---|---|
+| 1 | `round1_original_cellD_2026-11-21/` | First models: cell D, zero buffer, 14 catalogue features | First benchmark | Scored on 21 Nov (trees, neural, hand-written) and 26 Nov (TabPFN) |
+| 2 | `round2_shared_clumps_2026-11-27/` | **Only the clumps.** Restricted to clumps that also have a usable image (no holes in the target ellipse) | So that catalogue and image models are compared on the same objects | Not scored |
+| 3 | `round3_post_antigravity/` | Preprocessing and fairness fixes (SPIRE background, selection metric, penalty grid, determinism, tie rule, missingness) | Bugs and unfair comparisons found by an independent code audit on 28 Nov | Not scored; not yet trained |
+
+The short version of the scientific position:
+
+- **Leakage** (test information entering training or model selection) is controlled by code in every round. No round-2 or round-3 script opens a test file for training, selection or scoring, and both round-3 pipelines have tests that fail if one does (section 4).
+- **"Not post hoc" holds in a narrow sense only.** No setting was changed in response to a test score, and round 2 changed no setting at all. But rounds 2 and 3 were designed by people and agents who already knew round 1's test results and some test-region statistics. So their designs are not blind to the test partition. We disclose that rather than claim otherwise (section 3).
+- **Round 1 is the only result committed before any test score was seen.** Rounds 2 and 3 will be test-scored later, under the protocol in section 5, and reported next to round 1, not in place of it.
+
+## 2. The three rounds
+
+### Round 1: original cell D models (21 November)
+
+- **Models:** LightGBM and random forests (the six designated test models, plus four cell A pilots), a small neural network (`catalogue_neural/`), a hand-set network (`handwritten_nn/`), and TabPFN v2 (external, hash-pinned).
+- **Selection:** on validation only. Trees by three-seed mean macro F1 (classification, presence) or bounded MSE (mean class). The neural network by validation log loss or RMSE.
+- **Freeze before test, by model family:**
+  - **Trees, verified.** The test metrics file `Runs/2026-11-21_week9_maruccia/cell_D_frozen_test_v1/metrics.json` records the SHA-256 of the frozen `frozen_snapshot/SHA256.json`, and the scoring script verifies every hash before it opens the test partition. The exact time of the test run is **unverified**: git collapses all round-1 work into one commit on 26 Nov.
+  - **TabPFN, verified.** Frozen at 20:54:18 on 26 Nov with no test file present, and scored once at 20:55–20:57. Caveat recorded in its README: before selecting, its author read a results file that contained earlier benchmark test numbers.
+  - **Hand-written network, partly verified.** `FROZEN.json` is dated 21 Nov; held-out scoring was at 22:27:36 that day.
+  - **Neural network, not verified.** Test-scored on 21 Nov with no lock beforehand. A hash lock was added retroactively on 28 Nov. Its original author is not recorded.
+
+### Round 2: same pipeline, shared clumps (27 November)
+
+- **Why it exists:** some clumps have no usable image: a hole or invalid pixel inside the target ellipse, mainly at 250 µm. An image model can't be scored on those, so a fair catalogue-versus-image comparison needs both on the same clumps. This was announced before the image pilot, in `Policies/image_cutout_policy_v1.md` (25 Nov): "Those models must be re-run on the final IDs."
+- **What stayed fixed:** the six catalogue models' frozen 21 November hyperparameters and seed 42, with no new tuning. Also fixed: cell D, buffer 0, the 14 features, the loader and the sky split. The image probe reused the penalties already selected in image probe v1. Only exploratory combinations re-chose a penalty, on validation.
+- **What changed:** the clump set only (intersection of image-eligible and catalogue-eligible clumps).
+- **Weights:** the 18 catalogue fits (3 cohorts × 3 tasks × 2 model families) and all image-probe fits were trained but **not saved**. Only predictions and metrics were kept. A save-run with the same frozen settings is pending (section 5).
+
+On the user's point that round 2 "did not change hyperparameters or initial settings": that is correct for round 2, and it is the strongest argument that round 2 is a re-run rather than a new analysis. Two refinements:
+
+- Most of these models are not trained by backpropagation. LightGBM builds trees one after another, random forests use no gradients, the image probes are logistic or ridge regressions, and TabPFN does no training. "Same seed, same fitting code, same settings" is the accurate wording.
+- Identical settings show that we did not tune on the new data. They don't show that the decision to rerun was independent of results. That second question is section 3.
+
+### Round 3: after the anti-gravity audit (28 November onwards)
+
+- **Why it exists:** an independent code and methods audit by Antigravity (`Reviews/2026-11-28_antigravity_ml_and_pipeline_code_audit.md`) found problems:
+  - Unsubtracted SPIRE background, which acts as a sky-location shortcut.
+  - Week-9 models chosen on macro F1 but compared on log loss.
+  - A probe penalty grid cut off at 1e-4.
+  - Unclipped ridge predictions.
+  - Non-deterministic CUDA LightGBM (up to 0.124 probability drift between identical runs).
+  - A `>= 0.5` tie rule.
+  - Missingness erased by median imputation.
+
+  The SPIRE location concern had already been flagged in image-cutout policy v1 on 25 Nov.
+- **Round 3 deliberately changes settings.** The changes are listed in full in the round-3 run READMEs:
+  - Background variants for the image input: `v1` (unchanged), `allsub` (all five bands subtracted) and `nosub` (none).
+  - Probe penalty grid widened from 13 values to 19, plus an unregularised option.
+  - Ridge predictions clipped to [1, 2].
+  - LightGBM run on the CPU with deterministic settings.
+  - Strict `p > 0.5` tie rule.
+  - Missing-value indicators added.
+  - New comparison models, log-loss-optimal ones among them.
+  - One random forest option (`leaf5_sqrt`) removed from the grid.
+  - Cluster and tile bootstrap intervals.
+
+  These are bug fixes and fairness fixes, not tuning, but **round 3 cannot be described as "nothing changed"**.
+- **Selection:** still validation only.
+- **Run folders:** `Runs/2026-11-28_tabular_fair_comparison_v1` (catalogue) and `Runs/2026-11-28_image_probe_v2` (images). Built and tested; not yet run.
+
+## 3. Post hoc: the honest account
+
+A rerun is post hoc if the decision to run it, or what it changes, responded to results. That is the risk here, and identical hyperparameters alone don't rule it out.
+
+**Evidence that rounds 2 and 3 are not driven by test scores:**
+
+1. Round 2's motivation (shared clumps) is written down in a policy dated before the run (25 Nov).
+2. Round 2 changed no model setting.
+3. Round 3's concerns can be checked without test data:
+   - The SPIRE train-to-validation offset is +0.37σ at 250 µm (`Runs/2026-11-28_image_probe_v2/outputs/z_bkg_table.md`).
+   - The 0.7438 vs 0.4871 log-loss gap between LightGBM configurations is measured on validation.
+   - Ties, the grid cut-off and CUDA variance are train and validation facts.
+4. No document says a round was started because of a test score.
+5. Nothing in round 2 or 3 has been scored on test.
+
+**Evidence against, disclosed here rather than hidden:**
+
+1. **Round 2 was designed after round-1 test results existed.** Its own README says so, and policy v1 says "the test partition has already been scored by catalogue models (21 November)".
+2. **The round-2 README's self-description changed.** Its generator script first labelled it "post hoc". On 28 Nov the README was edited, at the user's request, to read "a re-run, not a post-hoc analysis". No result changed. The original wording is still in `Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/07_make_readme.py`.
+3. **Test-region information reached the round-2 design inputs.** Policy v1's evidence table includes test-region pixel statistics, without labels. The image dataset build extracted and numerically checked test images. The re-run printed manifest totals that include test parents.
+4. **The audit that triggered round 3 quotes test numbers:** a held-out SPIRE shift of −1.39σ, a test log loss of 0.8141 and test base rates. The fix prompt forbids reading test data, but the motivation for some fixes (especially background subtraction) was framed partly with test-partition statistics.
+5. **The test partition has been scored for at least four model families** (trees, neural, hand-written, TabPFN). Reusing one test set repeatedly weakens it, freezes or not.
+6. **Validation is reused across all rounds** for selection: round-1 selection, round-2 exploratory penalties, round-3 log-loss-optimal choices. Validation scores in later rounds are therefore optimistic.
+
+**What we claim:** no model setting in any round was chosen using test data. Round 2 holds every setting fixed. Round 3 changes settings only to fix documented bugs. **What we do not claim:** that rounds 2 and 3 were designed without knowledge of the test partition.
+
+## 4. Leakage controls
+
+- **Fixed spatial split** (train, validation and test sky regions) and zero buffer, the same in every round.
+- **Round 1:**
+  - The tree scoring script verifies the frozen manifest before loading test.
+  - TabPFN's freeze script refuses to run if any test-named file exists.
+- **Round 2:**
+  - `cr_common.PARTITIONS` lists only train and validation.
+  - `06_checks.py` scans the code for test file names and `allow_test`.
+  - The image probe export shares no clump ID with the 3,450 test-section clumps.
+- **Round 3:**
+  - `tfc_common.check_partition` refuses the test partition, and 37 tests enforce it.
+  - `image_probe_v2` has a static scan, plus an `open()` hook in a full synthetic pipeline showing that decoy held-out files are never opened.
+  - Both plans require a separate dated freeze and explicit user authorisation before any test scoring.
+- **One recorded exception:** the round-3 P1 sensitivity analysis reads a clump table that also includes non-train and non-validation clumps, and filters it on read (tabular README, deviation 7).
+
+## 5. Protocol for test-scoring rounds 2 and 3
+
+Rounds 2 and 3 have to be test-scored eventually: published comparisons use test numbers, and validation scores can't be compared with earlier work. To keep that from feeding back into the models:
+
+1. **Save, then freeze.** Train with the settings already fixed on validation. Write every model to `Models/roundN_*/`, record the SHA-256 hashes in `registry.csv` and a `FROZEN.json`, and commit, all before any test file is copied to the scoring machine.
+   - **Round 2:** a new save-run refits the 18 catalogue models and the image probes with the frozen settings. The original run folder is not edited, because its script hashes are recorded.
+   - The refit models are checked against the saved round-2 validation predictions. Random forests and the class-task LightGBM models should match. The presence LightGBM models used non-deterministic CUDA (identical runs differed by up to 0.12), so for those we report the size of the difference instead.
+2. **Score once.** One script verifies the hashes and refuses to overwrite existing test outputs.
+3. **No changes after scoring.** If a real bug is found after test scoring, the fix becomes a new, labelled round with its own dated reason, never an edit to an existing round.
+4. **Report everything.** All rounds go side by side with their dates and reasons: round 1 as the result committed in advance, rounds 2 and 3 as test runs made after the test set had already been seen once. Worse results are reported too.
+
+## 6. Not established
+
+- Exact times of the round-1 tree and neural test scoring.
+- The author of the round-1 neural run.
+- The date of the planning document `docs/planning/high_mass_clump_multimodal_ai_track.pdf`, which already proposed catalogue, image and fused comparisons "under identical splits".
+- Whether the 21 November validation-to-test review (`Reviews/2026-11-21_codex_cell_d_binary_class_accuracy.md`) influenced later work. They are linked by date only.
+
+## Revision history
+
+- 2026-11-29: first version (this author).
