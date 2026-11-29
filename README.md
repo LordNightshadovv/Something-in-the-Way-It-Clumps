@@ -19,7 +19,7 @@ The included backup contains survey catalogues, cross-matching and YSO classific
 
 Included files above 5 MiB are stored in the private GitHub release `workspace-backup-2026-11-01`, in split gzip-compressed tar archives. Smaller files are tracked in Git. The manifest in `backup/manifest.json` records paths, sizes, SHA-256 hashes and storage locations. Existing scientific files were copied without rewriting their contents.
 
-The release holds three asset sets: `clean-2026-11-06` (the original large files), `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates) and `2026-11-29` (the three large random-forest files at their new `Models/` paths; prepared locally on 2026-11-29, upload pending). All are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
+The release holds three asset sets: `clean-2026-11-06` (the original large files), `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates) and `2026-11-29` (the three large random-forest files at their new `Models/` paths; uploaded and verified on 2026-11-29). All are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
 
 ```sh
 mkdir -p /tmp/astro-release-download
@@ -43,7 +43,7 @@ Backup preparation: Codex, 2026-11-01. Original authorship of research files rem
 
 Backup refreshed 2026-11-26 by Claude Code (Sonnet subagent); raw Hi-GAL/DS9 maps and the 17,596 spatial cutouts are not in the backup.
 
-`Models/` and the `2026-11-29` asset set were added 2026-11-29 by Claude Code (Sonnet subagent) for the primary assistant. The frozen week-9 snapshot was moved there with its contents byte-unchanged; `backup/manifest.json` keeps its old `Model Backups/` entries (they verify through the symlink) and adds entries for the new paths. `backup/upload-verification.json` does not yet record the `2026-11-29` upload.
+`Models/` and the `2026-11-29` asset set were added 2026-11-29 by Claude Code (Sonnet subagent) for the primary assistant. The frozen week-9 snapshot was moved there with its contents byte-unchanged; `backup/manifest.json` keeps its old `Model Backups/` entries (they verify through the symlink) and adds entries for the new paths. The `2026-11-29` upload is recorded in `backup/upload-verification.json`.
 
 Two existing review directory symlinks retain their original absolute targets. On another computer, these links may need relinking to the corresponding directories within the restored workspace; the target directories themselves are included.
 

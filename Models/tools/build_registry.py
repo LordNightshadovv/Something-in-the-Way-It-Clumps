@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "Models"
 REGISTRY = MODELS / "registry.csv"
 BIG_BYTES = 5 * 1024 * 1024  # files above this are git-ignored and shipped in a release asset set
-RELEASE_PENDING = "release-2026-11-29-pending"
+RELEASE_PENDING = "release-2026-11-29"
 COLUMNS = ["round", "model_id", "family", "task", "cohort", "models_path", "source_path", "sha256",
            "bytes", "storage", "status", "notes"]
 

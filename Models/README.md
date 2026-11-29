@@ -41,7 +41,7 @@ Row counts (160): round 1, 23; round 2, 126; rounds 2 and 3 together (the backbo
 | round | storage | rows |
 |---|---|---:|
 | 1 | git | 18 |
-| 1 | release-2026-11-29-pending | 3 |
+| 1 | release-2026-11-29 | 3 |
 | 1 | external (TabPFN v2 classifier and regressor) | 2 |
 | 2 | not_saved | 126 |
 | 2,3 | external (ResNet-18 and ConvNeXt-Tiny ImageNet backbones) | 2 |
@@ -69,7 +69,7 @@ Whether and when the test partition has been scored for each round is for `ROUND
 |---|---|
 | `git` | tracked in this repository (every file at or below 5 MiB) |
 | `release-2026-11-26` | in the private release's 2026-11-26 asset set (only the old `Model Backups/...` and `Runs/...` paths; the three large forests) |
-| `release-2026-11-29-pending` | git-ignored, above 5 MiB, packed in the locally prepared 2026-11-29 asset set at the new `Models/` path; upload pending |
+| `release-2026-11-29` | git-ignored, above 5 MiB, in the private release's 2026-11-29 asset set at the new `Models/` path (uploaded and verified 2026-11-29) |
 | `external` | not stored here; hash recorded |
 | `not_saved` | the model existed in a run but its weights were never written out |
 | `not_yet_trained` | placeholder for a planned run |
