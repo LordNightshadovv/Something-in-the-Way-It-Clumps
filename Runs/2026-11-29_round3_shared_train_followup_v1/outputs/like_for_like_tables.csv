@@ -1,0 +1,151 @@
+task,sample,model,label,source,role,n_train,n_val,log_loss,average_precision,roc_auc,log_loss_lo_cluster,log_loss_hi_cluster,rmse,mae,rmse_lo_cluster,rmse_hi_cluster
+presence,B,constant,constant (shared-train mean),constant,constant,10302,1809,0.5561597504,0.2426755113,0.5,0.5293353469,0.5824686781,,,,
+presence,B,cat:lgbm_logloss_optimal,"LightGBM, log-loss-optimal",catalogue,best_catalogue,10302,1809,0.4889550056,0.4743632843,0.7381864889,0.4659398242,0.51115044,,,,
+presence,B,cat:rf_logloss_optimal,"random forest, log-loss-optimal",catalogue,,10302,1809,0.4903293304,0.4696721312,0.7362846327,0.4667582619,0.5135239634,,,,
+presence,B,cat:linear_l2_missing_ind,linear L2 + missing indicators,catalogue,,10302,1809,0.4903650608,0.4784860804,0.7294947043,0.4657556313,0.514092319,,,,
+presence,B,cat:linear_l2_plain,"linear L2, no indicators",catalogue,,10302,1809,0.4922398833,0.4781403597,0.727306586,0.4673530851,0.5153344083,,,,
+presence,B,cat:rf_frozen,"random forest, frozen",catalogue,,10302,1809,0.5169265171,0.4406158601,0.7157510711,0.4863998572,0.5501475963,,,,
+presence,B,cat:lgbm_frozen,"LightGBM, frozen",catalogue,,10302,1809,0.7496724139,0.4009505108,0.6716558868,0.6861971157,0.8162152544,,,,
+presence,B,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,10863,1809,0.490870389,0.472937063,0.731388524,0.4659229275,0.513475094,,,,
+presence,B,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,10302,1809,0.4916633618,0.4727029303,0.7295944665,0.4669802064,0.5148786336,,,,
+presence,B,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,10863,1809,0.485179865,0.4871175882,0.7437424139,0.4612360304,0.5076087398,,,,
+presence,B,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,10302,1809,0.4859997347,0.484643266,0.74246712,0.4621065915,0.5083016194,,,,
+presence,B,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,10863,1809,0.4881067951,0.4767774623,0.7372894601,0.4643466019,0.5106819625,,,,
+presence,B,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,10302,1809,0.4883546935,0.4761086016,0.7369885107,0.4644072365,0.5111071467,,,,
+presence,B,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,10863,1809,0.4821450889,0.484738993,0.7446635519,0.4571730688,0.5060525023,,,,
+presence,B,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,10302,1809,0.482842603,0.482630894,0.7433001347,0.4579075679,0.5068112924,,,,
+presence,B,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,10863,1809,0.504054019,0.4468177744,0.7240377101,0.4795830747,0.5266410727,,,,
+presence,B,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,10302,1809,0.5035850959,0.4396107705,0.7229702542,0.4804972742,0.525578544,,,,
+presence,B,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,10863,1809,0.4691838718,0.5395388176,0.7585188634,0.4433878256,0.4942818131,,,,
+presence,B,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,10302,1809,0.4688151709,0.5391821788,0.7594466521,0.4430016742,0.4933117852,,,,
+presence,B,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,10863,1809,0.4753177205,0.5213989473,0.7522305173,0.4492656716,0.4999353521,,,,
+presence,B,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,10302,1809,0.475378104,0.5222900541,0.7520625842,0.4492672201,0.4999608805,,,,
+presence,B,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,10863,1809,0.5187200741,0.379785254,0.6893686713,0.4968151679,0.539701784,,,,
+presence,B,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,10302,1809,0.5184426387,0.3781512326,0.6878024043,0.4966875938,0.5396957812,,,,
+presence,B,own:v1__bright_field,own-train v1__bright_field,image_own_train,,10863,1809,0.4980091533,0.4552414864,0.7186821409,0.4715349788,0.5238885239,,,,
+presence,B,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,10302,1809,0.4978631448,0.4576777157,0.7191709758,0.4709704747,0.5240714659,,,,
+presence,B,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,10863,1809,0.4992433406,0.4542376382,0.7175930699,0.4731373178,0.5244515914,,,,
+presence,B,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,10302,1809,0.4990817966,0.4563064842,0.717614685,0.4725925661,0.5245973409,,,,
+presence,A,constant,constant (shared-train mean),constant,constant,10257,1790,0.5537531772,0.2407821229,0.5,0.5286929544,0.5785633594,,,,
+presence,A,cat:lgbm_logloss_optimal,"LightGBM, log-loss-optimal",catalogue,best_catalogue,10257,1790,0.4864555579,0.4728876423,0.7401742103,0.4638277218,0.5097991047,,,,
+presence,A,cat:rf_logloss_optimal,"random forest, log-loss-optimal",catalogue,,10257,1790,0.4880532718,0.4687965992,0.7359660639,0.4646834498,0.5105347608,,,,
+presence,A,cat:linear_l2_missing_ind,linear L2 + missing indicators,catalogue,,10257,1790,0.4888277538,0.4767836759,0.7291477799,0.4642250815,0.5135926586,,,,
+presence,A,cat:linear_l2_plain,"linear L2, no indicators",catalogue,,10257,1790,0.491184513,0.4757528369,0.7259534699,0.46763077,0.5160600077,,,,
+presence,A,cat:rf_frozen,"random forest, frozen",catalogue,,10257,1790,0.5231718085,0.4333352954,0.7165153737,0.4877851126,0.5644584685,,,,
+presence,A,cat:lgbm_frozen,"LightGBM, frozen",catalogue,,10257,1790,0.7583486049,0.4036944536,0.6682049207,0.6902808251,0.823500196,,,,
+presence,A,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,10815,1790,0.4917580185,0.4649705374,0.7334808418,0.4697045545,0.51368372,,,,
+presence,A,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,10257,1790,0.4918442401,0.4657916825,0.7329037831,0.46952498,0.5138817092,,,,
+presence,A,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,10815,1790,0.4855615876,0.481742878,0.7389970447,0.4628505484,0.5089701212,,,,
+presence,A,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,10257,1790,0.4857196883,0.481236152,0.7388365609,0.4627125146,0.509282021,,,,
+presence,A,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,10815,1790,0.4862976535,0.4744444757,0.7372641614,0.4635452953,0.509698811,,,,
+presence,A,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,10257,1790,0.4861900821,0.4746850937,0.7376073235,0.4631114431,0.5096217211,,,,
+presence,A,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,10815,1790,0.4802479692,0.4817985618,0.7450664044,0.4570490962,0.5043488529,,,,
+presence,A,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,10257,1790,0.4805579436,0.4809969612,0.744279351,0.4571917736,0.5049414325,,,,
+presence,A,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,10815,1790,0.5016364484,0.4531782135,0.7241488811,0.476671949,0.5248412528,,,,
+presence,A,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,10257,1790,0.5010563847,0.4462013867,0.7232542695,0.4775221863,0.5229651126,,,,
+presence,A,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,10815,1790,0.4672795249,0.5385519537,0.7589209344,0.4414512512,0.4925104249,,,,
+presence,A,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,10257,1790,0.467192953,0.5386791436,0.7587587434,0.4415919801,0.4932118353,,,,
+presence,A,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,10815,1790,0.47460518,0.5178199585,0.7511682024,0.4505379604,0.4998530266,,,,
+presence,A,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,10257,1790,0.4746123105,0.5174469864,0.7510179622,0.4503129634,0.5002271011,,,,
+presence,A,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,10815,1790,0.5159869496,0.3766512317,0.68546717,0.4946222546,0.5368612105,,,,
+presence,A,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,10257,1790,0.5158132242,0.3770981289,0.6866212873,0.4943191076,0.5366290105,,,,
+presence,A,own:v1__bright_field,own-train v1__bright_field,image_own_train,,10815,1790,0.4937619219,0.4681994075,0.7203160506,0.4677946475,0.5193055171,,,,
+presence,A,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,10257,1790,0.4936583074,0.4691398426,0.7206472618,0.4675651218,0.5192284755,,,,
+presence,A,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,10815,1790,0.4958831912,0.4590543986,0.71860024,0.4703320676,0.520391812,,,,
+presence,A,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,10257,1790,0.4957886523,0.4600019528,0.7185780455,0.4699765341,0.5206242856,,,,
+binary_class,B,constant,constant (shared-train mean),constant,constant,2199,436,0.6464038622,0.3188073394,0.5,0.6317969484,0.661496157,,,,
+binary_class,B,cat:lgbm_frozen,"LightGBM, frozen",catalogue,best_catalogue,2199,436,0.5615314993,0.5771044269,0.7140106097,0.525834679,0.5998017138,,,,
+binary_class,B,cat:linear_l2_missing_ind,linear L2 + missing indicators,catalogue,,2199,436,0.5628225435,0.5762498353,0.7258677906,0.5195463808,0.6093405945,,,,
+binary_class,B,cat:linear_l2_plain,"linear L2, no indicators",catalogue,,2199,436,0.5637305029,0.5967842853,0.7269820507,0.5201045838,0.6106528149,,,,
+binary_class,B,cat:rf_frozen,"random forest, frozen",catalogue,,2199,436,0.5656422846,0.5845290937,0.7043254285,0.5306106622,0.6024687924,,,,
+binary_class,B,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,2300,436,0.5534503484,0.5727554264,0.7328682509,0.5153322271,0.5956396135,,,,
+binary_class,B,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,2199,436,0.5522955921,0.5766891596,0.7342731875,0.512879546,0.5957733803,,,,
+binary_class,B,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,2300,436,0.5468315931,0.6046665628,0.7467722791,0.5106504376,0.5850999654,,,,
+binary_class,B,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,2199,436,0.5450832273,0.6091149901,0.7481045467,0.5086870984,0.5843791052,,,,
+binary_class,B,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,2300,436,0.5496324451,0.5987617179,0.73715573,0.5118692348,0.5891283586,,,,
+binary_class,B,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,2199,436,0.5489071648,0.5920322271,0.7374221835,0.5109264519,0.5885193437,,,,
+binary_class,B,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,2300,436,0.543952304,0.6225086136,0.7401593876,0.5008348213,0.5888040554,,,,
+binary_class,B,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,2199,436,0.5433366527,0.6186069092,0.7402562798,0.5006944777,0.5887337517,,,,
+binary_class,B,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,2300,436,0.553377768,0.5905619849,0.7318024368,0.513597708,0.5931384088,,,,
+binary_class,B,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,2199,436,0.5542020815,0.5839228453,0.7315359833,0.5136431614,0.5944879989,,,,
+binary_class,B,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,2300,436,0.5470595421,0.5954932872,0.7413220938,0.5042474727,0.5907348096,,,,
+binary_class,B,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,2199,436,0.5462128646,0.6002840046,0.7433326066,0.5027914053,0.5910703092,,,,
+binary_class,B,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,2300,436,0.5542717316,0.5715498706,0.7332315965,0.5122080506,0.5965887974,,,,
+binary_class,B,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,2199,436,0.5538392883,0.5720263434,0.7330378122,0.5109268695,0.5972322272,,,,
+binary_class,B,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,2300,436,0.5883231606,0.538909606,0.6680473803,0.5539227357,0.6241886043,,,,
+binary_class,B,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,2199,436,0.5881459491,0.5434156594,0.6679989342,0.5532235048,0.6247093272,,,,
+binary_class,B,own:v1__bright_field,own-train v1__bright_field,image_own_train,,2300,436,0.5730600692,0.5541680258,0.7019111983,0.5354333746,0.6109036003,,,,
+binary_class,B,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,2199,436,0.5721259641,0.5529682417,0.7031465737,0.5332150991,0.6107637081,,,,
+binary_class,B,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,2300,436,0.5762673164,0.5452706883,0.7075309449,0.5414545278,0.6112813717,,,,
+binary_class,B,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,2199,436,0.5754038577,0.5463972727,0.7080396289,0.5397089037,0.6116462061,,,,
+binary_class,A,constant,constant (shared-train mean),constant,constant,2187,428,0.6479757813,0.3224299065,0.5,0.6332684927,0.6637774556,,,,
+binary_class,A,cat:lgbm_frozen,"LightGBM, frozen",catalogue,best_catalogue,2187,428,0.5576059866,0.5977563829,0.7227386307,0.5215196709,0.5951676084,,,,
+binary_class,A,cat:rf_frozen,"random forest, frozen",catalogue,,2187,428,0.5623370851,0.6016352263,0.7148425787,0.5279773757,0.5981169407,,,,
+binary_class,A,cat:linear_l2_missing_ind,linear L2 + missing indicators,catalogue,,2187,428,0.5625350905,0.590085583,0.7310594703,0.5194488834,0.6072842443,,,,
+binary_class,A,cat:linear_l2_plain,"linear L2, no indicators",catalogue,,2187,428,0.5630726319,0.5976974477,0.7315842079,0.5185707928,0.6102222916,,,,
+binary_class,A,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,2286,428,0.5570243353,0.5953898244,0.7412793603,0.5227333484,0.592791687,,,,
+binary_class,A,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,2187,428,0.5548076838,0.5783377417,0.7362568716,0.515235458,0.598342566,,,,
+binary_class,A,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,2286,428,0.5487337208,0.6095711852,0.7465767116,0.5111819043,0.5882882613,,,,
+binary_class,A,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,2187,428,0.5471960109,0.612193971,0.7489505247,0.5097689092,0.5869625003,,,,
+binary_class,A,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,2286,428,0.5513357886,0.6002665405,0.7365067466,0.513295624,0.5917740936,,,,
+binary_class,A,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,2187,428,0.5509323918,0.5909032414,0.7369065467,0.5127650088,0.5914778081,,,,
+binary_class,A,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,2286,428,0.545391744,0.6268600893,0.7397801099,0.503202609,0.5908641199,,,,
+binary_class,A,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,2187,428,0.5453267415,0.6222335061,0.7398050975,0.5027736129,0.5914778946,,,,
+binary_class,A,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,2286,428,0.5551926447,0.5928711012,0.7324337831,0.5165158908,0.5955731915,,,,
+binary_class,A,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,2187,428,0.556358435,0.5879909818,0.7322088956,0.5170522072,0.5972377336,,,,
+binary_class,A,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,2286,428,0.548496273,0.6025868114,0.7437281359,0.5061528522,0.5935248051,,,,
+binary_class,A,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,2187,428,0.5481015107,0.60464445,0.7422538731,0.5041433715,0.5948974252,,,,
+binary_class,A,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,2286,428,0.556794382,0.5735590854,0.7322088956,0.5144558357,0.599777216,,,,
+binary_class,A,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,2187,428,0.5565847052,0.5741364239,0.7326086957,0.5140130291,0.6003687463,,,,
+binary_class,A,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,2286,428,0.5893547856,0.5410104695,0.6712643678,0.5548353447,0.6262538582,,,,
+binary_class,A,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,2187,428,0.5894759786,0.5424395079,0.6705897051,0.5544358298,0.6275360684,,,,
+binary_class,A,own:v1__bright_field,own-train v1__bright_field,image_own_train,,2286,428,0.5755365271,0.557219932,0.7017741129,0.5370662395,0.6159946456,,,,
+binary_class,A,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,2187,428,0.5748825272,0.5551463869,0.7025487256,0.5355167829,0.6164320027,,,,
+binary_class,A,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,2286,428,0.5793608148,0.5449928133,0.7039230385,0.5435934758,0.6173831128,,,,
+binary_class,A,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,2187,428,0.5787948524,0.5438885957,0.7042228886,0.542569601,0.6173119697,,,,
+mean_class,B,constant,constant (shared-train mean),constant,constant,2199,436,,,,,,0.4518321434,0.4266608884,0.4422681923,0.4616353992
+mean_class,B,cat:cat_lgbm,LightGBM regressor (round 2),catalogue_round2,best_catalogue,2199,436,,,,,,0.4186219009,0.3801351908,0.4022483238,0.4350959055
+mean_class,B,cat:cat_rf,random-forest regressor (round 2),catalogue_round2,,2199,436,,,,,,0.420896966,0.378367205,0.4025671017,0.4390179779
+mean_class,B,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,2300,436,,,,,,0.4179794299,0.3809557219,0.4020610243,0.4334621094
+mean_class,B,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,2199,436,,,,,,0.4182333042,0.3805869491,0.4020055476,0.4339139156
+mean_class,B,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,2300,436,,,,,,0.4161202443,0.381505956,0.4009198511,0.4312625815
+mean_class,B,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,2199,436,,,,,,0.4160427225,0.380829852,0.400477496,0.4314424408
+mean_class,B,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,2300,436,,,,,,0.4172125345,0.3752347852,0.3996104274,0.4350145089
+mean_class,B,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,2199,436,,,,,,0.4173611094,0.3811869208,0.4012916123,0.4332260455
+mean_class,B,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,2300,436,,,,,,0.4136386182,0.3692448092,0.3959609351,0.4318834773
+mean_class,B,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,2199,436,,,,,,0.4136974884,0.3686683797,0.3960339194,0.4318766839
+mean_class,B,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,2300,436,,,,,,0.4224221614,0.3820652387,0.4056880387,0.4403966671
+mean_class,B,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,2199,436,,,,,,0.4230520163,0.3822595372,0.4059610522,0.441136203
+mean_class,B,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,2300,436,,,,,,0.4175558832,0.3730337569,0.3997950257,0.4351149446
+mean_class,B,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,2199,436,,,,,,0.4175775859,0.3726782314,0.3999027678,0.4353846555
+mean_class,B,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,2300,436,,,,,,0.4194780882,0.3754161998,0.4024367715,0.4364957685
+mean_class,B,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,2199,436,,,,,,0.419284813,0.3765553592,0.4025893388,0.4359456196
+mean_class,B,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,2300,436,,,,,,0.4302188109,0.3919014711,0.4152555096,0.4460447991
+mean_class,B,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,2199,436,,,,,,0.4303846602,0.3915704132,0.4153247908,0.4461251037
+mean_class,B,own:v1__bright_field,own-train v1__bright_field,image_own_train,,2300,436,,,,,,0.4254923702,0.3861239211,0.4098755677,0.4415147068
+mean_class,B,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,2199,436,,,,,,0.4253332502,0.3850012847,0.4095153797,0.4416202372
+mean_class,B,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,2300,436,,,,,,0.4279416242,0.392321288,0.4130058009,0.4428562142
+mean_class,B,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,2199,436,,,,,,0.4279143227,0.3911648193,0.4126576306,0.4434253711
+mean_class,A,constant,constant (shared-train mean),constant,constant,2187,428,,,,,,0.4527802366,0.4280085381,0.4431897905,0.4623360824
+mean_class,A,cat:cat_rf,random-forest regressor (round 2),catalogue_round2,best_catalogue,2187,428,,,,,,0.4177371369,0.3763499594,0.3998813446,0.4354350078
+mean_class,A,cat:cat_lgbm,LightGBM regressor (round 2),catalogue_round2,,2187,428,,,,,,0.4179648843,0.3798814181,0.4007881324,0.4339245563
+mean_class,A,own:allsub__resnet18__field,own-train allsub__resnet18__field,image_own_train,,2286,428,,,,,,0.4188937418,0.3820247061,0.4042658465,0.43458185
+mean_class,A,shared:allsub__resnet18__field,shared-train allsub__resnet18__field,image_shared_train,,2187,428,,,,,,0.4190984097,0.3819276194,0.4041880877,0.4348728667
+mean_class,A,own:allsub__resnet18__field_target,own-train allsub__resnet18__field_target,image_own_train,,2286,428,,,,,,0.4167299566,0.3821921572,0.4022896817,0.4322116524
+mean_class,A,shared:allsub__resnet18__field_target,shared-train allsub__resnet18__field_target,image_shared_train,,2187,428,,,,,,0.4168261923,0.3819749002,0.4023839218,0.4324645302
+mean_class,A,own:allsub__convnext_tiny__field,own-train allsub__convnext_tiny__field,image_own_train,,2286,428,,,,,,0.4178688091,0.3764238443,0.4011374497,0.4349995175
+mean_class,A,shared:allsub__convnext_tiny__field,shared-train allsub__convnext_tiny__field,image_shared_train,,2187,428,,,,,,0.4182755714,0.3765315524,0.4018649935,0.4351605468
+mean_class,A,own:allsub__convnext_tiny__field_target,own-train allsub__convnext_tiny__field_target,image_own_train,,2286,428,,,,,,0.4147127064,0.370909348,0.3965353548,0.4325779231
+mean_class,A,shared:allsub__convnext_tiny__field_target,shared-train allsub__convnext_tiny__field_target,image_shared_train,,2187,428,,,,,,0.4149509427,0.3705898877,0.3967570845,0.4323155371
+mean_class,A,own:allsub__bright_ell,own-train allsub__bright_ell,image_own_train,,2286,428,,,,,,0.4230609241,0.3825907014,0.4061947726,0.4399423554
+mean_class,A,shared:allsub__bright_ell,shared-train allsub__bright_ell,image_shared_train,,2187,428,,,,,,0.423702894,0.3830260772,0.4069237004,0.4404820945
+mean_class,A,own:v1__bright_ell,own-train v1__bright_ell,image_own_train,,2286,428,,,,,,0.418332101,0.3734780012,0.4005662931,0.4356782741
+mean_class,A,shared:v1__bright_ell,shared-train v1__bright_ell,image_shared_train,,2187,428,,,,,,0.4182614778,0.3734096563,0.4004047762,0.4356642194
+mean_class,A,own:nosub__bright_ell,own-train nosub__bright_ell,image_own_train,,2286,428,,,,,,0.4202370833,0.3775578606,0.4039579441,0.4369177979
+mean_class,A,shared:nosub__bright_ell,shared-train nosub__bright_ell,image_shared_train,,2187,428,,,,,,0.4201985172,0.3775020203,0.4038997447,0.4370651283
+mean_class,A,own:allsub__bright_field,own-train allsub__bright_field,image_own_train,,2286,428,,,,,,0.4301116498,0.3917725405,0.4152460555,0.445179345
+mean_class,A,shared:allsub__bright_field,shared-train allsub__bright_field,image_shared_train,,2187,428,,,,,,0.430259557,0.391581419,0.4151964874,0.4453798645
+mean_class,A,own:v1__bright_field,own-train v1__bright_field,image_own_train,,2286,428,,,,,,0.4258046179,0.3860146702,0.4104457383,0.4414496171
+mean_class,A,shared:v1__bright_field,shared-train v1__bright_field,image_shared_train,,2187,428,,,,,,0.4256765571,0.3852659825,0.409971381,0.4414783202
+mean_class,A,own:nosub__bright_field,own-train nosub__bright_field,image_own_train,,2286,428,,,,,,0.428553826,0.3930041279,0.413929421,0.4432145282
+mean_class,A,shared:nosub__bright_field,shared-train nosub__bright_field,image_shared_train,,2187,428,,,,,,0.4285543578,0.392320801,0.4139020869,0.4435437007

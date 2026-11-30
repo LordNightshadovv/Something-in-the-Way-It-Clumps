@@ -4,9 +4,13 @@
 Usage (from anywhere; paths resolve from this file):
     python3 Models/tools/build_registry.py            # verify, then (re)write Models/registry.csv
     python3 Models/tools/build_registry.py --check    # verify and compare with the committed registry.csv; write nothing
-    python3 Models/tools/build_registry.py --round2-saved [--check]
-                                                      # AFTER the round-2 save-run (Runs/2026-11-29_round2_save_v1) and its FROZEN.json:
-                                                      # register the saved round-2 models instead of the "not_saved" rows (off by default)
+    python3 Models/tools/build_registry.py --round2-saved [--check]   # require the round-2 save-run's FROZEN.json (see below)
+    python3 Models/tools/build_registry.py --round3-saved [--check]   # require the round-3 catalogue run's FROZEN_round3.json (see below)
+
+Saved models are registered automatically once their freeze file exists: round 2 (Runs/2026-11-29_round2_save_v1) through
+Models/round2_shared_clumps_2026-11-27/FROZEN.json instead of the "not_saved" rows, round 3 (Runs/2026-11-28_tabular_fair_comparison_v1)
+through Runs/2026-11-28_tabular_fair_comparison_v1/FROZEN_round3.json instead of the six "not_yet_trained" catalogue placeholders.
+The two flags only make a missing freeze file an error instead of falling back to the placeholders.
 
 What it verifies (exit status 1 on any failure, nothing is written on failure):
   * every weight file stored under Models/ is byte-identical (SHA-256 and size) to its source under Runs/;
@@ -16,7 +20,9 @@ What it verifies (exit status 1 on any failure, nothing is written on failure):
     cross-checked against the second run record where one exists;
   * every file under Models/ larger than 5 MiB is git-ignored (such files travel in a release asset set);
   * every "not_saved" row points at an existing evidence file in Runs/;
-  * with --round2-saved: every file listed in Models/round2_shared_clumps_2026-11-27/FROZEN.json exists and still has its recorded SHA-256 and size.
+  * every file listed in Models/round2_shared_clumps_2026-11-27/FROZEN.json exists and still has its recorded SHA-256 and size;
+  * every file listed in FROZEN_round3.json exists with its recorded SHA-256 and size, the round-3 model directory holds no other file, and every
+    sidecar names label_version v3.2.
 
 It never loads, unpickles or executes a model file: only bytes are read. Standard library only.
 """
@@ -37,7 +43,8 @@ ROOT = Path(__file__).resolve().parents[2]
 MODELS = ROOT / "Models"
 REGISTRY = MODELS / "registry.csv"
 BIG_BYTES = 5 * 1024 * 1024  # files above this are git-ignored and shipped in a release asset set
-RELEASE_PENDING = "release-2026-11-29"
+RELEASE_1129 = "release-2026-11-29"      # asset set already uploaded and verified (round 1 forests at their new Models/ paths)
+RELEASE_PENDING = "release-pending"      # above 5 MiB, git-ignored, to travel in the release asset set 2026-11-29b (not uploaded yet)
 COLUMNS = ["round", "model_id", "family", "task", "cohort", "models_path", "source_path", "sha256",
            "bytes", "storage", "status", "notes"]
 
@@ -51,6 +58,9 @@ P1 = "Runs/2026-11-27_image_probe_v1/outputs"
 CR = "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs"
 R2 = "Models/round2_shared_clumps_2026-11-27"
 R2_FROZEN = f"{R2}/FROZEN.json"         # written by Runs/2026-11-29_round2_save_v1/scripts/03_finalize.py --write-frozen
+R3_RUN = "Runs/2026-11-28_tabular_fair_comparison_v1"
+R3_FROZEN = f"{R3_RUN}/FROZEN_round3.json"   # written by Runs/2026-11-28_tabular_fair_comparison_v1/freeze_round3.py --write
+R3_CAT = "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2"
 
 # ---------------------------------------------------------------------------------------------------------
 # Declarative spec.  Task names are normalised to presence / binary_class / mean_class everywhere
@@ -126,6 +136,7 @@ class Builder:
         self.errors: list[str] = []
         self.verified_copies = 0
         self.round2_registered: set[str] = set()
+        self.round3_registered: set[str] = set()
 
     def err(self, msg: str):
         self.errors.append(msg)
@@ -151,7 +162,7 @@ class Builder:
         big = b_m > BIG_BYTES
         self.rows.append(row(round=rnd, model_id=model_id, family=family, task=task, cohort=cohort,
                              models_path=models_path, source_path=source_path, sha256=h_m, bytes=b_m,
-                             storage=RELEASE_PENDING if big else "git", status=status, notes=notes))
+                             storage=RELEASE_1129 if big else "git", status=status, notes=notes))
 
     # -- round 2 models written by the save-run (not copies of anything in Runs/) -------------------------
     def saved_round2(self, *, model_id, family, task, cohort, source_path, entry, notes):
@@ -180,6 +191,49 @@ class Builder:
                              source_path=source_path, sha256=main["sha256"], bytes=main["bytes"],
                              storage=RELEASE_PENDING if main["bytes"] > BIG_BYTES else "git", status="validation_only",
                              notes=notes + " " + entry.get("registry_note", "")))
+
+    # -- round 3 catalogue models written by Runs/2026-11-28_tabular_fair_comparison_v1 (frozen by FROZEN_round3.json) -------------
+    def saved_round3(self, *, stem, files, meta, frozen_created):
+        """One saved round-3 model (all files sharing `stem`).  `files` = {relative path: {sha256, bytes}} from FROZEN_round3.json; every file
+        must exist and still hash to the recorded value; the sidecar is read to describe the model (it is hash-checked first)."""
+        main = [n for n in files if n.endswith(".joblib") or n.endswith(".npz")]
+        if len(main) != 1:
+            self.err(f"round 3 {stem}: expected exactly one .joblib or .npz main file, found {main}")
+            return
+        mp = main[0]
+        bad = False
+        for relpath, rec in files.items():
+            fp = ROOT / relpath
+            if not fp.is_file():
+                self.err(f"missing saved round-3 file: {relpath}")
+                bad = True
+            elif sha256_file(fp) != rec["sha256"] or fp.stat().st_size != rec["bytes"]:
+                self.err(f"saved round-3 file changed since FROZEN_round3.json: {relpath}")
+                bad = True
+        if bad:
+            return
+        evidence = f"{R3_RUN}/outputs/preds_v3_2/{stem}.csv"
+        if not (ROOT / evidence).is_file():
+            self.err(f"missing evidence file: {evidence}")
+            return
+        if meta.get("label_version") != "v3.2":
+            self.err(f"round 3 {stem}: sidecar label_version {meta.get('label_version')!r}, expected 'v3.2'")
+            return
+        fam = meta["family"]
+        kind = ("native LightGBM text (.lgbm.txt) as well as a joblib pickle" if fam == "lightgbm" else
+                "numeric .npz (np.load(allow_pickle=False))" if mp.endswith(".npz") else "joblib pickle")
+        pickle_note = "" if mp.endswith(".npz") else " The .joblib is a pickle: load it only after checking this SHA-256."
+        tail = f"seed {meta['seed']}" if meta.get("seed") is not None else "no seed (deterministic solver)"
+        notes = (f"Round 3 catalogue model, comparator {meta['comparator']} ({meta.get('setting')}), feature set {meta['feature_set']}, "
+                 f"P1 mode {meta['p1_mode']}, {tail}; fitted by {R3_RUN} on shared sample {meta['sample']} train clumps "
+                 f"(n={meta['n_train']}), label version v3.2, validation only (no held-out file was read), frozen by {R3_FROZEN}. "
+                 f"Stored as {kind}.{pickle_note} LightGBM fitted on CPU, deterministic (two fits bit-identical).")
+        mid = f"r3_catalogue_{stem}"
+        self.round3_registered.add(mid)
+        main_rec = files[mp]
+        self.rows.append(row(round="3", model_id=mid, family=fam, task=meta["task"], cohort=f"shared_{meta['sample']}", models_path=mp,
+                             source_path=evidence, sha256=main_rec["sha256"], bytes=main_rec["bytes"],
+                             storage=RELEASE_PENDING if main_rec["bytes"] > BIG_BYTES else "git", status="validation_only", notes=notes))
 
     # -- external ---------------------------------------------------------------------------------------
     def external(self, *, rnd, model_id, family, task, cohort, source_path, sha, nbytes, status, notes):
@@ -229,7 +283,141 @@ def load_round2_frozen() -> dict:
     return data["models"]
 
 
-def build(round2_saved: dict | None = None) -> Builder:
+def load_round3_frozen() -> dict:
+    """FROZEN_round3.json -> the parsed record; exits with a clear message if it is absent or is not a round-3 validation freeze."""
+    p = ROOT / R3_FROZEN
+    if not p.is_file():
+        raise SystemExit(f"--round3-saved needs {R3_FROZEN}, written by freeze_round3.py --write (not found)")
+    data = json.loads(p.read_text())
+    if (data.get("round") != 3 or data.get("label_version") != "v3.2" or data.get("test_partition", {}).get("opened") is not False
+            or data.get("saved_models", {}).get("directory") != R3_CAT or "files" not in data.get("saved_models", {})):
+        raise SystemExit(f"{R3_FROZEN} is not the round-3 v3.2 catalogue FROZEN record (round / label_version / test_partition / directory)")
+    return data
+
+
+# ===== BEGIN round-3 image probe v2 block (Runs/2026-11-28_image_probe_v2; added 2026-11-29 by the Claude Sonnet subagent of the image-probe training run) =====
+# Registers the 540 saved probe heads (one row per head file) once Runs/2026-11-28_image_probe_v2/FROZEN_round3.json exists, instead of the three
+# "not_yet_trained" r3_probe_v2_* placeholders; without that file nothing changes.  Verified: every file of the head directory against the freeze record
+# (per-file SHA-256 listing digest, manifest.csv, saving.json), every sidecar's npz hash and label_version v3.2, and the fit each head came from.
+R3_IMG_RUN = "Runs/2026-11-28_image_probe_v2"
+R3_IMG_FROZEN = f"{R3_IMG_RUN}/FROZEN_round3.json"
+R3_IMG = "Models/round3_post_antigravity/image_probe_v2/2026-11-28_image_probe_v2__label_v3_2"
+
+
+def register_round3_image(b) -> bool:
+    """Add the saved round-3 image-probe heads to the builder; False (nothing added) if the run's FROZEN_round3.json does not exist yet."""
+    fp = ROOT / R3_IMG_FROZEN
+    if not fp.is_file():
+        return False
+    fr = json.loads(fp.read_text())
+    if fr.get("round") != 3 or fr.get("test_partition_opened") is not False or fr.get("label_version") != "v3.2" or "saved_heads" not in fr:
+        b.err(f"{R3_IMG_FROZEN} is not a round-3 validation freeze of the image probe (round / test_partition_opened / label_version / saved_heads)")
+        return False
+    hd = ROOT / R3_IMG
+    files = sorted(p for p in hd.iterdir() if p.is_file() and p.name != ".DS_Store")
+    lines = [f"{sha256_file(p)}  {p.name}" for p in files]
+    digest = hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
+    sh = fr["saved_heads"]
+    if digest != sh["sha256_of_sorted_sha256sum_listing"] or len(files) != sh["n_files"]:
+        b.err(f"{R3_IMG}: the files differ from {R3_IMG_FROZEN} (listing digest or file count)")
+        return False
+    listed = {}
+    with (hd / "manifest.csv").open(newline="") as f:
+        for r in csv.DictReader(f):
+            listed[r["path"]] = r["sha256"]
+    if {p.name: sha256_file(p) for p in files if p.name != "manifest.csv"} != listed:
+        b.err(f"{R3_IMG}/manifest.csv does not list exactly the files of the directory with their SHA-256")
+        return False
+    n = 0
+    for npz in sorted(hd.glob("*.npz")):
+        side = json.loads((hd / f"{npz.stem}.json").read_text())
+        sp = side["spec"]
+        if side.get("label_version") != "v3.2" or side.get("smoke") or side.get("npz_sha256") != sha256_file(npz) or side.get("key") != npz.stem:
+            b.err(f"image-probe head {npz.name}: sidecar disagrees (label_version / smoke / npz hash / key)")
+            continue
+        fit = f"{R3_IMG_RUN}/outputs/fits/{npz.stem}.json"
+        if not (ROOT / fit).is_file():
+            b.err(f"missing fit of image-probe head {npz.name}: {fit}")
+            continue
+        clf = sp["task"] != "mean_class"
+        ctl = sp["family"] == "control"
+        fam = ("control_" if ctl else "") + ("logistic_probe" if clf else "ridge_probe")
+        what = (f"brightness control {sp['net']}" if ctl else f"{sp['net']} {sp['featset']}") + f", background variant {sp['variant']}" \
+            + (" (primary)" if side.get("is_primary_variant") else " (comparison)") + f", representation {sp['rep']}, ln={sp['ln']}, area={sp['area']}, buffer {sp['buffer']}"
+        nbytes = npz.stat().st_size
+        b.rows.append(row(round="3", model_id=f"r3_probe_v2_{npz.stem}", family=fam, task=sp["task"],
+                          cohort=f"image_{sp['sample']}" + ("" if sp["buffer"] == 0 else f"_buffer{sp['buffer']}"),
+                          models_path=f"{R3_IMG}/{npz.name}", source_path=fit, sha256=sha256_file(npz), bytes=nbytes,
+                          storage=RELEASE_PENDING if nbytes > BIG_BYTES else "git", status="validation_only",
+                          notes=(f"{what}. Linear head on frozen ImageNet features (one npz per configuration, {len(side['saved_penalties'])} penalties saved; "
+                                 "np.load(allow_pickle=False); keys coef, intercept, lam, feature_mean, feature_scale, ...). Fitted by Runs/2026-11-28_image_probe_v2 "
+                                 "(label_version v3.2, train and validation only; test not approved); the features stay on pt10, the backbone is external and not saved.")))
+        n += 1
+    if n != fr["n_configurations"]:
+        b.err(f"{R3_IMG}: registered {n} heads, {R3_IMG_FROZEN} says {fr['n_configurations']} configurations")
+    return True
+# ===== END round-3 image probe v2 block =====
+
+
+# ===== BEGIN round-3 shared-train image probe refit block (Runs/2026-11-29_round3_shared_train_followup_v1; added 2026-11-29 by the Claude Sonnet subagent of the follow-up) =====
+# Registers the 60 probe heads refitted on the SHARED-TRAIN cohort (primary variant allsub CNNs + brightness controls; train and validation only) when their directory
+# exists.  Verified: manifest.csv against the files, every sidecar (label_version v3.2, not a smoke run, npz hash, training size = the shared-train size recorded in
+# cohort_receipt.txt) and the fit each head came from.  Without the directory nothing changes.
+R3_ST_RUN = "Runs/2026-11-29_round3_shared_train_followup_v1"
+R3_ST = "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2"
+
+
+def register_round3_shared_train(b) -> bool:
+    """Add the saved shared-train probe heads to the builder; False (nothing added) if their directory does not exist yet."""
+    hd = ROOT / R3_ST
+    if not hd.is_dir():
+        return False
+    files = sorted(p for p in hd.iterdir() if p.is_file() and p.name != ".DS_Store")
+    listed = {}
+    with (hd / "manifest.csv").open(newline="") as f:
+        for r in csv.DictReader(f):
+            listed[r["path"]] = r["sha256"]
+    if {p.name: sha256_file(p) for p in files if p.name != "manifest.csv"} != listed:
+        b.err(f"{R3_ST}/manifest.csv does not list exactly the files of the directory with their SHA-256")
+        return False
+    receipt = json.loads((hd / "cohort_receipt.txt").read_text())
+    if receipt.get("label_version") != "v3.2":
+        b.err(f"{R3_ST}/cohort_receipt.txt is not a v3.2 receipt")
+        return False
+    n = 0
+    for npz in sorted(hd.glob("*.npz")):
+        side = json.loads((hd / f"{npz.stem}.json").read_text())
+        sp = side["spec"]
+        shared_n = receipt["cohort"][f"{sp['sample']}/{sp['task']}"]["n_train"]
+        if (side.get("label_version") != "v3.2" or side.get("smoke") or side.get("npz_sha256") != sha256_file(npz) or side.get("key") != npz.stem
+                or side.get("n_train") != shared_n):
+            b.err(f"shared-train head {npz.name}: sidecar disagrees (label_version / smoke / npz hash / key / shared-train size)")
+            continue
+        fit = f"{R3_ST_RUN}/outputs/fits/{npz.stem}.json"
+        if not (ROOT / fit).is_file():
+            b.err(f"missing fit of shared-train head {npz.name}: {fit}")
+            continue
+        clf = sp["task"] != "mean_class"
+        ctl = sp["family"] == "control"
+        fam = ("control_" if ctl else "") + ("logistic_probe" if clf else "ridge_probe")
+        what = (f"brightness control {sp['net']}" if ctl else f"{sp['net']} {sp['featset']}") + f", background variant {sp['variant']}" \
+            + (" (primary)" if side.get("is_primary_variant") else " (comparison)") + f", representation {sp['rep']}, ln={sp['ln']}, area={sp['area']}, buffer {sp['buffer']}"
+        nbytes = npz.stat().st_size
+        b.rows.append(row(round="3", model_id=f"r3_probe_v2_shared_train_{npz.stem}", family=fam, task=sp["task"],
+                          cohort=f"shared_{sp['sample']}", models_path=f"{R3_ST}/{npz.name}", source_path=fit, sha256=sha256_file(npz), bytes=nbytes,
+                          storage=RELEASE_PENDING if nbytes > BIG_BYTES else "git", status="validation_only",
+                          notes=(f"{what}. Linear head on frozen ImageNet features REFITTED ON THE SHARED-TRAIN COHORT ({side['n_train']} training clumps, the rows the catalogue "
+                                 "models train on; like for like with them; one npz per configuration, all penalties saved; np.load(allow_pickle=False)). Fitted by "
+                                 "Runs/2026-11-29_round3_shared_train_followup_v1 (label_version v3.2, train and validation only; test not approved); the features stay on pt10, "
+                                 "the backbone is external and not saved.")))
+        n += 1
+    if n != receipt["n_configurations"]:
+        b.err(f"{R3_ST}: registered {n} heads, cohort_receipt.txt says {receipt['n_configurations']} configurations")
+    return True
+# ===== END round-3 shared-train image probe refit block =====
+
+
+def build(round2_saved: dict | None = None, round3_frozen: dict | None = None) -> Builder:
     """round2_saved: {model_id: FROZEN.json entry} to register the saved round-2 models; None keeps the 'not_saved' rows."""
     b = Builder()
 
@@ -382,13 +570,47 @@ def build(round2_saved: dict | None = None) -> Builder:
         if unknown:
             b.err(f"FROZEN.json lists {len(unknown)} model(s) the registry has no round-2 row for (or whose files failed verification): {unknown[:5]}")
 
-    # ---- round 3: placeholders (not yet trained) -----------------------------------------------------------
-    for key, fam, desc in ROUND3_CATALOGUE:
+    # ---- round 3: catalogue (saved by Runs/2026-11-28_tabular_fair_comparison_v1) or placeholders ---------------------
+    if round3_frozen:
+        models = round3_frozen["saved_models"]
+        mdir = ROOT / R3_CAT
+        listed = set(models["files"])
+        if sha256_file(mdir / "manifest.csv") != models["manifest_csv_sha256"]:
+            b.err(f"{R3_CAT}/manifest.csv changed since FROZEN_round3.json")
+        stray = sorted(p.name for p in mdir.iterdir() if p.is_file() and p.name not in listed and p.name not in (".DS_Store", "manifest.csv"))
+        if stray:
+            b.err(f"{len(stray)} file(s) in {R3_CAT} are not listed in FROZEN_round3.json: {stray[:3]}")
+        by_stem: dict[str, dict] = {}
+        for name, rec in models["files"].items():
+            stem = name
+            for suf in (".lgbm.txt", ".joblib", ".npz", ".json"):
+                if name.endswith(suf):
+                    stem = name[: -len(suf)]
+                    break
+            by_stem.setdefault(stem, {})[f"{R3_CAT}/{name}"] = rec
+        if len(by_stem) != models["n_models"]:
+            b.err(f"FROZEN_round3.json says {models['n_models']} models, its file list has {len(by_stem)} stems")
+        for stem, files in sorted(by_stem.items()):
+            sidecar = ROOT / R3_CAT / f"{stem}.json"
+            if not sidecar.is_file():
+                b.err(f"round 3 model without a sidecar: {stem}")
+                continue
+            if sha256_file(sidecar) != files[f"{R3_CAT}/{stem}.json"]["sha256"]:
+                b.err(f"round 3 sidecar changed since FROZEN_round3.json: {stem}.json")
+                continue
+            b.saved_round3(stem=stem, files=files, meta=json.loads(sidecar.read_text()), frozen_created=round3_frozen.get("created"))
+    for key, fam, desc in (ROUND3_CATALOGUE if not round3_frozen else []):
         b.unsaved(rnd="3", model_id=f"r3_catalogue_{key}", family=fam, task="presence;binary_class", cohort="shared_A;shared_B",
                   source_path="Runs/2026-11-28_tabular_fair_comparison_v1/outputs/PLAN.md", storage="not_yet_trained", status="pending",
                   notes=(f"{desc}. Placeholder: will be filled by Runs/2026-11-28_tabular_fair_comparison_v1 (planned fits; not run yet). "
                          "Feature sets full / no_midir_derived / herschel_photometry_only; seeds 42, 17, 103."))
-    for key, desc in ROUND3_PROBE_VARIANTS:
+    # ===== BEGIN round-3 image probe v2 (call; the definition is above) =====
+    r3_image_registered = register_round3_image(b)      # False (the placeholders below stay) until Runs/2026-11-28_image_probe_v2/FROZEN_round3.json exists
+    # ===== END round-3 image probe v2 (call) =====
+    # ===== BEGIN round-3 shared-train image probe refit (call; the definition is above) =====
+    register_round3_shared_train(b)                     # False (nothing added) until Models/.../image_probe_v2_shared_train/<run-id>/ exists
+    # ===== END round-3 shared-train image probe refit (call) =====
+    for key, desc in (ROUND3_PROBE_VARIANTS if not r3_image_registered else []):
         b.unsaved(rnd="3", model_id=f"r3_probe_v2_{key}", family="logistic_probe;ridge_probe", task="presence;binary_class;mean_class",
                   cohort="image_A;image_B", source_path="Runs/2026-11-28_image_probe_v2/outputs/PLAN.md",
                   storage="not_yet_trained", status="pending",
@@ -428,11 +650,16 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="verify and compare with the existing registry.csv; write nothing")
     ap.add_argument("--round2-saved", action="store_true",
-                    help="register the saved round-2 models listed in Models/round2_shared_clumps_2026-11-27/FROZEN.json "
-                         "(after the save-run) instead of the 'not_saved' rows; default off")
+                    help="require Models/round2_shared_clumps_2026-11-27/FROZEN.json (error if absent); without the flag the saved "
+                         "round-2 models are registered whenever that file exists, else the 'not_saved' rows are written")
+    ap.add_argument("--round3-saved", action="store_true",
+                    help=f"require {R3_FROZEN} (error if absent); without the flag the saved round-3 catalogue models are registered "
+                         "whenever that file exists, else the 'not_yet_trained' placeholders are written")
     args = ap.parse_args()
 
-    b = build(load_round2_frozen() if args.round2_saved else None)
+    use2 = args.round2_saved or (ROOT / R2_FROZEN).is_file()
+    use3 = args.round3_saved or (ROOT / R3_FROZEN).is_file()
+    b = build(load_round2_frozen() if use2 else None, load_round3_frozen() if use3 else None)
     check_models_tree(b)
     if b.errors:
         print("VERIFICATION FAILED:", file=sys.stderr)

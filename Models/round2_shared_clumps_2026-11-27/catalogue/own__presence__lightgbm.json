@@ -1,0 +1,262 @@
+{
+ "model_id": "r2_catalogue_own_presence_lightgbm",
+ "round": "2",
+ "cohort": "own",
+ "task": "presence",
+ "family": "lightgbm",
+ "frozen_key": "presence_lightgbm",
+ "labels_version": "v3.1",
+ "status": "validation_only",
+ "task_internal": "classification",
+ "n_train": 10284,
+ "n_validation": 1815,
+ "train_clump_ids_sha256": "dd100a9d9cd2fe0130d8941ab46214c307d26043307ef263d0d3f22b13239b5a",
+ "validation_clump_ids_sha256": "fa3ef50c6948632d7c8226dc21b96a5a412c55565b206ae6107512b6c93eb66a",
+ "config": {
+  "task": "presence",
+  "estimator": "lightgbm",
+  "setting": "original",
+  "overrides": {},
+  "parameters": {
+   "learning_rate": 0.2,
+   "n_estimators": 800,
+   "num_leaves": 25
+  },
+  "seed": 42,
+  "jobs": 4,
+  "device": "cuda",
+  "feature_set": "base",
+  "selection": "all",
+  "missing_treatment": "lightgbm_native",
+  "sweep_receipt": "cell_D_presence_v1/sweep.json",
+  "sweep_seeds": [
+   42,
+   17,
+   103
+  ]
+ },
+ "device_overridden": false,
+ "fit_metadata": {
+  "estimator": "lightgbm",
+  "task": "classification",
+  "seed": 42,
+  "jobs": 4,
+  "device": "cuda",
+  "feature_set": "base",
+  "selection": "all",
+  "parameters": {
+   "learning_rate": 0.2,
+   "n_estimators": 800,
+   "num_leaves": 25
+  },
+  "parameter_overrides": {},
+  "missing_treatment": "lightgbm_native",
+  "selected_features": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "constant_or_unobserved_features": []
+ },
+ "transform": {
+  "usable_features": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "dropped_features": [],
+  "features_": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "scaler_mean": [
+   1106.7827499027617,
+   13.64059704395177,
+   2722.066219369895,
+   27.222074095682615,
+   32.55058343057176,
+   0.35875145857642937,
+   4.372480283170228,
+   2275.7691416265247,
+   1445.405583682504,
+   1549.4327618910152,
+   854.0593438355893,
+   514.3257774876366,
+   1.3755279242370702,
+   -0.5446056455649274
+  ],
+  "scaler_scale": [
+   1934.4791713405525,
+   3.800293760449169,
+   15869.707912232432,
+   13.905970929957286,
+   142.56689081044652,
+   0.58135112753131,
+   32.144935876382725,
+   8859.053177816553,
+   4834.8483322397815,
+   3902.6525344474444,
+   1746.0417266437037,
+   979.3591712611709,
+   1.2394242651020513,
+   0.5607605341030447
+  ],
+  "scaler_var": [
+   3742209.664350431,
+   14.442232665708884,
+   251847629.21957263,
+   193.3760275048171,
+   20325.31835535778,
+   0.3379691334819255,
+   1033.2969024967572,
+   78482823.20738158,
+   23375758.3957618,
+   15230696.804629061,
+   3048661.7111809263,
+   959144.3863333676,
+   1.53617250892376,
+   0.314452376607532
+  ],
+  "scaler_n_samples_seen": 10284,
+  "note": "x_scaled = (x - mean) / scale on the usable features (NaN stays NaN); non-finite values are mapped to NaN first"
+ },
+ "estimator": {
+  "class": "LGBMClassifier",
+  "params": {
+   "boosting_type": "gbdt",
+   "class_weight": null,
+   "colsample_bytree": 1.0,
+   "importance_type": "split",
+   "learning_rate": 0.2,
+   "max_depth": -1,
+   "min_child_samples": 20,
+   "min_child_weight": 0.001,
+   "min_split_gain": 0.0,
+   "n_estimators": 800,
+   "n_jobs": 4,
+   "num_leaves": 25,
+   "objective": "binary",
+   "random_state": 42,
+   "reg_alpha": 0.0,
+   "reg_lambda": 0.0,
+   "subsample": 1.0,
+   "subsample_for_bin": 200000,
+   "subsample_freq": 0,
+   "device_type": "cuda",
+   "verbosity": -1
+  },
+  "n_features_in": 14,
+  "n_estimators_fitted": 800
+ },
+ "classes": [
+  0,
+  1
+ ],
+ "files": {
+  "joblib": {
+   "name": "own__presence__lightgbm.joblib",
+   "sha256": "189716311bdefdd68c26eb6aede851c16ad1f49bcf47db14ea2b9b27453c8faf",
+   "bytes": 2250421
+  },
+  "lightgbm_text": {
+   "name": "own__presence__lightgbm.lgbm.txt",
+   "sha256": "4e3938fd506360732f4e6ad26ee5a93c5fb6c93d19ee3d096f4b811cd3430ac2",
+   "bytes": 2246540
+  }
+ },
+ "checks": {
+  "native_text_vs_in_memory": {
+   "max_abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "status": "ok",
+   "note": "booster loaded from the text file, predicting the validation rows"
+  },
+  "joblib_reload_vs_in_memory": {
+   "max_abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "status": "ok",
+   "note": "own output of this run; SHA-256 recomputed before the load.  Not required to be 0: a forest predicting with n_jobs > 1 sums the trees in a thread-dependent order (~2e-16)"
+  }
+ },
+ "verification_vs_round2": {
+  "reference_file": "ref/cat_preds/own__presence__lightgbm.csv",
+  "reference_sha256": "194b97c7f033e0e52d53255a38c85a153002ef4a1d02b7c10a940c27b95b0071",
+  "same_ids": true,
+  "same_y": true,
+  "columns": {
+   "probability_class_1": {
+    "policy": "reported",
+    "n": 1815,
+    "max_abs_diff": 0.07611748754761449,
+    "mean_abs_diff": 0.0006058216560812073,
+    "bit_identical": false,
+    "status": "reported"
+   }
+  },
+  "status": "reported",
+  "policy": "reported",
+  "round2_spread": {
+   "n_round2_repeats": 20,
+   "round2_repeats_log_loss": {
+    "mean": 0.7442096872655143,
+    "sd": 0.00029180202902381105,
+    "min": 0.7437511357334494,
+    "max": 0.7448043879840237
+   },
+   "refit_log_loss": 0.7435515717602676,
+   "refit_log_loss_z_vs_round2_repeats": -2.255349311477662,
+   "refit_log_loss_within_round2_min_max": false,
+   "max_abs_diff_vs_each_round2_repeat": {
+    "min": 0.07611751457437393,
+    "median": 0.08603381263861942,
+    "max": 0.09763285989667392
+   },
+   "note": "the CUDA build is not bit-reproducible; the saved model is one more draw from the same spread, not the round-2 first fit"
+  },
+  "max_abs_diff": 0.07611748754761449,
+  "log_loss_refit": 0.7435515717602676,
+  "log_loss_round2": 0.744160148274346,
+  "log_loss_difference": -0.0006085765140783073
+ },
+ "prediction_file": {
+  "name": "own__presence__lightgbm.csv",
+  "sha256": "77f79eee60b9e58956e456395640e50ab60f961d2ddedbc2421ddfc626e2a42e"
+ },
+ "fit_predict_seconds": 2.32,
+ "loading": "joblib.load(<file>) only after checking its SHA-256 against this sidecar / the registry; `model.py` (the frozen week-9 file, SHA-256 0ecb5924...) must be importable as module `model`; Python 3.11, numpy 1.26.3, pandas 2.1.4, scikit-learn 1.3.0, LightGBM 4.6.0.  LightGBM models can instead be loaded from the native text file: lightgbm.Booster(model_file=...).predict(x_scaled), with x_scaled from the `transform` block of this sidecar.",
+ "frozen_config_device": "cuda"
+}

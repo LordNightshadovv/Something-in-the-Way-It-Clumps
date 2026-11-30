@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.18, pytest-7.4.0, pluggy-1.0.0 -- /Users/vold/opt/anaconda3/bin/python3
+rootdir: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-29_issue3_gray_imagenet_fix_v1
+plugins: anyio-4.2.0
+collecting ... collected 22 items
+
+tests/test_real_outputs.py::test_the_frozen_round3_fits_are_byte_identical_to_their_recorded_hashes PASSED [  4%]
+tests/test_real_outputs.py::test_the_scan_finds_the_flaw_in_resnet18_and_not_in_convnext PASSED [  9%]
+tests/test_real_outputs.py::test_the_offending_validation_clumps_are_the_three_named_in_the_readme PASSED [ 13%]
+tests/test_real_outputs.py::test_the_refit_fits_carry_the_frozen_specs_and_are_resnet18_only PASSED [ 18%]
+tests/test_real_outputs.py::test_the_anomalous_configuration_is_fixed PASSED [ 22%]
+tests/test_real_outputs.py::test_the_paired_summaries_lose_their_extreme_values_when_the_configuration_is_fixed PASSED [ 27%]
+tests/test_real_outputs.py::test_the_merged_aggregation_replaced_exactly_the_refit_fits PASSED [ 31%]
+tests/test_robust_std.py::test_original_standardisation_explodes_on_a_nearly_dead_column PASSED [ 36%]
+tests/test_robust_std.py::test_the_patch_bounds_the_z_scores_of_training_and_validation_rows PASSED [ 40%]
+tests/test_robust_std.py::test_a_logistic_head_is_wrecked_by_the_bug_and_not_by_the_patch PASSED [ 45%]
+tests/test_robust_std.py::test_patch_off_is_bit_identical_to_the_original[none] PASSED [ 50%]
+tests/test_robust_std.py::test_patch_off_is_bit_identical_to_the_original[logN] PASSED [ 54%]
+tests/test_robust_std.py::test_patch_off_is_bit_identical_to_the_original[logN_free] PASSED [ 59%]
+tests/test_robust_std.py::test_clip_is_the_identity_when_no_z_score_exceeds_it PASSED [ 63%]
+tests/test_robust_std.py::test_the_log_n_column_is_never_clipped_or_floored PASSED [ 68%]
+tests/test_robust_std.py::test_statistics_come_from_the_training_rows_only PASSED [ 72%]
+tests/test_robust_std.py::test_floor_shrinks_only_the_columns_below_it_and_leaves_constant_columns_alone PASSED [ 77%]
+tests/test_robust_std.py::test_gray_imagenet_images_are_bounded_for_any_input_and_follow_the_declared_window PASSED [ 81%]
+tests/test_robust_std.py::test_install_replaces_and_uninstall_restores_the_original_and_install_is_idempotent PASSED [ 86%]
+tests/test_robust_std.py::test_run_spec_with_the_patch_writes_a_fit_in_the_original_format PASSED [ 90%]
+tests/test_robust_std.py::test_the_refit_driver_refuses_to_write_into_the_frozen_fits_directory PASSED [ 95%]
+tests/test_robust_std.py::test_scripts_and_tests_do_not_open_held_out_files PASSED [100%]
+
+============================== 22 passed in 1.32s ==============================

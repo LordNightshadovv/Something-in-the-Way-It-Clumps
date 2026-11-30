@@ -1,4 +1,4 @@
-# Round-2 save-run: refit the round-2 models with their frozen settings and save them (infrastructure built and smoke-tested; the full run is pending the user's authorisation)
+# Round-2 save-run: refit the round-2 models with their frozen settings and save them (infrastructure built and smoke-tested; the full run was executed on 2026-11-29 after the user's authorisation, see "Full run, executed 2026-11-29")
 
 Authoring agent/tool: Claude Code, desktop app (Code tab), Claude Sonnet subagent spawned by the primary assistant.
 Model / reasoning effort: claude-sonnet-5-5 (as stated in the subagent's environment) / requested xhigh by the supervisor; the effective setting was not verified.
@@ -7,7 +7,7 @@ Source chat/session: 0e292da3-fc25-47b4-8541-9c6bec4d61b9 (parent session).
 Contributors and roles: Claude Sonnet subagent wrote and ran every script, test and smoke run in this directory, prepared the pt10 environment and ran the image-probe-v2 GPU tests; wrote this README. Supervisor: the Claude Code primary assistant (claude-opus-5-5; specified the task, the round-2 protocol in `Models/ROUNDS.md` section 5 and the rules). The user asked for LightGBM to be installed on pt10 and for the save-run to be built. Code imported or mirrored from earlier work, attribution unchanged: the frozen week-9 loader and model (`Runs/2026-11-21_week9_maruccia/scripts/model.py`), `Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/{cr_common,02_catalogue_fit,03_probe_refit}.py` and `Runs/2026-11-27_image_probe_v1/scripts/{probe_lib,fit_probe}.py` (earlier Claude Sonnet subagents).
 Independence: implementation, tests and smoke checks by the same agent. NOT an independent check.
 Attribution evidence: current session and spawn brief; write records of this session. `Reviews/AUTHORSHIP.md` was NOT updated (this is a run directory, not a review; the supervisor may add an index entry).
-Revision history: 2026-11-29, Claude Sonnet subagent: initial version.
+Revision history: 2026-11-29, Claude Sonnet subagent: initial version. 2026-11-29 (later), Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: executed the full run, froze it, registered the models; added the section "Full run, executed 2026-11-29" and updated the status table; one test expectation changed (`tests/test_finalize_registry.py`: the storage label of a model above 5 MiB is now `release-pending`).
 
 ## Status in one table
 
@@ -17,8 +17,39 @@ Revision history: 2026-11-29, Claude Sonnet subagent: initial version.
 | (A) image-probe-v2 GPU tests on pt10 | **24 passed, 0 failed, 0 skipped** (`env/image_probe_v2_gpu_tests.log`) |
 | (B) save-run scripts (catalogue, probes, freeze), registry flag, tests | **written; 41 tests pass on the Mac (2 skipped: LightGBM), 25 on pt10 (18 repository-only tests skipped there)** (`env/tests_*.log`) |
 | (B) smoke on pt10 (own cohort, binary class + presence, both families; 9 probe models) and on the Mac (the same 9 probe models) | **done**, outputs in the scratchpad / `~/astro-r2save-20261129/smoke`; reports in `smoke/` |
-| (B) the FULL round-2 refit and save | **NOT run** (needs the user's separate authorisation). Nothing was written to `Models/round2_shared_clumps_2026-11-27/`. |
-| `Models/registry.csv`, `Models/README.md`, `.gitignore`, `Models/ROUNDS.md`, the two round-2 `README.md` placeholders | **not touched** (the registry flag exists but was not applied) |
+| (B) the FULL round-2 refit and save | **done 2026-11-29** (see "Full run, executed 2026-11-29"): 18 catalogue models and 90 probe models saved to `Models/round2_shared_clumps_2026-11-27/`, frozen in `FROZEN.json`, registered. |
+| `Models/registry.csv`, `Models/README.md`, `.gitignore`, the two round-2 `README.md` files | **updated 2026-11-29** after the full run (`Models/ROUNDS.md` and `Reviews/` not touched) |
+
+## Full run, executed 2026-11-29
+
+Run on 2026-11-29 after the user approved training (train and validation only; test-partition scoring not approved; no held-out file was read, copied or scored). Exactly the commands of "The full run" below: stage 1 on pt10 in `~/astro-r2save-20261129/venv` (CUDA LightGBM 4.6.0, `lib_lightgbm.so` SHA-256 `77f73279...`; 10.7 s), stage 2 on pt10 in the probe venv (scikit-learn 1.5.2, scipy 1.14.1; 71 s), models and manifests copied back, `03_finalize.py` (dry run: 126 models, no problem; then `--write-frozen`), `.gitignore` lines for the three presence forests above 5 MiB, `build_registry.py`. Outputs: `outputs/01_catalogue_save.log`, `02_probe_save.log`, `catalogue_manifest.json`, `probe_manifest.json`, `SAVE_MANIFEST.json`, `cat_preds_refit/`; freeze record `Models/round2_shared_clumps_2026-11-27/FROZEN.json` (SHA-256 `7ad3f953...ede`).
+
+**Catalogue (18 models), refit against round 2's saved validation predictions:**
+
+| cohort | task | family | max abs diff vs round 2 | status | metric refit | metric round 2 |
+|---|---|---|---:|---|---:|---:|
+| own | presence | random_forest | 0.00e+00 | ok | log_loss 0.504371 | 0.504371 |
+| own | presence | lightgbm | 7.61e-02 | reported | log_loss 0.743552 | 0.744160 |
+| own | binary_class | random_forest | 2.22e-16 | ok | log_loss 0.569251 | 0.569251 |
+| own | binary_class | lightgbm | 3.43e-09 | ok | log_loss 0.561337 | 0.561337 |
+| own | mean_class | random_forest | 6.66e-16 | ok | rmse 0.420986 | 0.420986 |
+| own | mean_class | lightgbm | 1.88e-09 | ok | rmse 0.418863 | 0.418863 |
+| shared_B | presence | random_forest | 0.00e+00 | ok | log_loss 0.542117 | 0.542117 |
+| shared_B | presence | lightgbm | 8.68e-02 | reported | log_loss 0.753391 | 0.753144 |
+| shared_B | binary_class | random_forest | 2.22e-16 | ok | log_loss 0.567733 | 0.567733 |
+| shared_B | binary_class | lightgbm | 4.00e-09 | ok | log_loss 0.559001 | 0.559001 |
+| shared_B | mean_class | random_forest | 6.66e-16 | ok | rmse 0.420897 | 0.420897 |
+| shared_B | mean_class | lightgbm | 1.89e-09 | ok | rmse 0.418622 | 0.418622 |
+| shared_A | presence | random_forest | 0.00e+00 | ok | log_loss 0.503589 | 0.503589 |
+| shared_A | presence | lightgbm | 1.20e-01 | reported | log_loss 0.778714 | 0.779089 |
+| shared_A | binary_class | random_forest | 3.33e-16 | ok | log_loss 0.564588 | 0.564588 |
+| shared_A | binary_class | lightgbm | 3.09e-09 | ok | log_loss 0.555894 | 0.555894 |
+| shared_A | mean_class | random_forest | 6.66e-16 | ok | rmse 0.417737 | 0.417737 |
+| shared_A | mean_class | lightgbm | 2.28e-09 | ok | rmse 0.417965 | 0.417965 |
+
+Random forests exact to 6.7e-16; class-task LightGBM to 4.0e-9; the three presence LightGBM (CUDA, not bit-reproducible) differ from round 2's first fit by 0.076, 0.087 and 0.120. Their log loss against round 2's 20 repeats (mean, sd, min to max): own 0.74355 (0.74421, 0.00029, 0.74375 to 0.74480: 0.0002 below the minimum, z = -2.26, flagged, not a failure under the declared "reported" policy), shared_B 0.75339 (0.75313, 0.00028, 0.75256 to 0.75364: inside), shared_A 0.77871 (0.77862, 0.00029, 0.77798 to 0.77915: inside). The saved files were not re-drawn to land inside the range.
+
+**Probes (90 models):** maximum absolute difference against round 2's validation predictions 0.0 for all 90 (v1: 48, refit_shared: 18, combos: 24; the 18 `refit_probe_own` entries are aliases of v1 files). All converged. **Registry:** 126 rows `validation_only`, 123 `git` and 3 `release-pending` (the presence forests, 23.2, 23.0 and 23.1 MB, asset set 2026-11-29b, not uploaded); `build_registry.py --check` passes. Total saved: 96 MB under `Models/round2_shared_clumps_2026-11-27/`.
 
 ## (A) The pt10 environment
 

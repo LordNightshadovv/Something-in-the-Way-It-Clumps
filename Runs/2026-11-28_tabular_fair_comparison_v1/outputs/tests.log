@@ -81,7 +81,7 @@ tests/test_model_saving.py::test_lightgbm_is_saved_as_native_text_and_joblib_plu
 tests/test_model_saving.py::test_saving_never_overwrites_and_leaves_no_partial_file PASSED [ 47%]
 tests/test_model_saving.py::test_manifest_lists_every_file_with_its_sha256_and_the_refresh_script_checks_sidecars PASSED [ 47%]
 tests/test_model_saving.py::test_default_model_directory_and_the_smoke_rules PASSED [ 48%]
-tests/test_model_saving.py::test_smoke_flag_needs_an_explicit_prediction_directory_and_refuses_models_directories PASSED [ 49%]
+tests/test_model_saving.py::test_smoke_flag_needs_an_explicit_prediction_directory_and_refuses_models_directories FAILED [ 49%]
 tests/test_model_saving.py::test_a_smoke_run_saves_every_model_below_its_own_directory_with_manifest_and_sidecars PASSED [ 49%]
 tests/test_model_saving.py::test_saved_models_reproduce_the_saved_predictions_exactly PASSED [ 50%]
 tests/test_model_saving.py::test_resume_refuses_to_skip_a_fit_whose_model_was_not_saved PASSED [ 50%]
@@ -164,4 +164,34 @@ tests/test_ties.py::test_reproduces_the_audited_flip_counts_on_saved_validation_
 tests/test_ties.py::test_saved_week9_labels_already_follow_the_strict_rule PASSED [ 99%]
 tests/test_ties.py::test_no_reported_score_can_use_the_buggy_greater_equal_rule PASSED [100%]
 
-============================= 159 passed in 40.70s =============================
+=================================== FAILURES ===================================
+_ test_smoke_flag_needs_an_explicit_prediction_directory_and_refuses_models_directories _
+
+tmp_path = PosixPath('/private/var/folders/3x/n96l9tn94nb5wklw_j1f0z740000gp/T/pytest-of-vold/pytest-104/test_smoke_flag_needs_an_expli0')
+
+    def test_smoke_flag_needs_an_explicit_prediction_directory_and_refuses_models_directories(tmp_path):
+        base = ("--samples", "A", "--tasks", "binary_class", "--feature-sets", "full", "--comparators", "rf_frozen", "--jobs", 2)
+        r = run_cli(*base, "--smoke")
+        assert r.returncode != 0 and "--smoke needs an explicit --out-dir" in r.stderr
+        r = run_cli(*base, "--no-save-models")
+        assert r.returncode != 0 and "every fitted model of a real run is saved" in r.stderr
+        r = run_cli(*base, "--smoke", "--out-dir", tmp_path / "p", "--models-dir", C.ROOT / "Models" / "round3_post_antigravity" / "catalogue" / "smoke_x")
+        assert r.returncode != 0 and "ModelDirError" in r.stderr and "smoke" in r.stderr
+        assert not (C.ROOT / "Models" / "round3_post_antigravity" / "catalogue" / "smoke_x").exists()
+        assert not (tmp_path / "p").exists() or not list((tmp_path / "p").glob("*.csv"))
+        r = run_cli(*base, "--smoke", "--out-dir", tmp_path / "Models" / "p")
+        assert r.returncode != 0 and "ModelDirError" in r.stderr
+        r = run_cli(*base, "--smoke", "--out-dir", C.preds_dir())                              # the default prediction directory is refused too
+>       assert r.returncode != 0 and "default prediction directory" in r.stderr and not C.preds_dir().exists()
+E       AssertionError: assert (1 != 0 and 'default prediction directory' in '--smoke may not write into a default prediction directory (outputs/preds_v3_2, outputs/preds): use a scratch --out-dir\n' and not True)
+E        +  where 1 = CompletedProcess(args=['/Users/vold/opt/anaconda3/bin/python3', '-B', '/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/scripts/02_fit_tabular.py', '--samples', 'A', '--tasks', 'binary_class', '--feature-sets', 'full', '--comparators', 'rf_frozen', '--jobs', '2', '--smoke', '--out-dir', '/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2'], returncode=1, stdout='', stderr='--smoke may not write into a default prediction directory (outputs/preds_v3_2, outputs/preds): use a scratch --out-dir\n').returncode
+E        +  and   '--smoke may not write into a default prediction directory (outputs/preds_v3_2, outputs/preds): use a scratch --out-dir\n' = CompletedProcess(args=['/Users/vold/opt/anaconda3/bin/python3', '-B', '/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/scripts/02_fit_tabular.py', '--samples', 'A', '--tasks', 'binary_class', '--feature-sets', 'full', '--comparators', 'rf_frozen', '--jobs', '2', '--smoke', '--out-dir', '/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2'], returncode=1, stdout='', stderr='--smoke may not write into a default prediction directory (outputs/preds_v3_2, outputs/preds): use a scratch --out-dir\n').stderr
+E        +  and   True = <bound method Path.exists of PosixPath('/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2')>()
+E        +    where <bound method Path.exists of PosixPath('/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2')> = PosixPath('/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2').exists
+E        +      where PosixPath('/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2') = <function preds_dir at 0x7fa06909f8b0>()
+E        +        where <function preds_dir at 0x7fa06909f8b0> = C.preds_dir
+
+tests/test_model_saving.py:208: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_model_saving.py::test_smoke_flag_needs_an_explicit_prediction_directory_and_refuses_models_directories
+======================== 1 failed, 158 passed in 41.13s ========================

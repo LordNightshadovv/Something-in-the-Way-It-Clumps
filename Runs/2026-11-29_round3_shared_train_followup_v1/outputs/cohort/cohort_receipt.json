@@ -1,0 +1,67 @@
+{
+ "run_id": "2026-11-29_round3_shared_train_followup_v1__label_v3_2",
+ "label_version": "v3.2",
+ "primary_variant": "allsub",
+ "membership_sha256": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+ "cohort_rows_sha256": "92399e65314443d1bc4d8cbfc8d2185cb0e31534c00820800c41828bf96144b0",
+ "cohort": {
+  "A/binary_class": {
+   "n_train": 2187,
+   "n_validation": 428,
+   "n_image_own_train": 2286,
+   "n_image_own_validation": 561
+  },
+  "A/mean_class": {
+   "n_train": 2187,
+   "n_validation": 428,
+   "n_image_own_train": 2286,
+   "n_image_own_validation": 561
+  },
+  "A/presence": {
+   "n_train": 10257,
+   "n_validation": 1790,
+   "n_image_own_train": 10815,
+   "n_image_own_validation": 2728
+  },
+  "B/binary_class": {
+   "n_train": 2199,
+   "n_validation": 436,
+   "n_image_own_train": 2300,
+   "n_image_own_validation": 569
+  },
+  "B/mean_class": {
+   "n_train": 2199,
+   "n_validation": 436,
+   "n_image_own_train": 2300,
+   "n_image_own_validation": 569
+  },
+  "B/presence": {
+   "n_train": 10302,
+   "n_validation": 1809,
+   "n_image_own_train": 10863,
+   "n_image_own_validation": 2759
+  }
+ },
+ "training_rows": "exactly the shared-train cohort of the task (shared_membership_v3_2.csv); validation rows: the shared-validation cohort",
+ "fit": {
+  "max_iter": 1000,
+  "tol": 0.0001,
+  "warm_start": false,
+  "jobs": 12,
+  "threads_per_job": 2,
+  "cores": 32
+ },
+ "wall_seconds_fit": 490.3,
+ "n_configurations": 60,
+ "frozen_scripts": "/home/yons/astro-probe-20261128/scripts",
+ "frozen_scripts_sha256": {
+  "fit_probe_v2.py": "9707c50b10c27c7b5d8be22dd5f888db9b0af43ba1b52f1dd32de157e5455ee3",
+  "v2_lib.py": "3cb557b601efc144f3833e88edb70a0d2fea6b87be677538642d065ba28e5332",
+  "v2_heads.py": "d65f75c1fbcc0bbcadf8e9940d2ac2fe06f6b679dc7f51a08b8ce436a366251b",
+  "v2_labels.py": "c6610f3d0f33fdcacd436476fc6d82a87cd557552605c35be9e2ce6f433b2d65",
+  "v2_metrics.py": "2728c66529d3c22849b18379db451c54f376a1bf527c52e359f286e5a448aca9",
+  "probe_lib_v1.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+  "repr_plans.py": "5c5b63da2c931e183716791dba100db4860db9b61bef50589198555036c948e8"
+ },
+ "finished": "2026-11-29 23:08:58 +0800"
+}

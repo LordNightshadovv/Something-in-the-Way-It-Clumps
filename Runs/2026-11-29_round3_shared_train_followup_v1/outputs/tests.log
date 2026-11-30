@@ -1,0 +1,30 @@
+# tests.log: Runs/2026-11-29_round3_shared_train_followup_v1, 2026-11-29 23:18:33 +0800
+# command: /Users/vold/opt/anaconda3/bin/python3 -B -m pytest tests -p no:cacheprovider -v (cwd: the run directory)
+============================= test session starts ==============================
+platform darwin -- Python 3.9.18, pytest-7.4.0, pluggy-1.0.0 -- /Users/vold/opt/anaconda3/bin/python3
+rootdir: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-11-29_round3_shared_train_followup_v1
+plugins: anyio-4.2.0
+collecting ... collected 20 items
+
+tests/test_discipline_followup.py::test_no_script_names_a_held_out_file_or_flag PASSED [  5%]
+tests/test_discipline_followup.py::test_the_scanner_catches_violations PASSED [ 10%]
+tests/test_discipline_followup.py::test_membership_reader_refuses_other_partitions PASSED [ 15%]
+tests/test_discipline_followup.py::test_the_real_membership_has_the_receipt_and_only_train_and_validation PASSED [ 20%]
+tests/test_discipline_followup.py::test_saved_cohort_file_names_only_train_and_validation PASSED [ 25%]
+tests/test_discipline_followup.py::test_no_file_of_the_frozen_runs_is_written_by_these_scripts PASSED [ 30%]
+tests/test_followup.py::test_cohort_sizes_equal_the_tabular_bundles PASSED [ 35%]
+tests/test_followup.py::test_refit_cohort_rows_are_exactly_the_shared_train_and_validation_rows PASSED [ 40%]
+tests/test_followup.py::test_fits_are_the_shared_train_fits PASSED       [ 45%]
+tests/test_followup.py::test_build_specs_covers_exactly_the_requested_configurations PASSED [ 50%]
+tests/test_followup.py::test_selected_prediction_follows_the_frozen_rule PASSED [ 55%]
+tests/test_followup.py::test_head_round_trip_on_synthetic_data PASSED    [ 60%]
+tests/test_followup.py::test_saved_shared_train_heads_are_consistent PASSED [ 65%]
+tests/test_followup.py::test_hook_files_match_the_fits_and_the_cohort PASSED [ 70%]
+tests/test_followup.py::test_weighted_auc_matches_scikit_learn PASSED    [ 75%]
+tests/test_followup.py::test_cluster_bootstrap_keeps_clusters_whole_and_is_reproducible PASSED [ 80%]
+tests/test_followup.py::test_paired_bootstrap_is_reproducible_with_a_fixed_seed_and_matches_point_metrics PASSED [ 85%]
+tests/test_followup.py::test_real_bootstrap_runs_reproducibly_on_a_small_cohort PASSED [ 90%]
+tests/test_followup.py::test_tabular_aggregation_and_bootstrap_point_metrics_agree PASSED [ 95%]
+tests/test_followup.py::test_frozen_runs_still_verify_against_their_freeze_records PASSED [100%]
+
+============================== 20 passed in 6.33s ==============================

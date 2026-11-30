@@ -129,6 +129,11 @@ Rounds 2 and 3 have to be test-scored eventually: published comparisons use test
 3. **No changes after scoring.** If a real bug is found after test scoring, the fix becomes a new, labelled round with its own dated reason, never an edit to an existing round.
 4. **Report everything.** All rounds go side by side with their dates and reasons: round 1 as the result committed in advance, rounds 2 and 3 as test runs made after the test set had already been seen once. Worse results are reported too.
 
+## 5a. Post-hoc changes found after round 3 (recorded 2026-11-30)
+
+- **Issue 3 (ResNet-18 standardisation).** A numerical flaw was found on validation: near-zero training sd in some post-ReLU columns blows up validation z-scores. A winsorising patch was chosen after seeing the affected configuration, so it is post hoc. Decision (user, 2026-11-30): the frozen, unpatched round-3 `allsub` ResNet-18 probes are the test versions, and the patch is reported only as a disclosed sensitivity. On the `allsub` ResNet-18 probes it moves validation log loss by at most 0.004. ConvNeXt-Tiny is unaffected. Details: `Reviews/2026-11-29_claude_round2_round3_validation_diagnosis.md` §8 and §9; `Runs/2026-11-29_issue3_gray_imagenet_fix_v1/`.
+- **Shared-train refit (A2) and paired bootstrap (A1)** are a comparability check and an analysis. They changed no model setting.
+
 ## 6. Not established
 
 - Exact times of the round-1 tree and neural test scoring.
@@ -140,3 +145,4 @@ Rounds 2 and 3 have to be test-scored eventually: published comparisons use test
 
 - 2026-11-29: first version (this author).
 - 2026-11-29 (later), same author: recorded the user's decisions: round 3 uses presence labels v3.2 (policy signed off), round 2 stays on v3.1, `allsub` is the primary image variant with `v1` and `nosub` as comparisons; added the debugging-progression framing to section 1.
+- 2026-11-30, same author: added §5a (issue-3 post-hoc fix and the user's test-version decision).

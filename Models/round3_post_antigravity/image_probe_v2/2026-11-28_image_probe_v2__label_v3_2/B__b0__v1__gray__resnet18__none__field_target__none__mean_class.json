@@ -1,0 +1,162 @@
+{
+ "schema": 1,
+ "run_id": "2026-11-28_image_probe_v2__label_v3_2",
+ "key": "B__b0__v1__gray__resnet18__none__field_target__none__mean_class",
+ "config_key": "B__b0__v1__gray__resnet18__none__field_target__none",
+ "spec": {
+  "sample": "B",
+  "buffer": 0,
+  "family": "cnn",
+  "variant": "v1",
+  "rep": "gray",
+  "net": "resnet18",
+  "ln": "none",
+  "featset": "field_target",
+  "area": "none",
+  "task": "mean_class"
+ },
+ "smoke": false,
+ "label_version": "v3.2",
+ "label_receipt": {
+  "label_version": "v3.2",
+  "label": "presence policy v3.2 (Runs/2026-11-29_image_catalogue_inputs_v3_2)",
+  "label_root": "Runs/2026-11-29_image_catalogue_inputs_v3_2/outputs/catalogue_inputs",
+  "assembly_summary_sha256": {
+   "A": "f64d745e3b86d4840768a02e978a8d9f2383e3094d2e45465f6afd70db9b1bed",
+   "B": "3f4352f9afe09464bd79b505599e78bd0caf0dbadc14ac0d4131585166b02c4c"
+  },
+  "y_sha256": {
+   "A:0": {
+    "train": "16a17976aa2c5e8fa990a8a6b8822a8bd1fe06d3afa2cbf4ccd7eb28b2d55705",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "A:1": {
+    "train": "b55fad2cfe647c69c6d37f87a187205f5b061d41e541158d82d79a457539e700",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "A:5": {
+    "train": "e0fe5a3657a9f55410ec0c31d4aec93d28ad5e6c63e2335ea43e4899482db40f",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "B:0": {
+    "train": "64f9eff33a1b3f4ccd1091bc4475f115f27e44e3b923b3873ef7331ed60dc06d",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   },
+   "B:1": {
+    "train": "d437d2a907baf5867c568e464a613421be2e10523e5e163135f1d28f0f92a888",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   },
+   "B:5": {
+    "train": "b9fd3a4281ffb36342a4b00b151316ac933bdb47372e89bccee3fadd323db4ac",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   }
+  }
+ },
+ "primary_variant": "allsub",
+ "is_primary_variant": false,
+ "seed": null,
+ "seed_note": "lbfgs logistic regression / least squares: deterministic, no random seed",
+ "task": "mean_class",
+ "kind": "reg",
+ "n_train": 2300,
+ "n_val": 569,
+ "n_features": 5120,
+ "saving_mode": "all",
+ "saved_grid_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "saved_penalties": [
+  1e-07,
+  3.162277660168379e-07,
+  1e-06,
+  3.162277660168379e-06,
+  1e-05,
+  3.1622776601683795e-05,
+  0.0001,
+  0.00031622776601683794,
+  0.001,
+  0.0031622776601683794,
+  0.01,
+  0.03162277660168379,
+  0.1,
+  0.31622776601683794,
+  1.0,
+  3.1622776601683795,
+  10.0,
+  31.622776601683793,
+  100.0
+ ],
+ "roles": {
+  "full_grid": 16,
+  "v1_subgrid": 16,
+  "full_grid_unclipped": 16,
+  "v1_subgrid_unclipped": 16
+ },
+ "grid_penalties": [
+  1e-07,
+  3.162277660168379e-07,
+  1e-06,
+  3.162277660168379e-06,
+  1e-05,
+  3.1622776601683795e-05,
+  0.0001,
+  0.00031622776601683794,
+  0.001,
+  0.0031622776601683794,
+  0.01,
+  0.03162277660168379,
+  0.1,
+  0.31622776601683794,
+  1.0,
+  3.1622776601683795,
+  10.0,
+  31.622776601683793,
+  100.0
+ ],
+ "solver": {
+  "max_iter": 1000,
+  "tol": 0.0001,
+  "mapping": "primary (C = 1/(n lambda) for logistic, alpha = n lambda for ridge)"
+ },
+ "feature_layout": [
+  {
+   "part": "field",
+   "n_images": 5,
+   "dim": 512,
+   "order": "C: (image, dim)"
+  },
+  {
+   "part": "target",
+   "n_images": 5,
+   "dim": 512,
+   "order": "C: (image, dim)"
+  }
+ ],
+ "backbone": "frozen ImageNet weights, external, hash-pinned, NOT saved here",
+ "inputs_sha256": {
+  "export_labels": "aac2aec4ae578f030e8c55898de0a3fa449d825363586f81ea02932b6ded78f3",
+  "export_index": "6f427e132768ca5ed9ea200b4f3d5923f717c44ae84944188a413f75eef9276a",
+  "features_field": "d459fa0ff15c0bad0bc68ee596f1ff863308091f7a3954c0e964741e63d78ee3",
+  "features_target": "03e61d8ff720c166b4a30d05d13b4f2dbab78bbf9ffe6d8f8367890f9897e9ce"
+ },
+ "npz_sha256": "e4194de5c1d25faa17f379f30bb8097087870c8113c777333c0b04e1e2090734",
+ "npz_bytes": 864587
+}

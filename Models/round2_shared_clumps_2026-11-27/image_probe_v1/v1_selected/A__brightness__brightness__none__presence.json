@@ -1,0 +1,78 @@
+{
+ "model_id": "A__brightness__brightness__none__presence",
+ "round": "2",
+ "group": "v1",
+ "task": "presence",
+ "kind": "logistic",
+ "status": "validation_only",
+ "labels_version": "v3.1",
+ "penalty": 0.0001,
+ "penalty_index": 0,
+ "sk_param": 0.9270418095856123,
+ "reading": "primary reading (declared before any round-2 result): objective = mean loss + (lambda / 2) * ||w||^2, intercept not penalised; logistic C = 1 / (n_train * lambda), ridge alpha = n_train * lambda (probe_lib.sk_param)",
+ "n_train": 10787,
+ "n_validation": 2723,
+ "n_features": 20,
+ "n_iter": 118,
+ "converged": true,
+ "standardisation": "mu / sd = mean and population std (ddof 0) of the training rows; sd == 0 -> 1; x_std = (x - mu) / sd",
+ "prediction_recipe": "logistic: 1 / (1 + exp(-(x_std @ coef + intercept))); ridge: x_std @ coef + intercept",
+ "npz": {
+  "name": "A__brightness__brightness__none__presence.npz",
+  "sha256": "03e2717df0a6b1455375acd9ddc393f936b651100a9cf7e3240fb8b591f0065b",
+  "bytes": 25048,
+  "keys": [
+   "coef",
+   "intercept",
+   "is_logistic",
+   "mu",
+   "n_iter",
+   "n_train",
+   "penalty",
+   "penalty_index",
+   "sd",
+   "sk_param",
+   "val_pred"
+  ]
+ },
+ "verification_vs_round2": {
+  "policy": "exact",
+  "n": 2723,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "bit_identical": true,
+  "status": "ok",
+  "tolerance": 1e-09,
+  "extra_references": {
+   "refit_probe_own__A__presence__brightness": {
+    "policy": "exact",
+    "n": 2723,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "bit_identical": true,
+    "status": "ok",
+    "tolerance": 1e-09
+   }
+  },
+  "saved_arrays_vs_sklearn_max_abs_diff": 0.0
+ },
+ "fit_seconds": 0.03,
+ "sklearn": "1.5.2",
+ "numpy": "1.26.4",
+ "sample": "A",
+ "net": "brightness",
+ "feature_set": "brightness",
+ "validity": "none",
+ "feature_set_id": "A__brightness__brightness__none",
+ "config_label": "brightness-only",
+ "training_rows": "probe's own train rows (partition train, eligible for the task, label not null)",
+ "train_clump_ids_sha256": "8663560ca42066ea386e1734a8035262494ea8faaca7281fb44acc6957fffd69",
+ "validation_clump_ids_sha256": "e4114d95775a6d97b1bc878d9a24178661aba87c734eecbfdfacc1654d1c3a36",
+ "feature_files": [
+  "A_brightness.npy"
+ ],
+ "also_registered_as": [
+  "refit_probe_own__A__presence__brightness"
+ ],
+ "source_fit": "Runs/2026-11-27_image_probe_v1/outputs/fits/A__brightness__brightness__none__presence.json"
+}

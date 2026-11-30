@@ -124,7 +124,7 @@ def test_registry_saved_round2_rows(tree, fin_mod, monkeypatch):
     monkeypatch.setattr(br, "BIG_BYTES", 1000)
     b2 = br.Builder()
     b2.saved_round2(model_id="x", family="random_forest", task="presence", cohort="own", source_path="Runs/evidence.json", entry=ent, notes="n.")
-    assert b2.rows[0]["storage"] == "release-2026-11-29"
+    assert b2.rows[0]["storage"] == "release-pending"
     # a file changed after the freeze is an error and no row is produced
     f = tree / ent["models_path"]
     original = f.read_bytes()

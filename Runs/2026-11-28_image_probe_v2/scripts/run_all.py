@@ -33,7 +33,7 @@ PT10_WORK = "~/astro-probe-20261128"
 PT10_PY = "~/astro-probe-20261127/venv/bin/python"
 V1_RESULTS = "../2026-11-27_image_probe_v1/outputs/results_validation.csv"
 EXPORT_STATUS = "DONE 2026-11-29 for label_version v3.2 (outputs/export_meta_v3_2/); the 2026-11-28 dry run (v3.1 labels) is outputs/export_dry_run/"
-SYNC_STATUS = "export copied to pt10 and hash-verified 2026-11-29 (the user authorised it); scripts, configs and tests_gpu NOT copied (copy them right before the fit: they were edited on 2026-11-29)"
+SYNC_STATUS = "DONE 2026-11-29: export copied to pt10 and hash-verified (the user authorised it; re-verified before the run: 36 files, manifest SHA-256 14d0cdc8...6a43); scripts, configs and tests_gpu rsynced the same day (SHA-256 list of the pt10 copies: outputs/pt10_logs/logs/code_sha256_pt10.txt)"
 
 
 def steps(export: str = "$EXPORT", fits: str = "$FITS") -> List[dict]:
@@ -57,33 +57,48 @@ def steps(export: str = "$EXPORT", fits: str = "$FITS") -> List[dict]:
                   f"rsync -a scripts configs tests_gpu pt10:{PT10_WORK}/",
                   f"# compare: shasum -a 256 on both sides against export_manifest.json['files_written']"],
          "outputs": [f"pt10:{PT10_WORK}/export, pt10:{PT10_WORK}/scripts, pt10:{PT10_WORK}/tests_gpu"], "note": "the weights, venv and torch_home of image probe v1 stay in ~/astro-probe-20261127 (PROBE_WEIGHTS_JSON)"},
-        {"id": "extract", "where": "pt10 (GPU)", "status": "pending (needs torch + CUDA; user authorisation to run)",
+        {"id": "extract", "where": "pt10 (GPU)", "status": "DONE 2026-11-29 (user-approved, train and validation only): 44 jobs in 1,555 s (25.9 min), 96 feature files, 14.92 GB; params_unchanged in 44 of 44 jobs (outputs/pt10_logs/extraction_summary_v2.json)",
          "cmds": [f"cd {PT10_WORK} && PROBE_WORK_V2=$PWD {PT10_PY} -I scripts/extract_features_v2.py --config configs/rerun_config.json"],
          "outputs": [f"{PT10_WORK}/features/b{{buffer}}/{{S}}_{{variant}}_{{rep}}_{{net}}_{{ln}}_{{field,target}}.npy", f"{PT10_WORK}/outputs/extraction_summary_v2.json"],
          "note": "44 jobs, restartable (shards of 1,000 clumps); frozen weights hash-checked against the pinned full SHA-256 and unchanged after each job"},
-        {"id": "tests_gpu", "where": "pt10", "status": "pending",
+        {"id": "check_extraction", "where": "pt10", "status": "DONE 2026-11-29: ok (96 feature files finite float32 of the expected shapes, SHA-256 equal to the summary; v1-variant features bit-identical to image probe v1's, 8 of 8 SHA-256; a second extraction of 4 jobs bit-identical)",
+         "cmds": [f"cd {PT10_WORK} && PROBE_WORK_V2=$PWD {PT10_PY} -I scripts/check_extraction_v2.py --work $PWD --v1-summary ~/astro-probe-20261127/outputs/extraction_summary.json --rerun-summary rerun_determinism/outputs/extraction_summary_v2.json",
+                  f"# the second extraction: mkdir -p rerun_determinism && ln -s $PWD/export rerun_determinism/export && PROBE_WORK_V2=$PWD/rerun_determinism {PT10_PY} -I scripts/extract_features_v2.py --config configs/rerun_config.json --samples B --buffers 0 --variants allsub --reps gray rgb2 --nets resnet18 convnext_tiny"],
+         "outputs": [f"{PT10_WORK}/outputs/extraction_checks_v2.json", f"{PT10_WORK}/outputs/features_manifest_v2.csv"],
+         "note": "added 2026-11-29: the extraction checks of the plan (params unchanged, SHA-256 of every feature file, the features manifest recorded in the repository because the features stay on pt10) and the determinism evidence"},
+        {"id": "tests_gpu", "where": "pt10", "status": "DONE 2026-11-29: 24 passed in 6.98 s (outputs/pt10_logs/tests_gpu.log)",
          "cmds": [f"cd {PT10_WORK} && mkdir -p outputs && {PT10_PY} -I -m pytest tests_gpu -p no:cacheprovider -q 2>&1 | tee outputs/tests_gpu.log"],
          "outputs": [f"{PT10_WORK}/outputs/tests_gpu.log"], "note": "torch-dependent tests (random-initialised torchvision networks); not part of the Mac test count"},
-        {"id": "fit", "where": "pt10 (CPU)", "status": "pending",
-         "cmds": [f"cd {PT10_WORK} && mkdir -p tmp && OMP_NUM_THREADS=2 JOBLIB_TEMP_FOLDER=$PWD/tmp PROBE_WORK_V2=$PWD {PT10_PY} -I scripts/fit_probe_v2.py --config configs/rerun_config.json --jobs 8"],
+        {"id": "fit", "where": "pt10 (CPU)", "status": "DONE 2026-11-29 (user-approved): 540 configurations in 13,187 s (3.66 h) with --jobs 8, exit 0; 68 configurations have at least one non-converged penalty (397 of 10,380 grid fits, all at penalty <= 1e-3); outputs/pt10_logs/logs/fit_20261129.log",
+         "cmds": [f"cd {PT10_WORK} && mkdir -p tmp && OMP_NUM_THREADS=2 JOBLIB_TEMP_FOLDER=$PWD/tmp PROBE_WORK_V2=$PWD {PT10_PY} -I scripts/fit_probe_v2.py --config configs/rerun_config.json --jobs 8 --run-id 2026-11-28_image_probe_v2__label_v3_2      # --run-id: on pt10 the default id would be taken from the work directory's name"],
          "outputs": [f"{PT10_WORK}/fits/*.json|npz (one pair per configuration; {{key}} = Spec.key())",
                      f"{PT10_WORK}/Models/round3_post_antigravity/image_probe_v2/<run-id>/*.npz|json, manifest.csv, saving.json (the saved heads)"],
          "note": "540 configurations; controls are tiny, CNN configurations dominate; restartable.  The fit refuses an export whose labels are not those of label_version (manifest + pinned hash) and writes the version into every fit.  Every fitted head is saved (allow_pickle-free npz + json, manifest.csv with SHA-256; the frozen CNN backbones are external and are not); --save-heads auto|all|selected, see 'Saved models' above"},
-        {"id": "sync_from_pt10", "where": "manual", "status": "pending",
-         "cmds": [f"rsync -a pt10:{PT10_WORK}/fits/ {fits}/", f"rsync -a pt10:{PT10_WORK}/outputs/ outputs/pt10_logs/",
+        {"id": "verify_heads", "where": "pt10", "status": "DONE 2026-11-29: 540 heads, 10,380 penalty heads reproduce the fits' stored validation predictions (max abs difference 2.3e-13; standardisation exact)",
+         "cmds": [f"cd {PT10_WORK} && PROBE_WORK_V2=$PWD {PT10_PY} -I scripts/verify_heads_v2.py --heads {HD.MODELS_REL.as_posix()}/<run-id>"],
+         "outputs": [f"{PT10_WORK}/outputs/heads_verification_v2.json"], "note": "added 2026-11-29: reload every saved head (np.load without pickle) and apply it to the validation rows of the features it was fitted on"},
+        {"id": "sync_from_pt10", "where": "manual", "status": "DONE 2026-11-29: fits (1,080 files), logs and the 540 saved heads copied and verified by SHA-256 against lists computed on pt10 (0 differences); manifest.csv rewritten on the Mac equals pt10's",
+         "cmds": [f"rsync -a pt10:{PT10_WORK}/fits/ {fits}/", f"rsync -a --exclude rerun_determinism --exclude tmp pt10:{PT10_WORK}/outputs/ outputs/pt10_logs/", f"rsync -a pt10:{PT10_WORK}/logs/ outputs/pt10_logs/logs/",
                   f"mkdir -p \"$ROOT/{HD.MODELS_REL.as_posix()}\" && rsync -a --exclude manifest.csv pt10:{PT10_WORK}/{HD.MODELS_REL.as_posix()}/ \"$ROOT/{HD.MODELS_REL.as_posix()}/\"",
                   f"{py} scripts/v2_heads.py --manifest \"$ROOT/{HD.MODELS_REL.as_posix()}/<run-id>\"      # rewrite manifest.csv (SHA-256 of every file) after the copy"],
          "outputs": [fits, f"$ROOT/{HD.MODELS_REL.as_posix()}/<run-id>/"], "note": "the features stay on pt10; the fits and the saved heads come back (ROOT = the project directory)"},
-        {"id": "aggregate", "where": "Mac", "status": "pending",
+        {"id": "aggregate", "where": "Mac", "status": "DONE 2026-11-29 (38 s; EXPORT = outputs/export_meta_v3_2 suffices: the aggregation reads only the index and labels files and the manifest): 732 result rows, 3,892 paired rows, 41 edge selections (4 CNN); max stored-vs-recomputed discrepancy 4.4e-16",
          "cmds": [f"nice -n 10 {py} scripts/aggregate_v2.py --fits {fits} --export {export} --out outputs"],
          "outputs": ["outputs/results_validation_v2.csv", "outputs/paired_differences_v2.csv", "outputs/side_by_side_norm.csv", "outputs/grid_results_v2.csv",
                      "outputs/edge_flags_v2.csv", "outputs/results_tables_v2.md", "outputs/aggregate_summary_v2.json", "outputs/val_predictions_v2_*.csv"],
          "note": "selection on validation (ridge clipped to [1, 2] primary, unclipped also reported), iid / cluster / tile / block intervals, paired differences; the config's primary background variant (allsub) is marked (is_primary_variant, 'primary' in results_tables_v2.md, aggregate_summary_v2.json) and the variant differences are oriented primary minus comparison; nothing is selected or scored differently"},
-        {"id": "aggregate_v1grid", "where": "Mac", "status": "pending",
+        {"id": "aggregate_v1grid", "where": "Mac", "status": "DONE 2026-11-29: 24 binary-class / mean-class results of image probe v1 reproduced, max |difference| of the main metric 1.0e-10, same selected penalties",
          "cmds": [f"nice -n 10 {py} scripts/aggregate_v2.py --fits {fits} --export {export} --out outputs --tag _v1grid --v1-grid-only --compare-v1 {V1_RESULTS}"],
          "outputs": ["outputs/reproduction_check_vs_v1_v1grid.json"], "note": "restricts the grid to v1's 13 values: the v1-normalisation, gray, no-area, buffer-0 configurations must reproduce image_probe_v1's results.  Under label_version v3.2 only binary class and mean class are compared (their labels are those of round 2); v1's presence results were fitted on v3.1 labels and need a --label-version v3.1 export and fit to be reproduced"},
-        {"id": "provenance", "where": "Mac", "status": "pending (rerun after the outputs exist)",
+        {"id": "external_predictions", "where": "Mac", "status": "DONE 2026-11-29: B / A x presence / binary class on exactly the shared validation clumps (1,809 / 1,790 / 436 / 428); the tabular pipeline's hook accepted all 72 columns",
+         "cmds": [f"{py} scripts/make_external_predictions_v2.py"],
+         "outputs": ["outputs/external_hook/image_probe_v2__{B,A}_{presence,binary_class}_validation.csv", "outputs/external_hook/external_hook_manifest.json"],
+         "note": "added 2026-11-29: per-clump validation probabilities of the buffer-0 gray ln=none area=none configurations of the three variants (CNN and brightness controls) in the format of the tabular `03_aggregate.py --external` hook; the manifest lists the exact `--external` arguments"},
+        {"id": "provenance", "where": "Mac", "status": "DONE 2026-11-29 (rerun after the outputs existed; the last file written before the freeze)",
          "cmds": [f"{py} scripts/make_provenance_probe_v2.py"], "outputs": ["provenance.json"], "note": "SHA-256 of every file of this run and every upstream file read"},
+        {"id": "frozen", "where": "Mac", "status": "DONE 2026-11-29 (written last; test scoring NOT approved)",
+         "cmds": [f"{py} scripts/make_frozen_round3.py", f"{py} scripts/make_frozen_round3.py --verify"], "outputs": ["FROZEN_round3.json", "outputs/fits_sha256.txt"],
+         "note": "added 2026-11-29: SHA-256 of the code (and of its copy on pt10), export manifest, weight files, features manifest, extraction summary, every fit, the saved heads, every aggregation output, the external-hook files, the logs, README, plan and provenance; states that the freeze precedes any test scoring"},
     ]
 
 
@@ -177,7 +192,7 @@ PLAN_AUTHORSHIP = [
     "Contributors and roles: original author of the generator and of the plan text: the Claude Sonnet subagent above. The authorship block (this block) was added to the generator by a second Claude Sonnet subagent of the same parent session (claude-sonnet-5-5 as stated in its environment; reasoning effort not stated to it: unknown) in a fix pass on 2026-11-28, together with the strict `p > 0.5` metrics module (`scripts/v2_metrics.py`). Supervisor: the primary assistant of the parent session (model identifier not stated to the subagents: unknown); it wrote both task briefs. Specification: `Reviews/2026-11-28_antigravity_claude_fix_prompt.md`, Phase 2.",
     "Independence: generated from the run's own configuration by the run's own code; NOT an independent check; no one has reviewed this plan.",
     "Attribution evidence: current session and spawn briefs; write records of this session. `Reviews/AUTHORSHIP.md` was NOT updated (these tasks may not edit `Reviews/`); the supervisor should add the index entry if this file is to be indexed.",
-    "Revision history: 2026-11-28, Claude Sonnet subagent: initial version (generated). 2026-11-28, second Claude Sonnet subagent (fix pass): authorship block added to the generator; plan text otherwise unchanged. 2026-11-28, Antigravity (session 5916cdc6-4e1b-4583-b79a-1dac6cea9f1e): added nosub (all-unsubtracted) variant to core/buffer tiers and fixed pt10 sync/venv/tmp commands. 2026-11-29, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: label_version switch (v3.2 default) and the export step status; saved-heads section, fit / sync commands for model saving, reproduction-check note; plan regenerated with `scripts/run_all.py --write-plan`. 2026-11-29 (later), Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: allsub marked primary; nosub kept (user decision); section \"Primary background variant\", the side-by-side entry of the expected tables and the aggregate note reworded; plan regenerated with `scripts/run_all.py --write-plan`.",
+    "Revision history: 2026-11-28, Claude Sonnet subagent: initial version (generated). 2026-11-28, second Claude Sonnet subagent (fix pass): authorship block added to the generator; plan text otherwise unchanged. 2026-11-28, Antigravity (session 5916cdc6-4e1b-4583-b79a-1dac6cea9f1e): added nosub (all-unsubtracted) variant to core/buffer tiers and fixed pt10 sync/venv/tmp commands. 2026-11-29, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: label_version switch (v3.2 default) and the export step status; saved-heads section, fit / sync commands for model saving, reproduction-check note; plan regenerated with `scripts/run_all.py --write-plan`. 2026-11-29 (later), Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: allsub marked primary; nosub kept (user decision); section \"Primary background variant\", the side-by-side entry of the expected tables and the aggregate note reworded; plan regenerated with `scripts/run_all.py --write-plan`. 2026-11-29 (training run), Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: round-3 training run (train and validation only): step statuses updated with the results of the run, steps check_extraction, verify_heads, external_predictions and frozen added, fit command with --run-id; plan regenerated with `scripts/run_all.py --write-plan`.",
 ]
 
 
@@ -227,9 +242,9 @@ def render_plan(cfg: dict, export: str = "$EXPORT", fits: str = "$FITS") -> str:
     L.append("# PLAN: the later rerun of image probe v2 (train and validation only)\n")
     L += PLAN_AUTHORSHIP
     L.append("")
-    L.append("Generated by `scripts/run_all.py --write-plan` from `configs/rerun_config.json`.  Not executed (no feature extraction, no fit): the 2026-11-28 session ran the Mac steps marked DONE / DRY RUN; the 2026-11-29 session "
-             "built the full export with the v3.2 labels and, authorised by the user, copied it to pt10 (hash-verified).  "
-             "Extraction and fitting need torch on the GPU machine pt10 and the user's authorisation to run.  **No held-out data is read by any step, and none may be scored before a separate dated freeze and the user's explicit authorisation.**\n")
+    L.append("Generated by `scripts/run_all.py --write-plan` from `configs/rerun_config.json`.  Status: the 2026-11-28 session ran the Mac steps marked DONE / DRY RUN; the 2026-11-29 session built the full export with the v3.2 labels and, authorised by the user, copied it to pt10 (hash-verified); "
+             "after the user's approval of training on 2026-11-29 (train and validation only) the same day's training run executed extraction, the GPU tests, the 540 fits, the aggregation, the reproduction check against v1, the provenance and the freeze (`FROZEN_round3.json`): see the step statuses below and the README, section \"Round 3 training run\".  "
+             "**No held-out data was read by any step, and none may be scored before a separate dated freeze and the user's explicit authorisation: test scoring is not approved.**\n")
     L.append("Set `EXPORT` (scratch directory with at least 12 GB free; the 2026-11-29 export is in the Mac session scratch directory, see the README) and `FITS` (where the fits are copied back) and `ROOT` (the project directory) before the Mac commands.  All commands run from the run directory `Runs/2026-11-28_image_probe_v2/`; use `nice -n 10` and `OMP_NUM_THREADS=2` on the Mac.\n")
     L.append("## Configuration matrix\n")
     L.append("| tier | configurations (x 3 tasks included) | CNN | controls | extraction jobs |\n|---|---:|---:|---:|---:|")
@@ -261,7 +276,8 @@ def render_plan(cfg: dict, export: str = "$EXPORT", fits: str = "$FITS") -> str:
     L.append("2. `export_manifest.json`: `loader_parity_v1` true for train and validation of every (sample, buffer); `n_clumps_l_ge_47_in_export` = 0; SHA-256 of the copied export equal on both machines.")
     L.append("3. `extraction_summary_v2.json`: `params_unchanged` true for every job.")
     L.append("4. `aggregate_summary_v2.json`: `max_abs_discrepancy_stored_vs_recomputed` below 1e-9; `reproduction_check_vs_v1_v1grid.json` max difference below 1e-4.")
-    L.append("5. Every selection at a grid edge is read from `edge_flags_v2.csv` before a comparison is interpreted.\n")
+    L.append("5. Every selection at a grid edge is read from `edge_flags_v2.csv` before a comparison is interpreted; so is every non-converged penalty (`n_nonconverged_in_grid`, `selected_converged`).")
+    L.append("6. `FROZEN_round3.json` is written last and `scripts/make_frozen_round3.py --verify` recomputes every hash it lists.\n")
     L.append("## Not in this plan\n")
     L.append("Test scoring; refitting on train + validation; the catalogue (tabular) comparison (Phase 3 of the remediation prompt); other networks or pooling; end-to-end CNN training.\n")
     return "\n".join(L)

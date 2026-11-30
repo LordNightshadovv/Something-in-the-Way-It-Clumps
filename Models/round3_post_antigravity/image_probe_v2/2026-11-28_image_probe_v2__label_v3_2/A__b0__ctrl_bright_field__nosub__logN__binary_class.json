@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "run_id": "2026-11-28_image_probe_v2__label_v3_2",
+ "key": "A__b0__ctrl_bright_field__nosub__logN__binary_class",
+ "config_key": "A__b0__ctrl_bright_field__nosub__logN",
+ "spec": {
+  "sample": "A",
+  "buffer": 0,
+  "family": "control",
+  "variant": "nosub",
+  "rep": "",
+  "net": "bright_field",
+  "ln": "none",
+  "featset": "",
+  "area": "logN",
+  "task": "binary_class"
+ },
+ "smoke": false,
+ "label_version": "v3.2",
+ "label_receipt": {
+  "label_version": "v3.2",
+  "label": "presence policy v3.2 (Runs/2026-11-29_image_catalogue_inputs_v3_2)",
+  "label_root": "Runs/2026-11-29_image_catalogue_inputs_v3_2/outputs/catalogue_inputs",
+  "assembly_summary_sha256": {
+   "A": "f64d745e3b86d4840768a02e978a8d9f2383e3094d2e45465f6afd70db9b1bed",
+   "B": "3f4352f9afe09464bd79b505599e78bd0caf0dbadc14ac0d4131585166b02c4c"
+  },
+  "y_sha256": {
+   "A:0": {
+    "train": "16a17976aa2c5e8fa990a8a6b8822a8bd1fe06d3afa2cbf4ccd7eb28b2d55705",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "A:1": {
+    "train": "b55fad2cfe647c69c6d37f87a187205f5b061d41e541158d82d79a457539e700",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "A:5": {
+    "train": "e0fe5a3657a9f55410ec0c31d4aec93d28ad5e6c63e2335ea43e4899482db40f",
+    "validation": "db0f75f6d43311de21a60f698621fbcec7054e5c2647a35bf60d39d2f660268f"
+   },
+   "B:0": {
+    "train": "64f9eff33a1b3f4ccd1091bc4475f115f27e44e3b923b3873ef7331ed60dc06d",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   },
+   "B:1": {
+    "train": "d437d2a907baf5867c568e464a613421be2e10523e5e163135f1d28f0f92a888",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   },
+   "B:5": {
+    "train": "b9fd3a4281ffb36342a4b00b151316ac933bdb47372e89bccee3fadd323db4ac",
+    "validation": "7b75458818b81a929133e804829925dd6415cada41595a59ca1925847de3ed4c"
+   }
+  }
+ },
+ "primary_variant": "allsub",
+ "is_primary_variant": false,
+ "seed": null,
+ "seed_note": "lbfgs logistic regression / least squares: deterministic, no random seed",
+ "task": "binary_class",
+ "kind": "clf",
+ "n_train": 2286,
+ "n_val": 561,
+ "n_features": 11,
+ "saving_mode": "all",
+ "saved_grid_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "saved_penalties": [
+  0.0,
+  1e-07,
+  3.162277660168379e-07,
+  1e-06,
+  3.162277660168379e-06,
+  1e-05,
+  3.1622776601683795e-05,
+  0.0001,
+  0.00031622776601683794,
+  0.001,
+  0.0031622776601683794,
+  0.01,
+  0.03162277660168379,
+  0.1,
+  0.31622776601683794,
+  1.0,
+  3.1622776601683795,
+  10.0,
+  31.622776601683793,
+  100.0
+ ],
+ "roles": {
+  "full_grid": 8,
+  "v1_subgrid": 8
+ },
+ "grid_penalties": [
+  0.0,
+  1e-07,
+  3.162277660168379e-07,
+  1e-06,
+  3.162277660168379e-06,
+  1e-05,
+  3.1622776601683795e-05,
+  0.0001,
+  0.00031622776601683794,
+  0.001,
+  0.0031622776601683794,
+  0.01,
+  0.03162277660168379,
+  0.1,
+  0.31622776601683794,
+  1.0,
+  3.1622776601683795,
+  10.0,
+  31.622776601683793,
+  100.0
+ ],
+ "solver": {
+  "max_iter": 1000,
+  "tol": 0.0001,
+  "mapping": "primary (C = 1/(n lambda) for logistic, alpha = n lambda for ridge)"
+ },
+ "feature_layout": [
+  {
+   "part": "brightness",
+   "description": "the 10 field-only brightness features"
+  },
+  {
+   "part": "log_n_ellipse",
+   "scale_after_standardisation": 1.0
+  }
+ ],
+ "backbone": "none (brightness / area control)",
+ "inputs_sha256": {
+  "export_labels": "d5aca0f1e806ce3091eec07fc0c9aed54273797fa003134f8dea5ad8b8748593",
+  "export_index": "6a440ef2e4f0210e14cdcfa01a31d7db02a205a43bd94581342d156bc11813c7",
+  "brightness": "4c16e403b35962c7c94e4dc0b0753cd976a9f6d4cce489c5dabf5fd014c95bbf"
+ },
+ "npz_sha256": "02f5a1b33ebc1b251cff0201ff18c080d9480ffcaf12d63606118918d472ec66",
+ "npz_bytes": 8531
+}

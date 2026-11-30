@@ -1,0 +1,79 @@
+{
+ "model_id": "B__convnext_tiny__field_target__none__binary_class",
+ "round": "2",
+ "group": "v1",
+ "task": "binary_class",
+ "kind": "logistic",
+ "status": "validation_only",
+ "labels_version": "v3.1",
+ "penalty": 1.0,
+ "penalty_index": 8,
+ "sk_param": 0.0004347826086956522,
+ "reading": "primary reading (declared before any round-2 result): objective = mean loss + (lambda / 2) * ||w||^2, intercept not penalised; logistic C = 1 / (n_train * lambda), ridge alpha = n_train * lambda (probe_lib.sk_param)",
+ "n_train": 2300,
+ "n_validation": 569,
+ "n_features": 7680,
+ "n_iter": 73,
+ "converged": true,
+ "standardisation": "mu / sd = mean and population std (ddof 0) of the training rows; sd == 0 -> 1; x_std = (x - mu) / sd",
+ "prediction_recipe": "logistic: 1 / (1 + exp(-(x_std @ coef + intercept))); ridge: x_std @ coef + intercept",
+ "npz": {
+  "name": "B__convnext_tiny__field_target__none__binary_class.npz",
+  "sha256": "ce2679b12e22877a1dbf281ee20c31eff9aaa04a630c1ce1c85e94707a68a016",
+  "bytes": 191656,
+  "keys": [
+   "coef",
+   "intercept",
+   "is_logistic",
+   "mu",
+   "n_iter",
+   "n_train",
+   "penalty",
+   "penalty_index",
+   "sd",
+   "sk_param",
+   "val_pred"
+  ]
+ },
+ "verification_vs_round2": {
+  "policy": "exact",
+  "n": 569,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "bit_identical": true,
+  "status": "ok",
+  "tolerance": 1e-09,
+  "extra_references": {
+   "refit_probe_own__B__binary_class__convnext_tiny": {
+    "policy": "exact",
+    "n": 569,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "bit_identical": true,
+    "status": "ok",
+    "tolerance": 1e-09
+   }
+  },
+  "saved_arrays_vs_sklearn_max_abs_diff": 0.0
+ },
+ "fit_seconds": 0.51,
+ "sklearn": "1.5.2",
+ "numpy": "1.26.4",
+ "sample": "B",
+ "net": "convnext_tiny",
+ "feature_set": "field_target",
+ "validity": "none",
+ "feature_set_id": "B__convnext_tiny__field_target__none",
+ "config_label": "convnext_tiny field+target (no validity)",
+ "training_rows": "probe's own train rows (partition train, eligible for the task, label not null)",
+ "train_clump_ids_sha256": "14074600711ab606ad1900786bd1e7411e7795033a54dd6c661464faf8bf67c2",
+ "validation_clump_ids_sha256": "0c09c49b39427ffda0eaf517d856a76d63bd8133b134d68a2247a3b81986d005",
+ "feature_files": [
+  "B_convnext_tiny_field.npy",
+  "B_convnext_tiny_target.npy"
+ ],
+ "also_registered_as": [
+  "refit_probe_own__B__binary_class__convnext_tiny"
+ ],
+ "source_fit": "Runs/2026-11-27_image_probe_v1/outputs/fits/B__convnext_tiny__field_target__none__binary_class.json"
+}

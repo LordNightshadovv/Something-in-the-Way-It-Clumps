@@ -1,0 +1,143 @@
+{
+ "run": "Runs/2026-11-29_round3_shared_train_followup_v1",
+ "date": "2026-11-29",
+ "label_version": "v3.2",
+ "primary_variant": "allsub",
+ "authorship": "Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9; user decisions: refit the primary image probes on shared-train within 30 minutes; bootstrap now, user reviews later",
+ "scope": "train and validation only; validation numbers; test scoring not approved and not done",
+ "held_out_partition_files_hashed_or_read": [],
+ "refit": {
+  "fit": {
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "warm_start": false,
+   "jobs": 12,
+   "threads_per_job": 2,
+   "cores": 32
+  },
+  "wall_seconds_fit": 490.3,
+  "n_configurations": 60,
+  "finished": "2026-11-29 23:08:58 +0800",
+  "membership_sha256": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+  "cohort_rows_sha256": "92399e65314443d1bc4d8cbfc8d2185cb0e31534c00820800c41828bf96144b0",
+  "frozen_scripts_sha256": {
+   "fit_probe_v2.py": "9707c50b10c27c7b5d8be22dd5f888db9b0af43ba1b52f1dd32de157e5455ee3",
+   "v2_lib.py": "3cb557b601efc144f3833e88edb70a0d2fea6b87be677538642d065ba28e5332",
+   "v2_heads.py": "d65f75c1fbcc0bbcadf8e9940d2ac2fe06f6b679dc7f51a08b8ce436a366251b",
+   "v2_labels.py": "c6610f3d0f33fdcacd436476fc6d82a87cd557552605c35be9e2ce6f433b2d65",
+   "v2_metrics.py": "2728c66529d3c22849b18379db451c54f376a1bf527c52e359f286e5a448aca9",
+   "probe_lib_v1.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+   "repr_plans.py": "5c5b63da2c931e183716791dba100db4860db9b61bef50589198555036c948e8"
+  }
+ },
+ "environments": {
+  "mac": {
+   "python": "3.9.18",
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "scikit_learn": "1.3.0"
+  },
+  "pt10_refit": {
+   "python": "venv ~/astro-probe-20261127/venv",
+   "scikit_learn": "1.5.2",
+   "numpy": "1.26.4",
+   "scipy": "1.14.1",
+   "pandas": "2.2.3",
+   "joblib": "1.4.2",
+   "threads": "OPENBLAS/MKL/OMP_NUM_THREADS=2, joblib loky 12 workers, 32 cores, shared with another job"
+  }
+ },
+ "code_sha256": {
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/01_refit_shared_train.py": "b48657743562d37714179f5e9f4d4b8f4e18099e504d5923a20ad0a292141406",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/02_make_hook.py": "094a8c83ee9a4f7a59b5d99ec095a61618d9cdad275563e24b67e6438bb7b250",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/03_run_aggregate.py": "90b897e94a9d36b9e74b615fddabfbde5a1c7f3b7ba02363fc44e53d8218f65b",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/04_bootstrap_paired.py": "2ceeb207fa673808d6b8331ccf75b261a725b89b1df1e467b09649c8ed7228be",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/05_verify_heads_shared.py": "b43c28254b049494753ddd493ce4162079c1b918134c5427900931286e1178a0",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/06_like_for_like_tables.py": "7331188fdf1fd6c79dd07630c28e90df6eb050fe49900dc0d1b9f5be8e5dfba6",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/07_provenance.py": "02f5a8739f11b46b423cb0991b5053e7bf5377a2a5144c57e2c81a5359cfa2cb",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/boot_lib.py": "1819ad13e418068bef0d4a9333a2db2a7c3f1ed7a073162d9c8c4a77f4bed288",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/scripts/st_lib.py": "df041d168d61115c8422ddf8a9ecf4af247a68ddb9adc594913c7aeedd679928",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/tests/conftest.py": "018b0e8dee26cac566ad1bb86ba11323b9c0f08c5e4a67831b49a273c35257bd",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/tests/test_discipline_followup.py": "464e5ed6501770b8ed3326e3dec66ae17aaff38b112fc6cebe1ca85cb0a7e58f",
+  "Runs/2026-11-29_round3_shared_train_followup_v1/tests/test_followup.py": "2380cf4db276e3acf888d65276c66575a5ce6de3d6d3a21f3a3fe9a667488128"
+ },
+ "frozen_code_imported_sha256": {
+  "Runs/2026-11-28_image_probe_v2/scripts/fit_probe_v2.py": "9707c50b10c27c7b5d8be22dd5f888db9b0af43ba1b52f1dd32de157e5455ee3",
+  "Runs/2026-11-28_image_probe_v2/scripts/make_external_predictions_v2.py": "51bf9749655579d63524c4f08859acb8fb1b09a900e2cec19ee6bf4b5a196147",
+  "Runs/2026-11-28_image_probe_v2/scripts/probe_lib_v1.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360",
+  "Runs/2026-11-28_image_probe_v2/scripts/repr_plans.py": "5c5b63da2c931e183716791dba100db4860db9b61bef50589198555036c948e8",
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_heads.py": "d65f75c1fbcc0bbcadf8e9940d2ac2fe06f6b679dc7f51a08b8ce436a366251b",
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_labels.py": "c6610f3d0f33fdcacd436476fc6d82a87cd557552605c35be9e2ce6f433b2d65",
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_lib.py": "3cb557b601efc144f3833e88edb70a0d2fea6b87be677538642d065ba28e5332",
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_metrics.py": "2728c66529d3c22849b18379db451c54f376a1bf527c52e359f286e5a448aca9",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/03_aggregate.py": "25b30723d3f10f057e2d5d4d6310b7a498d6c9938ce7dbfce6d88c49174827c1",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_cohort.py": "d98f0b5b1f2b0e0b075f3ebf96019de6b0b4507b84e2668162d816f168a06ed7",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_common.py": "fd2ec488e9e1d489e4c93183687eddf356e51134241f4ef7010778e79671664b",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_compare.py": "3dee61d5f8bce0a7379ad91cb8bd2a20996477b97402367058db34e22ac72112",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_labels.py": "f3373323df66c561ff61f2375927aebfb87a5ea5222b48cf15bf55381c9ae93b",
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_metrics.py": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669"
+ },
+ "inputs_sha256": {
+  "shared_membership_v3_2.csv": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+  "frozen_catalogue_predictions_preds_v3_2": {
+   "n_files": 378,
+   "sha256_of_sorted_sha256sum_listing": "7c0a69721fb7df44b2831e4965b116ed1c6885c2ea18132e736b8350c1de7fa9"
+  },
+  "frozen_tabular_bundle_inputs_v3_2": {
+   "n_files": 6,
+   "sha256_of_sorted_sha256sum_listing": "cd00f6c85f2ee0ed2177d9a538712480228049d5803ce560cb8c7c48ee2f411f"
+  },
+  "frozen_own_train_external_hook": {
+   "n_files": 5,
+   "sha256_of_sorted_sha256sum_listing": "dd4dac0f64cdf8500c99862650290dffec5296850bccab7658e31d56bcbd937d"
+  },
+  "frozen_own_train_validation_predictions_b0": {
+   "n_files": 12,
+   "sha256_of_sorted_sha256sum_listing": "444bd6393f9da216e0160abd57de1059dc1f2ad8f550755e3c4999100bc425f2"
+  },
+  "round2_catalogue_mean_class_predictions": {
+   "n_files": 2,
+   "sha256_of_sorted_sha256sum_listing": "4dd76269fd736aed01617cd99a32691d7e69a7c8dd3d23ba3f9a9dcd4f196a1d"
+  },
+  "export_meta_b0_index_and_labels": {
+   "A_index.csv": "6a440ef2e4f0210e14cdcfa01a31d7db02a205a43bd94581342d156bc11813c7",
+   "A_labels.csv": "d5aca0f1e806ce3091eec07fc0c9aed54273797fa003134f8dea5ad8b8748593",
+   "B_index.csv": "6f427e132768ca5ed9ea200b4f3d5923f717c44ae84944188a413f75eef9276a",
+   "B_labels.csv": "aac2aec4ae578f030e8c55898de0a3fa449d825363586f81ea02932b6ded78f3"
+  },
+  "pt10_features_manifest": "b49a07dc8b9264ae2626bd377354c96f8ddf2f2819d7b21bb2e3d07f8d8883a4 (Runs/2026-11-28_image_probe_v2/outputs/pt10_logs/features_manifest_v2.csv; features stay on pt10)"
+ },
+ "outputs_sha256": {
+  "fits": {
+   "n_files": 120,
+   "sha256_of_sorted_sha256sum_listing": "566358f5b91038d5b6420d29c2bdf1a42d7caee916a3889319b2e98577b879d0"
+  },
+  "saved_heads_dir": "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2",
+  "saved_heads": {
+   "n_files": 123,
+   "sha256_of_sorted_sha256sum_listing": "ae6818ed48fa541995efb35c7e786ed6a8932c649e9998950ba57ccc6fed388c"
+  },
+  "saved_heads_manifest_csv_sha256": "b23c02376fe6f2878031f1611f15d083a26e69a59ff5c54c4788af0dc2fdec83",
+  "external_hook_shared_train": {
+   "n_files": 7,
+   "sha256_of_sorted_sha256sum_listing": "3a9daf84223c1afa20005f7b5c46ac1c3427801fba092fe99dacb1609cfafd15"
+  },
+  "tabular_aggregation_shared_vs_own_train": {
+   "n_files": 28,
+   "sha256_of_sorted_sha256sum_listing": "fb1248f86e28ddf5e227454dfda71546d837c009c73677bbc31b1c35cd1f83a4"
+  },
+  "bootstrap": {
+   "n_files": 4,
+   "sha256_of_sorted_sha256sum_listing": "e6d25c7ce485cc3320bc13fac3929165fb63d9f156c84d3e3728979e6cc9b8d4"
+  },
+  "refit_results_shared_train.csv": "e53200e2c32127aecd71434b7162032a5b17742c3b69edb1defffff102649f47",
+  "like_for_like_tables.md": "1325e12489fe905c57e8289766da493e03326a63aa3c16a9be82e85142b14539",
+  "heads_verification_shared_train.json": "ac93b66b8037cf8f4066981f74e2224dfd83c48ab786568adf0f601b48e8ae6c",
+  "pt10_logs": {
+   "n_files": 3,
+   "sha256_of_sorted_sha256sum_listing": "3f31fff4d94865a4f03d2c4dffeef9e99d333471cad8b07a813ab4c3bbe31782"
+  }
+ },
+ "frozen_runs_not_modified": "make_frozen_round3.py --verify of the image probe run and the dry run of freeze_round3.py of the tabular run both verify against their freeze records (tests/test_followup.py::test_frozen_runs_still_verify_against_their_freeze_records); nothing is written to either run",
+ "written": "2026-11-29 23:18:49 +0800"
+}

@@ -1,0 +1,126 @@
+{
+ "n_boot": 2000,
+ "seed_base": 20261129,
+ "seed_example": 20261129,
+ "schemes": [
+  "cluster",
+  "iid",
+  "tile"
+ ],
+ "resampling": "whole clusters of shared_entity_component_id (export index cluster_id); iid and tile for comparison; same resamples for every model",
+ "interval": "percentile 2.5 / 97.5 of the replicate differences (NaN replicates ignored)",
+ "catalogue_aggregation": "mean3 = mean over seeds 42, 17, 103 of the per-seed metric (tfc_compare.aggregate_matched_seeds)",
+ "consistency_with_frozen_aggregation": {
+  "catalogue_mean3_max_abs_diff": 4.941347331310908e-11,
+  "own_train_max_abs_diff": 4.9842241445219315e-11,
+  "n_catalogue_compared": 20,
+  "n_own_compared": 40
+ },
+ "cohorts": {
+  "B/presence": {
+   "n_val": 1809,
+   "n_clusters": 1753,
+   "n_tiles": 4,
+   "best_catalogue": "cat:lgbm_logloss_optimal",
+   "cluster_label_check": {
+    "checked": true,
+    "n_cluster_id": 1753,
+    "n_component": 1753,
+    "n_distinct_pairs": 1753,
+    "same_partition": true
+   },
+   "seeds": {
+    "cluster": 20261129,
+    "iid": 20361129,
+    "tile": 20461129
+   }
+  },
+  "A/presence": {
+   "n_val": 1790,
+   "n_clusters": 1734,
+   "n_tiles": 4,
+   "best_catalogue": "cat:lgbm_logloss_optimal",
+   "cluster_label_check": {
+    "checked": true,
+    "n_cluster_id": 1734,
+    "n_component": 1734,
+    "n_distinct_pairs": 1734,
+    "same_partition": true
+   },
+   "seeds": {
+    "cluster": 20262129,
+    "iid": 20362129,
+    "tile": 20462129
+   }
+  },
+  "B/binary_class": {
+   "n_val": 436,
+   "n_clusters": 428,
+   "n_tiles": 4,
+   "best_catalogue": "cat:lgbm_frozen",
+   "cluster_label_check": {
+    "checked": true,
+    "n_cluster_id": 428,
+    "n_component": 428,
+    "n_distinct_pairs": 428,
+    "same_partition": true
+   },
+   "seeds": {
+    "cluster": 20261139,
+    "iid": 20361139,
+    "tile": 20461139
+   }
+  },
+  "A/binary_class": {
+   "n_val": 428,
+   "n_clusters": 420,
+   "n_tiles": 4,
+   "best_catalogue": "cat:lgbm_frozen",
+   "cluster_label_check": {
+    "checked": true,
+    "n_cluster_id": 420,
+    "n_component": 420,
+    "n_distinct_pairs": 420,
+    "same_partition": true
+   },
+   "seeds": {
+    "cluster": 20262139,
+    "iid": 20362139,
+    "tile": 20462139
+   }
+  },
+  "B/mean_class": {
+   "n_val": 436,
+   "n_clusters": 428,
+   "n_tiles": 4,
+   "best_catalogue": "cat:cat_lgbm",
+   "cluster_label_check": {
+    "checked": false,
+    "reason": "no tabular bundle for mean class"
+   },
+   "seeds": {
+    "cluster": 20261149,
+    "iid": 20361149,
+    "tile": 20461149
+   }
+  },
+  "A/mean_class": {
+   "n_val": 428,
+   "n_clusters": 420,
+   "n_tiles": 4,
+   "best_catalogue": "cat:cat_rf",
+   "cluster_label_check": {
+    "checked": false,
+    "reason": "no tabular bundle for mean class"
+   },
+   "seeds": {
+    "cluster": 20262149,
+    "iid": 20362149,
+    "tile": 20462149
+   }
+  }
+ },
+ "validation_only": true,
+ "note": "validation only; for later statistical review by the user",
+ "seconds": 25.8
+}

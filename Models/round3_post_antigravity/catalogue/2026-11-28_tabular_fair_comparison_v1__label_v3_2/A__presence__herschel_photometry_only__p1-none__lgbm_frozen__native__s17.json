@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "run_id": "2026-11-28_tabular_fair_comparison_v1__label_v3_2",
+ "stem": "A__presence__herschel_photometry_only__p1-none__lgbm_frozen__native__s17",
+ "smoke": false,
+ "label_version": "v3.2",
+ "label_receipt": {
+  "label_version": "v3.2",
+  "label": "presence policy v3.2 (assembly v3)",
+  "assembly": "Runs/2026-11-29_model_ready_assembly_v3/outputs",
+  "assembly_summary_sha256": "b6cb1d743e80301b766770a11f5e2558fe463103ef9a6b492710748bae4099df",
+  "membership_sha256": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+  "y_buffer0_sha256": {
+   "train": "a2d476271df2fcbaef2e27435625720a2619e9bb8db5c0d6a9f1b1efba721f38",
+   "validation": "c61f8ed7bf1ddeee45006c49ffa27257fc40861a541b91aa936cc87345b163f2"
+  },
+  "bundle_manifest_sha256": "26e749435eefedd686761ebf9aa7dd92e389b682829f03227a18b04495164f79",
+  "bundle_files": {
+   "catalogue_presence_train.csv": "6a359e0dfb811acda083c44b1e82a268b9f910981712f728b1e4b7daab3530fe",
+   "catalogue_presence_validation.csv": "f262fc6baa7f74d8f3445d53d559edd866e7b3fc86b622acdcd7e87908132c73",
+   "catalogue_binary_class_train.csv": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9",
+   "catalogue_binary_class_validation.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+   "membership.csv": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf"
+  }
+ },
+ "inputs_sha256": {
+  "catalogue_presence_train.csv": "6a359e0dfb811acda083c44b1e82a268b9f910981712f728b1e4b7daab3530fe",
+  "catalogue_presence_validation.csv": "f262fc6baa7f74d8f3445d53d559edd866e7b3fc86b622acdcd7e87908132c73",
+  "catalogue_binary_class_train.csv": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9",
+  "catalogue_binary_class_validation.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+  "membership.csv": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+  "bundle_manifest.json": "26e749435eefedd686761ebf9aa7dd92e389b682829f03227a18b04495164f79"
+ },
+ "code_sha256": {
+  "00_audit_inputs.py": "557cdb12b9df7379ae93b1ba661fdc3658c87ddaca6d9aa62d30fc5da25d9428",
+  "01_build_bundle.py": "d8333ce1d0ff333037adc895e9a58b1105d6caaa06f6761d15d607f16785b501",
+  "02_fit_tabular.py": "0fbf523d7b6101b655dc0a59efb75fddb88286702ef44785286144692ba2a18c",
+  "03_aggregate.py": "25b30723d3f10f057e2d5d4d6310b7a498d6c9938ce7dbfce6d88c49174827c1",
+  "05_provenance.py": "95030bbde52afabe84ba770aaa194c81fee31b33011b951f4468fa453add38cb",
+  "06_model_manifest.py": "def0db447b4f08b83ff2345c4d366d413b86e712fe7e8ecc52136f8f47bcfacd",
+  "tfc_cohort.py": "d98f0b5b1f2b0e0b075f3ebf96019de6b0b4507b84e2668162d816f168a06ed7",
+  "tfc_common.py": "fd2ec488e9e1d489e4c93183687eddf356e51134241f4ef7010778e79671664b",
+  "tfc_compare.py": "3dee61d5f8bce0a7379ad91cb8bd2a20996477b97402367058db34e22ac72112",
+  "tfc_features.py": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+  "tfc_labels.py": "f3373323df66c561ff61f2375927aebfb87a5ea5222b48cf15bf55381c9ae93b",
+  "tfc_linear.py": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070",
+  "tfc_metrics.py": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669",
+  "tfc_modelio.py": "f2ebd285d209c848b57061117561bb204d4ecaacfc554b7b7535c1edb4bb0e3d",
+  "tfc_models.py": "5222e35f17cdcb585c679b1ea7e28924ee7c410e6dca57b0e6b7b9be1986eb56",
+  "tfc_preprocess.py": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913",
+  "tfc_week9.py": "01f2f85e163ee427f7412b07a518262e7d23ddfd8184ebedfe89c49666b2542d"
+ },
+ "versions": {
+  "python": "3.11.18",
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "scikit-learn": "1.3.0",
+  "scipy": "1.11.4",
+  "lightgbm": "4.6.0"
+ },
+ "model_files_sha256": {
+  "A__presence__herschel_photometry_only__p1-none__lgbm_frozen__native__s17.lgbm.txt": "d5d4006d288d3835d8f4566df5f32a4e1ad86c5b9d29879da8a0de0f7ef2d380",
+  "A__presence__herschel_photometry_only__p1-none__lgbm_frozen__native__s17.joblib": "723e1dce02e17c964a012ff0a37ff4983b7b7a92cf13eef05fbe6bcebb1e529c"
+ },
+ "sample": "A",
+ "task": "presence",
+ "comparator": "lgbm_frozen",
+ "feature_set": "herschel_photometry_only",
+ "p1_mode": "none",
+ "seed": 17,
+ "repeat": 0,
+ "family": "lightgbm",
+ "setting": "original",
+ "preprocessing": "native",
+ "seed_invariant": false,
+ "n_train": 10257,
+ "n_val": 1790,
+ "train_base_rate": 0.21595008287023496,
+ "val_base_rate": 0.24078212290502793,
+ "features": [
+  "f70_1kpc",
+  "f160_1kpc",
+  "f250_1kpc",
+  "f350_1kpc",
+  "f500_1kpc",
+  "color_70_250",
+  "color_250_350"
+ ],
+ "device": "cpu",
+ "jobs": 4,
+ "parameters": {
+  "learning_rate": 0.2,
+  "n_estimators": 800,
+  "num_leaves": 25,
+  "objective": "binary",
+  "device_type": "cpu",
+  "random_state": 17,
+  "n_jobs": 4,
+  "verbosity": -1,
+  "deterministic": true,
+  "force_col_wise": true
+ },
+ "selected_features": [
+  "f70_1kpc",
+  "f160_1kpc",
+  "f250_1kpc",
+  "f350_1kpc",
+  "f500_1kpc",
+  "color_70_250",
+  "color_250_350"
+ ],
+ "fit_predict_seconds": 1.07,
+ "n_exact_ties": 0,
+ "n_predict_vs_strict_disagreements": 0,
+ "transform": {
+  "usable_features": [
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "mean": [
+   2204.013877005045,
+   1404.9971579601706,
+   1521.8672740143902,
+   839.5801308067174,
+   508.9616869622088,
+   1.3797114439706577,
+   -0.5435280369224956
+  ],
+  "scale": [
+   8589.964279016818,
+   4614.789860014872,
+   3783.3454891418755,
+   1674.943663663389,
+   948.0791255573276,
+   1.237585670226439,
+   0.5596215461714394
+  ],
+  "features_used_by_estimator": [
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "dropped_constant_features": []
+ }
+}

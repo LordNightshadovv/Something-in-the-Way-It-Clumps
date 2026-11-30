@@ -1,0 +1,243 @@
+{
+ "model_id": "r2_catalogue_shared_A_presence_random_forest",
+ "round": "2",
+ "cohort": "shared_A",
+ "task": "presence",
+ "family": "random_forest",
+ "frozen_key": "presence_random_forest",
+ "labels_version": "v3.1",
+ "status": "validation_only",
+ "task_internal": "classification",
+ "n_train": 10229,
+ "n_validation": 1787,
+ "train_clump_ids_sha256": "959c230d2ac1d2b7034582c74781d87ad2320217b87e17ad9229e3eec258c599",
+ "validation_clump_ids_sha256": "d532fcaa4f09b1c571dbdec5078371878ff4453f625f4ed4e56d14ee3dc40557",
+ "config": {
+  "task": "presence",
+  "estimator": "random_forest",
+  "setting": "original",
+  "overrides": {},
+  "parameters": {
+   "n_estimators": 100
+  },
+  "seed": 42,
+  "jobs": 4,
+  "device": "cpu",
+  "feature_set": "base",
+  "selection": "all",
+  "missing_treatment": "training_median",
+  "sweep_receipt": "cell_D_presence_v1/sweep.json",
+  "sweep_seeds": [
+   42,
+   17,
+   103
+  ]
+ },
+ "device_overridden": false,
+ "fit_metadata": {
+  "estimator": "random_forest",
+  "task": "classification",
+  "seed": 42,
+  "jobs": 4,
+  "device": "cpu",
+  "feature_set": "base",
+  "selection": "all",
+  "parameters": {
+   "n_estimators": 100
+  },
+  "parameter_overrides": {},
+  "missing_treatment": "training_median",
+  "selected_features": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "constant_or_unobserved_features": []
+ },
+ "transform": {
+  "usable_features": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "dropped_features": [],
+  "features_": [
+   "mass",
+   "temp",
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "surf_dens",
+   "l_bol_over_mass",
+   "f70_1kpc",
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_70_250",
+   "color_250_350"
+  ],
+  "scaler_mean": [
+   1098.9398377162966,
+   13.627070094828428,
+   2673.5436601818355,
+   27.203934890996187,
+   32.48694887085737,
+   0.35414018965685795,
+   4.3545564483915244,
+   2215.928823647517,
+   1408.055814783295,
+   1523.7584361845634,
+   840.2201659131586,
+   509.05689048400524,
+   1.3778808549279975,
+   -0.5438570727112659
+  ],
+  "scaler_scale": [
+   1852.579475786821,
+   3.781219371131126,
+   15605.577446320656,
+   13.909221354416317,
+   142.87756047363587,
+   0.5513817163655735,
+   32.21268570481851,
+   8614.45526797163,
+   4622.202420537904,
+   3788.1539686752576,
+   1676.902576246842,
+   948.6129087555964,
+   1.2381563234386745,
+   0.5595459745514513
+  ],
+  "scaler_var": [
+   3432050.7141065723,
+   14.297619932617266,
+   243534047.4331119,
+   193.4664386861509,
+   20413.997286897476,
+   0.3040217971422458,
+   1037.6571203174187,
+   74208839.56388418,
+   21364755.21642646,
+   14350110.490390105,
+   2812002.250223296,
+   899866.4506577536,
+   1.5330310812711754,
+   0.31309169763673333
+  ],
+  "scaler_n_samples_seen": 10229,
+  "note": "x_scaled = (x - mean) / scale on the usable features (NaN stays NaN); non-finite values are mapped to NaN first"
+ },
+ "estimator": {
+  "class": "RandomForestClassifier",
+  "params": {
+   "bootstrap": true,
+   "ccp_alpha": 0.0,
+   "class_weight": null,
+   "criterion": "gini",
+   "max_depth": null,
+   "max_features": "sqrt",
+   "max_leaf_nodes": null,
+   "max_samples": null,
+   "min_impurity_decrease": 0.0,
+   "min_samples_leaf": 1,
+   "min_samples_split": 2,
+   "min_weight_fraction_leaf": 0.0,
+   "n_estimators": 100,
+   "n_jobs": 4,
+   "oob_score": false,
+   "random_state": 42,
+   "verbose": 0,
+   "warm_start": false
+  },
+  "n_estimators_fitted": 100,
+  "imputer_strategy": "median",
+  "imputer_statistics_median": [
+   -0.3023567112975793,
+   -0.21873105304149928,
+   -0.1534094889097668,
+   -0.4043313962510585,
+   -0.1559863480099789,
+   -0.33396136322875547,
+   -0.11923116436046056,
+   -0.22409643943766946,
+   -0.22462303039131495,
+   -0.23006536069845665,
+   -0.26738676996770044,
+   -0.2854411885868275,
+   0.01857815906663784,
+   -0.09967613677239982
+  ]
+ },
+ "classes": [
+  0,
+  1
+ ],
+ "files": {
+  "joblib": {
+   "name": "shared_A__presence__random_forest.joblib",
+   "sha256": "0f876eb0a3c8f02633e2c5294a705985eb0e4c1b50c08cf06a3096483ecdd4e0",
+   "bytes": 22997941
+  }
+ },
+ "checks": {
+  "joblib_reload_vs_in_memory": {
+   "max_abs_diff": 0.0,
+   "tolerance": 1e-12,
+   "status": "ok",
+   "note": "own output of this run; SHA-256 recomputed before the load.  Not required to be 0: a forest predicting with n_jobs > 1 sums the trees in a thread-dependent order (~2e-16)"
+  }
+ },
+ "verification_vs_round2": {
+  "reference_file": "ref/cat_preds/shared_A__presence__random_forest.csv",
+  "reference_sha256": "6d74b51ab7773e42cf4f211b7240845c8f3f6f0f810f9884d7a26cffe3ffe445",
+  "same_ids": true,
+  "same_y": true,
+  "columns": {
+   "probability_class_1": {
+    "policy": "exact",
+    "n": 1787,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "bit_identical": true,
+    "status": "ok",
+    "tolerance": 1e-09
+   }
+  },
+  "status": "ok",
+  "policy": "exact",
+  "max_abs_diff": 0.0,
+  "log_loss_refit": 0.5035889413560591,
+  "log_loss_round2": 0.5035889413560591,
+  "log_loss_difference": 0.0
+ },
+ "prediction_file": {
+  "name": "shared_A__presence__random_forest.csv",
+  "sha256": "6d74b51ab7773e42cf4f211b7240845c8f3f6f0f810f9884d7a26cffe3ffe445"
+ },
+ "fit_predict_seconds": 0.45,
+ "loading": "joblib.load(<file>) only after checking its SHA-256 against this sidecar / the registry; `model.py` (the frozen week-9 file, SHA-256 0ecb5924...) must be importable as module `model`; Python 3.11, numpy 1.26.3, pandas 2.1.4, scikit-learn 1.3.0, LightGBM 4.6.0.  LightGBM models can instead be loaded from the native text file: lightgbm.Booster(model_file=...).predict(x_scaled), with x_scaled from the `transform` block of this sidecar.",
+ "frozen_config_device": "cpu"
+}

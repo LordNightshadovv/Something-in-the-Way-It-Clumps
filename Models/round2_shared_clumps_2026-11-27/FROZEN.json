@@ -1,0 +1,3038 @@
+{
+ "round": 2,
+ "name": "round2_shared_clumps_2026-11-27",
+ "created": "2026-11-29 17:27:29 +0800",
+ "labels_version": "v3.1",
+ "test_partition_opened": false,
+ "partitions_used": [
+  "train",
+  "validation"
+ ],
+ "partial": false,
+ "save_run": "Runs/2026-11-29_round2_save_v1",
+ "protocol": "Models/ROUNDS.md section 5 (save, then freeze)",
+ "statement": "These are refits with the frozen round-2 settings (no tuning, no label change), saved before any held-out partition was copied to a scoring machine.  The presence LightGBM models were trained on a CUDA build that is not bit-reproducible: they are one more draw from round 2's spread, not round 2's first fits.  Hashes below are the freeze: a later change to any file is a bug.",
+ "environments": {
+  "catalogue": {
+   "captured": "2026-11-29 17:25:19 +0800",
+   "python": "3.11.18 (main, Oct 26 2026, 11:35:17) [GCC 15.3.0]",
+   "executable": "/home/yons/astro-r2save-20261129/venv/bin/python",
+   "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "scipy": "1.11.4",
+   "scikit-learn": "1.3.0",
+   "lightgbm": "4.6.0",
+   "joblib": "1.2.0",
+   "OMP_NUM_THREADS": null,
+   "lib_lightgbm_so_sha256": "77f732793f3b723b64d461f4458e65207f58f628d0d41f04264ce7aff4abaad9",
+   "nvidia_smi": "NVIDIA GeForce RTX 3090, 570.124.06"
+  },
+  "probe": {
+   "captured": "2026-11-29 17:25:34 +0800",
+   "python": "3.10.15 (main, Oct  3 2024, 07:27:34) [GCC 11.2.0]",
+   "executable": "/home/yons/astro-probe-20261127/venv/bin/python",
+   "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+   "numpy": "1.26.4",
+   "pandas": "2.2.3",
+   "scipy": "1.14.1",
+   "scikit-learn": "1.5.2",
+   "lightgbm": null,
+   "joblib": "1.4.2",
+   "OMP_NUM_THREADS": "2",
+   "nvidia_smi": "NVIDIA GeForce RTX 3090, 570.124.06"
+  }
+ },
+ "code_sha256": {
+  "01_catalogue_save.py": "fabad93179d33ee120f7062addcf3ee56cdfe6b2fa3c0a58f4f61f4f7e79b1cb",
+  "r2s_common.py": "fd873fff22eca8fc63568938de374d2b5e811f1a8eb6bfba05cd01b024960073",
+  "frozen_model.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "cr_common.py": "a40f6516a61ec577451845c9dbf52707073f669e2354f908242c59e3e35480f9",
+  "02_probe_save.py": "eece293413f3b4c3155416d2fc4b12b8d095b66ca789f9951711caa9dba34a3d",
+  "probe_lib.py": "f3934cb8657e545ab435d6d9858fa3ba77530044ced44d0c57b2c4986e8be360"
+ },
+ "inputs_sha256": {
+  "frozen_configs.json": "2277ca7e7aab3fa0f6e518170fcc7a56f170e73e5c31f942a7da878ef4900ec6",
+  "membership.csv": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b",
+  "catalogue_presence_train.csv": "4dfaa92780b1ccdedbc99484b48ae332a512dd562b1213a2e4d576b30851e665",
+  "catalogue_presence_validation.csv": "ac41566b7cf6d8ba124f11fde7eaeff2de1126794711a9050940742b45e2f201",
+  "catalogue_binary_class_train.csv": "7887973180cabe2e27a8e52711fdd09220405d841cff9888f4d63f2394d55d46",
+  "catalogue_binary_class_validation.csv": "5cd66a62d3d9a3cf437bedb3e995489834586cf3746e01f2e4b023bd797b1669",
+  "catalogue_mean_class_train.csv": "6751bab49a88faeb3ded9ecf3d14976957178873c2619efb2814b4ec26a09a15",
+  "catalogue_mean_class_validation.csv": "0129911ebd7b64fb9fe361831bcc8dfb0654471c2a7c4c2c174316e81a9aca3d",
+  "A_brightness.npy": "6173f4618ac9ee92e639e345656d18ada527aeea0c0c7e78df0150bcac6113a4",
+  "A_brightness_allsub.npy": "8699e4b8a969fb816d53cfcef4185cdb984dd3f4ee98ce42d67e594c27e8c185",
+  "B_brightness.npy": "b03ee88accb84b31a645a971dfb0171686e78cc71fe1836b8b470e3c462ff4df",
+  "B_brightness_allsub.npy": "60cfa580a51fe2a313c0080830a2e6d9fefeeb02f1b39f076d66d98308cfee6b",
+  "B_validity.npy": "46567dd6af1cd9dd77aa6bb0905621eddf9cc72ffb4be3a6602466b0fae2466d",
+  "B_index.csv": "44a29ab9248c5a63a33cc98f0e98413aadde730cad238f172db33e692ef21f53",
+  "B_labels.csv": "700a933cece95ebee46f1ae9477823baf352518fb9a7116acadaba3bea220120",
+  "A_index.csv": "5d41a2b639d4b434dafd3538014e3119a822d4d0b83aa28407ebb30369320b19",
+  "A_labels.csv": "674e2da8d9c6804b788431db39e065ec2e6f7b31b04253e2e41c25f8f7c8a388",
+  "B_convnext_tiny_field.npy": "3eb4aa015dee9bd535650e6bfb1c79275a03bef2488eede45aef835c5fd6e612",
+  "B_convnext_tiny_target.npy": "3d5223e9cbb3b6a50710ecd1c636e443f532318919576f5fa340209925f5eac4",
+  "B_resnet18_field.npy": "d459fa0ff15c0bad0bc68ee596f1ff863308091f7a3954c0e964741e63d78ee3",
+  "B_resnet18_target.npy": "03e61d8ff720c166b4a30d05d13b4f2dbab78bbf9ffe6d8f8367890f9897e9ce",
+  "A_convnext_tiny_field.npy": "0f98ed4967cf6f99b977c5f594dfe87b3e5dd0a97a8b1e919e539d1a4eb1fa83",
+  "A_convnext_tiny_target.npy": "d81930412ef48b089992ef3f91f7ce47a3c5af4386fd8e8987736beb36bd9697",
+  "A_resnet18_field.npy": "195cbe247bcef409d1f833f30603349fba0bf9aa668606899b45c1cc75f6c67d",
+  "A_resnet18_target.npy": "ec4eba0dfe33a08aa3fe75493379a39bcf853d940940574744afd7df3af31d30"
+ },
+ "n_models": 126,
+ "kinds": {
+  "catalogue": 18,
+  "probe_v1": 48,
+  "catrerun_refit_probe_own_alias": 18,
+  "catrerun_refit_shared": 18,
+  "catrerun_combo": 24
+ },
+ "verification_statuses": {
+  "reported": 3,
+  "ok": 123
+ },
+ "models": {
+  "r2_catalogue_own_presence_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "189716311bdefdd68c26eb6aede851c16ad1f49bcf47db14ea2b9b27453c8faf",
+     "bytes": 2250421
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "4e3938fd506360732f4e6ad26ee5a93c5fb6c93d19ee3d096f4b811cd3430ac2",
+     "bytes": 2246540
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "9a5cf503a9be86e883bc0ab5507fbbe2fdc9951091addb450d3fe193b3c2b990",
+     "bytes": 6765
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "reported",
+    "policy": "reported",
+    "max_abs_diff": 0.07611748754761449
+   },
+   "registry_note": "Files: own__presence__lightgbm.joblib, native LightGBM text own__presence__lightgbm.lgbm.txt, sidecar own__presence__lightgbm.json. Validation predictions vs the saved round-2 predictions: reported, max abs diff 0.0761 (policy reported). The CUDA build is not bit-reproducible (identical round-2 fits differed by up to 0.12), so this model is one more draw from round 2's spread, not round 2's first fit (refit validation log loss 0.7436; round-2 repeats 0.7442 +- 0.0003)."
+  },
+  "r2_catalogue_shared_B_presence_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "d39091a2d10cb8a64c9115ed509ce2608a90e5822ab8f4ee301884f4ce566c7a",
+     "bytes": 2249573
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "8a54cf968fbd750af87a41608a25c2540ac30d13537887cdab81f94932fedcb7",
+     "bytes": 2245682
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "27e68ba52cacbdcd03fb652abb22be56a7a70f62294549165a15d0964d0c572c",
+     "bytes": 6798
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "reported",
+    "policy": "reported",
+    "max_abs_diff": 0.08680914846132504
+   },
+   "registry_note": "Files: shared_B__presence__lightgbm.joblib, native LightGBM text shared_B__presence__lightgbm.lgbm.txt, sidecar shared_B__presence__lightgbm.json. Validation predictions vs the saved round-2 predictions: reported, max abs diff 0.0868 (policy reported). The CUDA build is not bit-reproducible (identical round-2 fits differed by up to 0.12), so this model is one more draw from round 2's spread, not round 2's first fit (refit validation log loss 0.7534; round-2 repeats 0.7531 +- 0.0003)."
+  },
+  "r2_catalogue_shared_A_presence_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "7b57679168be5550ac98bc54c2adc080f91ce4d0a73061a2b65f80ee342a3d7f",
+     "bytes": 2250021
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "773ccc01e74acbf403991f79b4cd55b2e3b44976643c6c3e8ab8a31d7c3dd9e8",
+     "bytes": 2246135
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "7ab0c96cedccab0f6e01f51278b2172ec1287e61e7d89838608fa8cd291eb451",
+     "bytes": 6799
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "reported",
+    "policy": "reported",
+    "max_abs_diff": 0.12019657218333013
+   },
+   "registry_note": "Files: shared_A__presence__lightgbm.joblib, native LightGBM text shared_A__presence__lightgbm.lgbm.txt, sidecar shared_A__presence__lightgbm.json. Validation predictions vs the saved round-2 predictions: reported, max abs diff 0.12 (policy reported). The CUDA build is not bit-reproducible (identical round-2 fits differed by up to 0.12), so this model is one more draw from round 2's spread, not round 2's first fit (refit validation log loss 0.7787; round-2 repeats 0.7786 +- 0.0003)."
+  },
+  "r2_catalogue_own_presence_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "ac929c465ea0ade96e220ce2825efb6cd968b6b808e246dbc23e2aab293e95aa",
+     "bytes": 23227861
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__presence__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "81c9b07246040578fa15a6336d02418da51852d0812db9c737f73a367140d845",
+     "bytes": 5965
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "Files: own__presence__random_forest.joblib, sidecar own__presence__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 0 (policy exact)."
+  },
+  "r2_catalogue_shared_B_presence_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "87f1e313d424fa13309f7eb4c960f90920c5424352fbdba4734ce4ddf3c5fd51",
+     "bytes": 23113141
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__presence__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "79d25c7de30be533c4151dde1f9f88f9e98d5aa87f10db157ff2940cd3249fc6",
+     "bytes": 5988
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "Files: shared_B__presence__random_forest.joblib, sidecar shared_B__presence__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 0 (policy exact)."
+  },
+  "r2_catalogue_shared_A_presence_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "0f876eb0a3c8f02633e2c5294a705985eb0e4c1b50c08cf06a3096483ecdd4e0",
+     "bytes": 22997941
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__presence__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "64668a64aeec34ecce968400e4515af8a1b2feec09a75c108d92d31bcb31acfb",
+     "bytes": 5993
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "Files: shared_A__presence__random_forest.joblib, sidecar shared_A__presence__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 0 (policy exact)."
+  },
+  "r2_catalogue_own_binary_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "0c1d6327f52328a4436c74203d7839a53dbe3cf74e59f71fa3ca136dbc2e16ae",
+     "bytes": 97301
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "f84b683e3b23eb8d3651aaf88f5a979430703ce344f74ae715b1296df4fa4454",
+     "bytes": 93424
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "333381ef617710c247dab6dd8bad44d341084bd9c32508979e8c50cfcd7262e6",
+     "bytes": 6410
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 3.4295165596276433e-09
+   },
+   "registry_note": "Files: own__binary_class__lightgbm.joblib, native LightGBM text own__binary_class__lightgbm.lgbm.txt, sidecar own__binary_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 3.43e-09 (policy near)."
+  },
+  "r2_catalogue_shared_B_binary_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "769ccfb04762b92145cd82732d27aad9d152632493a7e1a39e4a23dc8da998f6",
+     "bytes": 97317
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "694898f1fcbfdda5e47b5a8b442962a93f8377e8e28a018de9f3d4b405b71102",
+     "bytes": 93439
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "c7b0cd5d58628d97b8525d9c9dcfbc13ff351ffcb5d39f7eb68202992fce3ec2",
+     "bytes": 6436
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 3.999673592325337e-09
+   },
+   "registry_note": "Files: shared_B__binary_class__lightgbm.joblib, native LightGBM text shared_B__binary_class__lightgbm.lgbm.txt, sidecar shared_B__binary_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 4e-09 (policy near)."
+  },
+  "r2_catalogue_shared_A_binary_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "f01dc495dafcfea108f5d521ebf89041a5d681b735764b8f6e9c840a5fa892c2",
+     "bytes": 97253
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "40c9033438c5dc736b07d44aa041dc263467e74e9af52ad3910ea62c1cefdce3",
+     "bytes": 93365
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "eed81008c27c6e2e3e0be4e02e4363765d5ee9f27fe0f74b15c98c611170ea34",
+     "bytes": 6445
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 3.0887619684172307e-09
+   },
+   "registry_note": "Files: shared_A__binary_class__lightgbm.joblib, native LightGBM text shared_A__binary_class__lightgbm.lgbm.txt, sidecar shared_A__binary_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 3.09e-09 (policy near)."
+  },
+  "r2_catalogue_own_binary_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "beedf3928d197eec34359da5b9cbf90fa51621171b9cc08b949ad66098e91806",
+     "bytes": 1177781
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__binary_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "e9397f1602fd8f8b181e458ff85d0113557493317595eb660c6694793a1e393f",
+     "bytes": 6177
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 2.220446049250313e-16
+   },
+   "registry_note": "Files: own__binary_class__random_forest.joblib, sidecar own__binary_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 2.22e-16 (policy exact)."
+  },
+  "r2_catalogue_shared_B_binary_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "890fff160639097625e5b9a75125df12d101a9bafe6151e1690774918146216f",
+     "bytes": 1177781
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__binary_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "f647080a48605f0daf59a930ad9c9a14bcc9018953fa2ad43f4f00128ddd9a52",
+     "bytes": 6202
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 2.220446049250313e-16
+   },
+   "registry_note": "Files: shared_B__binary_class__random_forest.joblib, sidecar shared_B__binary_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 2.22e-16 (policy exact)."
+  },
+  "r2_catalogue_shared_A_binary_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "dcd41bcd389b93b245f96034b60327ebcc7c90f8b7d8f95ced8c9835fb9bc13a",
+     "bytes": 1170421
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__binary_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "e3f46b369c1045e1f1e36d477a58cbc70e1d77382de4d22bc71f1030e1b09b0e",
+     "bytes": 6212
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 3.3306690738754696e-16
+   },
+   "registry_note": "Files: shared_A__binary_class__random_forest.joblib, sidecar shared_A__binary_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 3.33e-16 (policy exact)."
+  },
+  "r2_catalogue_own_mean_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "8b84029e868d1477dae9c66908ab5fe68bbe7c5e1e2b4d78ea9d1b2003a2f019",
+     "bytes": 85174
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "fc32a921ee5305b94853d791726ff30dc3f1b1f0168fa6568cd70f9584cd9682",
+     "bytes": 81684
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "caffbf97c84551265af1f4cbf99c9f35a1b0a850128330fe1163c49af415a1cd",
+     "bytes": 6574
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 1.87609816570955e-09
+   },
+   "registry_note": "Files: own__mean_class__lightgbm.joblib, native LightGBM text own__mean_class__lightgbm.lgbm.txt, sidecar own__mean_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 1.88e-09 (policy near)."
+  },
+  "r2_catalogue_shared_B_mean_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "184153c90a7abffc091a80fb9e924df9f4b7e222941856b1d2f9f27c95c05d7c",
+     "bytes": 85163
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "90f62a77606bd184a4b41af0b2f33f12c4f6a8f21374e9bb057466dfb5f21462",
+     "bytes": 81673
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "58e3429a25588b157162a057bb3b3e8152d224869610576caf0b32fde20420d0",
+     "bytes": 6604
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 1.893937229269227e-09
+   },
+   "registry_note": "Files: shared_B__mean_class__lightgbm.joblib, native LightGBM text shared_B__mean_class__lightgbm.lgbm.txt, sidecar shared_B__mean_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 1.89e-09 (policy near)."
+  },
+  "r2_catalogue_shared_A_mean_class_lightgbm": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__lightgbm.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__lightgbm.joblib": {
+     "role": "model_joblib",
+     "sha256": "6132c6d65994ff7a53ba241a37f97f1b15a2739f26f4c8577df97c5d28da58bd",
+     "bytes": 85241
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__lightgbm.lgbm.txt": {
+     "role": "model_lightgbm_text",
+     "sha256": "9432cb80ae7cc098e60b6f4f21661dbc9bca590f91e0645f3306457d732c7869",
+     "bytes": 81751
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__lightgbm.json": {
+     "role": "sidecar_json",
+     "sha256": "1571f5cefbf895ffb69ba8dafa5d9624570e3315971bb94499fe8935d715d914",
+     "bytes": 6614
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "near",
+    "max_abs_diff": 2.2815478395443733e-09
+   },
+   "registry_note": "Files: shared_A__mean_class__lightgbm.joblib, native LightGBM text shared_A__mean_class__lightgbm.lgbm.txt, sidecar shared_A__mean_class__lightgbm.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 2.28e-09 (policy near)."
+  },
+  "r2_catalogue_own_mean_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "09f5399591e7ca19202adeb044d9d163263e94760914af390372fcdfb6b36deb",
+     "bytes": 1057293
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/own__mean_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "9a1b9fcbf2a80509a9b45e878c2ca8b6198b40f928555392f2b4ede5bc90b2ed",
+     "bytes": 6327
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 6.661338147750939e-16
+   },
+   "registry_note": "Files: own__mean_class__random_forest.joblib, sidecar own__mean_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 6.66e-16 (policy exact)."
+  },
+  "r2_catalogue_shared_B_mean_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "73accf16f5068d16df4a9be6afcce519b0e6f48cf373a25a0a475f494550ebf8",
+     "bytes": 1057293
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_B__mean_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "550f138e7805b01b408e49eb5de7181f2a67dd35c2b29589d549dc7e29be1b0a",
+     "bytes": 6351
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 6.661338147750939e-16
+   },
+   "registry_note": "Files: shared_B__mean_class__random_forest.joblib, sidecar shared_B__mean_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 6.66e-16 (policy exact)."
+  },
+  "r2_catalogue_shared_A_mean_class_random_forest": {
+   "kind": "catalogue",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__random_forest.joblib",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__random_forest.joblib": {
+     "role": "model_joblib",
+     "sha256": "5524ddee8d66a9cecbaca341f3df38dc7e9c7721b8d8da422820b2ee0e511eaa",
+     "bytes": 1054701
+    },
+    "Models/round2_shared_clumps_2026-11-27/catalogue/shared_A__mean_class__random_forest.json": {
+     "role": "sidecar_json",
+     "sha256": "95e28fbcb26c81d32a91d085b5221b42bf81248551322a2bc842e678adfc878f",
+     "bytes": 6378
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 6.661338147750939e-16
+   },
+   "registry_note": "Files: shared_A__mean_class__random_forest.joblib, sidecar shared_A__mean_class__random_forest.json. Validation predictions vs the saved round-2 predictions: ok, max abs diff 6.66e-16 (policy exact)."
+  },
+  "r2_probe_v1_B__brightness__brightness__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "80a2a126f838d56f4dea265bdffad582a69d169e1cdb5821f39071005be27fce",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "ba64431695b03ebf1a278044a17f0eb420477375bc2b375ce71375bfd7f29b8d",
+     "bytes": 2417
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__binary_class__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "80a2a126f838d56f4dea265bdffad582a69d169e1cdb5821f39071005be27fce",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "ba64431695b03ebf1a278044a17f0eb420477375bc2b375ce71375bfd7f29b8d",
+     "bytes": 2417
+    }
+   },
+   "alias_of": "r2_probe_v1_B__brightness__brightness__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__brightness__brightness__none__binary_class; the file is shared. npz B__brightness__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__brightness__brightness__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "e659e4019815a6a69f52f0f20bb19b96507a01e7cf653a1e81edd00821cbca2e",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "5fe555d25cdc8be37df1ac1860881fcc074ec2b2d31af7c9e8934f9830ebed1b",
+     "bytes": 2386
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__mean_class__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "e659e4019815a6a69f52f0f20bb19b96507a01e7cf653a1e81edd00821cbca2e",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "5fe555d25cdc8be37df1ac1860881fcc074ec2b2d31af7c9e8934f9830ebed1b",
+     "bytes": 2386
+    }
+   },
+   "alias_of": "r2_probe_v1_B__brightness__brightness__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__brightness__brightness__none__mean_class; the file is shared. npz B__brightness__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__brightness__brightness__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "9eb2bc232d1b7f4337c954a0e80324e18d5df0b8dabd4dc8102d41ba8740daaf",
+     "bytes": 25296
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "19b952b80ec527f29ec96b2c03ec93eb9fe6113334f01ed75425d4ad8ede6c43",
+     "bytes": 2400
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10835, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__presence__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "9eb2bc232d1b7f4337c954a0e80324e18d5df0b8dabd4dc8102d41ba8740daaf",
+     "bytes": 25296
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "19b952b80ec527f29ec96b2c03ec93eb9fe6113334f01ed75425d4ad8ede6c43",
+     "bytes": 2400
+    }
+   },
+   "alias_of": "r2_probe_v1_B__brightness__brightness__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__brightness__brightness__none__presence; the file is shared. npz B__brightness__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10835, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__brightness_allsub__brightness__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "f6e46c75761f8fbf7b2978090d1eb59a0be80eea456074d4592636f7dec9b0d7",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "37486798310441466e963e5f5ec8a11cd34819bdbea6b0bb1b897999b557f114",
+     "bytes": 2249
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness_allsub__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.00316228, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__brightness_allsub__brightness__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "1e8ce86db9a6d9e8eec56856e0691d53930d743a1b261da5e3673c20bf8a0e2f",
+     "bytes": 7816
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "2f02ea29b5dc16b0d5a8d126f19d8b5c5e4cc0834f074c44599dac1a87c04f1a",
+     "bytes": 2207
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness_allsub__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 2300, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__brightness_allsub__brightness__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "cd82b3549755670ca0b614d8215a179b16f7c7b87c9cb06543808aeec4777179",
+     "bytes": 25296
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__brightness_allsub__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "eafdbfe622bbbc6a59253fdad023b3797d7764c1f423847befb9ab6e94145922",
+     "bytes": 2239
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__brightness_allsub__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.00316228, n_train 10835, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "451034d558cea51eee811316bac4e7ad59ca83cb25c50dc04f8ae65a2121a4d7",
+     "bytes": 99496
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "b3ef02173da382e9ba1a607616c353a873f33c48d0a61266cf50be5021ee4886",
+     "bytes": 2201
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "2d5fc678965bda491880c1d865766af31592b5cbb150b284b3ba13aba50f0d5d",
+     "bytes": 99496
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "9df220f4b125d7eac1d4cf880ea2560990a149def0917a67e2f228ae9677fa7f",
+     "bytes": 2177
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "544369fcb10c25861b08670626f9d8654ae2a521929710b82d83bab18836a42c",
+     "bytes": 116976
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "7dede1067a9a109931a2d9de615624b67476438bdfc516b86344550ecbb0aadb",
+     "bytes": 2205
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10835, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__validity__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "4fc0387f1befdd3a4d6bfb59ada9988179f32c45254d800f808c5e9456290e70",
+     "bytes": 99520
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "f41b585200fbd1db38e35e154638d7e082ff548197c7a90a04ed9c866c0d6af8",
+     "bytes": 2217
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__validity__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 3841 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__validity__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "28b555f896e12eb201ce82f91cc4b7c06b0c40982cc969dedd5578b4180b78ef",
+     "bytes": 99520
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "699c9cb025b0f8c39c3ba5c7740288e720384ebedd84430da50086e09ae0d8fa",
+     "bytes": 2193
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__validity__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 3841 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field__validity__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__presence.npz": {
+     "role": "model_npz",
+     "sha256": "e913417dba2764adcec4951dca1acb9944d2f60ff1b5575a272007bf8c59fca9",
+     "bytes": 117000
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field__validity__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "841311221e1eb95e025b99232b1f119e3bb6874f02de8925447f296f902d526b",
+     "bytes": 2221
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field__validity__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10835, 3841 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "ce2679b12e22877a1dbf281ee20c31eff9aaa04a630c1ce1c85e94707a68a016",
+     "bytes": 191656
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "abb9cf43028d66a360749c57ae023269ad7f0842c434b4f992157c79366e9cd0",
+     "bytes": 2520
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__binary_class__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "ce2679b12e22877a1dbf281ee20c31eff9aaa04a630c1ce1c85e94707a68a016",
+     "bytes": 191656
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "abb9cf43028d66a360749c57ae023269ad7f0842c434b4f992157c79366e9cd0",
+     "bytes": 2520
+    }
+   },
+   "alias_of": "r2_probe_v1_B__convnext_tiny__field_target__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__convnext_tiny__field_target__none__binary_class; the file is shared. npz B__convnext_tiny__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "030cf3a903de4f87229138b1b55d5a0cb780f1c3d9fd8dbd1a7c75212b1d3f98",
+     "bytes": 191656
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "442dc0ea4e1689daa4722547bf29bfc3404e96b32e526520e724ce86e25bd4a7",
+     "bytes": 2492
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__mean_class__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "030cf3a903de4f87229138b1b55d5a0cb780f1c3d9fd8dbd1a7c75212b1d3f98",
+     "bytes": 191656
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "442dc0ea4e1689daa4722547bf29bfc3404e96b32e526520e724ce86e25bd4a7",
+     "bytes": 2492
+    }
+   },
+   "alias_of": "r2_probe_v1_B__convnext_tiny__field_target__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__convnext_tiny__field_target__none__mean_class; the file is shared. npz B__convnext_tiny__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "e211fbd812ee0b2cf3baeba99feecaeb38c8dc0553649b795e072b351cf668fa",
+     "bytes": 209136
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "83061d8fc81222bea6e7cb93876ac2b29aa780a977098675c0a650f5c414747a",
+     "bytes": 2500
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__presence__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "e211fbd812ee0b2cf3baeba99feecaeb38c8dc0553649b795e072b351cf668fa",
+     "bytes": 209136
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "83061d8fc81222bea6e7cb93876ac2b29aa780a977098675c0a650f5c414747a",
+     "bytes": 2500
+    }
+   },
+   "alias_of": "r2_probe_v1_B__convnext_tiny__field_target__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__convnext_tiny__field_target__none__presence; the file is shared. npz B__convnext_tiny__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__validity__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "a76588d7f20cc7aec283bbdd196181cb02ff8dc68b138da8ec07f60bbf30c4f6",
+     "bytes": 191680
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "35c034a35ef7d9bb445cce3c3ac2e6268ad87b23f1816ab469eabf52898a641d",
+     "bytes": 2260
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__validity__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 7681 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__validity__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "02fc785b10ed33458f95087b71e54d0b8e97976d88ad7a8f1bf72990d9cefeb9",
+     "bytes": 191680
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "540b626fd5503abaca6cd2e739eb606a7be5a99adddf143e350607344fcadddd",
+     "bytes": 2236
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__validity__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 7681 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__convnext_tiny__field_target__validity__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__presence.npz": {
+     "role": "model_npz",
+     "sha256": "c1f7e81f7c5138a053567f0eda39f7d35e8226cd0bcd9e4ea2c33a81a7ea5826",
+     "bytes": 209160
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__convnext_tiny__field_target__validity__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "6926ca13c67d47d05817475b34bebfd54b4011cd211591aa393d79ecc7c05dc5",
+     "bytes": 2247
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__convnext_tiny__field_target__validity__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 7681 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "183bccdb1230001d41e16d30fc9f88ec69df6893755edad37ebd8ebc288612a9",
+     "bytes": 68776
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "039ba68733746c82c53dadcc521c9cb21fe57146f8b42882734bdbfd0d3861fb",
+     "bytes": 2161
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "df1ec6cb920c44ffc9cae90e60b736dfdcfb7231511f3f07903908b55b86fd32",
+     "bytes": 68776
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "2f8f2afb641bbe05adba1ffd36f493f0bf36a5361ca648b5068f8c1b4a23382d",
+     "bytes": 2137
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "e3051a90e9529ee50d5152957ee68d2ec35319e996c86c16337309c4a058b6f5",
+     "bytes": 86256
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "3746a021467a16801975b23bcc2a43bdb1dba525d12bd9e6593fedb034ba3649",
+     "bytes": 2164
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10835, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__validity__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "e046b2b11e9925fba3b25ea7a73de84fb09c8aa43c1f36e9134559f2b2aa78a0",
+     "bytes": 68800
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "23c03784a88ca95b78db23251793b05db0a10d453e73fa0cdf8a4753398234af",
+     "bytes": 2177
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__validity__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 2561 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__validity__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "9603fa896de4cd7f36d254bd08bf6bd7014d6cbad0438b24ea3aaf92bf768a63",
+     "bytes": 68800
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "1a94f1fbbe39c433b77cb584361e2e66dacc219025f0107366c808a3a551d182",
+     "bytes": 2176
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__validity__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 3.16228, n_train 2300, 2561 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field__validity__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__presence.npz": {
+     "role": "model_npz",
+     "sha256": "127e72af867260dc545ac420c017973a93b3d5677cdb2a065c3be6bda9ff202b",
+     "bytes": 86280
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field__validity__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "1bd8d1040e9f1aaec38cf6377e143a5c01a25d0495e9c5ffa2e4ffd3092dcfea",
+     "bytes": 2180
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field__validity__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10835, 2561 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "c89c0f40e855e5019c713932d7cec3aafd5c7e84467964f1aaa32e8b6c8a4b06",
+     "bytes": 130216
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "0be3d4cb6f1b65d40af40258c4cd8f08c80244d106111cb90d95549c846eae44",
+     "bytes": 2470
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__binary_class__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "c89c0f40e855e5019c713932d7cec3aafd5c7e84467964f1aaa32e8b6c8a4b06",
+     "bytes": 130216
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "0be3d4cb6f1b65d40af40258c4cd8f08c80244d106111cb90d95549c846eae44",
+     "bytes": 2470
+    }
+   },
+   "alias_of": "r2_probe_v1_B__resnet18__field_target__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__resnet18__field_target__none__binary_class; the file is shared. npz B__resnet18__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "989ea0f3ff03a9291a6b36358bcc7a2ff46bc9bc67d15b0d334653e81e76cc2d",
+     "bytes": 130216
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e6f9081801582b8c642c4cbef26988add7af87acb1d98dd615b05307fd8a3fb7",
+     "bytes": 2442
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__mean_class__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "989ea0f3ff03a9291a6b36358bcc7a2ff46bc9bc67d15b0d334653e81e76cc2d",
+     "bytes": 130216
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e6f9081801582b8c642c4cbef26988add7af87acb1d98dd615b05307fd8a3fb7",
+     "bytes": 2442
+    }
+   },
+   "alias_of": "r2_probe_v1_B__resnet18__field_target__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__resnet18__field_target__none__mean_class; the file is shared. npz B__resnet18__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "d83156da4c614a6afb658c5e6887c8b1b58051946520497f714e580b343d406d",
+     "bytes": 147696
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "e46a688e382e4d3eac9ba85e0cdf5c0192d31df00b529cf84e14b13f03e4ba38",
+     "bytes": 2449
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__B__presence__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "d83156da4c614a6afb658c5e6887c8b1b58051946520497f714e580b343d406d",
+     "bytes": 147696
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "e46a688e382e4d3eac9ba85e0cdf5c0192d31df00b529cf84e14b13f03e4ba38",
+     "bytes": 2449
+    }
+   },
+   "alias_of": "r2_probe_v1_B__resnet18__field_target__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_B__resnet18__field_target__none__presence; the file is shared. npz B__resnet18__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__validity__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "93665b728a2acc41447bce42ad2cc0bc8c5834ebeb460c8243ff26ada330258f",
+     "bytes": 130240
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "7ea36c1037b69e9edcdbf0557557b02deae3682033761c0ce86383036e6d3870",
+     "bytes": 2220
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__validity__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2300, 5121 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__validity__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "829ff0b19bb2ec3ceb8096c2ce7d4793f81d93ce1b76c0e6e79de0f44181052b",
+     "bytes": 130240
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "c51142f48c89fd848f0085c5ddd3ddda4ca22ad99632720e6d8e170d863183a2",
+     "bytes": 2196
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__validity__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2300, 5121 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_B__resnet18__field_target__validity__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__presence.npz": {
+     "role": "model_npz",
+     "sha256": "1fc30f8e40f7eebb4d532c5a843519e9ad35834b17eabd03d2b2a92d64b417a0",
+     "bytes": 147720
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/B__resnet18__field_target__validity__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "0748b0e15842adf1173f8d4e45023732df799ea9b222b8918ee1ab0abbf6187c",
+     "bytes": 2207
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz B__resnet18__field_target__validity__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10835, 5121 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__presence__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "2556b9dca97dc60a61b99b1395d0b0fae1dc88234e58865b028f06b5d53aefaa",
+     "bytes": 140112
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "4e2d3fd9b1a1f85d13e369b54a1296e80eee9e7ac16aac535256804259a0892a",
+     "bytes": 2049
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__presence__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10274, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__presence__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "e729da6dc89a4bfb8d40584335700ea019f2c82e2b337aaa9ed2139757cf737b",
+     "bytes": 201552
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "0108170a394ec4b36c5a42c968df6b36c9f96afe6e20e96ba51ee8db1a4e1ce3",
+     "bytes": 2084
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__presence__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10274, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__presence__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "7d1e30eab0b0cb6cbc1d0824f914d91b7a4b6c5da8f3640b02323dd62b452af4",
+     "bytes": 17712
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__presence__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "bb6ef2ce1805a2c0abdf8eca5ba0a04cbc615e11fcea6d42fb268b6de874ca16",
+     "bytes": 2000
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__presence__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10274, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__B__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__presence.npz": {
+     "role": "model_npz",
+     "sha256": "32ac27dfb7768b58821a30db3a1681de0dbf3b6fa21fd7401051e143ae3ca1a6",
+     "bytes": 17932
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "0f6c22350c8da6a17e9e5b440d88f0d85934c4e64193e022180189ae1f9cea9c",
+     "bytes": 2531
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__B__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10274, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__B__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__presence.npz": {
+     "role": "model_npz",
+     "sha256": "beecb4d2f46a129d4fc8197bb9d22a813c5cb7e98a4d5e7af6d6a6f47fd80fa1",
+     "bytes": 18412
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "83cf239795c45e622c86d4ab0963b3ddc788a136297262a8c12ab5aa72176ea9",
+     "bytes": 2596
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__B__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10274, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__B__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__presence.npz": {
+     "role": "model_npz",
+     "sha256": "2ad0b0ad11aa93653ae3f325da3c36a6d8359ffa7de2be6613408117b7c601dc",
+     "bytes": 140812
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "48da5c66ee2b93be908a87a475d7555d60c752babd668f65875d9359f1586a4c",
+     "bytes": 2617
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__B__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10274, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__B__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__presence.npz": {
+     "role": "model_npz",
+     "sha256": "57632e29d8596db2c8f3c3d87ce5b5605f43a450ebe9fe9f00f64a8be5554638",
+     "bytes": 202252
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "f493bcfdf3a57bb3b44ee99a1f02950b1ceaf15149376a96c9782e10f3c3dfc9",
+     "bytes": 2657
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__B__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10274, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__binary_class__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "7328300d22c075bab624ccb73c421ef3c61cee7d3da15bb53d8628a08066ed8d",
+     "bytes": 129152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "d8954f717ffdc154dcdd75ffbf1e7ed369392fe56ae824e741396c22ea31870e",
+     "bytes": 2059
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__binary_class__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2199, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__binary_class__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "9a2b3ecca0f3ef5f33ca20c7ae8d9e266958e0e701069111eb950c6c029a9085",
+     "bytes": 190592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "2eabb2c194f63b08520f5c567677c18e540ce7fbe893d7b3d56e1c23af2bc6f4",
+     "bytes": 2094
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__binary_class__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2199, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__binary_class__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "58659d945c83f4708742baf862c6ab4a50b7a118a89612c17e56dc91ae74662f",
+     "bytes": 6752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__binary_class__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "f909f414cb7b32c21677f873dc29fc9d41f85117aca2980eccd840ce839a00bf",
+     "bytes": 2006
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__binary_class__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2199, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__B__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "4585a79fde2ff37a0053ebd681e4318f826dcb4ee320786125ce8c9fd30ae2e1",
+     "bytes": 6972
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "73c14a611f8fcd0df7313fa2284f04930a0f9dd30ab37af66626eb8ae45153c1",
+     "bytes": 2537
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__B__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 2199, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__B__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "6e629af10e2b22446b907eac78829c8402d58540a1655beaee5c812c62815caf",
+     "bytes": 7452
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "15704d336ce5b9518278eeb9b943227329da2462b86141d52ae836175de58114",
+     "bytes": 2620
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__B__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.000316228, n_train 2199, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__B__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "adbf0eef2f697be4677eadef0e77edecf2c8874729446968d335c2acaab303b6",
+     "bytes": 129852
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "1567f9e935d6e9b0dbcf2cece0d169d7debebe9a1689e43ad066f9b21e7a8123",
+     "bytes": 2626
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__B__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2199, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__B__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "4017670772c84c978b8332a2a5466e7a71e9bba01689c6471f33d0da79ed1ddd",
+     "bytes": 191292
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "6a2b7c1d33faeffcaa85623f155ff82344d2f08c6c7fb8fbd010370af8a2488a",
+     "bytes": 2667
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__B__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2199, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__mean_class__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "7d26c953e1b98bdc52865d20adaf060b8ca3aaef8d026dbf7ab453ca51b1eaaa",
+     "bytes": 129152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "e72fe0fa54d79278f085768325e6239f8be22e02a38e93c8b43ac412307a8265",
+     "bytes": 2036
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__mean_class__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2199, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__mean_class__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "065f34622bd55a08a0ad2d055f0026b72015fa133b7b4a5eb69affe5ac0686ed",
+     "bytes": 190592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "764ff49f7c35c7a000c0fc4137902112eea76f4a8c374ac2690488634c0c0735",
+     "bytes": 2071
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__mean_class__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2199, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__B__mean_class__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "af5476c364c02d7622143a6c161a439848fd4cd43895fab3acfbb329fb70263c",
+     "bytes": 6752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__B__mean_class__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "1579929d07f516c24bbee0ec9dccda84c9a263278dfb6520e296862a6826daee",
+     "bytes": 1994
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__B__mean_class__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2199, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__B__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "08e83f479697e63d4b28ddaff4a9ad4b1a26ed81e61c6ddac5af8b5d52adecd6",
+     "bytes": 6972
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__B__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "2fbea40caa2985d5cbac96d2dbc55e3aa6108c29df7127693ed4cbacf13685bd",
+     "bytes": 2540
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__B__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 2199, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__B__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "e06de9a02e2c7d4a9f618e1c6925e913bf3ba2784b4e817140ecf2f9d3729b91",
+     "bytes": 7452
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__B__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "a55c64bafb81950f17756f2ca43cf6019afc2c61c9bb3ad3df035813f5b7ce81",
+     "bytes": 2578
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__B__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2199, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__B__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "8e93b6b988a3271d146244d426d055137e7ea275b5c4916bf1be3684df4d1860",
+     "bytes": 129852
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__B__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "6fce0009cbf4bbd3ace6e89386d6696f6a42863ddb32bc01cba1259add7da5f0",
+     "bytes": 2604
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__B__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2199, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__B__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "aa0affc8304445acb8d0acdee3f182fe0c981ec11b224e9bcfa2605bf5897eec",
+     "bytes": 191292
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__B__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e2e11468a628848205a65a81f6c9d4ee636cd06c8dbdb9fae3b60ebe65047665",
+     "bytes": 2644
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__B__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2199, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness__brightness__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "cf044f28529b914f5c21aa9ff9e7fe9590b49b7da7c8b159a7a356250f8d6d71",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "d6400824a2d1858756dc559bf766cd2677ae09dd458f86ef40f119e601791cbd",
+     "bytes": 2418
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__binary_class__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "cf044f28529b914f5c21aa9ff9e7fe9590b49b7da7c8b159a7a356250f8d6d71",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "d6400824a2d1858756dc559bf766cd2677ae09dd458f86ef40f119e601791cbd",
+     "bytes": 2418
+    }
+   },
+   "alias_of": "r2_probe_v1_A__brightness__brightness__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__brightness__brightness__none__binary_class; the file is shared. npz A__brightness__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness__brightness__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "a0a1652ec7e5fda5ed8ff7c88d70a24e2736d86d3cb925bd07ed5560e42136ab",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "9ff2999b089625fd6907fa33024dbb0345e336c0891f0d8f509ed31674c98457",
+     "bytes": 2387
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__mean_class__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "a0a1652ec7e5fda5ed8ff7c88d70a24e2736d86d3cb925bd07ed5560e42136ab",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "9ff2999b089625fd6907fa33024dbb0345e336c0891f0d8f509ed31674c98457",
+     "bytes": 2387
+    }
+   },
+   "alias_of": "r2_probe_v1_A__brightness__brightness__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__brightness__brightness__none__mean_class; the file is shared. npz A__brightness__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness__brightness__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "03e2717df0a6b1455375acd9ddc393f936b651100a9cf7e3240fb8b591f0065b",
+     "bytes": 25048
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "031fbf442e7496c73b308b410d059c5ac24538cdbf93f5d4bf7cc57931f5a224",
+     "bytes": 2401
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10787, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__presence__brightness": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "03e2717df0a6b1455375acd9ddc393f936b651100a9cf7e3240fb8b591f0065b",
+     "bytes": 25048
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "031fbf442e7496c73b308b410d059c5ac24538cdbf93f5d4bf7cc57931f5a224",
+     "bytes": 2401
+    }
+   },
+   "alias_of": "r2_probe_v1_A__brightness__brightness__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__brightness__brightness__none__presence; the file is shared. npz A__brightness__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10787, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness_allsub__brightness__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "b4e15225164c5509870c8011acad84f34c2dce1dfaf2b34e5bf86481871845d5",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "f28331e7bbe720b670177c9dafb6f1ac5c593b4ff8ce34a5f21cec3d82236962",
+     "bytes": 2249
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness_allsub__brightness__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.00316228, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness_allsub__brightness__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "af37b0b7bfaa1bf912d91c317f618d280db6ea25dca828c43d6491ed1c0b42fe",
+     "bytes": 7752
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "a7665343ff8cf487da786003b8570166e2e5f78253c51e2a957f6e4cf65bb7b8",
+     "bytes": 2209
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness_allsub__brightness__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 2286, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__brightness_allsub__brightness__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "96e000b25f07c67e8166a9443353e04a2ed1554b040acdabd3b00b2e8faf1d15",
+     "bytes": 25048
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__brightness_allsub__brightness__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "5dd9771d2c917c07246440520f6c9113703c7a26683fb9bbd624c99a26078b9d",
+     "bytes": 2239
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__brightness_allsub__brightness__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.00316228, n_train 10787, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "f1f5cdf3d304a868aaf0f68665513d5f211165b3f322368478b931cbae502c97",
+     "bytes": 99432
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "4a1b5d05a6c82cea4c563901c1cbe70293afe83ceb80b11ac0f8f00a6bcfb4f6",
+     "bytes": 2187
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "2e97264f3e5726aa0a9174eb6520201de85d5d4e94caa4f838634f5e177aa380",
+     "bytes": 99432
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "0643459cdb6163644d740563ec63d97e983d3850867a83b43f85939311cc005c",
+     "bytes": 2163
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "398879b0f0ec2c62646a47e5981482cb084be8be0ab42633737ace2248e99a80",
+     "bytes": 116728
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "ca051f64bd46d808418720293ba91fc715c27718b7ebd5db9444ee505c9d7948",
+     "bytes": 2190
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10787, 3840 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field_target__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "077c928eb542c7ea4ab375f5f04460e5feea6f44deb95d3613f6febe090e1caf",
+     "bytes": 191592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e4180e8147424c3ce075fe7ab9bb85f9a3cb890e48a8d8c3d342e69899602f19",
+     "bytes": 2506
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__binary_class__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "077c928eb542c7ea4ab375f5f04460e5feea6f44deb95d3613f6febe090e1caf",
+     "bytes": 191592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e4180e8147424c3ce075fe7ab9bb85f9a3cb890e48a8d8c3d342e69899602f19",
+     "bytes": 2506
+    }
+   },
+   "alias_of": "r2_probe_v1_A__convnext_tiny__field_target__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__convnext_tiny__field_target__none__binary_class; the file is shared. npz A__convnext_tiny__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field_target__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "338eaad064b8fb41e4d3f8df9f7dc15c1b3e0645266442a2ccaca0b813c31286",
+     "bytes": 191592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e45cc72eefc07cb16589940e212f85812d0fb846709f2b6904966c8ea186df03",
+     "bytes": 2478
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__mean_class__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "338eaad064b8fb41e4d3f8df9f7dc15c1b3e0645266442a2ccaca0b813c31286",
+     "bytes": 191592
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "e45cc72eefc07cb16589940e212f85812d0fb846709f2b6904966c8ea186df03",
+     "bytes": 2478
+    }
+   },
+   "alias_of": "r2_probe_v1_A__convnext_tiny__field_target__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__convnext_tiny__field_target__none__mean_class; the file is shared. npz A__convnext_tiny__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__convnext_tiny__field_target__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "c1fde51269d574b664e6020db54f04c5a8c03ba665d4e26f97f753a7633589a3",
+     "bytes": 208888
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "fdafef289974eea1ea8f8332ad207c931670abbc58946aa74ce6b08c4676f9ed",
+     "bytes": 2486
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__convnext_tiny__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10787, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__presence__convnext_tiny": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "c1fde51269d574b664e6020db54f04c5a8c03ba665d4e26f97f753a7633589a3",
+     "bytes": 208888
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__convnext_tiny__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "fdafef289974eea1ea8f8332ad207c931670abbc58946aa74ce6b08c4676f9ed",
+     "bytes": 2486
+    }
+   },
+   "alias_of": "r2_probe_v1_A__convnext_tiny__field_target__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__convnext_tiny__field_target__none__presence; the file is shared. npz A__convnext_tiny__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10787, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "0eecb6d7edc57830fcc2d216b5c160bbbf22cf874853a85ea85bf1c17534023d",
+     "bytes": 68712
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "16abbcb1ae3c41a378e1c44d1de587ac88b7d9b05e6c20e5bd8738f114d43a1e",
+     "bytes": 2147
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "81a0f88366b7c09232bf92f29099a22f94c01a73cfb3d31591b49d8139a4ff3b",
+     "bytes": 68712
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "a9f8c7c497627f08b3200261943f3fb5a46dab879034423bf2a3c2814fbc777d",
+     "bytes": 2123
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "bc22f2a7d53844ba68091fe500cb01079ef908b031a11e2dddb64602cc6eb196",
+     "bytes": 86008
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "8eb442a5b95d12a904550f35ebc17aeb68587e3cb89eddfc94fdec9e99b36e8a",
+     "bytes": 2149
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 10787, 2560 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field_target__none__binary_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "d635e91a23d55d366589192587881eae4faf1ea5a374e1282b6845f8ab2561b3",
+     "bytes": 130152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "fe439b73ba4c2faaa567fa738dd6c9e1dfd058db86c85093ef9fe4b902a5eff1",
+     "bytes": 2456
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__binary_class__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "d635e91a23d55d366589192587881eae4faf1ea5a374e1282b6845f8ab2561b3",
+     "bytes": 130152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "fe439b73ba4c2faaa567fa738dd6c9e1dfd058db86c85093ef9fe4b902a5eff1",
+     "bytes": 2456
+    }
+   },
+   "alias_of": "r2_probe_v1_A__resnet18__field_target__none__binary_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__resnet18__field_target__none__binary_class; the file is shared. npz A__resnet18__field_target__none__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2286, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field_target__none__mean_class": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "c686ca9bdb4c784481c36a78a21a03507b16c3a96e9b286efe6a2d1154560a4d",
+     "bytes": 130152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "0853ca6cc05bee59fedebcaffab9079a8327c99e854343e64ce67eecb37b916f",
+     "bytes": 2428
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__mean_class__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "c686ca9bdb4c784481c36a78a21a03507b16c3a96e9b286efe6a2d1154560a4d",
+     "bytes": 130152
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "0853ca6cc05bee59fedebcaffab9079a8327c99e854343e64ce67eecb37b916f",
+     "bytes": 2428
+    }
+   },
+   "alias_of": "r2_probe_v1_A__resnet18__field_target__none__mean_class",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__resnet18__field_target__none__mean_class; the file is shared. npz A__resnet18__field_target__none__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2286, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_probe_v1_A__resnet18__field_target__none__presence": {
+   "kind": "probe_v1",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "38ff3add51c32332ca5504f0a4a140c2ce4c41c31454f16f043b35b76a63990c",
+     "bytes": 147448
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "2df9c9eff4452545a92ce448e9da9deeadb52a84621a35ccba994981ae13826e",
+     "bytes": 2436
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz A__resnet18__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10787, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_probe_own__A__presence__resnet18": {
+   "kind": "catrerun_refit_probe_own_alias",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.npz": {
+     "role": "model_npz",
+     "sha256": "38ff3add51c32332ca5504f0a4a140c2ce4c41c31454f16f043b35b76a63990c",
+     "bytes": 147448
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected/A__resnet18__field_target__none__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "2df9c9eff4452545a92ce448e9da9deeadb52a84621a35ccba994981ae13826e",
+     "bytes": 2436
+    }
+   },
+   "alias_of": "r2_probe_v1_A__resnet18__field_target__none__presence",
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "This catalogue re-run pipeline check (the probe's own training clumps, selected penalty) is the same fit as r2_probe_v1_A__resnet18__field_target__none__presence; the file is shared. npz A__resnet18__field_target__none__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10787, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__presence__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "045f08a3521317a5b324b54a2dfaf2c907d98945a2c927c542597dc08301fdec",
+     "bytes": 139960
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "54dca372b9e2ba9024ecb59110b18e89776816e3870219719d9ee2e9eea5c733",
+     "bytes": 2035
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__presence__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10229, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__presence__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "c48318d266396ec1649e2db1f43ab978ae30fca7d01ce3a39421e871fff01ed2",
+     "bytes": 201400
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "e867ddbbe04b28b96dc9bfd2cbe99dff0f76f0265c5157d51649fb168d7c0fef",
+     "bytes": 2070
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__presence__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10229, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__presence__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "39985a40897c0c1aeb67de999f0cd288690cd799e149880c6acd846ea0f697e2",
+     "bytes": 17560
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__presence__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "01dca9d1191745ae593196947deef48c8efd064e75175a9828e3051d617bf737",
+     "bytes": 2000
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__presence__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10229, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__A__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__presence.npz": {
+     "role": "model_npz",
+     "sha256": "434c0df2ccd61a7a2f86017651c04741724fa46dbd8526d8674267134154f2dc",
+     "bytes": 17780
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "39a05028248f4661de0e40e6e84aaae9583eb02ee6bb23891b093aeb872679f8",
+     "bytes": 2544
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__A__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0316228, n_train 10229, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__A__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__presence.npz": {
+     "role": "model_npz",
+     "sha256": "257db6047cf5ff8014e6e008b3178a08ecbd2e2167ae6aec5d266ef859714e77",
+     "bytes": 18260
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "ce11c0f525e1122e3247c6429e5050f39630ebf1d95bc6a3f4fd0be1037f9bcc",
+     "bytes": 2596
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__A__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 10229, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__A__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__presence.npz": {
+     "role": "model_npz",
+     "sha256": "d3109566bc1cdbc1d01dc33e0fae6c0e08201afbcb75be90d1d11c7c8697ffb7",
+     "bytes": 140660
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "eb09c1d737430fc1562d2c9ee84483214f174f2d8851215b5f4eaca2573f22bd",
+     "bytes": 2617
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__A__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10229, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__A__presence": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__presence.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__presence.npz": {
+     "role": "model_npz",
+     "sha256": "0d09fb52b82d164892df332a7b40dbce09406dcb8578ebfa07b384f007e329d1",
+     "bytes": 202100
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__presence.json": {
+     "role": "sidecar_json",
+     "sha256": "0c0beb5201ae1802a42f79ded158b58374a0e4b3a485ed273e5d1592a5aa1c7c",
+     "bytes": 2657
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__A__presence.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 10229, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__binary_class__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "3c019febc0591df1cb823602b3f60c8ff4edc99f8ef9ecde4518779ee253f707",
+     "bytes": 129088
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "db4c8a0ff380118a1818816cabcfb16fd2a3c3d50ab6b4cea336b341e730dfcb",
+     "bytes": 2044
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__binary_class__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2187, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__binary_class__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "d1364396946b46261c7ba26f3db8b49553899c30a117e45ecc2445b71b1030e5",
+     "bytes": 190528
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "a00b430107fbda4dd540142affc48d703e68e43d8a9425ae785e2263cf372ced",
+     "bytes": 2079
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__binary_class__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2187, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__binary_class__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "c778ebaaa9aa2eae4c9b85870f0f3272e3f2d87edb3502420ba7d1adeafa86bb",
+     "bytes": 6688
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__binary_class__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "fdb4b9525a1e554cdffa43912865c763aecefba53b4044bc2ee8cd163118b3ca",
+     "bytes": 2005
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__binary_class__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2187, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__A__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "e2e3f507d8d1ee26a4a8f234b51947447a6a6a9125d77756f444bd9f130acb5c",
+     "bytes": 6908
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "faab10c7cd37e305cdccb781747e1539d1b9fbf8d3b8ee8cc5a78c379cb009c8",
+     "bytes": 2537
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__A__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.0001, n_train 2187, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__A__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "e17bb55eb901efe05a0053fed153b68d14793e29f7909dd8263dd328ee98577a",
+     "bytes": 7388
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "207294ae5ea3e3ac7e00e80a832f35c98f25b815afbc04091e2a73c67897bc48",
+     "bytes": 2620
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__A__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.000316228, n_train 2187, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__A__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "9940b13286f399f88c5d491aafc7df95a3b6ba084be065af1a2a7287ebda4ef1",
+     "bytes": 129788
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "23a9a1aabb71d8fc6d37c8429c5b76858368dad81bb0af9ba23ec06a7143cf93",
+     "bytes": 2626
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__A__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2187, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__A__binary_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__binary_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__binary_class.npz": {
+     "role": "model_npz",
+     "sha256": "72d88cd9901afa1f7306c4f61f5c355af692493c078b503d8920093177fad69b",
+     "bytes": 191228
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__binary_class.json": {
+     "role": "sidecar_json",
+     "sha256": "3edf23326f491cc55e2d6a69083b0262d1f7de308eef01feca10382064dada13",
+     "bytes": 2666
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__A__binary_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 1, n_train 2187, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__mean_class__resnet18": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__resnet18.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__resnet18.npz": {
+     "role": "model_npz",
+     "sha256": "d5d11c03cd7a5acd8092bd0e6707a8fd17aefe33569258fdebd1c2e34fb86980",
+     "bytes": 129088
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__resnet18.json": {
+     "role": "sidecar_json",
+     "sha256": "4d442a7b9a8b87af5503d36d9eb2bb1d8f5d7806d66175a123807054a1b1a571",
+     "bytes": 2022
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__mean_class__resnet18.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2187, 5120 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__mean_class__convnext_tiny": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__convnext_tiny.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__convnext_tiny.npz": {
+     "role": "model_npz",
+     "sha256": "0830656bee5a0d171a38c66c69b8b74289bc2dfd4b64e71332182bca7b76ecc9",
+     "bytes": 190528
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__convnext_tiny.json": {
+     "role": "sidecar_json",
+     "sha256": "db44f507781e98eb61d63c02508f4bc17445a6c6ce91de7bca82a44ab0514723",
+     "bytes": 2057
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__mean_class__convnext_tiny.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2187, 7680 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_refit_shared__A__mean_class__brightness": {
+   "kind": "catrerun_refit_shared",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__brightness.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__brightness.npz": {
+     "role": "model_npz",
+     "sha256": "428d4feaca1796142b552462325b71b6564178ff6cb9d8f7840ab97fbc51f056",
+     "bytes": 6688
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_refit_shared/refit_shared__A__mean_class__brightness.json": {
+     "role": "sidecar_json",
+     "sha256": "91cf6dd67816d82d242e6ef98625987b0e532df007be588c351c6fbbece8050d",
+     "bytes": 1981
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz refit_shared__A__mean_class__brightness.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.01, n_train 2187, 20 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue_only__A__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "045cc6fd7ffdee42e83873046f5c135494d8508daf00bac1c264ec5131784a94",
+     "bytes": 6908
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue_only__A__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "a08fb1719cb493dd224c0020d55ead6c43faf39aa911463e03405c7f76e6526a",
+     "bytes": 2540
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue_only__A__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.316228, n_train 2187, 14 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+brightness__A__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "c52ff3344a6c33b6ed873cf361a918a9d8cdb6a28236bbafd7146b7b1adde6e8",
+     "bytes": 7388
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+brightness__A__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "a850c9ec43d869defa89ed625bc49a75aa27af29f3d84e248cc11fe3c8d5d3d2",
+     "bytes": 2578
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+brightness__A__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 0.001, n_train 2187, 34 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+resnet18__A__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "2c6cfafca5339158648cbc29650e409d20d0283af6e1798caec2cdc3c544de74",
+     "bytes": 129788
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+resnet18__A__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "58304a8cbba6ad93e0e2e7ca2a6b887bdcf42ad5fa177b7592d600af621df156",
+     "bytes": 2604
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+resnet18__A__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2187, 5134 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  },
+  "r2_catrerun_combo_catalogue+convnext_tiny__A__mean_class": {
+   "kind": "catrerun_combo",
+   "models_path": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__mean_class.npz",
+   "files": {
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__mean_class.npz": {
+     "role": "model_npz",
+     "sha256": "fcf1fe70279c50d85c21873448b70531ad32aeddee8567fa89738d57409a1a77",
+     "bytes": 191228
+    },
+    "Models/round2_shared_clumps_2026-11-27/image_probe_v1/catrerun_combos/combo_catalogue+convnext_tiny__A__mean_class.json": {
+     "role": "sidecar_json",
+     "sha256": "725ca7b6f2371b23257de8ca8253bc98a168b3cfbcf29de12b87f590e5169da4",
+     "bytes": 2644
+    }
+   },
+   "alias_of": null,
+   "verification": {
+    "status": "ok",
+    "policy": "exact",
+    "max_abs_diff": 0.0
+   },
+   "registry_note": "npz combo_catalogue+convnext_tiny__A__mean_class.npz (keys coef, intercept, mu, sd, penalty, sk_param, n_train, ...); penalty 10, n_train 2187, 7694 features; max abs diff vs the saved round-2 validation prediction 0 (ok)."
+  }
+ }
+}
