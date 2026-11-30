@@ -24,7 +24,7 @@ One directory, `2026-11-28_tabular_fair_comparison_v1__label_v3_2/`: **188 model
 
 Trees: 3 seeds (42, 17, 103); linear models: no seed. Cells: sample B and A x feature sets `full` (14), `no_midir_derived` (10, the same columns as the audit's `herschel_only`), `herschel_photometry_only`; plus, for presence and the full feature set, the two P1 sensitivity modes `n_classified` and `n_eligible_non_excess`. File types: 156 `.joblib` (78 forests, 78 LightGBM), 78 `.lgbm.txt`, 32 `.npz`, 188 `.json` sidecars, `manifest.csv` (SHA-256 and size of every file).
 
-Thirty files are above 5 MiB, all the frozen presence forests (22.1 to 26.6 MB each, 706.7 MB in all); they are git-ignored and travel in the private release's asset set 2026-11-29b (not uploaded yet; registry storage `release-pending`). Everything else is below 5 MiB and tracked (`git`); the `leaf15` presence forests are 4.9 to 5.0 MB.
+Thirty files are above 5 MiB, all the frozen presence forests (22.1 to 26.6 MB each, 706.7 MB in all); they are git-ignored and travel in the private release's asset set 2026-11-29b (uploaded 2026-11-30; registry storage `release-2026-11-29b`). Everything else is below 5 MiB and tracked (`git`); the `leaf15` presence forests are 4.9 to 5.0 MB.
 
 ## How they were fitted
 

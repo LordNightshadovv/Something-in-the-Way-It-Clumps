@@ -44,7 +44,7 @@ MODELS = ROOT / "Models"
 REGISTRY = MODELS / "registry.csv"
 BIG_BYTES = 5 * 1024 * 1024  # files above this are git-ignored and shipped in a release asset set
 RELEASE_1129 = "release-2026-11-29"      # asset set already uploaded and verified (round 1 forests at their new Models/ paths)
-RELEASE_PENDING = "release-pending"      # above 5 MiB, git-ignored, to travel in the release asset set 2026-11-29b (not uploaded yet)
+RELEASE_PENDING = "release-2026-11-29b"  # above 5 MiB, git-ignored, in the private release asset set 2026-11-29b (uploaded 2026-11-30)
 COLUMNS = ["round", "model_id", "family", "task", "cohort", "models_path", "source_path", "sha256",
            "bytes", "storage", "status", "notes"]
 

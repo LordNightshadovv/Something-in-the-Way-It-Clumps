@@ -19,7 +19,7 @@ The included backup contains survey catalogues, cross-matching and YSO classific
 
 Included files above 5 MiB are stored in the private GitHub release `workspace-backup-2026-11-01`, in split gzip-compressed tar archives. Smaller files are tracked in Git. The manifest in `backup/manifest.json` records paths, sizes, SHA-256 hashes and storage locations. Existing scientific files were copied without rewriting their contents.
 
-The release holds four asset sets: `clean-2026-11-06` (the original large files), `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates), `2026-11-29` (the three large random-forest files at their new `Models/` paths; uploaded and verified on 2026-11-29) and `2026-11-29b` (the 33 presence random forests above 5 MiB that the round-2 save-run and the round-3 catalogue run saved: 3 under `Models/round2_shared_clumps_2026-11-27/catalogue/` and 30 under `Models/round3_post_antigravity/catalogue/`; one part of 143,799,371 bytes holding 775,994,681 bytes of files; **upload pending**, so it cannot be downloaded until it is uploaded and recorded in `backup/upload-verification.json`). All four are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
+The release holds four asset sets: `clean-2026-11-06` (the original large files), `2026-11-26` (large run, model-backup and review-evidence files added in the November research updates), `2026-11-29` (the three large random-forest files at their new `Models/` paths; uploaded and verified on 2026-11-29) and `2026-11-29b` (the 33 presence random forests above 5 MiB that the round-2 save-run and the round-3 catalogue run saved: 3 under `Models/round2_shared_clumps_2026-11-27/catalogue/` and 30 under `Models/round3_post_antigravity/catalogue/`; one part of 143,799,371 bytes holding 775,994,681 bytes of files; uploaded on 2026-11-30 and recorded in `backup/upload-verification.json`). All four are needed for a full restoration. From the root of a fresh clone, with authenticated GitHub CLI:
 
 ```sh
 mkdir -p /tmp/astro-release-download
@@ -27,15 +27,15 @@ gh release download workspace-backup-2026-11-01 --repo LordNightshadovv/Somethin
 (cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-clean-2026-11-06)
 (cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-26)
 (cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-29)
-(cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-29b)   # upload pending: fails until the set is uploaded
+(cd /tmp/astro-release-download && shasum -a 256 -c SHA256SUMS-2026-11-29b)
 cat /tmp/astro-release-download/workspace-large-files-clean-2026-11-06.tar.gz.part* | tar -xz -f -
 cat /tmp/astro-release-download/workspace-large-files-2026-11-26.tar.gz.part* | tar -xz --exclude 'Model Backups/*' -f -
 cat /tmp/astro-release-download/workspace-large-files-2026-11-29.tar.gz.part* | tar -xz -f -
-cat /tmp/astro-release-download/workspace-large-files-2026-11-29b.tar.gz.part* | tar -xz -f -   # upload pending
+cat /tmp/astro-release-download/workspace-large-files-2026-11-29b.tar.gz.part* | tar -xz -f -
 python3 backup/verify_snapshot.py
 ```
 
-Until the `2026-11-29b` set is uploaded, leave out its two lines (`shasum` and `tar`); `backup/verify_snapshot.py` will then report the 33 forests as missing. The set extracts only regular files under `Models/round2_shared_clumps_2026-11-27/catalogue/` and `Models/round3_post_antigravity/catalogue/`, and does not touch the `Model Backups` symlink, so it needs no `--exclude`.
+The `2026-11-29b` set was uploaded on 2026-11-30. The set extracts only regular files under `Models/round2_shared_clumps_2026-11-27/catalogue/` and `Models/round3_post_antigravity/catalogue/`, and does not touch the `Model Backups` symlink, so it needs no `--exclude`.
 
 Order and the `--exclude 'Model Backups/*'` flag matter. Since 2026-11-29 `Model Backups/2026-11-21_week9_pretest_v1` is a relative symlink into `Models/round1_original_cellD_2026-11-21/frozen_snapshot`, and the `2026-11-26` archive still holds three random-forest files at the old `Model Backups/...` paths. The default macOS `tar` (bsdtar 3.5.3) refuses to extract through a symlink: those three entries fail with "Cannot extract through symlink" and tar exits with status 1 (all other entries are still extracted). The flag skips them; the `2026-11-29` set restores the same bytes at the new paths, and the old paths resolve through the symlink. Tested on 2026-11-29 in a scratch tree: with the flag both sets extract with exit status 0 and the three files match their originals. The `2026-11-26` archive's other `Runs/` copies of those three files are unaffected. `tar -xzP` would write through the symlink instead, but it also disables bsdtar's other path protections, so the exclusion is preferred. The `--exclude` flag is also accepted by GNU tar (not tested here).
 

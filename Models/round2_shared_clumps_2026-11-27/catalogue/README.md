@@ -14,7 +14,7 @@ Per model `<cohort>__<task>__<family>` (cohort `own`, `shared_B`, `shared_A`; ta
 | `<stem>.lgbm.txt` | LightGBM native text model (`booster.save_model`; safe to load) | 9 | 7.3 MB |
 | `<stem>.json` | sidecar: configuration, preprocessing parameters, clump-list hashes, file hashes, checks, comparison with round 2 | 18 | 0.1 MB |
 
-About 91 MB in all. Three files are above 5 MiB (`own__presence__random_forest.joblib` 23.2 MB, `shared_A__presence__random_forest.joblib` 23.0 MB, `shared_B__presence__random_forest.joblib` 23.1 MB): they are git-ignored and travel in the private release's asset set 2026-11-29b (not uploaded yet; registry storage `release-pending`). Registry ids `r2_catalogue_<cohort>_<task>_<family>` in `../../registry.csv`, status `validation_only`.
+About 91 MB in all. Three files are above 5 MiB (`own__presence__random_forest.joblib` 23.2 MB, `shared_A__presence__random_forest.joblib` 23.0 MB, `shared_B__presence__random_forest.joblib` 23.1 MB): they are git-ignored and travel in the private release's asset set 2026-11-29b (uploaded 2026-11-30; registry storage `release-2026-11-29b`). Registry ids `r2_catalogue_<cohort>_<task>_<family>` in `../../registry.csv`, status `validation_only`.
 
 ## How they compare with round 2
 
