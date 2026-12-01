@@ -1,0 +1,85 @@
+{
+  "name": "round2_round3_test_plan_v1",
+  "date": "2026-11-30",
+  "status": "APPROVED by the user on 2026-12-01; scoring requires the user's separate explicit authorisation naming this file's SHA-256",
+  "author": "Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9; outline by the user",
+  "human_readable": "Policies/round2_round3_test_plan_v1.md",
+  "partition": "test",
+  "cell": "D",
+  "buffer_arcmin": 0,
+  "samples": ["A", "B"],
+  "score_once": true,
+  "bootstrap": {"scheme": "paired cluster (shared_entity_component_id); catalogue-only clumps use the component column of the catalogue inputs", "n_boot": 2000, "seed": 20261201, "scheme_seeds": {"cluster": 20261201, "iid": 20261202}, "interval": "95% percentile", "also_report": ["iid"]},
+  "metrics": {
+    "presence": {"main": "log_loss", "secondary": ["average_precision", "roc_auc", "brier"]},
+    "binary_class": {"main": "log_loss", "secondary": ["average_precision", "roc_auc", "brier"]},
+    "mean_class": {"main": "rmse_clipped_1_2", "secondary": ["mae_clipped_1_2"]}
+  },
+  "log_loss_clip": 1e-15,
+  "hard_label_rule": "p > 0.5",
+  "round3": {
+    "labels": "v3.2",
+    "label_receipts": {"catalogue": "Runs/2026-11-29_model_ready_assembly_v3/outputs/assembly_summary.json", "image": "Runs/2026-11-29_image_catalogue_inputs_v3_2/outputs/build_summary.json"},
+    "freeze_records": ["Runs/2026-11-28_image_probe_v2/FROZEN_round3.json", "Runs/2026-11-28_tabular_fair_comparison_v1/FROZEN_round3.json"],
+    "image_heads_dir": "Models/round3_post_antigravity/image_probe_v2/2026-11-28_image_probe_v2__label_v3_2",
+    "image_head_rule": "frozen own-train head at the penalty selected on validation (as recorded in the fit json); ResNet-18 frozen and unpatched (user decision 2026-11-30)",
+    "image_primary": {
+      "tasks": ["presence", "binary_class", "mean_class"],
+      "configs": [
+        "{S}__b0__allsub__gray__convnext_tiny__none__field_target__none__{task}",
+        "{S}__b0__allsub__gray__convnext_tiny__none__field__none__{task}",
+        "{S}__b0__allsub__gray__resnet18__none__field_target__none__{task}",
+        "{S}__b0__allsub__gray__resnet18__none__field__none__{task}"
+      ]
+    },
+    "image_controls": {
+      "tasks": ["presence", "binary_class", "mean_class"],
+      "configs": [
+        "{S}__b0__ctrl_bright_ell__allsub__none__{task}",
+        "{S}__b0__ctrl_bright_ell__v1__none__{task}",
+        "{S}__b0__ctrl_bright_ell__nosub__none__{task}",
+        "{S}__b0__ctrl_bright_field__allsub__none__{task}",
+        "{S}__b0__ctrl_bright_field__v1__none__{task}",
+        "{S}__b0__ctrl_bright_field__nosub__none__{task}"
+      ],
+      "constant": "shared-train base rate (presence, binary_class) / shared-train mean (mean_class)"
+    },
+    "image_feature_extraction_needed": "test partition, samples A and B, buffer 0, representation gray, ln none, variant allsub, both networks, field and target. Brightness controls need only the v1, nosub and allsub brightness features from the export (no CNN).",
+    "catalogue_models_dir": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2",
+    "catalogue": {
+      "tasks": ["presence", "binary_class"],
+      "feature_set": "full",
+      "p1_mode": "p1-none",
+      "comparators": ["lgbm_logloss_optimal", "lgbm_frozen", "rf_logloss_optimal", "rf_frozen", "linear_l2_missing_ind"],
+      "seeds": [42, 17, 103],
+      "aggregation": "mean over seeds of the per-seed metric (as 03_aggregate.py); binary_class logloss_optimal = frozen alias",
+      "note": "round 3 has no catalogue mean_class task; mean_class catalogue comparators are the round-2 shared regressors scored under round 2"
+    },
+    "cohort": "shared test cohort: frozen week-9 loader test rows (v3.2 assembly) intersected with image test rows with a non-null label, same rule as tfc_cohort / shared_membership_v3_2.csv; each model is also scored on its own full test cohort"
+  },
+  "round2": {
+    "labels": "v3.1",
+    "freeze_record": "Models/round2_shared_clumps_2026-11-27/FROZEN.json",
+    "catalogue_models_dir": "Models/round2_shared_clumps_2026-11-27/catalogue",
+    "catalogue": {"cohorts": ["shared_A", "shared_B", "own"], "tasks": ["presence", "binary_class", "mean_class"], "families": ["lightgbm", "random_forest"], "seed": 42},
+    "image_heads_dir": "Models/round2_shared_clumps_2026-11-27/image_probe_v1/v1_selected",
+    "image_configs": [
+      "{S}__convnext_tiny__field_target__none__{task}",
+      "{S}__convnext_tiny__field__none__{task}",
+      "{S}__resnet18__field_target__none__{task}",
+      "{S}__resnet18__field__none__{task}",
+      "{S}__brightness__brightness__none__{task}",
+      "{S}__brightness_allsub__brightness__none__{task}"
+    ],
+    "image_feature_extraction_needed": "test partition, samples A and B, buffer 0, variant v1 (round-2 normalisation), gray, ln none, both networks, field and target",
+    "cohort": "round-2 shared test cohort (same rule as Runs/2026-11-27_catalogue_rerun_shared_v1 01_define_shared.py, v3.1 labels) and own cohorts"
+  },
+  "primary_comparisons": [
+    {"id": "C1", "round": 3, "tasks": ["presence", "binary_class"], "first": "allsub convnext_tiny field_target", "second": "catalogue lgbm_logloss_optimal (binary_class: lgbm_frozen alias)", "cohort": "shared test", "question": "do frozen-CNN image probes predict better than the best catalogue model?"},
+    {"id": "C2", "round": 3, "tasks": ["presence", "binary_class", "mean_class"], "first": "allsub convnext_tiny field_target", "second": "allsub bright_ell control", "cohort": "image test", "question": "do CNN features add information beyond background-subtracted brightness?"},
+    {"id": "C3", "round": 3, "tasks": ["presence"], "first": "v1 bright_ell and nosub bright_ell controls", "second": "catalogue lgbm_logloss_optimal and allsub convnext_tiny field_target", "cohort": "shared test", "question": "location-shortcut check: does the validation advantage of the unsubtracted brightness controls survive in a different sky region? Report validation and test differences side by side."}
+  ],
+  "secondary": "every other listed model and pair, both samples, all three tasks; round 2 versus round 1's recorded test numbers (descriptive)",
+  "excluded": "all ablation tiers (representation, LayerNorm, area, buffers 1 and 5), the v1/nosub CNN probes, the issue-3 patched probes (sensitivity, validation only), the shared-train refits (comparability check, validation only)",
+  "after_scoring": "no model, setting or list entry may change; a bug found after scoring is fixed in a new, labelled run; all listed results are reported"
+}

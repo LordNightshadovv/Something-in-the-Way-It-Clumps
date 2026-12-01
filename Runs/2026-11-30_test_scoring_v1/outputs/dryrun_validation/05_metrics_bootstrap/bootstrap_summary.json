@@ -1,0 +1,530 @@
+{
+ "_meta": {
+  "step": "05_metrics_bootstrap",
+  "plan": "Policies/round2_round3_test_plan_v1.json",
+  "plan_sha256": "ef49aa55e716c9b6ebdb51da6d4ecd3136d8b7b2a9346284520b511d2b1ff690",
+  "plan_status": "DRAFT - awaiting user approval; no test data may be read until this file is committed and the user authorises scoring",
+  "git_head": "e2348b069ad2eba66453bb100246e3d6506a15f1",
+  "partition": "validation",
+  "dry_run": true,
+  "started": "2026-11-30 23:28:26 +0800",
+  "written": "2026-11-30 23:29:09 +0800",
+  "input_sha256": {
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field_target__none__presence.csv": "08fa72ed6053fb262dc579ce2d15e5d6b023afb1e12f2399e86d6ded1bc6d279",
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field__none__presence.csv": "218d8c44d92aec72c5986ef4711eab1c086ef7aa16112f7901df26132d3a2faf",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field_target__none__presence.csv": "44db22feb51e61941ffd9d46b2283d0e4f08902f9b37f1e0e2cd4d1480d99882",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field__none__presence.csv": "d63995f5564896547c5eed014d663cc281fccb4237e0e88be82f3b85271a2154",
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field_target__none__binary_class.csv": "3b8d7a28130cc7b5d744239d9d474b98f55da37509cfcbcb43755f02db5fe22f",
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field__none__binary_class.csv": "929cc1005417bb4a7093fa2118bf1fba6ef7191c67385f991b13d9ade5b372de",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field_target__none__binary_class.csv": "600c47fa1086241bab7b4dacf2b11b85a0073baeccfacaac7622b8a889f58cf4",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field__none__binary_class.csv": "e5e1f12d8086816bcf87818213bcf331983ef0a3962add0465e9f189296ee660",
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field_target__none__mean_class.csv": "798879aab6620a52bbeb430b23d0e59de800eddb7685e4451d821f9bd22d7a96",
+   "preds_image_r3/A__b0__allsub__gray__convnext_tiny__none__field__none__mean_class.csv": "9bce316e6dbc5a58ddc5e03ed5a862910b42eee4edaef55ddd357babf31ec100",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field_target__none__mean_class.csv": "04a26b73b8fe27a0d920de7ba64dd557bc529ff80fa65c9082a4b1b47c47c460",
+   "preds_image_r3/A__b0__allsub__gray__resnet18__none__field__none__mean_class.csv": "fb9abcda4f630120a76be37e860cad5ff7f1f75f1411468f44e7b7d661179e05",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field_target__none__presence.csv": "523c47530fa61b795e7c7e2a8031bc9170518e4bb0a505c5684d583188302a2b",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field__none__presence.csv": "56a6f4f03d2b691ebdff4d3dbad8a09ec8fdc81ad3e876903c68c2eb19335d23",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field_target__none__presence.csv": "cc9614f3fd60f929cf043e20cd50abf0a21f7e0e9ef2be878f7f4ade2e617fce",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field__none__presence.csv": "9952367538319cdf227786ef9eacda819cd928b7e54680ce7dcfb1ffb37281f7",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field_target__none__binary_class.csv": "8ac4fec65c969c7273408a4cabc629a97b9e06d36da722ea3c74c299550e0e24",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field__none__binary_class.csv": "881ec69dd559077d742abeff49452728ad01b3547ec58087771f140686629072",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field_target__none__binary_class.csv": "2f2de6a68b9a652d431d64f33f82bb92a669fde597e3dc36ba6c276fa61c188c",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field__none__binary_class.csv": "9fe0a2500580e6231d26b2b161a3f94550f38955ad33b5bb3a605a6c3808ea23",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field_target__none__mean_class.csv": "2255977b2eafef12cac170c40ba825e69a25002c906012e5469f7f294c317b91",
+   "preds_image_r3/B__b0__allsub__gray__convnext_tiny__none__field__none__mean_class.csv": "a47fd8fe4fa7f1d7aa2bde7bb0713c5b8879dfb976f597d57ed0ad20e5d6c1f4",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field_target__none__mean_class.csv": "59d5162a0217083e52847d1ef3ec054eb81e8ab9ec38620573c8240095d4e585",
+   "preds_image_r3/B__b0__allsub__gray__resnet18__none__field__none__mean_class.csv": "90738f054ca414eae241580f34ba358091bc4688ffc9520d712182ffaca09123",
+   "preds_image_r3/A__b0__ctrl_bright_ell__allsub__none__presence.csv": "214a90e533723e161bdfed9bdc7a344d2d8ab55ea0a3ef5fe52aa39cda5111c5",
+   "preds_image_r3/A__b0__ctrl_bright_ell__v1__none__presence.csv": "889e67e6dafa7b83cb5b9b7e0f419afd6ce53cb89af897ae0b92c542447f9c48",
+   "preds_image_r3/A__b0__ctrl_bright_ell__nosub__none__presence.csv": "4a58f35478db108f785daea6d5cf04e5bdf950ea2036b1d5c23919409e0cdc5a",
+   "preds_image_r3/A__b0__ctrl_bright_field__allsub__none__presence.csv": "1c3c0754259e667092410264db7c157fb7f6f3673d18e061a5bdb33bfc2b66ab",
+   "preds_image_r3/A__b0__ctrl_bright_field__v1__none__presence.csv": "42f9a18864220b60cb5263ca294b2cf4039e3ed778df5c87c689b9d2f0a72485",
+   "preds_image_r3/A__b0__ctrl_bright_field__nosub__none__presence.csv": "3ccc40d7b9fbe29fb04b5fe9153aa9a408d38ba5a132592f459cec02b586ad00",
+   "preds_image_r3/A__b0__ctrl_bright_ell__allsub__none__binary_class.csv": "e3198cc8b47a78ca00dee12c7921d11aaddc76e398bba85dec86d76f329daf91",
+   "preds_image_r3/A__b0__ctrl_bright_ell__v1__none__binary_class.csv": "99081b0e1b0cb6a665ed5c2fdd462138de37f7df952726923f0259cbd2449c64",
+   "preds_image_r3/A__b0__ctrl_bright_ell__nosub__none__binary_class.csv": "8a5f6b07aff7b66ce084835249455711b346025064be9c8f3d4b4c4de636da5b",
+   "preds_image_r3/A__b0__ctrl_bright_field__allsub__none__binary_class.csv": "ee01b60750f13335081d84dd9004b33cc3660a957cf26a3490806b7f6bac23dc",
+   "preds_image_r3/A__b0__ctrl_bright_field__v1__none__binary_class.csv": "88f2b6b9e683bb78e29a8f401971ff6857534407644db3c9211c942e06ca25c4",
+   "preds_image_r3/A__b0__ctrl_bright_field__nosub__none__binary_class.csv": "806fa0707a9cdaf4e4d4ebcda5e3bc114b730ba8bf639fdb6252bf3202514089",
+   "preds_image_r3/A__b0__ctrl_bright_ell__allsub__none__mean_class.csv": "af8200eb67914dd4bd774bd86b0f45e00a34cf6d81d080c9e246cc611461bd13",
+   "preds_image_r3/A__b0__ctrl_bright_ell__v1__none__mean_class.csv": "521938f9d1dd947c91449dd2324d8dda1cfe00ec335efb5ccf4601f8fbf2deb0",
+   "preds_image_r3/A__b0__ctrl_bright_ell__nosub__none__mean_class.csv": "1364d1be375c67b5d32d0b00d292bbfcf03b330fb09bdf42006707bce7265a0e",
+   "preds_image_r3/A__b0__ctrl_bright_field__allsub__none__mean_class.csv": "3835ecd329f67228f9ecf4de2b16b4e3b4a829622055d1dae1dd108ff01a565f",
+   "preds_image_r3/A__b0__ctrl_bright_field__v1__none__mean_class.csv": "67f0b97e34f879cfca9b6f318ecca278922a49d65188a3f862ac8704723d8d4d",
+   "preds_image_r3/A__b0__ctrl_bright_field__nosub__none__mean_class.csv": "988a0f2863d490cca2ae7dbfcfbd05c6783720111be64cec34831f14dc06ba5b",
+   "preds_image_r3/B__b0__ctrl_bright_ell__allsub__none__presence.csv": "35fac3c9b00cc6af3aec905be1b5c52c4a5260cff13561e62796cff66dc045d3",
+   "preds_image_r3/B__b0__ctrl_bright_ell__v1__none__presence.csv": "1cff7f76f18a01f977b7790aa94bf8efc0dd77cca45b2476f2a42522f768ae08",
+   "preds_image_r3/B__b0__ctrl_bright_ell__nosub__none__presence.csv": "4bfd5766938aa2e676a128a8419c12c3ed6a543e0f407a88dd3e19248654813c",
+   "preds_image_r3/B__b0__ctrl_bright_field__allsub__none__presence.csv": "79f1855c8cae9f8c8076e4e0553c706eb31628469ce443bfe1e83ff8ba074ea7",
+   "preds_image_r3/B__b0__ctrl_bright_field__v1__none__presence.csv": "0622d9572c53affbf1b31cd4e5f84911eb4fe223c671c5e2890a25d94ae68783",
+   "preds_image_r3/B__b0__ctrl_bright_field__nosub__none__presence.csv": "e0a96ea59bec496b373ff4986dce02488c6747e6c4c5ffa5806130ce23a7ac3c",
+   "preds_image_r3/B__b0__ctrl_bright_ell__allsub__none__binary_class.csv": "ae3d3b54f448ead47cf08752f9d2cf23c92c31534669a5e697b427fb5cdcd654",
+   "preds_image_r3/B__b0__ctrl_bright_ell__v1__none__binary_class.csv": "47b64b6414d108e761cd5b48aaea3784e1b1b421ae5cab8daa56cae09b2a739c",
+   "preds_image_r3/B__b0__ctrl_bright_ell__nosub__none__binary_class.csv": "f4dcca792beee4b487388f706c9e8103983fcdc08a8aa09d6229ec9598e84588",
+   "preds_image_r3/B__b0__ctrl_bright_field__allsub__none__binary_class.csv": "9ff484bc3bca4219de423d6e170c73244b4111a2513920b921831dc38e83dfe0",
+   "preds_image_r3/B__b0__ctrl_bright_field__v1__none__binary_class.csv": "92b1a34103b7c66c953bce67a175f9d8ef0820fe41f07f3d3ac890f56a5ab1f5",
+   "preds_image_r3/B__b0__ctrl_bright_field__nosub__none__binary_class.csv": "1183a666561bcbe372ab19f3cd8005a99417f99e446c1cc2a73386d8162f5a1d",
+   "preds_image_r3/B__b0__ctrl_bright_ell__allsub__none__mean_class.csv": "5611ece9a3f2e3eb8746a8fa31712b82417c00623a3c1761d32f8356afd0f412",
+   "preds_image_r3/B__b0__ctrl_bright_ell__v1__none__mean_class.csv": "91f28ff0fffd4239b4bcb296b27f77ef8a7ab77c0d397858b120c8f7873a6be3",
+   "preds_image_r3/B__b0__ctrl_bright_ell__nosub__none__mean_class.csv": "df62704cc9980291dab4f9ab9523df840b2d376f6a68ad4edd078d2ee48c9058",
+   "preds_image_r3/B__b0__ctrl_bright_field__allsub__none__mean_class.csv": "7ad2ef0db22ef6a9210b7ff1460be65dd80d7f02a3fccb4ed170a1a9de4546aa",
+   "preds_image_r3/B__b0__ctrl_bright_field__v1__none__mean_class.csv": "f1c9f163e50024233a504ba05ba4302f638413f3cede593a0ce42695a4fc9d4d",
+   "preds_image_r3/B__b0__ctrl_bright_field__nosub__none__mean_class.csv": "e7040645e519787bc53733f024cb3392125ae8cc1fa55ab6f2657353a346a769",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_logloss_optimal__native__s42.csv": "324e4dc8fee8feecd815624a3acddce4a0e14d366544fb9834d370fd839acb05",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_logloss_optimal__native__s17.csv": "324e4dc8fee8feecd815624a3acddce4a0e14d366544fb9834d370fd839acb05",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_logloss_optimal__native__s103.csv": "324e4dc8fee8feecd815624a3acddce4a0e14d366544fb9834d370fd839acb05",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_frozen__native__s42.csv": "1ebfb60852fc5bf76a05f477c02bff09ce4fb0bed01b3cb4c172698cbcd15ce5",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_frozen__native__s17.csv": "1ebfb60852fc5bf76a05f477c02bff09ce4fb0bed01b3cb4c172698cbcd15ce5",
+   "preds_catalogue_r3/A__presence__full__p1-none__lgbm_frozen__native__s103.csv": "1ebfb60852fc5bf76a05f477c02bff09ce4fb0bed01b3cb4c172698cbcd15ce5",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s42.csv": "1365c11c131d48542c88f965b9b82cbdde1c72ad943591f2e05179fd25346890",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s17.csv": "10cd4ae5423b18b25002f6c7b0bea088eba82a30476eb76831e4c7ede2941733",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s103.csv": "66bdaf7605bf828a0502b0712f847cd54c9719a7eeac6d97f0ce4d8d3a482828",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s42.csv": "9c84467818681404b3ba5272cff7b64cc1f61510f2ccc10e8ac68c383ac1951b",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s17.csv": "bfade8a691446baff555daa421c9d98b5a49a6dcc7847860c66b3be1b3701c64",
+   "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s103.csv": "279867f6d047650e55ebb3dac7140dcaef8e986fddf0d969c3e5f39b9f6c5feb",
+   "preds_catalogue_r3/A__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": "318f5a502d137d4e3a61df87ceca47e98f0f3b2c72fae84def6a0db381465686",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__lgbm_frozen__native__s42.csv": "aaf8a54a9aa79ce84337b455b9e19c515dd8ab547f0abebc89265f69e3516834",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__lgbm_frozen__native__s17.csv": "aaf8a54a9aa79ce84337b455b9e19c515dd8ab547f0abebc89265f69e3516834",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__lgbm_frozen__native__s103.csv": "aaf8a54a9aa79ce84337b455b9e19c515dd8ab547f0abebc89265f69e3516834",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s42.csv": "00a29b318dd927607276af607b24580f86ad229d8d9097f9ab65d94cb74be2e5",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s17.csv": "948e95e5dd25091ab79ea66c4fb8740ab159a0dbaf5304b8ca5c9966994758e6",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s103.csv": "d29dff0b2b9a3ae776fd62bece3f22cdc6880ac8d1dde7c76284f28264be68f2",
+   "preds_catalogue_r3/A__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": "3e9dd046cdbcecd45fafeea298ddf256b88a8c876404c5ef1dd2729f9f5d5414",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_logloss_optimal__native__s42.csv": "950487b0df2de6982995529ccaed24bece207118b0ea38ed31de04ff14a328d7",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_logloss_optimal__native__s17.csv": "950487b0df2de6982995529ccaed24bece207118b0ea38ed31de04ff14a328d7",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_logloss_optimal__native__s103.csv": "950487b0df2de6982995529ccaed24bece207118b0ea38ed31de04ff14a328d7",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_frozen__native__s42.csv": "0932d0e8ab7532a091a400e1f08fd0ca503136d59121a88ad2a74ce1d4442b2b",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_frozen__native__s17.csv": "0932d0e8ab7532a091a400e1f08fd0ca503136d59121a88ad2a74ce1d4442b2b",
+   "preds_catalogue_r3/B__presence__full__p1-none__lgbm_frozen__native__s103.csv": "0932d0e8ab7532a091a400e1f08fd0ca503136d59121a88ad2a74ce1d4442b2b",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s42.csv": "cfc9d3b62de0a3d384513777f056f2cdb5bd149c5facc895eb8ccfc5248ff277",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s17.csv": "4c6b1b93d41d69e80dc83aed8a37feea63c460839378f7cd3c145172ddcfebaa",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s103.csv": "0179d6af1a103a3e18121481b0a11680b5c7851f49518fd1ad1d7ab4bbe56691",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s42.csv": "7b9ff94b23f8f7f5b04b87dd19da5f7a7748c256c730d491e98dc11f05e20c44",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s17.csv": "92548c79964685bbf1c74b629a7bee188e353cbf09a9c37e9049924f3c7ae60b",
+   "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s103.csv": "c72ff9a6dd478aea8d14dac3ea7c969f4fc281c457afe8bb422e34b43b7fcf55",
+   "preds_catalogue_r3/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": "15a04dc15610a72eb26caafe71a8102384324125c77ddeb70a246c3bc832243d",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__lgbm_frozen__native__s42.csv": "c77138cfa275895f9a02809b31639526bb8a6a204313c49d782d3aba7b84b81d",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__lgbm_frozen__native__s17.csv": "c77138cfa275895f9a02809b31639526bb8a6a204313c49d782d3aba7b84b81d",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__lgbm_frozen__native__s103.csv": "c77138cfa275895f9a02809b31639526bb8a6a204313c49d782d3aba7b84b81d",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s42.csv": "d417f337d247828f07316b2bec47f48b4985d1a7650f0325611d1e6b36e9692f",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s17.csv": "9e8502b9e2f5a7eb193d3153b721a6eefbf352cc7d381d433fa0cfb3116be25f",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s103.csv": "5a13bf70cdb7248b10d9bf59d2bc092b2eb488863d101a56440ea123ef7a5824",
+   "preds_catalogue_r3/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": "59e0ade1a739240dbe19b69a1a11c439907caa9adf7c614ca83c7535c54ea7c3",
+   "preds_image_r2/A__convnext_tiny__field_target__none__presence.csv": "7e134a74260041fc4f5fd9d73d21dab657e6a5c1dbeb5c04a06755f8ddc7b9db",
+   "preds_image_r2/A__convnext_tiny__field__none__presence.csv": "cedc4a78890c6f612416c345e901c251ca1974d7d9f0fd5332a76fbc7ba2fe71",
+   "preds_image_r2/A__resnet18__field_target__none__presence.csv": "57ac0c83f43542f074d1bf24f0550073fa0362b7d2a982a3bc0b871cdda13003",
+   "preds_image_r2/A__resnet18__field__none__presence.csv": "f6564190d11f76a14fb714c3f414db8756f50659791fe4def8f3b574d1264b12",
+   "preds_image_r2/A__brightness__brightness__none__presence.csv": "f033fe6f7eea183cb43ca55c696c1cd9978a0e890d4d88b4bc0f8346aaa0a7dc",
+   "preds_image_r2/A__brightness_allsub__brightness__none__presence.csv": "2510b1ac803bca7de0b840bb10729ead729f69b1d8cf41f054554b7eb0df5818",
+   "preds_image_r2/A__convnext_tiny__field_target__none__binary_class.csv": "e0867ce5c8bb94c2886032e2bffc3af330920fc46e02e7af8c32ea33fcf378dc",
+   "preds_image_r2/A__convnext_tiny__field__none__binary_class.csv": "861c283c7443b6742ccd789c20f7971ef481ba79bcd11a274d69241cdd64f598",
+   "preds_image_r2/A__resnet18__field_target__none__binary_class.csv": "852c325219f5d67ba61d3d09fdb26831a3fc7119e13fc9ec81a0dac5bed82b3f",
+   "preds_image_r2/A__resnet18__field__none__binary_class.csv": "e45115bc9c8109641d57e5061ff0beb92c7f92f6dbb85a02f30c074994cd6fb8",
+   "preds_image_r2/A__brightness__brightness__none__binary_class.csv": "942563237e368cfe81686d52b2a03ddcecfb18cc873deed0bb9800b8b6af8904",
+   "preds_image_r2/A__brightness_allsub__brightness__none__binary_class.csv": "e0c3760f35763cbe3f18b04bcd483b7b128f6621e5d8bc79fcf7bbafbc1ca9e6",
+   "preds_image_r2/A__convnext_tiny__field_target__none__mean_class.csv": "d1e1eef547f8658278a21e1ba8591af4c555026272b5b3f1d0f4846d9c1709a5",
+   "preds_image_r2/A__convnext_tiny__field__none__mean_class.csv": "24883623349e0ed28b4a0bca70367974c7cd3cd73f4cee418b54b41b4a272a0b",
+   "preds_image_r2/A__resnet18__field_target__none__mean_class.csv": "9bda388943c5e9deda7acf221e98753b2b463be9e33f151a85afa5221ac4aced",
+   "preds_image_r2/A__resnet18__field__none__mean_class.csv": "a80fafe1c86ffe11cca3e64c64355d23953360e4a1f933f1a501e834653d0d84",
+   "preds_image_r2/A__brightness__brightness__none__mean_class.csv": "06724ec965cdc9c8ab324c90e0cd39686dc3d4f6458e5a349f0bb833f4f77dbe",
+   "preds_image_r2/A__brightness_allsub__brightness__none__mean_class.csv": "f214980cbe5cee347254f26be26e6bc1be809a518b3c5ad4aacb00c1cf81eb54",
+   "preds_image_r2/B__convnext_tiny__field_target__none__presence.csv": "410318449dd3014b47b7b8e56c3717f6aa54d1ec19213724454367ce58ef6fad",
+   "preds_image_r2/B__convnext_tiny__field__none__presence.csv": "bb022a9591eb7b70f477dc12ce34935a2a5b8c34b84fddf49c49a891908ec747",
+   "preds_image_r2/B__resnet18__field_target__none__presence.csv": "9dd1a5a7fea4b3a6447342d6eb96fc2477d36017448e2ec9931c3bb71d38d1b8",
+   "preds_image_r2/B__resnet18__field__none__presence.csv": "7e8245d2e82c38faaf483e8993c03253c6e62c02cd316795a5ba7448141f8baa",
+   "preds_image_r2/B__brightness__brightness__none__presence.csv": "edc3d0ff8dcaefcaf4041a27456e9548115a92cbe52c8d43e7fab22c9791c7ce",
+   "preds_image_r2/B__brightness_allsub__brightness__none__presence.csv": "71e6414635073595578ce6ba30ba61bed4192f0c142251dce32555afc1195e27",
+   "preds_image_r2/B__convnext_tiny__field_target__none__binary_class.csv": "160cc7ac67f1b1057fa0a2b29237c4325ea32c999a0ba182aa96d2b7a70f378e",
+   "preds_image_r2/B__convnext_tiny__field__none__binary_class.csv": "79b5c9d9d8dd883838f30f69672e090d3ac0cd453eab582ae2cbbea94d5c62ee",
+   "preds_image_r2/B__resnet18__field_target__none__binary_class.csv": "ab8270b7e8ed1d9f69ebda18329f4f07777f3d1d1bb8f445d494ed81b36dad9f",
+   "preds_image_r2/B__resnet18__field__none__binary_class.csv": "78a3d833de460690c67c33dd86e702854c3b6b4cc6774b0c0c0033669ae2ceda",
+   "preds_image_r2/B__brightness__brightness__none__binary_class.csv": "ab5e5c58a48b45aa9344fba06022154cb9e050bdecaa167b3d3dadbcfe840181",
+   "preds_image_r2/B__brightness_allsub__brightness__none__binary_class.csv": "f9cee809f5dd574c7b06939e1c9d19b2a2c79b74486a22bd462f1fb8ffe358d8",
+   "preds_image_r2/B__convnext_tiny__field_target__none__mean_class.csv": "e51d2086ec97b9d91e5e0b41bb7a550e4840928605b68ea4c99d631c0a2c2d40",
+   "preds_image_r2/B__convnext_tiny__field__none__mean_class.csv": "75015642d03d7ee810dd6bf4fede4c81cf516fa627b0fb727796944d44e081a1",
+   "preds_image_r2/B__resnet18__field_target__none__mean_class.csv": "0f02476daf603b372a26fe58c00c1ed8237b9e317061cb6f6f7403aecaf69a6b",
+   "preds_image_r2/B__resnet18__field__none__mean_class.csv": "1432827ecace6128d58492fb164a960e08ab9dc7d93bb5dcb2ac60465ac8773c",
+   "preds_image_r2/B__brightness__brightness__none__mean_class.csv": "bf2ac037008f22876199624793d17ce9aad6658a75067d45584e69ac5a7c6aba",
+   "preds_image_r2/B__brightness_allsub__brightness__none__mean_class.csv": "b15bff893c4fccb8b549ddcbe0213f9728b7577253da199beb82b38bbc4e331d",
+   "preds_catalogue_r2/shared_A__presence__lightgbm.csv": "1f9aec26119a3a1a89c40337df21e4108e3877fcd7e69dfee3457961c0b453d4",
+   "preds_catalogue_r2/shared_A__presence__random_forest.csv": "0fe2c5d522ce13544e3e5b110479a14b895900797aa3c5ff1e991afd9b51eaa1",
+   "preds_catalogue_r2/shared_A__binary_class__lightgbm.csv": "95fc40bd22b4a650f715267f24a5d27dfc59f2cda566352185fc050441bbb2f8",
+   "preds_catalogue_r2/shared_A__binary_class__random_forest.csv": "8fc3af428b512d2103f0c52e7debe7a1d94062b29babdd8e979c7f2271018eb3",
+   "preds_catalogue_r2/shared_A__mean_class__lightgbm.csv": "2221b8d572f5bb1b86c6e42eebbb0a292c6ce025f57534d5e8b2a766d22d636e",
+   "preds_catalogue_r2/shared_A__mean_class__random_forest.csv": "75b2105ec54b7577ae391b754bb59c47d636959c8d740bfbdb2043b44ee325f8",
+   "preds_catalogue_r2/shared_B__presence__lightgbm.csv": "9b967890a953f48092e7662a3539ab02c9dabc9e1f261942c62054f53b1e7399",
+   "preds_catalogue_r2/shared_B__presence__random_forest.csv": "237fd8ea16b1bd0efc78c4f78426d9a97f525ffc32cbe1d84a1a92bb1db8ee06",
+   "preds_catalogue_r2/shared_B__binary_class__lightgbm.csv": "0520762f30685f0589f063312b1cdf41c8a6f3c5b7331a471801841dd2a2f0ef",
+   "preds_catalogue_r2/shared_B__binary_class__random_forest.csv": "c9c5bfd75aceb0ce96a9cf8cc15e73ac5f926b27f910e159e39149ce8020de1d",
+   "preds_catalogue_r2/shared_B__mean_class__lightgbm.csv": "93675e32f0baa27d3838cd4d09f32180371f8fa2a9edd6fa8ca342bf3b1711d5",
+   "preds_catalogue_r2/shared_B__mean_class__random_forest.csv": "e7e3c6c408d9d3c8838b60f76acc2e059d722d61293785c710fb7c283596ccdd",
+   "preds_catalogue_r2/own__presence__lightgbm.csv": "60e869f858ded553a3249f0166ff1b92e91c66d57e908765cfaae93a25be9fcb",
+   "preds_catalogue_r2/own__presence__random_forest.csv": "f9f36a0ad0ec43660a4d85593924f04aec514947217d7f60923a15a48e10fe15",
+   "preds_catalogue_r2/own__binary_class__lightgbm.csv": "d0eb1e35a46baecc2a0507f84881ff128c26cec8e73fb624823463255cd1ac2f",
+   "preds_catalogue_r2/own__binary_class__random_forest.csv": "8f4ffd0c4294af86759842ea5d7cda1048294f45d2d550720db656b0b8093bc7",
+   "preds_catalogue_r2/own__mean_class__lightgbm.csv": "5d2ebca3a03a06197383bd9f3b1b8f41681d8ecbae5231f321ee3b4a8bd443a9",
+   "preds_catalogue_r2/own__mean_class__random_forest.csv": "7ada120b298c2c5993825d50d288ed69425c4b15ad82b93ae1b192196fbcbc49",
+   "index_A": "6a440ef2e4f0210e14cdcfa01a31d7db02a205a43bd94581342d156bc11813c7",
+   "index_B": "6f427e132768ca5ed9ea200b4f3d5923f717c44ae84944188a413f75eef9276a",
+   "train_cohort_rows": "92399e65314443d1bc4d8cbfc8d2185cb0e31534c00820800c41828bf96144b0"
+  },
+  "script_sha256": "ae942db5b7ebffce5f5306985a346dfc47e8397a9d6878884963ec191c7a8258",
+  "ts_common_sha256": "5ae112aeb76fea69fea200a123200d82786fa2ab8bf539e0b767d6b6344cf3a2"
+ },
+ "plan_bootstrap": {
+  "scheme": "paired cluster (shared_entity_component_id)",
+  "n_boot": 2000,
+  "seed": 20261201,
+  "interval": "95% percentile",
+  "also_report": [
+   "iid"
+  ]
+ },
+ "n_boot": 2000,
+ "schemes": [
+  "cluster",
+  "iid"
+ ],
+ "interval": "95% percentile",
+ "stored_layout": {
+  "files_written": 166,
+  "seconds": 0.6,
+  "source": "stored frozen validation predictions"
+ },
+ "constants": {
+  "A/binary_class": 0.4179240969364426,
+  "A/mean_class": 1.4524691358024693,
+  "A/presence": 0.21595008287023496,
+  "B/binary_class": 0.41700773078672126,
+  "B/mean_class": 1.4515916325602547,
+  "B/presence": 0.21617161716171618
+ },
+ "cohorts": {
+  "r3/A/presence/shared": {
+   "n": 1790,
+   "n_clusters": 1734,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/A/presence/own_image": {
+   "n": 2728,
+   "n_clusters": 2642,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/A/binary_class/shared": {
+   "n": 428,
+   "n_clusters": 420,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/A/binary_class/own_image": {
+   "n": 561,
+   "n_clusters": 550,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/A/mean_class/own_image": {
+   "n": 561,
+   "n_clusters": 550,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/B/presence/shared": {
+   "n": 1809,
+   "n_clusters": 1753,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/B/presence/own_image": {
+   "n": 2759,
+   "n_clusters": 2673,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/B/binary_class/shared": {
+   "n": 436,
+   "n_clusters": 428,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/B/binary_class/own_image": {
+   "n": 569,
+   "n_clusters": 558,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r3/B/mean_class/own_image": {
+   "n": 569,
+   "n_clusters": 558,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/presence/shared": {
+   "n": 1787,
+   "n_clusters": 1731,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/presence/own_image": {
+   "n": 2723,
+   "n_clusters": 2637,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/binary_class/shared": {
+   "n": 428,
+   "n_clusters": 420,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/binary_class/own_image": {
+   "n": 561,
+   "n_clusters": 550,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/mean_class/shared": {
+   "n": 428,
+   "n_clusters": 420,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/A/mean_class/own_image": {
+   "n": 561,
+   "n_clusters": 550,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/presence/shared": {
+   "n": 1806,
+   "n_clusters": 1750,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/presence/own_image": {
+   "n": 2754,
+   "n_clusters": 2668,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/binary_class/shared": {
+   "n": 436,
+   "n_clusters": 428,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/binary_class/own_image": {
+   "n": 569,
+   "n_clusters": 558,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/mean_class/shared": {
+   "n": 436,
+   "n_clusters": 428,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/B/mean_class/own_image": {
+   "n": 569,
+   "n_clusters": 558,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/-/presence/own_cat_r2_own": {
+   "n": 1815,
+   "n_clusters": null,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/-/binary_class/own_cat_r2_own": {
+   "n": 437,
+   "n_clusters": null,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  },
+  "r2/-/mean_class/own_cat_r2_own": {
+   "n": 437,
+   "n_clusters": null,
+   "seeds": {
+    "cluster": 20261201,
+    "iid": 20261201,
+    "tile": 20261201
+   }
+  }
+ },
+ "shared_rule_check": {
+  "r3/A/presence": {
+   "n_rule": 1790,
+   "n_membership": 1790,
+   "equal": true
+  },
+  "r3/A/binary_class": {
+   "n_rule": 428,
+   "n_membership": 428,
+   "equal": true
+  },
+  "r3/B/presence": {
+   "n_rule": 1809,
+   "n_membership": 1809,
+   "equal": true
+  },
+  "r3/B/binary_class": {
+   "n_rule": 436,
+   "n_membership": 436,
+   "equal": true
+  }
+ },
+ "seeds_rule": "plan seed for every (sample, task, cohort), schemes drawn independently",
+ "frozen_validation_check": {
+  "round3_catalogue_mean3": {
+   "n": 80,
+   "max_abs_diff": 4.928601970988211e-11
+  },
+  "round3_image": {
+   "n": 140,
+   "max_abs_diff": 4.997180447219307e-11
+  },
+  "round3_image_roc_auc_vs_sklearn": {
+   "n": 40,
+   "max_abs_diff": 2.220446049250313e-16
+  },
+  "round2_image_vs_v1_results": {
+   "n": 60,
+   "max_abs_diff": 4.7970183381096376e-11
+  },
+  "worst_5": [
+   [
+    "4.997180447219307e-11",
+    "img3:allsub__gray__convnext_tiny__field_target",
+    "B",
+    "binary_class",
+    "average_precision"
+   ],
+   [
+    "4.9571236004908314e-11",
+    "img3:allsub__gray__resnet18__field_target",
+    "A",
+    "mean_class",
+    "rmse"
+   ],
+   [
+    "4.9311721372902184e-11",
+    "img3:ctrl_bright_field__allsub",
+    "B",
+    "presence",
+    "brier"
+   ],
+   [
+    "4.928601970988211e-11",
+    "cat3:rf_frozen",
+    "A",
+    "presence",
+    "average_precision"
+   ],
+   [
+    "4.9202059093644834e-11",
+    "img3:allsub__gray__resnet18__field",
+    "A",
+    "presence",
+    "brier"
+   ]
+  ],
+  "round2_image_mean_class_clipped_vs_v1_unclipped": {
+   "n": 24,
+   "max_abs_diff": 0.001392506870390886,
+   "note": "v1 stored RMSE / MAE are UNCLIPPED; the plan scores predictions clipped to [1, 2]; the unclipped recomputation below equals v1"
+  },
+  "round2_image_mean_class_unclipped_recomputed_vs_v1": {
+   "n": 24,
+   "max_abs_diff": 5.992972784696349e-11
+  },
+  "round2_catalogue_vs_rerun_headline": {
+   "rf": {
+    "n": 14,
+    "max_abs_diff": 4.977895873281568e-11
+   },
+   "lgbm": {
+    "n": 14,
+    "max_abs_diff": 0.00037501226157121703
+   },
+   "note": "informational: the rerun's shared-train catalogue fits vs the save-run refits (CUDA LightGBM is not bit-reproducible; n_val of the cohorts may differ by v3.1 intersection)"
+  }
+ },
+ "n_model_rows": 776,
+ "n_pair_rows": 3890,
+ "seconds": 43.3
+}

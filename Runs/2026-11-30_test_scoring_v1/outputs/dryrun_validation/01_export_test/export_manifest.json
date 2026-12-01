@@ -1,0 +1,192 @@
+{
+ "_meta": {
+  "step": "01_export_test",
+  "plan": "Policies/round2_round3_test_plan_v1.json",
+  "plan_sha256": "ef49aa55e716c9b6ebdb51da6d4ecd3136d8b7b2a9346284520b511d2b1ff690",
+  "plan_status": "DRAFT - awaiting user approval; no test data may be read until this file is committed and the user authorises scoring",
+  "git_head": "e2348b069ad2eba66453bb100246e3d6506a15f1",
+  "partition": "validation",
+  "dry_run": true,
+  "started": "2026-11-30 23:32:41 +0800",
+  "written": "2026-11-30 23:32:51 +0800",
+  "input_sha256": {},
+  "script_sha256": "f6a006450d95643f876b65d53f71d79b12c77cef05eaa4673db29c504a5d320e",
+  "ts_common_sha256": "5ae112aeb76fea69fea200a123200d82786fa2ab8bf539e0b767d6b6344cf3a2"
+ },
+ "partition": "validation",
+ "label_versions": {
+  "export_v3_2": "v3.2",
+  "export_v3_1": "v3.1"
+ },
+ "x_variants": [
+  "allsub",
+  "v1"
+ ],
+ "brightness_variants": [
+  "allsub",
+  "nosub",
+  "v1"
+ ],
+ "samples": [
+  {
+   "sample": "A",
+   "buffer": 0,
+   "partition": "validation",
+   "n": 2802,
+   "n_clusters": 2708,
+   "n_tiles": 4,
+   "glon_min": 10.031254,
+   "glon_max": 16.97009,
+   "presence_eligible": 2728,
+   "loader_parity_v1": {
+    "n": 2802,
+    "ids_equal": true,
+    "rows_equal": true,
+    "X_bitwise_equal_to_original_loader": true
+   },
+   "seconds": 2.2
+  },
+  {
+   "sample": "B",
+   "buffer": 0,
+   "partition": "validation",
+   "n": 2834,
+   "n_clusters": 2740,
+   "n_tiles": 4,
+   "glon_min": 10.031254,
+   "glon_max": 16.97009,
+   "presence_eligible": 2759,
+   "loader_parity_v1": {
+    "n": 2834,
+    "ids_equal": true,
+    "rows_equal": true,
+    "X_bitwise_equal_to_original_loader": true
+   },
+   "seconds": 1.9
+  }
+ ],
+ "freeze": {
+  "image_round3": {
+   "record": "Runs/2026-11-28_image_probe_v2/FROZEN_round3.json",
+   "record_sha256": "90f55eeed377a2b0b18c609ce90d3f91dbd8d7302a7ec816fae5329c3dc1049b",
+   "result": "verified 109 hashes of FROZEN_round3.json; differences: none"
+  },
+  "catalogue_round3": {
+   "record": "Runs/2026-11-28_tabular_fair_comparison_v1/FROZEN_round3.json",
+   "record_sha256": "63f0b9340eaea7f0ad9af0d7cdf68a844da076566f86ecf65508ccf3816d46db",
+   "n_hashes": 909
+  },
+  "round2": {
+   "record": "Models/round2_shared_clumps_2026-11-27/FROZEN.json",
+   "record_sha256": "7ad3f95398f2c44290bcb12aaf02a8a089d3fcef026d7ec521ce415bb8e9aede",
+   "n_hashes": 264
+  }
+ },
+ "files": {
+  "export_v3_1/b0/A_brightness_allsub.npy": {
+   "sha256": "372c7bc95d039324c1ded8ceb948c3a42c70fd86714883237f9172bf08f07770",
+   "bytes": 448448
+  },
+  "export_v3_1/b0/A_brightness_nosub.npy": {
+   "sha256": "564f184ce63e579c7363f97298f847701701301ef9d84ad125ea1698169f5fbf",
+   "bytes": 448448
+  },
+  "export_v3_1/b0/A_brightness_v1.npy": {
+   "sha256": "c87a23543ff33588763c07938e68239ef5dee00da4c5beb44d2b19b2b78754bb",
+   "bytes": 448448
+  },
+  "export_v3_1/b0/A_index.csv": {
+   "sha256": "a43135ed4135e4ce1844bc0818ed2cde58e9b4da45b01ffddd824edcfff199b9",
+   "bytes": 281610
+  },
+  "export_v3_1/b0/A_labels.csv": {
+   "sha256": "c14a19fade791b76a4d3ca18e53d565f23f479d655d273e4d60942d9911c522d",
+   "bytes": 81023
+  },
+  "export_v3_1/b0/B_brightness_allsub.npy": {
+   "sha256": "58eaab138639afa2f2ab696462e252f4a67e774fd51dab03e968d954988b5b9d",
+   "bytes": 453568
+  },
+  "export_v3_1/b0/B_brightness_nosub.npy": {
+   "sha256": "fd2247adab32b1c63d649b1e1d854d3265d2e302de5b9da0874cfb3a46c66b25",
+   "bytes": 453568
+  },
+  "export_v3_1/b0/B_brightness_v1.npy": {
+   "sha256": "1cac8f8e139db5ddc6812a5b334eeb0a44377b1d282665a12ab1d9a85c40939a",
+   "bytes": 453568
+  },
+  "export_v3_1/b0/B_index.csv": {
+   "sha256": "0597ddeb68426758770bf63f8905f10b2a3d5e93381bfc91d5f084486a047e1f",
+   "bytes": 285340
+  },
+  "export_v3_1/b0/B_labels.csv": {
+   "sha256": "c4d5000eef8e5f75687bfc89b5f94aeb401575cbc93f68c772dcfec7e034fe5f",
+   "bytes": 81949
+  },
+  "export_v3_2/b0/A_X_allsub.npy": {
+   "sha256": "2cc5303558cf97298e84339c9382e673c21feea010f429ac87030973721cdbd4",
+   "bytes": 140100128
+  },
+  "export_v3_2/b0/A_X_v1.npy": {
+   "sha256": "b1ce787604e68b92d98a45bf864f4237c9e5ca502288c51dba4fd2a36faa1104",
+   "bytes": 140100128
+  },
+  "export_v3_2/b0/A_brightness_allsub.npy": {
+   "sha256": "372c7bc95d039324c1ded8ceb948c3a42c70fd86714883237f9172bf08f07770",
+   "bytes": 448448
+  },
+  "export_v3_2/b0/A_brightness_nosub.npy": {
+   "sha256": "564f184ce63e579c7363f97298f847701701301ef9d84ad125ea1698169f5fbf",
+   "bytes": 448448
+  },
+  "export_v3_2/b0/A_brightness_v1.npy": {
+   "sha256": "c87a23543ff33588763c07938e68239ef5dee00da4c5beb44d2b19b2b78754bb",
+   "bytes": 448448
+  },
+  "export_v3_2/b0/A_ellipse.npy": {
+   "sha256": "2f2d40646d35e0b60af09e852f236b1eaad77821fd4662c644a3bfdeb7bd68b7",
+   "bytes": 7005128
+  },
+  "export_v3_2/b0/A_index.csv": {
+   "sha256": "a43135ed4135e4ce1844bc0818ed2cde58e9b4da45b01ffddd824edcfff199b9",
+   "bytes": 281610
+  },
+  "export_v3_2/b0/A_labels.csv": {
+   "sha256": "c844739346c77249a8986f9c6b02d43792b21f2a825bff393076ad078cf160ff",
+   "bytes": 81033
+  },
+  "export_v3_2/b0/B_X_allsub.npy": {
+   "sha256": "09b3b5a94f3f43d1e52559db68ff4c9db1e74eb339a387aa99e0f5b667eec77a",
+   "bytes": 141700128
+  },
+  "export_v3_2/b0/B_X_v1.npy": {
+   "sha256": "f390519bde52fee0be1e6bff4e528ef0464fc53600c32b068eaba8bad3062241",
+   "bytes": 141700128
+  },
+  "export_v3_2/b0/B_brightness_allsub.npy": {
+   "sha256": "58eaab138639afa2f2ab696462e252f4a67e774fd51dab03e968d954988b5b9d",
+   "bytes": 453568
+  },
+  "export_v3_2/b0/B_brightness_nosub.npy": {
+   "sha256": "fd2247adab32b1c63d649b1e1d854d3265d2e302de5b9da0874cfb3a46c66b25",
+   "bytes": 453568
+  },
+  "export_v3_2/b0/B_brightness_v1.npy": {
+   "sha256": "1cac8f8e139db5ddc6812a5b334eeb0a44377b1d282665a12ab1d9a85c40939a",
+   "bytes": 453568
+  },
+  "export_v3_2/b0/B_ellipse.npy": {
+   "sha256": "93f3062fa891fdabce58a1d658077be665644bbe68e2a18ce74802eb353da5ac",
+   "bytes": 7085128
+  },
+  "export_v3_2/b0/B_index.csv": {
+   "sha256": "0597ddeb68426758770bf63f8905f10b2a3d5e93381bfc91d5f084486a047e1f",
+   "bytes": 285340
+  },
+  "export_v3_2/b0/B_labels.csv": {
+   "sha256": "5cd332c9c8298bbc63e70198c87b3a8aa6b4d0061a6a6cd399f7803adb0132d0",
+   "bytes": 81959
+  }
+ },
+ "seconds": 9.5
+}

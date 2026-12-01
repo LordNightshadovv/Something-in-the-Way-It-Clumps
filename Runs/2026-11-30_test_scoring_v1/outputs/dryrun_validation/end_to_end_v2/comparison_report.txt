@@ -1,0 +1,83 @@
+### (A) predictions: run 2 vs run 1 (same files, same rows; added columns reported separately)
+== round-3 image heads: 60 files
+   cnn {'n_files': 24, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': [], 'added_checks_ok': True}
+   control {'n_files': 36, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': [], 'added_checks_ok': True}
+== round-2 image heads: 36 files
+   brightness_control {'n_files': 12, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': [], 'added_checks_ok': True}
+   cnn {'n_files': 24, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': [], 'added_checks_ok': True}
+== Mac round-3 catalogue (RF + linear): 22 files
+   linear {'n_files': 4, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': ['component'], 'added_checks_ok': True}
+   rf {'n_files': 18, 'max_abs_diff': {'pred': 2.220446049250313e-16, 'probability_class_1': 2.220446049250313e-16, 'predicted': 0.0}, 'bit_identical': False, 'y_equal': True, 'added_columns': ['component'], 'added_checks_ok': True}
+== pt10 round-3 catalogue (LightGBM): 18 files
+   lgbm {'n_files': 18, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': ['component'], 'added_checks_ok': True}
+== pt10 round-2 catalogue (LightGBM + RF): 18 files
+   lgbm {'n_files': 9, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0, 'raw_prediction': 0.0}, 'bit_identical': True, 'y_equal': True, 'added_columns': ['component'], 'added_checks_ok': True}
+   rf {'n_files': 9, 'max_abs_diff': {'pred': 6.661338147750939e-16, 'probability_class_1': 2.220446049250313e-16, 'predicted': 6.661338147750939e-16, 'raw_prediction': 6.661338147750939e-16}, 'bit_identical': False, 'y_equal': True, 'added_columns': ['component', 'predicted'], 'added_checks_ok': True}
+
+### (B) component (catalogue loader) vs cluster_id (export index), validation clumps of both samples
+  component of a clump is the same in every one of the 5 input files (r3 / r2 x tasks): yes
+  r2/binary_class/A: catalogue 437, shared with the index 428, catalogue-only 9; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r2/binary_class/B: catalogue 437, shared with the index 436, catalogue-only 1; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r2/mean_class/A: catalogue 437, shared with the index 428, catalogue-only 9; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r2/mean_class/B: catalogue 437, shared with the index 436, catalogue-only 1; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r2/presence/A: catalogue 1815, shared with the index 1787, catalogue-only 28; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r2/presence/B: catalogue 1815, shared with the index 1806, catalogue-only 9; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r3/binary_class/A: catalogue 437, shared with the index 428, catalogue-only 9; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r3/binary_class/B: catalogue 437, shared with the index 436, catalogue-only 1; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r3/presence/A: catalogue 1818, shared with the index 1790, catalogue-only 28; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+  r3/presence/B: catalogue 1818, shared with the index 1809, catalogue-only 9; component == cluster_id literally: True (mismatches 0); same partition of the shared clumps: True; catalogue-only clumps whose component occurs among the index' cluster ids: 0.000
+
+### (C) metrics_by_model.csv: run 2 vs run 1
+rows: old 896 new 896 ; merge: {'both': 896, 'left_only': 0, 'right_only': 0}
+  n equal: True
+  n_seeds equal: True
+  label equal: True
+  source equal: True
+  role equal: True
+  point value: max |diff| 0.000e+00; bit-identical in the printed 10-digit csv on 896 of 896 rows
+  the own catalogue cohorts (13): n_clusters old -> new
+    round 2 own_cat_r2_own         - binary_class  n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_own         - mean_class    n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_own         - presence      n  1815   n_clusters nan -> 1759
+    round 2 own_cat_r2_shared_A    A binary_class  n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_shared_A    A mean_class    n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_shared_A    A presence      n  1815   n_clusters nan -> 1759
+    round 2 own_cat_r2_shared_B    B binary_class  n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_shared_B    B mean_class    n   437   n_clusters nan -> 429
+    round 2 own_cat_r2_shared_B    B presence      n  1815   n_clusters nan -> 1759
+    round 3 own_cat_r3             A binary_class  n   437   n_clusters nan -> 429
+    round 3 own_cat_r3             A presence      n  1818   n_clusters nan -> 1762
+    round 3 own_cat_r3             B binary_class  n   437   n_clusters nan -> 429
+    round 3 own_cat_r3             B presence      n  1818   n_clusters nan -> 1762
+  all other rows (756): n_clusters equal True
+  other cohorts, lo_cluster: max |diff| 0.000e+00, mean 0.000e+00, NaN mismatches 0; exactly equal on 756 of 756 rows
+  other cohorts, hi_cluster: max |diff| 0.000e+00, mean 0.000e+00, NaN mismatches 0; exactly equal on 756 of 756 rows
+  other cohorts, lo_iid: max |diff| 1.234e-02, mean 1.091e-03, NaN mismatches 0; exactly equal on 23 of 756 rows
+  other cohorts, hi_iid: max |diff| 6.289e-03, mean 1.018e-03, NaN mismatches 0; exactly equal on 17 of 756 rows
+  own catalogue cohort rows (140): cluster interval NaN old 140 -> new 0; old cluster interval present on 0 rows (must be 0)
+  own catalogue cohort rows, lo_iid: max |diff| 1.001e-02 (iid seed change only)
+  own catalogue cohorts, main metric: cluster interval width / iid interval width: min 0.93, median 1.00, max 1.05
+  iid lo_iid change relative to the old iid interval width, all rows: median 0.014, 95th pct 0.041, max 0.072
+  iid hi_iid change relative to the old iid interval width, all rows: median 0.014, 95th pct 0.037, max 0.062
+
+### (D) paired_differences.csv: run 2 vs run 1
+rows: old 4070 new 4070 ; merge: {'both': 4070, 'left_only': 0, 'right_only': 0}
+  n equal: True
+  n_boot equal: True
+  point_first: max |diff| 0.000e+00
+  point_second: max |diff| 0.000e+00
+  diff_point: max |diff| 0.000e+00
+  pair rows: 4070 (own catalogue cohorts 190, other 3880)
+  n_clusters, other rows equal: True; own catalogue rows old NaN: 190 of 190, new NaN: 0
+  other cohorts, lo_cluster: max |diff| 0.000e+00; exactly equal on 3880 of 3880; NaN mismatches 0
+  other cohorts, hi_cluster: max |diff| 0.000e+00; exactly equal on 3880 of 3880; NaN mismatches 0
+  other cohorts, diff_boot_mean_cluster: max |diff| 0.000e+00; exactly equal on 3880 of 3880; NaN mismatches 0
+  other cohorts, excludes_zero_cluster equal: True
+  own catalogue cohorts: cluster interval NaN old 190 -> new 0 of 190 rows; n_valid_cluster old 0 -> new min 2000 / max 2000
+  seed columns, old: seed_cluster [20261201.0] seed_iid [20261201]; new: seed_cluster [20261201] seed_iid [20261202]
+  iid lo_iid: max |diff| 8.101e-03, median 4.390e-04; relative to the old iid interval width: median 0.014, 95th pct 0.041, max 0.077
+  iid hi_iid: max |diff| 7.140e-03, median 4.402e-04; relative to the old iid interval width: median 0.014, 95th pct 0.040, max 0.081
+  iid diff_boot_mean_iid: max |diff| 3.523e-03, median 1.705e-04; relative to the old iid interval width: median 0.005, 95th pct 0.015, max 0.029
+  excludes_zero_iid flips: 54 of 4070 rows
+  primary comparisons, main metric: 18 rows; excludes_zero_iid flips 1; excludes_zero_cluster flips 0
+  own catalogue cohorts, main metric pairs (49): excludes_zero_cluster true on 17, excludes_zero_iid true on 17

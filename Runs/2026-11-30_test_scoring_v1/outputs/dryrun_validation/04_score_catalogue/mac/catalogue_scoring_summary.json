@@ -1,0 +1,740 @@
+{
+ "_meta": {
+  "step": "04_score_catalogue",
+  "plan": "Policies/round2_round3_test_plan_v1.json",
+  "plan_sha256": "ef49aa55e716c9b6ebdb51da6d4ecd3136d8b7b2a9346284520b511d2b1ff690",
+  "plan_status": "DRAFT - awaiting user approval; no test data may be read until this file is committed and the user authorises scoring",
+  "git_head": "e2348b069ad2eba66453bb100246e3d6506a15f1",
+  "partition": "validation",
+  "dry_run": true,
+  "started": "2026-11-30 23:29:38 +0800",
+  "written": "2026-11-30 23:29:43 +0800",
+  "input_sha256": {
+   "inputs/r3_presence.csv": "2ccd819ec387be163f8f9d720bed35b2ee67d1533387a1658db5eb95cdf41953",
+   "inputs/r3_binary_class.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+   "inputs/r2_presence.csv": "c66b9d0a34f5b461951a6d09ac08496f1d96031c4e8829e5f528cc4a5d7e5622",
+   "inputs/r2_binary_class.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+   "inputs/r2_mean_class.csv": "bf0edd55a3dbde1ba4d9359d2e936f4d4a122355ff28fdcb805293dec303407e"
+  },
+  "script_sha256": "b07a5cafb521287eac9bf0bcd06c792fd4193a88fe8a4bd269fadef9009270fe",
+  "ts_common_sha256": "5ae112aeb76fea69fea200a123200d82786fa2ab8bf539e0b767d6b6344cf3a2"
+ },
+ "environment": {
+  "python": "3.9.18",
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "lightgbm": null,
+  "host": "Mingzhes-MacBook-Pro.local",
+  "platform": "macOS-26.6-x86_64-i386-64bit",
+  "scikit-learn": "1.3.0"
+ },
+ "skipped_missing_lightgbm": [],
+ "models": {
+  "A__presence__full__p1-none__rf_logloss_optimal__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s42.joblib",
+   "model_file_sha256": "564139275ee39861c45b63c37e8943a6ac3a14a3445787314590ef5d98d84af2",
+   "sidecar_sha256": "28b12a80054019db9d7ea36210b8f784a3a2ffaa17039eb4eb31b61a44177a35",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s42.csv",
+   "prediction_sha256": "2158f4536d629a406df5380bcbf63ea09ae33b28cc7256044180211b12339db3",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 1605,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__rf_logloss_optimal__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s17.joblib",
+   "model_file_sha256": "7992e4ffd0f74e6500d2e40cd45f83d029e90b181a5704600d84ed5aeeb92791",
+   "sidecar_sha256": "218681a46c714d9fa59c6d3b27087e34a21f16e0cf22177b46537808a76dc161",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s17.csv",
+   "prediction_sha256": "229feca41ff70fd21d9573f0b8db08462dd629740801b7a1d42d2ef31f8ec9f6",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "n_rows_exactly_equal": 1737,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__rf_logloss_optimal__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s103.joblib",
+   "model_file_sha256": "a24b1690470d1890d3d25d68645a05894bd21f316b60d47577dcf3f34b77a28f",
+   "sidecar_sha256": "2656a0599c718eb4d04fd796301f1ebfe4c9f9160313c71ad70ccdc586119175",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_logloss_optimal__native__s103.csv",
+   "prediction_sha256": "7cc1a15fda5d1f3c35ad50f959560819410789d032826f9bfef85df5b5f0e2e3",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_logloss_optimal__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1790,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__rf_frozen__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_frozen__native__s42.joblib",
+   "model_file_sha256": "d5092a3cf6d405249567b945f79fd3fa1edd0c07da128e2b900c4504325817bf",
+   "sidecar_sha256": "31360fb4b499a40df63a770b7d2036735df311d54477a5e763c4925b16210c4b",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s42.csv",
+   "prediction_sha256": "208d03d7080132fbf9e179d56a3cf06175d23d1529b884beaac74227a3473e77",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_frozen__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1790,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__rf_frozen__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_frozen__native__s17.joblib",
+   "model_file_sha256": "e4ca7f5e3f68f9cd096c415f41c441e076a2a957b10bf41d12421f6ce85ac906",
+   "sidecar_sha256": "69e817bc65c0a55c9d43f97b3886a61d51a993def17d06c0b0109e2620c8b438",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s17.csv",
+   "prediction_sha256": "50400eaa03fbd6d25394bbba6dccd994d0462b3e5e2daae6bc451171d2048e8d",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_frozen__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1790,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__rf_frozen__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__rf_frozen__native__s103.joblib",
+   "model_file_sha256": "c4cc452b6d315c560004b9847a967ac04b0815fb9f7f46631bf0d21b71b82f0e",
+   "sidecar_sha256": "bccc7aedfcf54792dac2d08d39d63a89510c990b790aea59006395e17bab294b",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__rf_frozen__native__s103.csv",
+   "prediction_sha256": "e5a1a1c846c9ea81987f8305ceddd3c752829e0938e82222c018915f62429ca7",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__rf_frozen__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1790,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA": {
+   "round": "r3",
+   "family": "linear",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "A",
+     "task": "presence",
+     "comparator": "linear_l2_missing_ind",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.npz",
+   "model_file_sha256": "1ccb1a8f610e0c24c313757b321b838e905e115fb9195d25a0f9cbdca6222320",
+   "sidecar_sha256": "d30b0adc6190aabf232f4cadb4ec99921b03c27a64b6eb38217778d976e5d0b0",
+   "prediction_file": "preds_catalogue_r3/A__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+   "prediction_sha256": "887b1f09aaa89963af1523bb78a6ef7fa1ece70e4c28489355245c94465c2a9f",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1790,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 1777,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__binary_class__full__p1-none__rf_frozen__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s42.joblib",
+   "model_file_sha256": "f6b54d06d8fd5f16235cd8c26fc99d87baecccd990da1b5acf6ef3b96bea0f9e",
+   "sidecar_sha256": "74d7b12c7ad3210c38f38dd3a2b666d90ceb26d707d33e322338b563329a997f",
+   "prediction_file": "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s42.csv",
+   "prediction_sha256": "50ba400e57dad6d8de32ee59efb5c112f4b670995279a1206856b229aa2ed766",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 428,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 355,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__binary_class__full__p1-none__rf_frozen__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s17.joblib",
+   "model_file_sha256": "a4909fde05ddef07777138e0de87ff0af2d3ee3fb24e3f83a04eb4009ec6f2df",
+   "sidecar_sha256": "b423b7ecafa109a47a4aceeabfa53db5af4de0ae7454ff19216e90a9b2e1910d",
+   "prediction_file": "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s17.csv",
+   "prediction_sha256": "a04393caef4614188ae4dc65fadf989f77ff30eee204bbde4e79efc4c9c38183",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 428,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 321,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__binary_class__full__p1-none__rf_frozen__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s103.joblib",
+   "model_file_sha256": "7959fec7f1c388a7e33a6bf64675aba456462f26730fe2678f84f857cb0bce82",
+   "sidecar_sha256": "bef620f77d2c3e3ee22b0c57e232817b424b78aa49f8e78871310d56f0efe711",
+   "prediction_file": "preds_catalogue_r3/A__binary_class__full__p1-none__rf_frozen__native__s103.csv",
+   "prediction_sha256": "9cdbe13ad367d5aff3b872d1bd6ab4f82b73cba824b9fe8b9370effa9fdd99be",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__binary_class__full__p1-none__rf_frozen__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 428,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 348,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "A__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA": {
+   "round": "r3",
+   "family": "linear",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "A",
+     "task": "binary_class",
+     "comparator": "linear_l2_missing_ind",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/A__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.npz",
+   "model_file_sha256": "4bd723c1201f8d1ed5cc9e6e07d2d5644d0c3bc57afee4df18e5a15f1bc7cc8d",
+   "sidecar_sha256": "fab992d24688960257d5adaae0224d2851cfcefe3406119a7d94f6ac6c9a7155",
+   "prediction_file": "preds_catalogue_r3/A__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+   "prediction_sha256": "357114492603e859094edc881caff9d320211b8081afcd83a4bea95b32f6b16e",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/A__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 428,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 428,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_logloss_optimal__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s42.joblib",
+   "model_file_sha256": "c40914bcb8747732f02f856bbbd0d7e636e0ac504b7b6b324063ac873bb73c8a",
+   "sidecar_sha256": "6ded6bf7cb06aa669c61bbc4bd61c0b852cb2565ffe05f5e4ff513ae996ee380",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s42.csv",
+   "prediction_sha256": "3b402da8051b4173d8b1c78201853d1c51e64ff417f27e21df92e48958cad777",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "n_rows_exactly_equal": 1738,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_logloss_optimal__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s17.joblib",
+   "model_file_sha256": "9f792d5c4644c350aeaa229caf91891ea95792a87be272a3a92a0c4a97a3738a",
+   "sidecar_sha256": "e34b790210ea2bded6ef85bae3cbb31e663843c2745835708c705ad209c90ab6",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s17.csv",
+   "prediction_sha256": "8720500781b04b284149531ba1ab879b44fa2194bbcc81f5eebee98b02466330",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 1801,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_logloss_optimal__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s103.joblib",
+   "model_file_sha256": "c37fc4503fa6a99a7f724c042f2a898b23dfea7683c878f214d9631dcd78bcf9",
+   "sidecar_sha256": "de77e66f1aac89a7da37b0cd000dc9dfc1e5bb54d557950404adf784b5cc4dee",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_logloss_optimal__native__s103.csv",
+   "prediction_sha256": "491b23708af840cc43fe179e3f0eb9569f8feed5ea7aa4f85518174c65c9a713",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1809,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_frozen__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_frozen__native__s42.joblib",
+   "model_file_sha256": "9a60df6fe4977c847c9fd455a00b109280155e44d3a4ee831ddee5e11e684a79",
+   "sidecar_sha256": "ff3b0fdd96bf7aaa7d51b91a74828d0ac32c0f180e71462a37712859cf05d9d7",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s42.csv",
+   "prediction_sha256": "1a29a2d831d548b0c61099c6f18c7e30735156bd955ea10f2ad0efd2fc0c57a7",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_frozen__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1809,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_frozen__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_frozen__native__s17.joblib",
+   "model_file_sha256": "d4996b11bd55b42e90ad88c5028bc7f1fe377e4daa5041d84b9d6973e2b22262",
+   "sidecar_sha256": "d0e4d655d712b2cf12408f390c88a1d15fdc57542a53d5c809eb5fd8eb4a3cf7",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s17.csv",
+   "prediction_sha256": "02d5dd3fa750d59ae309ee49df0da97d5a58a212d5f02b47bc8777601c38ecef",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_frozen__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1809,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__rf_frozen__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__rf_frozen__native__s103.joblib",
+   "model_file_sha256": "3277411b460ac5df91fbb964bbb83a5ec441ad2a5bf9a20c746c2552bf98db45",
+   "sidecar_sha256": "fb9a13db58d0da5ae6704181a0d4c43d2e2518eec2a2924a8c28a9b1a9b24a58",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__rf_frozen__native__s103.csv",
+   "prediction_sha256": "12f29dc37f26b82cf33945279e8ac8a29ce546091b42042c3645e9784f364556",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_frozen__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 1809,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA": {
+   "round": "r3",
+   "family": "linear",
+   "task": "presence",
+   "n_rows": 1818,
+   "names": [
+    {
+     "sample": "B",
+     "task": "presence",
+     "comparator": "linear_l2_missing_ind",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.npz",
+   "model_file_sha256": "3a1d19d020149c7890d9b47a8594496d346a344462c7757be7f60374e1041163",
+   "sidecar_sha256": "9eda451f829933e800d31f8b2a305c5cf56bbfcd572462cfbed09f1a55273565",
+   "prediction_file": "preds_catalogue_r3/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+   "prediction_sha256": "95704d5f894b985874c6e28c425b0a0b68de44fb3b6531f4007d6bd40b77d81f",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 1809,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 1.1102230246251565e-16,
+    "n_rows_exactly_equal": 1804,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__binary_class__full__p1-none__rf_frozen__native__s42": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s42.joblib",
+   "model_file_sha256": "f1d5aa2d724efc42713ce7ae365a4e3e66a4146d33086f838736a8e6239ddae9",
+   "sidecar_sha256": "4893fe680ff60e193b4c7641eb55aa5579840b28c8b184e2615ce947a70aea29",
+   "prediction_file": "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s42.csv",
+   "prediction_sha256": "a234564ae81756568b2330d9835b179637a37e4869d9fd0af879d46c83412d5c",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s42.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 436,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 329,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__binary_class__full__p1-none__rf_frozen__native__s17": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s17.joblib",
+   "model_file_sha256": "f9f615f1e8ec887464ad412d507e7068ac78b401cc165147ce0d036480839f67",
+   "sidecar_sha256": "a76252a7004bf3e2a37f229599031f3e0cb1ffa5f80a40792de9453b9ba57050",
+   "prediction_file": "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s17.csv",
+   "prediction_sha256": "d9d00bab4594936fb00c7d9e19d0333c463a9e2ef45318c1a65658f162ba0f9f",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s17.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 436,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 347,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__binary_class__full__p1-none__rf_frozen__native__s103": {
+   "round": "r3",
+   "family": "random_forest",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_logloss_optimal",
+     "alias_of": "rf_frozen"
+    },
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "rf_frozen",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s103.joblib",
+   "model_file_sha256": "49a9d23b89416464bb57f493ae0e8cb85e21e63d56650613fc86855f17877bef",
+   "sidecar_sha256": "1b873cbd2f4914bcb4c5987fefa4612b3ef4b341b007a1ff96f9ffe64b8f4818",
+   "prediction_file": "preds_catalogue_r3/B__binary_class__full__p1-none__rf_frozen__native__s103.csv",
+   "prediction_sha256": "f9338bf657ae89bdb3a82100a11bbab8ac928effa2259790952de4a3b9c29020",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s103.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 436,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 2.220446049250313e-16,
+    "n_rows_exactly_equal": 318,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  },
+  "B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA": {
+   "round": "r3",
+   "family": "linear",
+   "task": "binary_class",
+   "n_rows": 437,
+   "names": [
+    {
+     "sample": "B",
+     "task": "binary_class",
+     "comparator": "linear_l2_missing_ind",
+     "alias_of": null
+    }
+   ],
+   "model_file": "Models/round3_post_antigravity/catalogue/2026-11-28_tabular_fair_comparison_v1__label_v3_2/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.npz",
+   "model_file_sha256": "4407f3525e01e7392f287e4038de84db27c92f8c56370fe613920836f2818641",
+   "sidecar_sha256": "9f0d7b7efd35e2d1bb7d0e81603d62e8300afaeb208311c762b61e04cf7e91ff",
+   "prediction_file": "preds_catalogue_r3/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+   "prediction_sha256": "3b5e7451315d1ea52368f00a53214335bfd7daded2d342d60e380d0a6c65d91f",
+   "vs_stored": {
+    "status": "compared",
+    "reference": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv",
+    "reference_column": "probability_class_1",
+    "n_reference_rows": 436,
+    "n_reference_ids_missing_from_prediction": 0,
+    "max_abs_diff": 0.0,
+    "n_rows_exactly_equal": 436,
+    "y_equal": true,
+    "n_hard_label_disagreements": 0
+   }
+  }
+ },
+ "max_abs_diff_by_round_family": {
+  "r3/linear": {
+   "n_models": 4,
+   "max": 2.220446049250313e-16
+  },
+  "r3/random_forest": {
+   "n_models": 18,
+   "max": 2.220446049250313e-16
+  }
+ }
+}

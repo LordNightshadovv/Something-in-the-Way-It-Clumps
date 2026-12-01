@@ -1,0 +1,68 @@
+### image heads: end to end (features freshly extracted from the validation-only export) vs piecewise 03 (stored features)
+== round 3 image: 60 files
+   cnn {'n_files': 24, 'max_abs_diff': {'pred': 5.299205194653211e-07, 'pred_raw': 5.299205194653211e-07}, 'bit_identical': False, 'y_equal': True}
+   control {'n_files': 36, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True}
+== round 2 image: 36 files
+   brightness_control {'n_files': 12, 'max_abs_diff': {'pred': 0.0, 'pred_raw': 0.0}, 'bit_identical': True, 'y_equal': True}
+   cnn {'n_files': 24, 'max_abs_diff': {'pred': 8.158656784884588e-07, 'pred_raw': 8.158656784884588e-07}, 'bit_identical': False, 'y_equal': True}
+### catalogue: end to end vs piecewise 04
+== Mac round 3 (RF + linear): 22 files
+   linear {'n_files': 4, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0}, 'bit_identical': True, 'y_equal': True}
+   rf {'n_files': 18, 'max_abs_diff': {'pred': 2.220446049250313e-16, 'probability_class_1': 2.220446049250313e-16, 'predicted': 0.0}, 'bit_identical': False, 'y_equal': True}
+== pt10 round 3 (LightGBM): 18 files
+   lgbm {'n_files': 18, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0}, 'bit_identical': True, 'y_equal': True}
+== pt10 round 2 (LightGBM + RF): 18 files
+   lgbm {'n_files': 9, 'max_abs_diff': {'pred': 0.0, 'probability_class_1': 0.0, 'predicted': 0.0, 'raw_prediction': 0.0}, 'bit_identical': True, 'y_equal': True}
+   rf {'n_files': 9, 'max_abs_diff': {'pred': 6.661338147750939e-16, 'probability_class_1': 3.3306690738754696e-16, 'predicted': 6.661338147750939e-16, 'raw_prediction': 6.661338147750939e-16}, 'bit_identical': False, 'y_equal': True}
+### 05 metrics and paired bootstrap
+model rows: end to end 896 piecewise 776 ; merge: {'both': 776, 'right_only': 120, 'left_only': 0}
+end-to-end-only rows by (round, cohort): {(2, 'own_cat_r2_shared_A'): 20, (2, 'own_cat_r2_shared_B'): 20, (3, 'own_cat_r3'): 80}
+  n equal on common rows (NaN == NaN): True
+  n_clusters equal on common rows (NaN == NaN): True
+  n_seeds equal on common rows (NaN == NaN): True
+  value: common rows 776, max |diff| 3.300e-09, NaN mismatches 0
+  max |diff| of value by (round, cohort, source):
+round  cohort          source_pw            
+2      own_cat_r2_own  catalogue_r2_own         0.00e+00
+       own_image       image_r2                 2.30e-09
+       shared_A        catalogue_r2_shared_A    0.00e+00
+                       image_r2                 2.30e-09
+       shared_B        catalogue_r2_shared_B    0.00e+00
+                       image_r2                 3.30e-09
+3      own_image       constant                 0.00e+00
+                       image_r3_control         0.00e+00
+                       image_r3_primary         3.20e-09
+       shared          catalogue_r3             0.00e+00
+                       constant                 0.00e+00
+                       image_r3_control         0.00e+00
+                       image_r3_primary         2.70e-09
+  lo_cluster: common rows 776, max |diff| 6.300e-09, NaN mismatches 0
+  hi_cluster: common rows 776, max |diff| 4.900e-09, NaN mismatches 0
+  lo_iid: common rows 776, max |diff| 6.700e-09, NaN mismatches 0
+  hi_iid: common rows 776, max |diff| 3.600e-09, NaN mismatches 0
+pair rows: end to end 4070 piecewise 3890 ; merge: {'both': 3890, 'right_only': 180, 'left_only': 0}
+end-to-end-only pair rows by (round, cohort): {(2, 'own_cat_r2_shared_A'): 10, (2, 'own_cat_r2_shared_B'): 10, (3, 'own_cat_r3'): 160}
+pair columns, max |diff| on the common rows:
+   lo_iid: 1.191e-08
+   hi_cluster: 9.180e-09
+   lo_cluster: 9.020e-09
+   hi_iid: 8.420e-09
+   diff_boot_mean_cluster: 3.690e-09
+   diff_point: 3.670e-09
+   diff_boot_mean_iid: 3.600e-09
+   point_first: 3.300e-09
+   point_second: 3.300e-09
+   n_clusters: 0.000e+00
+   seed_cluster: 0.000e+00
+   diff_boot_mean_tile: nan
+   lo_tile: nan
+   hi_tile: nan
+   excludes_zero_tile: nan
+   seed_tile: nan
+  n equal on common rows (NaN == NaN): True
+  n_clusters equal on common rows (NaN == NaN): True
+  n_valid_cluster equal on common rows (NaN == NaN): True
+  seed_cluster equal on common rows (NaN == NaN): True
+  excludes_zero_cluster equal on common rows (NaN == NaN): True
+  excludes_zero_iid equal on common rows (NaN == NaN): True
+  is_main_metric equal on common rows (NaN == NaN): True
