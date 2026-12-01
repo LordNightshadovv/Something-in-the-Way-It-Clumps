@@ -1,0 +1,380 @@
+{
+ "_meta": {
+  "step": "04_score_catalogue",
+  "plan": "Policies/round2_round3_test_plan_v1.json",
+  "plan_sha256": "079ebd02d4dd09971ae486e6d0e5de3cb75c9f9cbbff7256c27dae9543fae5f5",
+  "plan_status": "APPROVED by the user on 2026-12-01; scoring requires the user's separate explicit authorisation naming this file's SHA-256",
+  "git_head": "e0c223a70f761510a96c9d3431c26f53f937d714",
+  "partition": "test",
+  "dry_run": false,
+  "started": "2026-12-01 19:28:46 +0800",
+  "written": "2026-12-01 19:28:50 +0800",
+  "input_sha256": {},
+  "script_sha256": "ebd59b7af382d2699aadd4b531a2b4c60b3440d02caa2200e639bfc6fade2fae",
+  "ts_common_sha256": "ea846fc9807ea6666b097b766e5cb15bab1b1dbf022641f7a367187413cdd263"
+ },
+ "partition": "test",
+ "label_versions": {
+  "r3": "v3.2",
+  "r2": "v3.1"
+ },
+ "files": {
+  "r3_presence.csv": {
+   "sha256": "55b01cc7bbf976e5aff5a29ebc07f27ff30bc932e7ed27fb24512b9276a93cb3",
+   "rows": 2477,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  },
+  "r3_binary_class.csv": {
+   "sha256": "750beef56779653f5cde749bae76796c7d4669858f9943968cbfe140147db82b",
+   "rows": 649,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  },
+  "r2_presence.csv": {
+   "sha256": "bdef8830d48ba3c020e3ec8f9cece1d9f1bae350b34f936698d891e253d4e7e0",
+   "rows": 2464,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  },
+  "r2_binary_class.csv": {
+   "sha256": "750beef56779653f5cde749bae76796c7d4669858f9943968cbfe140147db82b",
+   "rows": 649,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  },
+  "r2_mean_class.csv": {
+   "sha256": "bd3aac9b6370bdc648ec1e045e93fb1fe2e4e97e97c4f010886c4c096d738edd",
+   "rows": 649,
+   "columns": [
+    "clump_id",
+    "y",
+    "component",
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ]
+  }
+ },
+ "loader_metadata": {
+  "r3/presence": {
+   "partition": "test",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "presence",
+   "target": "has_detected_yso",
+   "feature_set": "base",
+   "complete_physical": true,
+   "partition_rows": 3433,
+   "presence_eligible_rows": 3303,
+   "presence_eligible_in_sky_region_rows": 3303,
+   "presence_eligible_in_sky_region_complete_physical_rows": 2477,
+   "rows": 2477,
+   "components": 2405,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 1759,
+    "f160_1kpc": 710,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 152,
+    "color_70_250": 1759,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 1815,
+    "1": 662
+   },
+   "label_version": "v3.2",
+   "input_sha256": {
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/assembly_summary.json": "b6cb1d743e80301b766770a11f5e2558fe463103ef9a6b492710748bae4099df",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/X_test_buffer_0arcmin.csv": "b70d46302ca504c81a586d530f0353537de96fdc295cbff06367f989992104f5",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_test_buffer_0arcmin.csv": "39227ff8cdfc7876124ea1dadcd07e4b3c96b6b7f28bd8797c4da452b258ce2f",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/ids_test_buffer_0arcmin.csv": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/test_buffer_0arcmin.csv": "13996c50aa85852bed07390a7c74729f9a9161842dc00b6182cf5d7be6740e0c"
+   }
+  },
+  "r3/binary_class": {
+   "partition": "test",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "classification",
+   "target": "binary_class",
+   "feature_set": "base",
+   "complete_physical": true,
+   "partition_rows": 3433,
+   "binary_eligible_rows": 834,
+   "binary_eligible_in_sky_region_rows": 834,
+   "binary_eligible_in_sky_region_complete_physical_rows": 649,
+   "rows": 649,
+   "components": 628,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 315,
+    "f160_1kpc": 64,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 34,
+    "color_70_250": 315,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 373,
+    "1": 276
+   },
+   "label_version": "v3.2",
+   "input_sha256": {
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/assembly_summary.json": "b6cb1d743e80301b766770a11f5e2558fe463103ef9a6b492710748bae4099df",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/X_test_buffer_0arcmin.csv": "b70d46302ca504c81a586d530f0353537de96fdc295cbff06367f989992104f5",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_test_buffer_0arcmin.csv": "39227ff8cdfc7876124ea1dadcd07e4b3c96b6b7f28bd8797c4da452b258ce2f",
+    "Runs/2026-11-29_model_ready_assembly_v3/outputs/ids_test_buffer_0arcmin.csv": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/test_buffer_0arcmin.csv": "13996c50aa85852bed07390a7c74729f9a9161842dc00b6182cf5d7be6740e0c"
+   }
+  },
+  "r2/presence": {
+   "partition": "test",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "presence",
+   "target": "has_detected_yso",
+   "feature_set": "base",
+   "complete_physical": true,
+   "partition_rows": 3433,
+   "presence_eligible_rows": 3286,
+   "presence_eligible_in_sky_region_rows": 3286,
+   "presence_eligible_in_sky_region_complete_physical_rows": 2464,
+   "rows": 2464,
+   "components": 2393,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 1753,
+    "f160_1kpc": 706,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 151,
+    "color_70_250": 1753,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 1815,
+    "1": 649
+   },
+   "label_version": "v3.1",
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_test_buffer_0arcmin.csv": "b70d46302ca504c81a586d530f0353537de96fdc295cbff06367f989992104f5",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_test_buffer_0arcmin.csv": "8d5d09049eec6ae4d9785ade1dae76109790ee244f280da81f04860ea80cd2b1",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_test_buffer_0arcmin.csv": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/test_buffer_0arcmin.csv": "13996c50aa85852bed07390a7c74729f9a9161842dc00b6182cf5d7be6740e0c"
+   }
+  },
+  "r2/binary_class": {
+   "partition": "test",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "classification",
+   "target": "binary_class",
+   "feature_set": "base",
+   "complete_physical": true,
+   "partition_rows": 3433,
+   "binary_eligible_rows": 834,
+   "binary_eligible_in_sky_region_rows": 834,
+   "binary_eligible_in_sky_region_complete_physical_rows": 649,
+   "rows": 649,
+   "components": 628,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 315,
+    "f160_1kpc": 64,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 34,
+    "color_70_250": 315,
+    "color_250_350": 0
+   },
+   "class_counts": {
+    "0": 373,
+    "1": 276
+   },
+   "label_version": "v3.1",
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_test_buffer_0arcmin.csv": "b70d46302ca504c81a586d530f0353537de96fdc295cbff06367f989992104f5",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_test_buffer_0arcmin.csv": "8d5d09049eec6ae4d9785ade1dae76109790ee244f280da81f04860ea80cd2b1",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_test_buffer_0arcmin.csv": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/test_buffer_0arcmin.csv": "13996c50aa85852bed07390a7c74729f9a9161842dc00b6182cf5d7be6740e0c"
+   }
+  },
+  "r2/mean_class": {
+   "partition": "test",
+   "cell": "D",
+   "buffer_arcmin": 0,
+   "task": "regression",
+   "target": "mean_class",
+   "feature_set": "base",
+   "complete_physical": true,
+   "partition_rows": 3433,
+   "mean_class_eligible_rows": 834,
+   "mean_class_eligible_in_sky_region_rows": 834,
+   "mean_class_eligible_in_sky_region_complete_physical_rows": 649,
+   "rows": 649,
+   "components": 628,
+   "invalid_distance_rows_in_sample": 0,
+   "missing_by_feature": {
+    "mass": 0,
+    "temp": 0,
+    "l_bol": 0,
+    "t_bol": 0,
+    "lratio": 0,
+    "surf_dens": 0,
+    "l_bol_over_mass": 0,
+    "f70_1kpc": 315,
+    "f160_1kpc": 64,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 34,
+    "color_70_250": 315,
+    "color_250_350": 0
+   },
+   "mean_class_summary": {
+    "minimum": 1.0,
+    "maximum": 2.0,
+    "mean": 1.4852593733949664,
+    "fractional_rows": 107
+   },
+   "label_version": "v3.1",
+   "input_sha256": {
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/assembly_summary.json": "93ab5cc9952fdafa8d4d4f95c4742b303f4da57126a0f0c1615628b63ad618de",
+    "Runs/2026-11-15_model_ready_assembly_v1/outputs/assembly_summary.json": "2fcf192c12a4401b86ca647710f134fcc2163762cd7ea76e2b1eb8446fd6ae4e",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/X_test_buffer_0arcmin.csv": "b70d46302ca504c81a586d530f0353537de96fdc295cbff06367f989992104f5",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_test_buffer_0arcmin.csv": "8d5d09049eec6ae4d9785ade1dae76109790ee244f280da81f04860ea80cd2b1",
+    "Runs/2026-11-21_model_ready_assembly_v2/outputs/ids_test_buffer_0arcmin.csv": "66721e1ada7f1b47ee162c25e7b4940737ab7c99a37151f72c9207b5dd5662b4",
+    "Runs/2026-11-15_spatial_datasets_v1/outputs/test_buffer_0arcmin.csv": "13996c50aa85852bed07390a7c74729f9a9161842dc00b6182cf5d7be6740e0c"
+   }
+  }
+ },
+ "freezes": {
+  "catalogue_round3": {
+   "record": "Runs/2026-11-28_tabular_fair_comparison_v1/FROZEN_round3.json",
+   "record_sha256": "63f0b9340eaea7f0ad9af0d7cdf68a844da076566f86ecf65508ccf3816d46db",
+   "n_hashes": 909
+  },
+  "round2": {
+   "record": "Models/round2_shared_clumps_2026-11-27/FROZEN.json",
+   "record_sha256": "7ad3f95398f2c44290bcb12aaf02a8a089d3fcef026d7ec521ce415bb8e9aede",
+   "n_hashes": 267
+  }
+ },
+ "n_model_files_verified": 116
+}
