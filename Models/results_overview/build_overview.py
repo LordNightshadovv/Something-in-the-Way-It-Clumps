@@ -21,6 +21,7 @@ Usage (from anywhere):
 
 Written 2026-12-09 by a Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested
 xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5). See README.md.
+Revised 2026-12-09 by the same subagent: added the presence / binary-class catalogue ablation (pages 5 and 6).
 """
 from __future__ import annotations
 
@@ -58,6 +59,8 @@ LB1 = "Runs/2026-12-06_last_block_colab/outputs/20261206T100444685357Z"
 LB2 = "Runs/2026-12-06_last_block_colab/outputs/20261207T084448262765Z"
 FUS = "Runs/2026-12-06_fusion_colab/outputs/20261206T122359350024Z"
 ABL = "Runs/2026-12-09_catalogue_ablation_mean_class_colab/outputs/colab_run_2026-12-09/unzipped"
+ABL2_DIR = "Runs/2026-12-09_catalogue_ablation_colab"
+ABL2 = f"{ABL2_DIR}/outputs/colab_run_2026-12-09/unzipped"
 
 SRC = {
     # round 1 (test)
@@ -94,6 +97,15 @@ SRC = {
     "abl_const": f"{ABL}/constant_baseline.csv",
     "abl_paired": f"{ABL}/paired_differences.csv",
     "abl_agg": f"{ABL}/aggregated_metrics.csv",
+    # catalogue ablation, presence and binary class (validation only; plan revision 4)
+    "abl2_verdict": f"{ABL2}/verdict_presence.csv",
+    "abl2_gate": f"{ABL2}/reproduction_gate.csv",
+    "abl2_const": f"{ABL2}/constant_baseline.csv",
+    "abl2_paired": f"{ABL2}/paired_differences.csv",
+    "abl2_agg": f"{ABL2}/aggregated_metrics.csv",
+    "abl2_run_record": f"{ABL2}/run_record.json",
+    "abl2_plan_json": f"{ABL2}/plan.json",
+    "abl2_plan_md": f"{ABL2_DIR}/PLAN.md",  # only its SHA-256 is read, to confirm it is the plan the run recorded
 }
 
 # Anything that looks like per-clump test data, held-out partition data or a prediction file is refused.
@@ -635,6 +647,190 @@ def collect_ablation(rows):
 
 
 # --------------------------------------------------------------------------------------------------------------
+# Catalogue feature ablation, presence and binary class (validation only; pre-registered plan revision 4)
+# --------------------------------------------------------------------------------------------------------------
+ABL2_EV = {"presence": "catalogue ablation, presence, validation only (9 Dec)",
+           "binary_class": "catalogue ablation, binary class, validation only, descriptive (9 Dec)"}
+ABL2_TASKS = ["presence", "binary_class"]
+ABL2_MODELS = [  # (family, model id in the ablation files, column prefix in verdict_presence.csv)
+    ("LightGBM", "lgbm_logloss_optimal", "lgbm"),
+    ("Linear (logistic / L2)", "linear_l2_missing_ind", "linear"),
+    ("Random forest", "rf_logloss_optimal", None),
+]
+ABL2_DECISION = {"lgbm_logloss_optimal", "linear_l2_missing_ind"}
+ABL2_CONTROLS = ["det70_only", "full_minus_G3_plus_det70"]
+ABL2_SEC_LOGO = "5_ablation_presence_binary"
+ABL2_SEC_LEVELS = "5_ablation_presence_binary_ll_levels"
+ABL2_SEC_GATE = "5_ablation_presence_binary_gate"
+ABL2_SEC_ONLY = "6_ablation_group_only_70um"
+CTRL_LABEL = {"det70_only": "det70 only (0/1: 70 µm flux present)", "full_minus_G3_plus_det70": "full minus G3 plus det70"}
+
+
+def fset_label(fs):
+    """Short label of an ablation feature set."""
+    if fs in CTRL_LABEL:
+        return CTRL_LABEL[fs]
+    if fs.startswith("drop_group_"):
+        return f"without {GROUP_LABEL[fs[len('drop_group_'):]]}"
+    if fs.startswith("only_group_"):
+        return f"{GROUP_LABEL[fs[len('only_group_'):]]} only"
+    if fs == "full":
+        return "full 14-feature model"
+    raise KeyError(fs)
+
+
+def _abl2_pair(ap, task, mid, fs, kind):
+    """The block-scheme (primary) and component-scheme (secondary) log-loss rows (3-seed mean) of one feature set."""
+    def pick(scheme):
+        q = ap[(ap["scheme"] == scheme) & (ap["task"] == task) & (ap["model"] == mid) & (ap["feature_set"] == fs)
+               & (ap["aggregation"] == "mean3") & (ap["metric"] == "log_loss")]
+        assert len(q) == 1, f"paired_differences.csv: expected one {scheme}/mean3/log_loss row for {task} {mid} {fs}, found {len(q)}"
+        r = q.iloc[0]
+        assert r["kind"] == kind and r["reproduction_status"] == "reproduced", (task, mid, fs, r["kind"], r["reproduction_status"])
+        return r
+    return pick("block"), pick("component")
+
+
+def collect_ablation2(rows):
+    vd = read_csv("abl2_verdict")
+    ap = read_csv("abl2_paired")
+    agg = read_csv("abl2_agg")
+    const = read_csv("abl2_const")
+    gate = read_csv("abl2_gate")
+    rec = read_json("abl2_run_record")
+    plan = read_json("abl2_plan_json")
+    assert len(vd) == 4, "expected four feature groups G1-G4 in verdict_presence.csv"
+    assert set(ap["task"]) == set(ABL2_TASKS) and set(ap["reproduction_status"]) == {"reproduced"} and set(ap["n_boot"]) == {2000}
+
+    # ---- provenance and scope checks (never a plotted value)
+    check(sha256_of("abl2_plan_md") == rec["plan_md_sha256"], "ablation (presence/binary): PLAN.md SHA-256 equals plan_md_sha256 in run_record.json",
+          rec["plan_md_sha256"][:16])
+    check(sha256_of("abl2_plan_json") == rec["plan_sha256"], "ablation (presence/binary): unzipped plan.json SHA-256 equals plan_sha256 in run_record.json",
+          rec["plan_sha256"][:16])
+    scope = plan["scope"]
+    assert scope["sample"] == "B" and scope["score_on"] == "validation" and scope["fit_on"] == "train" and scope["partitions"] == ["train", "validation"]
+    assert scope["descriptive_only_tasks"] == ["binary_class"] and scope["primary_task"] == "presence"
+    cell, buf, labv = scope["cell"], scope["buffer_arcmin"], scope["label_version"]
+    check(set(plan["decision_rule"]["models"]) == ABL2_DECISION and plan["decision_rule"]["task"] == "presence" and plan["decision_rule"]["primary_scheme"] == "block"
+          and plan["decision_rule"]["block_deg"] == 0.5 and plan["decision_rule"]["metric"] == "log_loss",
+          "ablation (presence/binary): plan.json decision rule = presence, log loss, block scheme 0.5 degree, models LightGBM and linear", "")
+    check(set(rec["models_run"]) == {m[1] for m in ABL2_MODELS} and not rec["smoke"] and rec["n_boot"] == 2000 and not rec["lightgbm_missing"],
+          "ablation (presence/binary): run_record.json = full run (3 models, 2,000 replicates, not a smoke run)", "")
+
+    n_val, n_blocks = {}, {}
+    for t in ABL2_TASKS:
+        ns = agg[agg["task"] == t]["n"].unique()
+        assert len(ns) == 1
+        n_val[t] = int(ns[0])
+        check(n_val[t] == scope["cohort_rows"][t]["validation"], f"ablation {t}: validation clumps in aggregated_metrics.csv equal plan.json cohort_rows", str(n_val[t]))
+        bs = ap[(ap["task"] == t) & (ap["scheme"] == "block")]["n_groups"].unique()
+        assert len(bs) == 1
+        n_blocks[t] = int(bs[0])
+    mt = read_csv("v_metrics")
+    for t in ABL2_TASKS:
+        cr = one(const, task=t)
+        c3 = one(mt, round=3, cohort="shared", sample="B", task=t, model="constant", metric="log_loss")
+        check(close(cr["log_loss"], c3["value"], 5e-6) and c3["n"] == n_val[t],
+              f"ablation {t}: constant log loss equals the validation dry run's shared-B constant (and the same clump count)",
+              f"{cr['log_loss']:.8f} vs {c3['value']:.8f}")
+        comp = ap[(ap["task"] == t) & (ap["scheme"] == "component")]["n_groups"].unique()
+        check(len(comp) == 1 and int(comp[0]) == int(c3["n_clusters"]), f"ablation {t}: number of component clusters equals the dry run's n_clusters",
+              f"{comp[0]} vs {int(c3['n_clusters'])}")
+    # feature-set definitions of the controls
+    fsd = plan["feature_sets"]
+    base14 = [c for g in plan["groups"].values() for c in g]
+    check(fsd["det70_only"]["columns"] == ["det70"] and plan["det70_definition"].startswith("1.0 if f70_1kpc is observed"),
+          "ablation: plan.json defines det70_only as the single column det70 (1 if f70_1kpc is observed)", plan["det70_definition"][:60])
+    check(set(fsd["full_minus_G3_plus_det70"]["columns"]) == (set(base14) - set(plan["groups"]["G3_70um"])) | {"det70"},
+          "ablation: plan.json defines full_minus_G3_plus_det70 as the 14 features without the G3 columns, plus det70", "")
+
+    def tag(task, mid):
+        if task != "presence":
+            return "descriptive only (binary class: no verdict is derived)"
+        return "decision model of the pre-registered presence rule" if mid in ABL2_DECISION else "descriptive only (the random forest is not a decision model)"
+
+    def blk(r, c, what):
+        return (f"{what}; log loss of the set {r['value_set']:.4f} minus full 14-feature model {r['value_full']:.4f} (3-seed mean, validation); positive: worse than "
+                f"the full model; 95% CI: 0.5 degree sky-block paired bootstrap ({int(r['n_groups'])} blocks, {int(r['n_boot'])} draws); component-cluster 95% "
+                f"[{c['lo']:.4f}, {c['hi']:.4f}] (secondary)")
+
+    def level(task, mid, fs):
+        a = agg[(agg["task"] == task) & (agg["model"] == mid) & (agg["feature_set"] == fs) & (agg["aggregation"] == "mean3")]
+        assert len(a) == 1, (task, mid, fs)
+        return float(a.iloc[0]["log_loss"])
+
+    def add_delta(sec, task, fam, mid, fs, kind, what, role_note):
+        r, c = _abl2_pair(ap, task, mid, fs, kind)
+        check(close(level(task, mid, fs) - level(task, mid, "full"), r["delta"], 1e-8) and close(level(task, mid, fs), r["value_set"], 1e-8)
+              and close(level(task, mid, "full"), r["value_full"], 1e-8),
+              f"ablation {task} {fam} {fs}: aggregated_metrics log loss (set minus full) equals paired_differences delta",
+              f"{level(task, mid, fs) - level(task, mid, 'full'):.8f} vs {r['delta']:.8f}")
+        add(rows, sec, ABL2_EV[task], "validation", task, "delta_log_loss", fam, "B", r["delta"], r["lo"], r["hi"], "abl2_paired",
+            f"scheme=block,task={task},model={mid},feature_set={fs},aggregation=mean3,metric=log_loss -> delta,lo,hi",
+            note=f"{blk(r, c, what)}; {role_note}", n=n_val[task], cohort=f"sample B validation clumps, cell {cell} buffer {buf}, labels {labv}")
+
+    groups = list(vd["group"])
+    # ---- 5: leave-one-group-out (presence primary, binary class descriptive)
+    for task in ABL2_TASKS:
+        for _, g in vd.iterrows():
+            grp = g["group"]
+            for fam, mid, pre in ABL2_MODELS:
+                add_delta(ABL2_SEC_LOGO, task, fam, mid, g["feature_set"], "leave_one_group_out",
+                          f"remove {GROUP_LABEL[grp]} ({g['features']})", tag(task, mid))
+                if pre is not None and task == "presence":
+                    r, c = _abl2_pair(ap, task, mid, g["feature_set"], "leave_one_group_out")
+                    check(close(r["delta"], g[f"{pre}_delta"], 1e-9) and close(r["lo"], g[f"{pre}_block_lo"], 1e-9) and close(r["hi"], g[f"{pre}_block_hi"], 1e-9),
+                          f"ablation presence {grp} {fam}: verdict_presence.csv equals paired_differences.csv (block, mean3, log loss)",
+                          f"{g[f'{pre}_delta']:.6f} [{g[f'{pre}_block_lo']:.6f}, {g[f'{pre}_block_hi']:.6f}]")
+                    check(close(c["lo"], g[f"{pre}_component_lo"], 1e-9) and close(c["hi"], g[f"{pre}_component_hi"], 1e-9),
+                          f"ablation presence {grp} {fam}: verdict_presence.csv component interval equals paired_differences.csv (secondary)",
+                          f"[{g[f'{pre}_component_lo']:.6f}, {g[f'{pre}_component_hi']:.6f}]")
+        if task == "presence":
+            for _, g in vd.iterrows():
+                grp = g["group"]
+                # re-derive the pre-registered verdict from the two decision-model block intervals
+                lo_, hi_ = [g["lgbm_block_lo"], g["linear_block_lo"]], [g["lgbm_block_hi"], g["linear_block_hi"]]
+                rule = "important" if min(lo_) > 0 else ("removal_improves" if max(hi_) < 0 else "not_important")
+                check(rule == g["verdict"], f"ablation presence {grp}: pre-registered rule applied to the two block intervals gives the file's verdict '{g['verdict']}'", f"rule gives {rule}")
+                rv = [v for v in rec["verdict"] if v["group"] == grp]
+                check(len(rv) == 1 and rv[0]["verdict"] == g["verdict"], f"ablation presence {grp}: run_record.json verdict equals verdict_presence.csv", g["verdict"])
+                add(rows, ABL2_SEC_LOGO, ABL2_EV["presence"], "validation", "presence", "verdict", "both decision models", "B", np.nan, np.nan, np.nan, "abl2_verdict",
+                    f"group={grp} -> verdict", note=g["verdict"], n=n_val["presence"], cohort=f"{GROUP_LABEL[grp]}: {g['features']}", role="verdict")
+    # ---- 5: full-model levels and constant (context for the deltas)
+    for task in ABL2_TASKS:
+        for fam, mid, _ in ABL2_MODELS:
+            add(rows, ABL2_SEC_LEVELS, ABL2_EV[task], "validation", task, "log_loss", fam, "B", level(task, mid, "full"), np.nan, np.nan, "abl2_agg",
+                f"task={task},feature_set=full,model={mid},aggregation=mean3 -> log_loss", note="full 14-feature model (3-seed mean), validation log loss; reference of every delta",
+                n=n_val[task], cohort=f"sample B validation clumps, cell {cell} buffer {buf}, labels {labv}", role="full_model")
+        cr = one(const, task=task)
+        add(rows, ABL2_SEC_LEVELS, ABL2_EV[task], "validation", task, "log_loss", CONST_NAME, "B", cr["log_loss"], np.nan, np.nan, "abl2_const",
+            f"task={task} -> log_loss", note=f"training base-rate constant ({cr['train_base_rate']:.4f}); validation base rate {cr['validation_base_rate']:.4f}",
+            n=n_val[task], cohort=f"sample B validation clumps, cell {cell} buffer {buf}, labels {labv}", role="constant_baseline")
+    # ---- 5: reproduction gate
+    for task in ABL2_TASKS:
+        for fam, mid, _ in ABL2_MODELS:
+            gr = one(gate, task=task, model=mid)
+            rg = [x for x in rec["gate"] if x["task"] == task and x["model"] == mid]
+            check(len(rg) == 1 and close(rg[0]["abs_diff"], gr["abs_diff"], 1e-12) and bool(gr["passed"]) and gr["status"] == "reproduced",
+                  f"ablation {task} {fam}: reproduction gate passed and run_record.json abs_diff equals reproduction_gate.csv", f"{gr['abs_diff']:.3e} (tolerance {gr['tolerance']})")
+            extra = (f"; selected C {gr['selected_C']:.4g} vs round-3 C {gr['round3_selected_C']:.4g} (pinned inner-CV folds)" if mid == "linear_l2_missing_ind" else "")
+            add(rows, ABL2_SEC_GATE, ABL2_EV[task], "validation", task, "reproduction_abs_diff_log_loss", fam, "B", gr["abs_diff"], np.nan, np.nan, "abl2_gate",
+                f"task={task},model={mid} -> abs_diff", note=f"reproduction gate vs round 3 (3-seed mean log loss): status {gr['status']}, tolerance {gr['tolerance']}, "
+                f"same library versions: {gr['matched_environment']}, hard stop: {gr['hard_stop']}{extra}", n=n_val[task],
+                cohort=f"sample B validation clumps, cell {cell} buffer {buf}, labels {labv}", role="gate")
+    # ---- 6: group-only sets and 70 micron controls (descriptive only)
+    only_sets = [(f"only_group_{g}", "group_only", f"keep only {GROUP_LABEL[g]} (the other three groups removed)") for g in groups]
+    ctrl_sets = [("det70_only", "control_70um", "70 micron control: one 0/1 column, 'f70_1kpc is not missing', and nothing else"),
+                 ("full_minus_G3_plus_det70", "control_70um", "70 micron control: the 14 features with the two G3 columns replaced by the 0/1 detection column")]
+    for task in ABL2_TASKS:
+        for fs, kind, what in only_sets + ctrl_sets:
+            for fam, mid, _ in ABL2_MODELS:
+                add_delta(ABL2_SEC_ONLY, task, fam, mid, fs, kind, what,
+                          "descriptive only (no verdict is derived from group-only sets or 70 micron controls)")
+    return n_val, n_blocks
+
+
+# --------------------------------------------------------------------------------------------------------------
 # Cross-checks against the written review tables
 # --------------------------------------------------------------------------------------------------------------
 def _num(s):
@@ -886,6 +1082,9 @@ def dot_panel(ax, items, models, const, xlabel, title):
     ax.set_title(title, loc="left")
 
 
+FIG_PAGES = 6  # figure pages before the tables
+
+
 def page1(df, date, total):
     fig = plt.figure(figsize=(14, 9))
     titles(fig, "Headline test results: three tasks, two sets of test clumps",
@@ -940,7 +1139,7 @@ def page1(df, date, total):
     fig.text(0.012, 0.034, "Round-1 trees use the frozen week-9 settings chosen by macro-F1 (presence: original LightGBM and fully grown forest, hence LightGBM's high log loss); rounds 2+3 use the log-loss-optimal settings.",
              fontsize=7.8, color=MUTED, ha="left", va="center")
     fig.text(0.012, 0.050, "The two rows are different clumps with different base rates: compare models within a row, never across rows. "
-                           "Sample A (almost the same clumps as B) is in the tables on pages 5 onward.",
+                           f"Sample A (almost the same clumps as B) is in the tables on pages {FIG_PAGES + 1} onward.",
              fontsize=7.8, color=MUTED, ha="left", va="center")
     footer(fig, date, 1, total)
     return fig
@@ -1243,7 +1442,7 @@ def page4(df, date, total):
         "(with few validation clumps this means not detected, not shown to be useless).",
         f"Reproduction gate against the round-2 models passed for both (|ΔRMSE| {gl.loc['LightGBM', 'value']:.1e} LightGBM, {gl.loc['Random forest', 'value']:.1e} random forest). "
         "Statistic: 3-seed mean of the validation RMSE of predictions clipped to [1, 2].",
-        "The presence and binary-class catalogue ablation (Runs/2026-12-09_catalogue_ablation_colab) is pending: no results are shown here.",
+        "The presence and binary-class catalogue ablation (Runs/2026-12-09_catalogue_ablation_colab) is on pages 5 and 6.",
     ]
     for i, t in enumerate(notes):
         fig.text(0.012, 0.16 - 0.028 * i, t, fontsize=8, color=MUTED, ha="left", va="center")
@@ -1253,6 +1452,201 @@ def page4(df, date, total):
 
 def GROUPLAB(grp):
     return GROUP_LABEL[grp]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Pages 5 and 6: catalogue ablation, presence and binary class (validation only)
+# --------------------------------------------------------------------------------------------------------------
+ABL2_OFFS = [("LightGBM", 0.26), ("Linear (logistic / L2)", 0.0), ("Random forest", -0.26)]
+NOTE_WRAP = 238
+
+
+def abl2_frame(df, section):
+    d = df[df["section"] == section].copy()
+    d["fset"] = d["source_key"].str.extract(r"feature_set=([^,]+),")[0]
+    return d
+
+
+def abl2_scope(d):
+    """clumps and sky blocks per task and the scope string, read back from the CSV rows."""
+    nn, nb = {}, {}
+    for t in ("presence", "binary_class"):
+        q = d[(d["task"] == t) & (d["metric"] == "delta_log_loss")]
+        nn[t] = int(q["n_rows"].iloc[0])
+        nb[t] = int(re.search(r"\((\d+) blocks", q.iloc[0]["note"]).group(1))
+    m = re.search(r"sample (\w) validation clumps, cell (\w) buffer (\d+), labels (v[0-9.]+)", d[d["metric"] == "delta_log_loss"].iloc[0]["cohort"])
+    return nn, nb, m.groups()
+
+
+def abl2_panel(ax, sub, fsets, ypos, ylim, xlabel, title, xpad):
+    sub = sub[sub["metric"] == "delta_log_loss"]
+    lo, hi = xlims(list(sub["ci_lo"]) + list(sub["ci_hi"]) + [0.0], 0.04)
+    xr = hi - lo
+    ax.set_xlim(lo, hi + xr * xpad)
+    ax.set_ylim(*ylim)
+    clean_axes(ax)
+    ax.axvline(0, color=INK, lw=1.0, zorder=2)
+    for fs, y in zip(fsets, ypos):
+        for fam, off in ABL2_OFFS:
+            r = sub[(sub["model"] == fam) & (sub["fset"] == fs)]
+            assert len(r) == 1, (fam, fs, len(r))
+            r = r.iloc[0]
+            col, mk = fam_style(fam)
+            draw_interval(ax, y + off, r["value"], r["ci_lo"], r["ci_hi"], col, mk, filled=(fam != "Random forest"), ms=6.3, lw=1.8)
+            if not (r["ci_lo"] < 0 < r["ci_hi"]):
+                # label to the right of the interval; an interval wholly below zero is labelled just right of the zero line
+                ax.text(max(r["ci_hi"], 0.0) + xr * 0.012, y + off, f"{r['value']:+.4f}", fontsize=7.2, color=INK, va="center", ha="left", fontweight="bold")
+    ax.set_xlabel(xlabel)
+    ax.set_title(title, loc="left")
+    return lo, hi
+
+
+def abl2_legend(fig, y):
+    rf = fam_style("Random forest")[0]
+    h = [Line2D([0], [0], marker="o", color=fam_style("LightGBM")[0], lw=2, ms=7, label="LightGBM"),
+         Line2D([0], [0], marker="o", color=fam_style("Linear (logistic / L2)")[0], lw=2, ms=7, label="Linear (logistic / L2)"),
+         Line2D([0], [0], marker="o", color=rf, lw=2, ms=7, mfc="white", mec=rf, mew=1.4, label="Random forest (hollow: descriptive only, not a decision model)"),
+         Line2D([0], [0], color=INK, lw=1.0, label="zero (no difference)")]
+    fig.legend(handles=h, loc="lower left", bbox_to_anchor=(0.012, y), ncol=4, frameon=False, fontsize=8.3, columnspacing=1.8)
+
+
+def write_notes(fig, notes, y0, dy):
+    y = y0
+    for t in notes:
+        for k, ln in enumerate(textwrap.wrap(t, NOTE_WRAP)):
+            fig.text(0.012 if k == 0 else 0.019, y, ln, fontsize=7.8, color=MUTED, ha="left", va="center")
+            y -= dy
+    return y
+
+
+def page5(df, date, total):
+    fig = plt.figure(figsize=(14, 9))
+    d = abl2_frame(df, ABL2_SEC_LOGO)
+    nn, nb, (S, cell, buf, labv) = abl2_scope(d)
+    titles(fig, "Catalogue feature ablation, presence and binary class (validation only, not test)",
+           f"Validation split, sample {S}, cell {cell} buffer {buf}, labels {labv}, round-3 models at fixed settings (LightGBM, L2 linear, random forest). "
+           "Post-test work; optimistic.")
+    fig.text(0.012, 0.913, f"Presence: {fmt_n(nn['presence'])} validation clumps in {nb['presence']} sky blocks (pre-registered verdict).  "
+                           f"Binary class: {fmt_n(nn['binary_class'])} clumps in {nb['binary_class']} sky blocks (descriptive only).",
+             fontsize=9.5, color=MUTED, ha="left", va="center")
+    vd = d[d["metric"] == "verdict"]
+    groups = list(vd["source_key"].str.extract(r"group=([^ ]+)")[0])
+    n = len(groups)
+    fsets = [f"drop_group_{g}" for g in groups]
+    ypos = [n - 1 - i for i in range(n)]
+    ylim = (-0.6, n - 0.4)
+    gs = fig.add_gridspec(1, 2, left=0.2, right=0.975, top=0.84, bottom=0.345, wspace=0.12)
+    # left: presence
+    ax = fig.add_subplot(gs[0, 0])
+    lo, hi = abl2_panel(ax, d[d["task"] == "presence"], fsets, ypos, ylim,
+                        "Δ log loss when the group is removed  (positive: worse without it)", "Presence (primary): pre-registered verdict", 0.50)
+    for gi, grp in enumerate(groups):
+        y = ypos[gi]
+        v = vd[vd["source_key"].str.contains(f"group={grp} ")].iloc[0]["note"]
+        txt = "important" if v == "important" else ("removal improves" if v == "removal_improves" else "not detected")
+        ax.text(0.985, y, txt, transform=ax.get_yaxis_transform(), fontsize=9, color=INK, va="center", ha="right", fontweight="bold" if v == "important" else "normal")
+        if gi < n - 1:
+            ax.axhline(y - 0.5, color=GRID, lw=0.8)
+    ax.text(0.985, n - 0.45, "verdict", transform=ax.get_yaxis_transform(), fontsize=8, color=MUTED, ha="right", va="bottom")
+    ylabels = []
+    for grp in groups:
+        feats = vd[vd["source_key"].str.contains(f"group={grp} ")].iloc[0]["cohort"].split(": ", 1)
+        ylabels.append(f"{feats[0]}\n" + "\n".join(textwrap.wrap(feats[1], 34)))
+    ax.set_yticks(ypos)
+    ax.set_yticklabels(ylabels, fontsize=8.3)
+    # right: binary class
+    ax2 = fig.add_subplot(gs[0, 1])
+    abl2_panel(ax2, d[d["task"] == "binary_class"], fsets, ypos, ylim,
+               "Δ log loss when the group is removed  (positive: worse without it)", "Binary class: descriptive only, no verdict", 0.12)
+    for gi in range(n - 1):
+        ax2.axhline(ypos[gi] - 0.5, color=GRID, lw=0.8)
+    ax2.set_yticks(ypos)
+    ax2.set_yticklabels([g.split("_")[0] for g in groups], fontsize=8.3, color=MUTED)
+    abl2_legend(fig, 0.262)
+    # notes
+    lv = df[df["section"] == ABL2_SEC_LEVELS]
+    gt = df[df["section"] == ABL2_SEC_GATE]
+
+    def lvl(task, fam):
+        return lv[(lv["task"] == task) & (lv["model"] == fam) & (lv["role"] == "full_model")].iloc[0]["value"]
+
+    def cst(task):
+        return lv[(lv["task"] == task) & (lv["role"] == "constant_baseline")].iloc[0]["value"]
+
+    def gab(task, fam):
+        return gt[(gt["task"] == task) & (gt["model"] == fam)].iloc[0]
+
+    fams = [m[0] for m in ABL2_MODELS]
+    lev = "; ".join(f"{t_lab} " + ", ".join(f"{lvl(t, f):.4f}" for f in fams) + f" (constant {cst(t):.4f})" for t, t_lab in (("presence", "presence"), ("binary_class", "binary class")))
+    tol = {f: re.search(r"tolerance ([0-9.e+-]+)", gab("presence", f)["note"]).group(1) for f in fams}
+    ok = all(re.search(r"status reproduced", gab(t, f)["note"]) for t in ("presence", "binary_class") for f in fams)
+    gtxt = "; ".join(f"{t_lab} " + ", ".join(f"{gab(t, f)['value']:.1e}" for f in fams) for t, t_lab in (("presence", "presence"), ("binary_class", "binary class")))
+    notes = [
+        "Δ = validation log loss with the group removed minus the full 14-feature model (3-seed mean, the same fixed round-3 settings for every set); positive = worse without the group. "
+        "Interval: 0.5° sky-block paired bootstrap, 95%, 2,000 draws, finite validation sample only. Bold number: the interval excludes zero. The two panels have separate x scales. "
+        "Filled markers: the two decision models of the presence rule; hollow: random forest.",
+        "Rule (pre-registered, presence only): a group is 'important' only if the sky-block interval of Δ log loss lies above zero for BOTH decision models (LightGBM and linear); "
+        "otherwise 'not detected' ('removal improves' would need the interval below zero for both). Random forest and every binary-class result are descriptive only: no verdict.",
+        f"Full 14-feature log loss (LightGBM, linear, random forest): {lev}.",
+        f"Reproduction gate (full set against round 3, |Δ log loss| of the 3-seed mean; tolerances {tol['LightGBM']}, {tol['Linear (logistic / L2)']}, {tol['Random forest']}) "
+        f"for LightGBM, linear, random forest: {gtxt}; {'all six passed' if ok else 'NOT all passed'}.",
+        f"The 70 µm controls (det70 only, full minus G3 plus det70) and the group-only sets are on page 6; every plotted value is a row of results_overview.csv, in the tables from page {FIG_PAGES + 1}.",
+    ]
+    write_notes(fig, notes, 0.232, 0.0205)
+    footer(fig, date, 5, total)
+    return fig
+
+
+def page6(df, date, total):
+    fig = plt.figure(figsize=(14, 9))
+    d = abl2_frame(df, ABL2_SEC_ONLY)
+    nn, nb, (S, cell, buf, labv) = abl2_scope(d)
+    titles(fig, "Catalogue feature ablation: group-only sets and 70 µm controls (validation only, not test)",
+           f"Validation split, sample {S}, cell {cell} buffer {buf}, labels {labv}, round-3 models at fixed settings. Change in log loss against the full 14-feature model: "
+           "positive = worse than the full model. Descriptive only.")
+    fig.text(0.012, 0.913, f"Presence: {fmt_n(nn['presence'])} validation clumps in {nb['presence']} sky blocks.  "
+                           f"Binary class: {fmt_n(nn['binary_class'])} clumps in {nb['binary_class']} sky blocks.  Post-test work; optimistic.",
+             fontsize=9.5, color=MUTED, ha="left", va="center")
+    ab = df[df["section"] == ABL2_SEC_LOGO]
+    vd = ab[ab["metric"] == "verdict"]
+    groups = list(vd["source_key"].str.extract(r"group=([^ ]+)")[0])
+    feats = {g: vd[vd["source_key"].str.contains(f"group={g} ")].iloc[0]["cohort"].split(": ", 1)[1] for g in groups}
+    only = [f"only_group_{g}" for g in groups]
+    ctrl = ABL2_CONTROLS
+    ypos = [8.0 - i for i in range(len(only))] + [3.3 - i for i in range(len(ctrl))]
+    fsets = only + ctrl
+    ylim = (1.75, 9.2)
+    gs = fig.add_gridspec(1, 2, left=0.2, right=0.975, top=0.84, bottom=0.345, wspace=0.12)
+    ax = fig.add_subplot(gs[0, 0])
+    abl2_panel(ax, d[d["task"] == "presence"], fsets, ypos, ylim, "Δ log loss vs the full 14-feature model  (positive: worse than full)",
+               "Presence", 0.17)
+    ax2 = fig.add_subplot(gs[0, 1])
+    abl2_panel(ax2, d[d["task"] == "binary_class"], fsets, ypos, ylim, "Δ log loss vs the full 14-feature model  (positive: worse than full)",
+               "Binary class", 0.17)
+    for a in (ax, ax2):
+        a.axhline(4.5, color=SPINE, lw=0.9)
+        for y in ypos[:3] + [ypos[4]]:
+            a.axhline(y - 0.5, color=GRID, lw=0.8)
+        a.text(0.992, 8.78, "Group only: one group kept, the other three removed", transform=a.get_yaxis_transform(), fontsize=8, color=MUTED, ha="right", va="center", style="italic")
+        a.text(0.992, 4.27, "70 µm controls", transform=a.get_yaxis_transform(), fontsize=8, color=MUTED, ha="right", va="center", style="italic")
+    labels = [f"{GROUP_LABEL[g]} only\n" + "\n".join(textwrap.wrap(feats[g], 34)) for g in groups]
+    labels += ["det70 only\n0/1 column: 70 µm flux present", "Full − G3 + det70\nG3 columns replaced by the flag"]
+    ax.set_yticks(ypos)
+    ax.set_yticklabels(labels, fontsize=8.3)
+    ax2.set_yticks(ypos)
+    ax2.set_yticklabels(["G1 only", "G2 only", "G3 only", "G4 only", "det70 only", "full − G3\n+ det70"], fontsize=7.8, color=MUTED)
+    abl2_legend(fig, 0.262)
+    notes = [
+        "Δ = validation log loss of the set minus the full 14-feature model (3-seed mean); positive = worse than the full 14-feature model. Interval: 0.5° sky-block paired bootstrap, 95%, "
+        "2,000 draws, finite validation sample only. Bold number: the interval excludes zero. The two panels have separate x scales.",
+        "Group-only sets keep one group and remove the other three. det70 only: a single 0/1 column, 'f70_1kpc is not missing' (the 70 µm detection flag). "
+        "Full − G3 + det70: the 14 features with the two G3 columns (f70_1kpc, color_70_250) replaced by that flag.",
+        "Every row on this page is descriptive only: no verdict is derived from group-only sets, from the 70 µm controls, from the random forest or from binary class. "
+        "The full-model log-loss levels and the reproduction gate are on page 5.",
+    ]
+    write_notes(fig, notes, 0.232, 0.0205)
+    footer(fig, date, 6, total)
+    return fig
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -1285,6 +1679,10 @@ def build_table_lines(df):
         "4_ablation_mean_class": "Page 4: ablation, ΔRMSE and verdict",
         "4_ablation_mean_class_rmse_levels": "Page 4: ablation, RMSE levels",
         "4_ablation_mean_class_gate": "Page 4: reproduction gate",
+        ABL2_SEC_LOGO: "Page 5: ablation, presence and binary class, Δlog loss and verdict",
+        ABL2_SEC_LEVELS: "Page 5: ablation, full-model log loss and constant",
+        ABL2_SEC_GATE: "Page 5: reproduction gate",
+        ABL2_SEC_ONLY: "Page 6: group-only sets and 70 µm controls, Δlog loss vs full",
     }
     for sec, sname in secnames.items():
         d = df[df["section"] == sec]
@@ -1297,6 +1695,8 @@ def build_table_lines(df):
                 paired = r["role"] == "paired_diff" or r["metric"].startswith("delta")
                 ci = f"[{fmt_val(r['ci_lo'], paired)}, {fmt_val(r['ci_hi'], paired)}]" if isnum(r["ci_lo"]) else ""
                 val = fmt_val(r["value"], paired)
+                if sec.startswith("5_") and r["role"] == "gate":
+                    val = f"{r['value']:+.1e}"  # gate differences are tiny: always scientific, as the page-4 gate rows are
                 model = r["model"]
                 if r["metric"] == "verdict":
                     val, model = "", f"{r['cohort'].split(':')[0]}: {r['note']}"
@@ -1305,6 +1705,10 @@ def build_table_lines(df):
                 if sec.startswith("4_"):
                     gk = [k for k in GROUP_LABEL if k in r["source_key"]]
                     shown = GROUP_LABEL[gk[0]] if gk else ("full 14-feature model" if "feature_set=full" in r["source_key"] else "")
+                if sec.startswith(("5_", "6_")):
+                    fsm = re.search(r"feature_set=([^,]+),", r["source_key"])
+                    gk = [k for k in GROUP_LABEL if k in r["source_key"]]
+                    shown = fset_label(fsm.group(1)) if fsm else (GROUP_LABEL[gk[0]] if gk else "")
                 lines.append(("r", model, str(r["sample"]), shown[:42],
                               fmt_n(r["n_rows"]) if isnum(r["n_rows"]) else "", val, ci, r["role"]))
     return lines
@@ -1331,10 +1735,10 @@ def paginate(lines, per_page):
 
 def table_page(lines, date, page, total, tpage, tpages, required_pages):
     fig = plt.figure(figsize=(14, 9))
-    which = "pages 1 and 2" if tpage <= required_pages else "pages 3 and 4 (extra)"
+    which = "pages 1 and 2" if tpage <= required_pages else f"pages 3 to {FIG_PAGES} (extra)"
     sub = ("Every row of results_overview.csv behind the figures, plus ROC AUC and average precision where the metric files carry them. "
            "Validation rows are optimistic." if tpage <= required_pages else
-           "Rows of results_overview.csv behind pages 3 and 4. Validation only, not test; optimistic (settings chosen on these clumps).")
+           f"Rows of results_overview.csv behind pages 3 to {FIG_PAGES}. Validation only, not test; optimistic (settings chosen on these clumps).")
     titles(fig, f"Tables for {which}  ({tpage} of {tpages})", sub)
     ax = fig.add_axes([0.012, 0.045, 0.976, 0.855])
     ax.set_axis_off()
@@ -1384,6 +1788,7 @@ def main():
     collect_paired(rows, mbm, boot)
     collect_week11(rows)
     collect_ablation(rows)
+    collect_ablation2(rows)
 
     df0 = pd.DataFrame(rows, columns=COLUMNS)
     df0.to_csv(CSV_PATH, index=False, float_format="%.10g")
@@ -1402,6 +1807,9 @@ def main():
     assert n_b == 6 + 6 + 5 + 3 and n_a == n_b, f"rounds 2+3 rows: {n_b} / {n_a}"
     assert (df["section"] == "2_paired_test").sum() == 18 and (df["section"] == "2_paired_c3_validation").sum() == 8
     assert (df["section"] == "4_ablation_mean_class").sum() == 12  # 4 groups x (2 models + verdict)
+    assert (df["section"] == ABL2_SEC_LOGO).sum() == 2 * 4 * 3 + 4  # 2 tasks x 4 groups x 3 models + 4 presence verdicts
+    assert (df["section"] == ABL2_SEC_LEVELS).sum() == 2 * (3 + 1) and (df["section"] == ABL2_SEC_GATE).sum() == 2 * 3
+    assert (df["section"] == ABL2_SEC_ONLY).sum() == 2 * (4 + 2) * 3  # 2 tasks x (4 group-only + 2 controls) x 3 models
 
     # ---------------- figures ----------------
     style()
@@ -1411,10 +1819,12 @@ def main():
     pages_req = paginate(table_lines[:idx_split], TABLE_ROWS_PER_PAGE)
     pages_extra = paginate(table_lines[idx_split:], TABLE_ROWS_PER_PAGE)
     tpages = len(pages_req) + len(pages_extra)
-    total = 4 + tpages
-    figs = [page1(df, args.date, total), page2(df, args.date, total), page3(df, args.date, total), page4(df, args.date, total)]
+    total = FIG_PAGES + tpages
+    figs = [page1(df, args.date, total), page2(df, args.date, total), page3(df, args.date, total), page4(df, args.date, total),
+            page5(df, args.date, total), page6(df, args.date, total)]
+    assert len(figs) == FIG_PAGES
     for i, pg in enumerate(pages_req + pages_extra, start=1):
-        figs.append(table_page(pg, args.date, 4 + i, total, i, tpages, len(pages_req)))
+        figs.append(table_page(pg, args.date, FIG_PAGES + i, total, i, tpages, len(pages_req)))
     with PdfPages(PDF_PATH, metadata={"Title": "Astro x AI: results overview of the trained models", "Subject": "built by build_overview.py"}) as pdf:
         for i, fig in enumerate(figs, start=1):
             pdf.savefig(fig)

@@ -1,0 +1,753 @@
+{
+ "bootstrap": {
+  "aggregations": [
+   "seed42",
+   "mean3"
+  ],
+  "base_seed": 20261209,
+  "interval": "percentile 2.5 / 97.5 of the finite replicates",
+  "interval_excludes_variability_of_training_set": true,
+  "level": 0.95,
+  "n_boot": 2000,
+  "pairing": "one weight matrix per (task, scheme), shared by all feature sets and models; Delta = set - full formed replicate by replicate",
+  "schemes": {
+   "block": {
+    "block_deg": 0.5,
+    "grouping": "0.5 x 0.5 degree sky blocks of the validation clumps",
+    "role": "primary"
+   },
+   "component": {
+    "grouping": "component ids (shared-entity components)",
+    "role": "secondary"
+   }
+  },
+  "seed_formula": "base_seed + 1000 * task_index + 100 * scheme_index; task_index presence 0, binary_class 1; scheme_index block 0, component 1",
+  "statistics": [
+   "log_loss",
+   "average_precision",
+   "roc_auc"
+  ],
+  "weight_generator": "numpy default_rng(seed).multinomial(K, uniform, n_boot), K = number of groups (copy of v2_lib.group_bootstrap_counts)"
+ },
+ "compute": {
+  "device": "cpu only (never CUDA / GPU, whatever the Colab runtime offers)",
+  "lightgbm_deterministic": true,
+  "lightgbm_device_type": "cpu",
+  "lightgbm_force_col_wise": true,
+  "lightgbm_version_pin": "on Colab, if the installed LightGBM is not 4.6.0 the notebook installs lightgbm==4.6.0 before LightGBM is first imported in the session (restart the runtime if it was already imported) and records the version in use; if the install fails it continues with the installed version and the unmatched tolerance",
+  "n_jobs": "usable CPU count of the runtime (affinity-aware), recorded in run_record.json; round 3 used 4",
+  "reason": "round 3 found CUDA LightGBM not bit-reproducible (up to 0.124 in a probability across identical seed-42 fits)"
+ },
+ "cv_folds": {
+  "columns": [
+   "clump_id",
+   "cv_fold"
+  ],
+  "computed_in": {
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "scikit-learn": "1.3.0",
+   "scipy": "1.11.4"
+  },
+  "files": [
+   "data/presence_train_cv_folds.csv",
+   "data/binary_class_train_cv_folds.csv"
+  ],
+  "fold_depends_on": "the groups only (not X, not y, not the row order)",
+  "lookup": "by clump_id; a train row without a fold is an error; no fallback to GroupKFold; row subsets (compatibility check) use the folds of their own rows",
+  "method": "sklearn.model_selection.GroupKFold(n_splits=5).split(X, y, groups) exactly as tfc_linear.fit_linear calls it: X = the 14-column frame of the TRAIN rows in file order, y = int labels, groups = `component` read as str (as abl_pipeline.load_inputs reads it); fold f = the test set of the f-th split; computed once in the matched round-3 library environment",
+  "n_splits": 5,
+  "pinned": true,
+  "revision": 4
+ },
+ "date": "2026-12-09",
+ "decision_rule": {
+  "block_deg": 0.5,
+  "candidates": [
+   "drop_group_G1_sed_bulk",
+   "drop_group_G2_luminosity",
+   "drop_group_G3_70um",
+   "drop_group_G4_cold_dust"
+  ],
+  "delta": "log loss of drop_group_<G> minus log loss of full (positive = removing the group hurts)",
+  "descriptive_only": [
+   "leave-one-feature-out",
+   "group-only sets",
+   "70 micron controls",
+   "permutation importance",
+   "random forest rows",
+   "all binary_class results"
+  ],
+  "important": "the block-scheme interval lies above 0 (lo > 0) for BOTH models",
+  "level": 0.95,
+  "metric": "log_loss",
+  "models": [
+   "lgbm_logloss_optimal",
+   "linear_l2_missing_ind"
+  ],
+  "not_evaluated": "a decision model was not run",
+  "not_important": "every other outcome",
+  "partition": "validation",
+  "primary_scheme": "block",
+  "removal_improves": "the block-scheme interval lies below 0 (hi < 0) for BOTH models",
+  "secondary_scheme": "component (reported, not in the verdict)",
+  "statistic": "mean3 (equals seed42 for the two seed-invariant decision models; asserted at run time for every feature set and both tasks, outcome recorded in run_record.json and reported in results.md)",
+  "task": "presence"
+ },
+ "det70_definition": "1.0 if f70_1kpc is observed (finite), else 0.0; built from the raw f70_1kpc column of each row",
+ "feature_set_count_note": "the task brief says 26; its own enumeration (1 + 4 + 4 + 14 + 2) is 25; no set was invented",
+ "feature_sets": {
+  "det70_only": {
+   "columns": [
+    "det70"
+   ],
+   "kind": "control_70um"
+  },
+  "drop_feat_color_250_350": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_color_70_250": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f160_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f250_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f350_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f500_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f70_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_l_bol": {
+   "columns": [
+    "mass",
+    "temp",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_l_bol_over_mass": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_lratio": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_mass": {
+   "columns": [
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_surf_dens": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_t_bol": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_temp": {
+   "columns": [
+    "mass",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_group_G1_sed_bulk": {
+   "columns": [
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G2_luminosity": {
+   "columns": [
+    "mass",
+    "temp",
+    "surf_dens",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G3_70um": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G4_cold_dust": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "color_70_250"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "full": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "full"
+  },
+  "full_minus_G3_plus_det70": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350",
+    "det70"
+   ],
+   "kind": "control_70um"
+  },
+  "only_group_G1_sed_bulk": {
+   "columns": [
+    "mass",
+    "temp",
+    "surf_dens"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G2_luminosity": {
+   "columns": [
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G3_70um": {
+   "columns": [
+    "f70_1kpc",
+    "color_70_250"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G4_cold_dust": {
+   "columns": [
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "group_only"
+  }
+ },
+ "groups": {
+  "G1_sed_bulk": [
+   "mass",
+   "temp",
+   "surf_dens"
+  ],
+  "G2_luminosity": [
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "l_bol_over_mass"
+  ],
+  "G3_70um": [
+   "f70_1kpc",
+   "color_70_250"
+  ],
+  "G4_cold_dust": [
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_250_350"
+  ]
+ },
+ "main_seed": 42,
+ "metrics": {
+  "average_precision": "scikit-learn",
+  "hard_label_rule": "p > 0.5 strict",
+  "log_loss": "clip [1e-15, 1-1e-15], primary",
+  "roc_auc": "scikit-learn"
+ },
+ "model_hyperparameters": {
+  "lgbm_logloss_optimal": {
+   "deterministic": true,
+   "device_type": "cpu",
+   "force_col_wise": true,
+   "learning_rate": 0.03,
+   "min_child_samples": 50,
+   "n_estimators": 100,
+   "n_jobs": "os cpu count of the runtime, recorded",
+   "num_leaves": 7,
+   "objective": "binary",
+   "random_state": "seed",
+   "verbosity": -1
+  },
+  "linear_l2_missing_ind": {
+   "C_grid": "logspace(-3, 2, 11)",
+   "C_selection": "5-fold group cross-validation on train rows (groups = component) with the folds pinned to the round-3 GroupKFold split (cv_folds), minimising log loss; ties by smaller C",
+   "max_iter": 5000,
+   "penalty": "l2",
+   "preprocessing": "inf to NaN, was-missing indicators, signed log1p of the positive columns, train median, train standardise",
+   "solver": "lbfgs"
+  },
+  "rf_logloss_optimal": {
+   "imputation": "train median (frozen fit_model)",
+   "min_samples_leaf": 15,
+   "n_estimators": 100,
+   "random_state": "seed"
+  }
+ },
+ "models": {
+  "lgbm_logloss_optimal": {
+   "family": "lightgbm",
+   "seeded": true,
+   "setting": "shallow"
+  },
+  "linear_l2_missing_ind": {
+   "family": "logistic_l2",
+   "seeded": false,
+   "setting": "cv_c_on_train"
+  },
+  "rf_logloss_optimal": {
+   "family": "random_forest",
+   "seeded": true,
+   "setting": "leaf15"
+  }
+ },
+ "n_feature_sets": 25,
+ "no_retuning_per_feature_set": true,
+ "permutation_importance": {
+  "descriptive_only": true,
+  "fit": "full feature set, seed 42, train rows",
+  "models": [
+   "lgbm_logloss_optimal",
+   "linear_l2_missing_ind",
+   "rf_logloss_optimal"
+  ],
+  "permutation": "rows permuted jointly within a unit (one row permutation applied to all columns of the unit)",
+  "repeats": 20,
+  "scored_on": "validation",
+  "seed": "numpy default_rng([20261209, task_index, model_index, unit_index]); model_index in the order of `models`, unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order); one generator per unit, its 20 row permutations drawn in sequence",
+  "statistic": "increase in validation log loss over the unpermuted model (mean and sd over repeats)",
+  "units": [
+   "the four groups",
+   "each of the 14 single features"
+  ]
+ },
+ "plan_md_sha256": "8bd82be5a348741b4b59584331108916c103272b5734756c67cb25e2ffeb5cf4",
+ "plan_version": "1.0",
+ "reproduction_gate": {
+  "determinism_check": "two identical full-set LightGBM fits (seed 42, both tasks) must give bit-identical probabilities",
+  "hard_stop_models": [
+   "lgbm_logloss_optimal",
+   "linear_l2_missing_ind"
+  ],
+  "matched_environment": {
+   "lgbm_logloss_optimal": {
+    "lightgbm": "4.6.0"
+   },
+   "linear_l2_missing_ind": {
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.3.0",
+    "scipy": "1.11.4"
+   },
+   "rf_logloss_optimal": {
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.3.0",
+    "scipy": "1.11.4"
+   }
+  },
+  "on_failure": "decision model (either task) or determinism check: stop the run with a clear message, no ablation result is produced; random forest: loud warning, every forest row of every table and of results.md is flagged 'not reproduced in this environment' (revision 3)",
+  "reference": {
+   "binary_class": {
+    "lgbm_logloss_optimal": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.5615314993,
+     "log_loss_seed42": 0.5615314993,
+     "round3_comparator_row": "lgbm_frozen"
+    },
+    "linear_l2_missing_ind": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.5628225435,
+     "log_loss_seed42": 0.5628225435,
+     "round3_comparator_row": "linear_l2_missing_ind"
+    },
+    "rf_logloss_optimal": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.5656422846,
+     "log_loss_seed42": 0.5677332706,
+     "round3_comparator_row": "rf_frozen"
+    }
+   },
+   "presence": {
+    "lgbm_logloss_optimal": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.4889550056,
+     "log_loss_seed42": 0.4889550056,
+     "round3_comparator_row": "lgbm_logloss_optimal"
+    },
+    "linear_l2_missing_ind": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.4903650608,
+     "log_loss_seed42": 0.4903650608,
+     "round3_comparator_row": "linear_l2_missing_ind"
+    },
+    "rf_logloss_optimal": {
+     "gated_statistic": "mean3",
+     "log_loss_mean3": 0.4903293304,
+     "log_loss_seed42": 0.4911468454,
+     "round3_comparator_row": "rf_logloss_optimal"
+    }
+   }
+  },
+  "reference_file": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/results_v3_2/aggregated_metrics.csv",
+  "statistic": "validation log loss of the full feature set, sample B",
+  "tolerance_abs": {
+   "lgbm_logloss_optimal": 0.001,
+   "linear_l2_missing_ind": 0.0005,
+   "rf_logloss_optimal": 0.003
+  },
+  "tolerance_abs_matched_environment": {
+   "lgbm_logloss_optimal": 1e-06,
+   "linear_l2_missing_ind": 0.0001,
+   "rf_logloss_optimal": 1e-06
+  },
+  "warn_only_models": [
+   "rf_logloss_optimal"
+  ]
+ },
+ "revisions": [
+  {
+   "change": "matched-environment gate tolerance of linear_l2_missing_ind 1e-6 -> 1e-4; linear fit and prediction run with BLAS/OpenMP thread pools pinned to 2 threads",
+   "date": "2026-12-09",
+   "reason": "the first real fit (full-set linear, presence) gave 0.490380 vs round 3 0.490365 in the same library environment; traced to the BLAS thread count (2 threads reproduce the saved round-3 predictions exactly)",
+   "results_seen_before_revision": "that single fit only; no ablation, bootstrap or permutation result existed",
+   "revision": 2,
+   "unchanged": "decision rule, feature sets, models, seeds, bootstrap, permutation"
+  },
+  {
+   "change": [
+    "reproduction gate hard-stops only for the decision models (lgbm_logloss_optimal, linear_l2_missing_ind; both tasks); a random-forest gate failure is a loud warning and the forest's rows are flagged 'not reproduced in this environment' in every table and in results.md; tolerances unchanged",
+    "on Colab the notebook installs lightgbm==4.6.0 (the round-3 version) before LightGBM is first imported when another version is installed, so that the matched-environment tolerance of LightGBM can apply; if the install fails it continues with the installed version and the unmatched tolerance",
+    "the run-time assertion that the seed-42 and 3-seed-mean statistics coincide for the two decision models (promised in the first version) is implemented; the measured outcome is recorded in run_record.json and reported in results.md",
+    "the notebook pins the expected SHA-256 of receipt.json and plan.json, purges stale modules before importing the code and asserts where they were imported from; build_inputs.py checks plan.json against the code's constants and against the numbers quoted in PLAN.md",
+    "the CPU determinism check covers both tasks (it was written for presence only)"
+   ],
+   "date": "2026-12-09",
+   "reason": "environment robustness (the forest is descriptive only and its reproduction depends on library details that differ between Colab runtimes) and verification requests from an independent verifier; independent of any ablation result",
+   "results_seen_before_revision": "the Mac local check (no LightGBM installed) had already produced complete linear and random-forest ablation, bootstrap and permutation results (200 fits, 2000 replicates) and this subagent had seen their leave-one-group-out numbers and reported them to the supervisor; LightGBM results have never been computed; the forest passed the gate on the Mac (matching library versions), so the gate-scope change was not motivated by any observed result",
+   "revision": 3,
+   "unchanged": "decision rule, feature sets, models, seeds, bootstrap settings, permutation settings, gate tolerances"
+  },
+  {
+   "change": [
+    "the inner 5-fold GroupKFold cross-validation by which the linear model chooses C is no longer re-derived at run time: its folds are computed once in the matched round-3 environment (scikit-learn 1.3.0, numpy 1.26.3) on the Mac, shipped in the input zip as data/{presence,binary_class}_train_cv_folds.csv (clump_id, cv_fold), listed and hashed in receipt.json, validated by load_inputs and looked up by clump_id (a train row without a fold is an error; no fallback to GroupKFold)",
+    "the linear fit (code/abl_linear.py) reproduces tfc_linear.fit_linear (same preprocessing, C_GRID, LogisticRegression settings, selection rule, final refit; the vendored tfc_*.py are not edited) and iterates over the pinned folds; bit-identical to fit_linear given the folds GroupKFold produces (tested on synthetic data); it serves all 25 feature sets, the permutation-importance refit and the compatibility check (a 900-row subset: folds of those rows by clump_id, all five folds must occur)",
+    "a linear gate failure message names the selected C and the round-3 C"
+   ],
+   "date": "2026-12-09",
+   "reason": "the first Colab run stopped at the reproduction gate: binary_class/linear_l2_missing_ind full-set validation log loss 0.563914 vs round 3 0.562823 (|diff| 1.09e-03 > tolerance 5e-04); LightGBM and the presence linear model passed. On the binary-class full set C = 0.1 (round 3) and C = 0.0316 are nearly tied in the inner CV (about 4e-4 apart) and GroupKFold's assignment of equal-sized groups depends on the tie-break of np.unique / np.argsort (label order, numpy / scikit-learn version, plausibly the CPU). On the Mac, component read as str gives C = 0.1 and 0.562823, read as int gives other folds, C = 0.0316 and 0.563909 (about the Colab value)",
+   "results_seen_before_revision": "only the Colab gate failure message above (the run stopped at the gate; no Colab ablation fit ran); the earlier Mac local check (revision 3 disclosure) is unaffected: it used the folds GroupKFold gives on the Mac, which are the pinned folds",
+   "revision": 4,
+   "unchanged": "every gate tolerance, gate scope, decision rule, feature sets, models, hyper-parameters, C grid, seeds, bootstrap settings, permutation settings"
+  }
+ ],
+ "scope": {
+  "buffer_arcmin": 0,
+  "cell": "D",
+  "cohort_rows": {
+   "binary_class": {
+    "train": 2199,
+    "validation": 436
+   },
+   "presence": {
+    "train": 10302,
+    "validation": 1809
+   }
+  },
+  "descriptive_only_tasks": [
+   "binary_class"
+  ],
+  "fit_on": "train",
+  "label_version": "v3.2",
+  "partitions": [
+   "train",
+   "validation"
+  ],
+  "positions": {
+   "block_function": "v2_gate.sky_blocks (copied), 0.5 x 0.5 degrees, computed on the validation rows",
+   "columns": [
+    "pmw_glon_deg",
+    "pmw_glat_deg"
+   ],
+   "source": "Runs/2026-11-15_spatial_datasets_v1/outputs/{train,validation}_buffer_0arcmin.csv"
+  },
+  "primary_task": "presence",
+  "sample": "B",
+  "score_on": "validation",
+  "tasks": [
+   "presence",
+   "binary_class"
+  ]
+ },
+ "seeds": [
+  42,
+  17,
+  103
+ ],
+ "written_before_any_real_fit": true
+}

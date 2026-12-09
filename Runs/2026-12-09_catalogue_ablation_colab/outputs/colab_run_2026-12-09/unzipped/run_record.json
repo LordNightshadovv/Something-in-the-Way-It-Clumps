@@ -1,0 +1,344 @@
+{
+ "started": "2026-12-09 15:24:46 UTC",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "os_cpu_count": 2,
+  "n_jobs": 2,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.16.3",
+   "lightgbm": "4.6.0",
+   "matplotlib": "3.10.0",
+   "joblib": "1.6.0",
+   "threadpoolctl": "3.8.0"
+  },
+  "gpu": "no NVIDIA GPU visible (nvidia-smi not found)",
+  "lightgbm_device_type": "cpu"
+ },
+ "input_zip_sha256": "8a1bc5cfaed9108c564c7763a11341133d361fa0068039dab21b027ac5b81897",
+ "plan_sha256": "72a17e9d4b935897d2c38fe5312156ffd209af6b46cb79b4acf0e5451cb4acb4",
+ "plan_md_sha256": "8bd82be5a348741b4b59584331108916c103272b5734756c67cb25e2ffeb5cf4",
+ "receipt_sha256": "36d60a9bcc5a19aa572872f4dff277aefbbff7f861597b6bcd34f42d9a81168f",
+ "code_sha256": {
+  "code/maruccia_model_frozen.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "code/tfc_features.py": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+  "code/tfc_linear.py": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070",
+  "code/tfc_metrics.py": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669",
+  "code/tfc_preprocess.py": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913"
+ },
+ "expected_receipt_sha256": "36d60a9bcc5a19aa572872f4dff277aefbbff7f861597b6bcd34f42d9a81168f",
+ "expected_plan_json_sha256": "72a17e9d4b935897d2c38fe5312156ffd209af6b46cb79b4acf0e5451cb4acb4",
+ "code_modules": {
+  "_abl_frozen_model": "/content/work/inputs/code/maruccia_model_frozen.py",
+  "abl_boot": "/content/work/inputs/code/abl_boot.py",
+  "abl_features": "/content/work/inputs/code/abl_features.py",
+  "abl_linear": "/content/work/inputs/code/abl_linear.py",
+  "abl_models": "/content/work/inputs/code/abl_models.py",
+  "abl_pipeline": "/content/work/inputs/code/abl_pipeline.py",
+  "tfc_features": "/content/work/inputs/code/tfc_features.py",
+  "tfc_linear": "/content/work/inputs/code/tfc_linear.py",
+  "tfc_metrics": "/content/work/inputs/code/tfc_metrics.py",
+  "tfc_preprocess": "/content/work/inputs/code/tfc_preprocess.py"
+ },
+ "cv_folds": {
+  "pinned": true,
+  "n_splits": 5,
+  "made_with": {
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "python": "3.9.18",
+   "scikit-learn": "1.3.0",
+   "scipy": "1.11.4"
+  },
+  "this_environment_groupkfold_vs_pinned": {
+   "presence": {
+    "identical_fold_ids": false,
+    "same_partition_up_to_relabelling": false,
+    "rows_in_a_different_fold": 8984,
+    "pinned_fold_rows": [
+     2061,
+     2061,
+     2060,
+     2060,
+     2060
+    ]
+   },
+   "binary_class": {
+    "identical_fold_ids": false,
+    "same_partition_up_to_relabelling": false,
+    "rows_in_a_different_fold": 1761,
+    "pinned_fold_rows": [
+     440,
+     440,
+     440,
+     440,
+     439
+    ]
+   }
+  }
+ },
+ "lightgbm": {
+  "pin": "4.6.0",
+  "installed_before": "4.6.0",
+  "action": "none",
+  "installed_after": "4.6.0",
+  "in_use": "4.6.0"
+ },
+ "models_run": [
+  "lgbm_logloss_optimal",
+  "linear_l2_missing_ind",
+  "rf_logloss_optimal"
+ ],
+ "lightgbm_missing": false,
+ "smoke": false,
+ "n_boot": 2000,
+ "repeats": 20,
+ "cache_dir": "/content/work/cache/72a17e9d4b93_36d60a9bcc5a",
+ "timings_s": {
+  "gate_fits": 26.4,
+  "fits": 490.8,
+  "bootstrap": 158.0,
+  "permutation": 73.8,
+  "total": 753.4
+ },
+ "gate": [
+  {
+   "task": "presence",
+   "model": "lgbm_logloss_optimal",
+   "log_loss_mean3": 0.488955005612659,
+   "round3_mean3": 0.4889550056,
+   "diff": 1.265898497138096e-11,
+   "abs_diff": 1.265898497138096e-11,
+   "tolerance": 1e-06,
+   "matched_environment": true,
+   "log_loss_seed42": 0.488955005612659,
+   "round3_seed42": 0.4889550056,
+   "diff_seed42": 1.265898497138096e-11,
+   "max_abs_prob_diff_seed42": 0.0,
+   "average_precision": 0.47436328428893443,
+   "roc_auc": 0.7381864888681976,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "presence",
+   "model": "linear_l2_missing_ind",
+   "log_loss_mean3": 0.4904237579385719,
+   "round3_mean3": 0.4903650608,
+   "diff": 5.8697138571928154e-05,
+   "abs_diff": 5.8697138571928154e-05,
+   "tolerance": 0.0005,
+   "matched_environment": false,
+   "log_loss_seed42": 0.4904237579385719,
+   "round3_seed42": 0.4903650608,
+   "diff_seed42": 5.8697138571928154e-05,
+   "max_abs_prob_diff_seed42": 0.057275156186159804,
+   "average_precision": 0.4795889310367526,
+   "roc_auc": 0.7293167949719834,
+   "selected_C": 31.622776601683793,
+   "round3_selected_C": 10.0,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "presence",
+   "model": "rf_logloss_optimal",
+   "log_loss_mean3": 0.4902535252595342,
+   "round3_mean3": 0.4903293304,
+   "diff": -7.580514046579001e-05,
+   "abs_diff": 7.580514046579001e-05,
+   "tolerance": 0.003,
+   "matched_environment": false,
+   "log_loss_seed42": 0.49119613058391715,
+   "round3_seed42": 0.4911468454,
+   "diff_seed42": 4.9285183917169295e-05,
+   "max_abs_prob_diff_seed42": 0.029883117464705844,
+   "average_precision": 0.46927370744429386,
+   "roc_auc": 0.7365146401077433,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": false,
+   "status": "reproduced"
+  },
+  {
+   "task": "binary_class",
+   "model": "lgbm_logloss_optimal",
+   "log_loss_mean3": 0.5615314992729915,
+   "round3_mean3": 0.5615314993,
+   "diff": -2.7008506542358646e-11,
+   "abs_diff": 2.7008506542358646e-11,
+   "tolerance": 1e-06,
+   "matched_environment": true,
+   "log_loss_seed42": 0.5615314992729915,
+   "round3_seed42": 0.5615314993,
+   "diff_seed42": -2.7008506542358646e-11,
+   "max_abs_prob_diff_seed42": 0.0,
+   "average_precision": 0.5771044269141441,
+   "roc_auc": 0.7140106096940629,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "binary_class",
+   "model": "linear_l2_missing_ind",
+   "log_loss_mean3": 0.5628612936531466,
+   "round3_mean3": 0.5628225435,
+   "diff": 3.875015314658281e-05,
+   "abs_diff": 3.875015314658281e-05,
+   "tolerance": 0.0005,
+   "matched_environment": false,
+   "log_loss_seed42": 0.5628612936531466,
+   "round3_seed42": 0.5628225435,
+   "diff_seed42": 3.875015314658281e-05,
+   "max_abs_prob_diff_seed42": 0.001222759835855347,
+   "average_precision": 0.5762443239827186,
+   "roc_auc": 0.725867790615992,
+   "selected_C": 0.1,
+   "round3_selected_C": 0.1,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "binary_class",
+   "model": "rf_logloss_optimal",
+   "log_loss_mean3": 0.5656382460229423,
+   "round3_mean3": 0.5656422846,
+   "diff": -4.038577057663417e-06,
+   "abs_diff": 4.038577057663417e-06,
+   "tolerance": 0.003,
+   "matched_environment": false,
+   "log_loss_seed42": 0.5677526317991451,
+   "round3_seed42": 0.5677332706,
+   "diff_seed42": 1.936119914514034e-05,
+   "max_abs_prob_diff_seed42": 0.003330564784053136,
+   "average_precision": 0.5843512386991274,
+   "roc_auc": 0.7043092798488481,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": false,
+   "status": "reproduced"
+  }
+ ],
+ "determinism": {
+  "n_jobs": 2,
+  "repeat_bit_identical": true,
+  "repeat_max_abs_diff": 0.0,
+  "tasks": {
+   "presence": {
+    "repeat_bit_identical": true,
+    "repeat_max_abs_diff": 0.0,
+    "vs_4_threads_bit_identical": true,
+    "vs_4_threads_max_abs_diff": 0.0
+   },
+   "binary_class": {
+    "repeat_bit_identical": true,
+    "repeat_max_abs_diff": 0.0,
+    "vs_4_threads_bit_identical": true,
+    "vs_4_threads_max_abs_diff": 0.0
+   }
+  },
+  "parameters": {
+   "learning_rate": 0.03,
+   "n_estimators": 100,
+   "num_leaves": 7,
+   "min_child_samples": 50,
+   "objective": "binary",
+   "device_type": "cpu",
+   "random_state": 42,
+   "n_jobs": 2,
+   "verbosity": -1,
+   "deterministic": true,
+   "force_col_wise": true
+  },
+  "vs_4_threads_bit_identical": true,
+  "vs_4_threads_max_abs_diff": 0.0
+ },
+ "gate_warning": null,
+ "cache_hits": 0,
+ "cache_misses": 350,
+ "seed_statistic_check": [
+  {
+   "task": "presence",
+   "model": "lgbm_logloss_optimal",
+   "n_feature_sets": 25,
+   "n_seeds": 3,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 1.1102230246251565e-16,
+   "tolerance": 1e-12,
+   "coincide": true
+  },
+  {
+   "task": "presence",
+   "model": "linear_l2_missing_ind",
+   "n_feature_sets": 25,
+   "n_seeds": 1,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 0.0,
+   "tolerance": 1e-12,
+   "coincide": true
+  },
+  {
+   "task": "binary_class",
+   "model": "lgbm_logloss_optimal",
+   "n_feature_sets": 25,
+   "n_seeds": 3,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 1.1102230246251565e-16,
+   "tolerance": 1e-12,
+   "coincide": true
+  },
+  {
+   "task": "binary_class",
+   "model": "linear_l2_missing_ind",
+   "n_feature_sets": 25,
+   "n_seeds": 1,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 0.0,
+   "tolerance": 1e-12,
+   "coincide": true
+  }
+ ],
+ "verdict": [
+  {
+   "group": "G1_sed_bulk",
+   "verdict": "important",
+   "reason": "block interval above 0 for both models"
+  },
+  {
+   "group": "G2_luminosity",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  },
+  {
+   "group": "G3_70um",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  },
+  {
+   "group": "G4_cold_dust",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  }
+ ],
+ "finished": "2026-12-09 15:37:19 UTC"
+}
