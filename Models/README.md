@@ -114,3 +114,15 @@ The script holds a small declarative spec, computes SHA-256 for every stored fil
 - The optional CUDA-variance fits of the round-3 plan (step 2c) were not run.
 - Some saved image heads have penalties that did not converge (397 of the 10,380 penalty fits of `image_probe_v2`, almost all at penalty 1e-3 or smaller) and some selections sit at a grid edge; the READMEs of `image_probe_v2/` and `image_probe_v2_shared_train/` list them. No selected core CNN head is non-converged.
 - All round-2 and round-3 numbers behind these models are validation-set scores with the penalty or setting selected on the same validation clumps, so they are optimistic.
+
+## Week 11 Colab archive · December 2026
+
+The [Week 11 manifest](week11_colab/manifest.csv) indexes the local run files by SHA-256, byte count, Drive file ID, and both Mac paths. Each timestamped folder under [week11_colab](week11_colab/) contains the same outputs as its corresponding folder under `Runs/`.
+
+| Experiment | Run outputs | Model archive |
+|---|---|---|
+| Last-block round 1, original head-objective bug | [6 December](../Runs/2026-12-06_last_block_colab/outputs/20261206T100444685357Z/) | [Round 1 files](week11_colab/last_block/20261206T100444685357Z/) |
+| Last-block round 2, corrected L4 run | [7 December](../Runs/2026-12-06_last_block_colab/outputs/20261207T084448262765Z/) | [Round 2 files](week11_colab/last_block/20261207T084448262765Z/) |
+| Fusion with the frozen image embedding | [6 December](../Runs/2026-12-06_fusion_colab/outputs/20261206T122359350024Z/) | [Fusion files](week11_colab/fusion/20261206T122359350024Z/) |
+
+The two last-block rounds are attempts within Week 11. Their validation scores and the reason for the rerun are recorded in the [Week 11 results](../Runs/2026-12-06_fusion_colab/debugging_handoff.md#week-11-last-block-results-by-run). The first run contains the frozen embedding used by fusion. Fusion's linear coefficients, neural weights, preprocessing, predictions, and paired comparisons are in its own run folder.

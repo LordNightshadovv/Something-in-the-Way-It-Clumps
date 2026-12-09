@@ -176,3 +176,19 @@ Evidence: current chat, spawn, tool and write records.
 ## 1 December 2026: Rounds 2 and 3 one-shot test
 
 - [Rounds 2 and 3 test results](2026-12-01_claude_round2_round3_test_results.md): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session `0e292da3-fc25-47b4-8541-9c6bec4d61b9`. The user approved the pre-specified plan (`Policies/round2_round3_test_plan_v1.json`, SHA-256 `079ebd02…f5`), audited the scoring scripts independently and authorised the single run. Scoring machinery (`Runs/2026-11-30_test_scoring_v1/`) by Claude Sonnet subagents of the same session (claude-sonnet-5-5 as stated; effort requested xhigh, not verified), reviewed by the primary, who ran the test once and wrote the results. Not independent. Evidence: current chat, spawn, tool and write records; frozen outputs `Runs/2026-11-30_test_scoring_v1/outputs/test_run/FROZEN_TEST_SHA256.txt`.
+
+## 7 December 2026: Round 3 image probe and Week 11 last-block fine-tuning code review
+
+- [Round 3 image probe and Week 11 last-block fine-tuning code review](2026-12-07_gemini_round3_and_last_block_code_review.md): Antigravity primary assistant (Gemini) in chat `d46affb2-6861-4cb9-8620-b3eed0b8ab80`; exact backend model identifier not verified (session UI displayed Gemini 4 Neon (High) during inspection and diagnosis, with standard execution hand-off for file creation). Read-only independent code review of `Runs/2026-11-28_image_probe_v2/`, `Runs/2026-11-29_round3_shared_train_followup_v1/`, `Runs/2026-12-06_last_block_colab/Week11_last_block.ipynb`, and `week11_inputs.zip` (repo commit `33446f9e`; executed Colab outputs and Google Drive run artifacts were not accessible). Evidence: current chat and write record. No implementation, notebook, model, or run output changed.
+
+## 7 December 2026: Week 11 fine-tuning and fusion follow-up
+
+- [Fine-tuning and fusion review](2026-12-07_codex_week11_fine_tuning_and_fusion_review.md). Codex, chat 01a24f82-7bff-7142-9a76-872a1f7b1eb5. Exact model and effort unknown. Checked local code and bundled reference losses following Gemini’s review. Evidence: current chat and write record.
+
+## 9 December 2026: Rounds record update
+
+- [Models/ROUNDS.md](../Models/ROUNDS.md) revision (not a review; listed for attribution): Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session ID unknown. At the user's request, recorded the 1 December one-shot test of rounds 2 and 3, removed the stale "Nothing in round 2 or 3 has been scored on test" item, documented the absence of round-3 catalogue mean-class models and why the round-2 models stand in, and added §5b on post-test work (Week 11 fine-tuning and fusion, catalogue ablation) and deferred items. Original author and earlier revisions unchanged; dated revision entry appended in the file. Not independent. Evidence: current chat and write record.
+
+## 9 December 2026: Catalogue feature ablations
+
+- [Presence and binary-class catalogue ablation](../Runs/2026-12-09_catalogue_ablation_colab/PLAN.md) and [mean-class catalogue ablation (round-2 models)](../Runs/2026-12-09_catalogue_ablation_mean_class_colab/PLAN.md) (run plans and Colab notebooks, not reviews; listed for attribution). Plans, code, tests and notebooks by Claude Sonnet subagents (claude-sonnet-5-5 as stated in their environments; effort requested xhigh, not verified), one per run. Supervisor and reviewer: Claude Code primary assistant, claude-opus-5-5, reasoning effort not verified, session ID unknown. The user set the scope. Each run was verified by a separate Claude Sonnet subagent of the same session (same model statement), read-only. These verifiers are independent of the implementing agents but not of the supervising session. Not independent overall. Evidence: current chat, spawn and write records.
