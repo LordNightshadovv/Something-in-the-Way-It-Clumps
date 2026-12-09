@@ -1,0 +1,681 @@
+{
+ "bootstrap": {
+  "aggregations": [
+   "seed42",
+   "mean3"
+  ],
+  "base_seed": 20261209,
+  "interval": "percentile 2.5 / 97.5 of the finite replicates",
+  "interval_excludes_variability_of_training_set": true,
+  "level": 0.95,
+  "n_boot": 2000,
+  "pairing": "one weight matrix per scheme, shared by all feature sets and both models; Delta = set - full formed replicate by replicate",
+  "replicate_rmse": "sqrt(sum(w_i e_i^2) / sum(w_i)), w_i the draw count of the clump's group",
+  "schemes": {
+   "block": {
+    "block_deg": 0.5,
+    "grouping": "0.5 x 0.5 degree sky blocks of the validation clumps",
+    "role": "primary"
+   },
+   "component": {
+    "grouping": "component ids (shared-entity components)",
+    "role": "secondary"
+   }
+  },
+  "seed_formula": "base_seed + 100 * scheme_index (task index 0); scheme_index block 0, component 1",
+  "statistics": [
+   "rmse",
+   "mae",
+   "r2_vs_constant"
+  ],
+  "weight_generator": "numpy default_rng(seed).multinomial(K, uniform, n_boot), K = number of groups (copy of v2_lib.group_bootstrap_counts)"
+ },
+ "compute": {
+  "device": "cpu only (never CUDA / GPU, whatever the Colab runtime offers)",
+  "lightgbm_deterministic": true,
+  "lightgbm_device_type": "cpu",
+  "lightgbm_force_col_wise": true,
+  "lightgbm_version_pin": "on Colab, if the installed LightGBM is not 4.6.0 the notebook installs lightgbm==4.6.0 before LightGBM is first imported in the session (restart the runtime if it was already imported) and records the version in use; if the install fails it continues with the installed version",
+  "n_jobs": "usable CPU count of the runtime (affinity-aware), recorded in run_record.json; round 2 used 4",
+  "reason": "round 3 found CUDA LightGBM not bit-reproducible (up to 0.124 in a probability across identical seed-42 fits)"
+ },
+ "date": "2026-12-09",
+ "decision_rule": {
+  "block_deg": 0.5,
+  "candidates": [
+   "drop_group_G1_sed_bulk",
+   "drop_group_G2_luminosity",
+   "drop_group_G3_70um",
+   "drop_group_G4_cold_dust"
+  ],
+  "delta": "RMSE of drop_group_<G> minus RMSE of full (positive = removing the group hurts)",
+  "descriptive_only": [
+   "leave-one-feature-out",
+   "group-only sets",
+   "70 micron controls",
+   "permutation importance",
+   "MAE and R^2"
+  ],
+  "important": "the block-scheme interval lies above 0 (lo > 0) for BOTH models",
+  "level": 0.95,
+  "metric": "rmse",
+  "models": [
+   "lgbm_regressor",
+   "rf_regressor"
+  ],
+  "not_evaluated": "a decision model was not run",
+  "not_important": "every other outcome",
+  "partition": "validation",
+  "primary_scheme": "block",
+  "removal_improves": "the block-scheme interval lies below 0 (hi < 0) for BOTH models",
+  "secondary_scheme": "component (reported, not in the verdict)",
+  "statistic": "mean3 (3-seed mean of the per-replicate RMSE)",
+  "task": "mean_class"
+ },
+ "det70_definition": "1.0 if f70_1kpc is observed (finite), else 0.0; built from the raw f70_1kpc column of each row",
+ "feature_sets": {
+  "det70_only": {
+   "columns": [
+    "det70"
+   ],
+   "kind": "control_70um"
+  },
+  "drop_feat_color_250_350": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_color_70_250": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f160_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f250_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f350_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f500_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_f70_1kpc": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_l_bol": {
+   "columns": [
+    "mass",
+    "temp",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_l_bol_over_mass": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_lratio": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_mass": {
+   "columns": [
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_surf_dens": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_t_bol": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_feat_temp": {
+   "columns": [
+    "mass",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_feature_out"
+  },
+  "drop_group_G1_sed_bulk": {
+   "columns": [
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G2_luminosity": {
+   "columns": [
+    "mass",
+    "temp",
+    "surf_dens",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G3_70um": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "drop_group_G4_cold_dust": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "color_70_250"
+   ],
+   "kind": "leave_one_group_out"
+  },
+  "full": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+   ],
+   "kind": "full"
+  },
+  "full_minus_G3_plus_det70": {
+   "columns": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350",
+    "det70"
+   ],
+   "kind": "control_70um"
+  },
+  "only_group_G1_sed_bulk": {
+   "columns": [
+    "mass",
+    "temp",
+    "surf_dens"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G2_luminosity": {
+   "columns": [
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "l_bol_over_mass"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G3_70um": {
+   "columns": [
+    "f70_1kpc",
+    "color_70_250"
+   ],
+   "kind": "group_only"
+  },
+  "only_group_G4_cold_dust": {
+   "columns": [
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_250_350"
+   ],
+   "kind": "group_only"
+  }
+ },
+ "groups": {
+  "G1_sed_bulk": [
+   "mass",
+   "temp",
+   "surf_dens"
+  ],
+  "G2_luminosity": [
+   "l_bol",
+   "t_bol",
+   "lratio",
+   "l_bol_over_mass"
+  ],
+  "G3_70um": [
+   "f70_1kpc",
+   "color_70_250"
+  ],
+  "G4_cold_dust": [
+   "f160_1kpc",
+   "f250_1kpc",
+   "f350_1kpc",
+   "f500_1kpc",
+   "color_250_350"
+  ]
+ },
+ "main_seed": 42,
+ "metrics": {
+  "constant_baseline": "the train mean predicted for every validation clump; reported in every output",
+  "mae": "mean |p - y|",
+  "r2_vs_constant": "1 - SSE(model) / SSE(constant); constant = train mean of y",
+  "rmse": "sqrt(mean((p - y)^2)) of the clipped predictions, primary"
+ },
+ "model_hyperparameters": {
+  "frozen_function": "week-9 model.fit_model(task='regression', selection='all', feature_set='base'), sha256 0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "frozen_settings_source": "Runs/2026-11-21_week9_maruccia/cell_D_sweep_v1/sweep.json (receipt sha256 af77ec4440186d3228c12a688957cf096588062bd0c62ef0ccac39e028bebaf5)",
+  "lgbm_regressor": {
+   "deterministic": true,
+   "device_type": "cpu",
+   "force_col_wise": true,
+   "learning_rate": 0.03,
+   "min_child_samples": 50,
+   "n_estimators": 100,
+   "n_jobs": "usable CPU count of the runtime, recorded",
+   "num_leaves": 7,
+   "objective": "regression",
+   "random_state": "seed",
+   "round2_device": "cuda (LightGBM 4.6.0 CUDA build, RTX 3090)",
+   "verbosity": -1
+  },
+  "prediction_clip": [
+   1.0,
+   2.0
+  ],
+  "rf_regressor": {
+   "imputation": "train median (frozen fit_model)",
+   "min_samples_leaf": 15,
+   "n_estimators": 100,
+   "random_state": "seed",
+   "round2_device": "cpu"
+  }
+ },
+ "models": {
+  "lgbm_regressor": {
+   "family": "lightgbm",
+   "seeded": true,
+   "setting": "shallow"
+  },
+  "rf_regressor": {
+   "family": "random_forest",
+   "seeded": true,
+   "setting": "leaf15"
+  }
+ },
+ "n_feature_sets": 25,
+ "no_retuning_per_feature_set": true,
+ "permutation_importance": {
+  "descriptive_only": true,
+  "fit": "full feature set, seed 42, train rows",
+  "models": [
+   "lgbm_regressor",
+   "rf_regressor"
+  ],
+  "permutation": "rows permuted jointly within a unit (one row permutation applied to all columns of the unit)",
+  "repeats": 20,
+  "scored_on": "validation",
+  "seed": "numpy default_rng([20261209, 0, model_index, unit_index]); model_index in the order of `models`, unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order)",
+  "statistic": "increase in validation RMSE over the unpermuted model (mean and sd over repeats)",
+  "units": [
+   "the four groups",
+   "each of the 14 single features"
+  ]
+ },
+ "plan_md_sha256": "c65e66eebc0248a6020e2cb941b665560a7b96ac5b6f51f1288abc346556db1e",
+ "plan_version": "1.0",
+ "reproduction_gate": {
+  "determinism_check": "two identical full-set LightGBM fits (seed 42) must give bit-identical predictions; also compared with a 4-thread fit (recorded)",
+  "hard_stop_models": [
+   "lgbm_regressor",
+   "rf_regressor"
+  ],
+  "matched_environment": {
+   "lgbm_regressor": {
+    "lightgbm": "4.6.0"
+   },
+   "rf_regressor": {
+    "numpy": "1.26.3",
+    "pandas": "2.1.4",
+    "scikit-learn": "1.3.0",
+    "scipy": "1.11.4"
+   }
+  },
+  "on_failure": "either model, or the determinism check, or the LightGBM seed check: stop the run with a clear message, no ablation result is produced",
+  "reference": {
+   "lgbm_regressor": {
+    "mae": 0.38013519076919483,
+    "n": 436,
+    "n_clipped_in_round2": 0,
+    "rmse": 0.4186219009061971,
+    "round2_metrics_row": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/results_metrics.csv: sample B, task mean_class, group headline_shared_train, method cat_lgbm",
+    "round2_published_6dp": {
+     "mae": 0.3801351908,
+     "rmse": 0.4186219009
+    },
+    "source_file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__lightgbm.csv",
+    "source_sha256": "2d384a96a9d524052c28be269d82c496d626203b346e137d4de8989a77db371d"
+   },
+   "rf_regressor": {
+    "mae": 0.3783672049530677,
+    "n": 436,
+    "n_clipped_in_round2": 0,
+    "rmse": 0.42089696598713516,
+    "round2_metrics_row": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/results_metrics.csv: sample B, task mean_class, group headline_shared_train, method cat_rf",
+    "round2_published_6dp": {
+     "mae": 0.378367205,
+     "rmse": 0.420896966
+    },
+    "source_file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__random_forest.csv",
+    "source_sha256": "dbf46d90fdce39bfa8c3ded81bb3a822d22b4a369ba68383b58aa0b984e1ca1b"
+   }
+  },
+  "reference_file": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__{lightgbm,random_forest}.csv",
+  "statistic": "validation RMSE of the clipped predictions, full feature set, seed 42, sample B (436 clumps)",
+  "tolerance_abs": {
+   "lgbm_regressor": 0.003,
+   "rf_regressor": 0.004
+  },
+  "tolerance_abs_matched_environment": {
+   "lgbm_regressor": 0.003,
+   "rf_regressor": 1e-06
+  },
+  "tolerance_justification": "PLAN.md section 6 (CPU-vs-CUDA binary-class analogue 1.35e-3 RMSE-scale on the same cohort; random-forest seed range 2.8e-3)",
+  "warn_only_models": []
+ },
+ "revisions": [
+  {
+   "change": "first version",
+   "date": "2026-12-09",
+   "results_seen_before_revision": "none of the ablation; see PLAN.md section 12",
+   "revision": 1,
+   "unchanged": "n/a"
+  }
+ ],
+ "scope": {
+  "buffer_arcmin": 0,
+  "cell": "D",
+  "cohort_checks": {
+   "train_mean_y": 1.4515916325602547,
+   "validation_components": 428,
+   "validation_constant_mae_round2": 0.426661,
+   "validation_constant_rmse_round2": 0.451832,
+   "validation_sky_blocks_0p5deg": 44
+  },
+  "cohort_rows": {
+   "mean_class": {
+    "train": 2199,
+    "validation": 436
+   }
+  },
+  "fit_on": "train",
+  "inputs": {
+   "membership": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/membership.csv",
+   "sample_B_validation_drops": [
+    "9049 (in the 437-row validation file, not in sample B)"
+   ],
+   "train": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/catalogue_mean_class_train.csv",
+   "validation": "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/catalogue_mean_class_validation.csv"
+  },
+  "label_version": "v3.1 in the round-2 files; mean-class labels identical in v3.2 (checked by build_inputs.py)",
+  "partitions": [
+   "train",
+   "validation"
+  ],
+  "positions": {
+   "block_function": "image probe v2 sky_blocks (copied), 0.5 x 0.5 degrees, computed on the validation rows",
+   "columns": [
+    "pmw_glon_deg",
+    "pmw_glat_deg"
+   ],
+   "source": "Runs/2026-11-15_spatial_datasets_v1/outputs/{train,validation}_buffer_0arcmin.csv"
+  },
+  "primary_task": "mean_class",
+  "sample": "B",
+  "score_on": "validation",
+  "tasks": [
+   "mean_class"
+  ]
+ },
+ "seeds": [
+  42,
+  17,
+  103
+ ],
+ "written_before_any_real_fit": true
+}

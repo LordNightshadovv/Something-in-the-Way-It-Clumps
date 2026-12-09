@@ -10,8 +10,8 @@ Evidence level: file contents, in-file timestamps and git history as cited. Sess
 | Round | Folder | What changed | Why | Test partition |
 |---|---|---|---|---|
 | 1 | `round1_original_cellD_2026-11-21/` | First models: cell D, zero buffer, 14 catalogue features, presence labels v3.1 | First benchmark | Scored on 21 Nov (trees, neural, hand-written) and 26 Nov (TabPFN) |
-| 2 | `round2_shared_clumps_2026-11-27/` | **Only the clumps.** Restricted to clumps that also have a usable image (no holes in the target ellipse). Labels stay v3.1 | So that catalogue and image models are compared on the same objects | Not scored |
-| 3 | `round3_post_antigravity/` | Presence labels v3.2, plus preprocessing and fairness fixes (SPIRE background in all five bands as the primary image variant, selection metric, penalty grid, determinism, tie rule, missingness) | The v3.2 label rule (signed off 29 Nov) and bugs and unfair comparisons found by an independent code audit on 28 Nov | Not scored; not yet trained |
+| 2 | `round2_shared_clumps_2026-11-27/` | **Only the clumps.** Restricted to clumps that also have a usable image (no holes in the target ellipse). Labels stay v3.1 | So that catalogue and image models are compared on the same objects | Scored once, 1 Dec 2026 (approved plan) |
+| 3 | `round3_post_antigravity/` | Presence labels v3.2, plus preprocessing and fairness fixes (SPIRE background in all five bands as the primary image variant, selection metric, penalty grid, determinism, tie rule, missingness) | The v3.2 label rule (signed off 29 Nov) and bugs and unfair comparisons found by an independent code audit on 28 Nov | Trained and frozen 29 Nov; scored once, 1 Dec 2026 (approved plan). No catalogue mean-class models (§2) |
 
 **The progression is a debugging line, not a search for better test scores** (user's framing, 29 Nov). Each step fixes a documented problem:
 
@@ -23,7 +23,8 @@ The short version of the scientific position:
 
 - **Leakage** (test information entering training or model selection) is controlled by code in every round. No round-2 or round-3 script opens a test file for training, selection or scoring, and both round-3 pipelines have tests that fail if one does (section 4).
 - **"Not post hoc" holds in a narrow sense only.** No setting was changed in response to a test score, and round 2 changed no setting at all. But rounds 2 and 3 were designed by people and agents who already knew round 1's test results and some test-region statistics. So their designs are not blind to the test partition. We disclose that rather than claim otherwise (section 3).
-- **Round 1 is the only result committed before any test score was seen.** Rounds 2 and 3 will be test-scored later, under the protocol in section 5, and reported next to round 1, not in place of it.
+- **Round 1 is the only result committed before any test score was seen.** Rounds 2 and 3 were test-scored once on 1 Dec 2026, under the protocol in section 5, and are reported next to round 1, not in place of it.
+- **Everything after 1 Dec is post-test work** (§5b). It cannot change rounds 2 and 3, and any new model it produces is a new, labelled round.
 
 ## 2. The three rounds
 
@@ -74,7 +75,15 @@ On the user's point that round 2 "did not change hyperparameters or initial sett
 
   These are bug fixes and fairness fixes, not tuning, but **round 3 cannot be described as "nothing changed"**.
 - **Selection:** still validation only.
-- **Run folders:** `Runs/2026-11-28_tabular_fair_comparison_v1` (catalogue) and `Runs/2026-11-28_image_probe_v2` (images). Built and tested; not yet run.
+- **Run folders:** `Runs/2026-11-28_tabular_fair_comparison_v1` (catalogue) and `Runs/2026-11-28_image_probe_v2` (images). Trained and frozen on 29 Nov (`Models/round3_post_antigravity/`).
+- **Tasks: catalogue mean class was not fitted in round 3.** The catalogue harness ran presence and binary class only (`--tasks presence binary_class`). The image mean-class ridge probes were fitted. For catalogue mean class, the round-2 LightGBM and random forest are the reference models. None of round 3's catalogue changes would have changed them:
+  - v3.2 changes only presence labels, so mean-class labels are the same as v3.1.
+  - Mean class was already selected on bounded MSE, not macro F1.
+  - The tie rule applies only to classification.
+  - Catalogue regressors already clipped to [1, 2]; the clipping fix was for the image ridge probes.
+  - Round-2 class-task LightGBM differed by only about 4e-9 between CUDA runs.
+
+  Round 3 would only have added comparators: the missingness-indicator linear model, the feature-set variants and three seeds. The round-2 mean-class models were test-scored on 1 Dec. Test RMSE was 0.452 for LightGBM and 0.457–0.459 for the random forest, against 0.463–0.464 for the constant. Fitting round-3 catalogue mean-class models now would be post hoc, because the test set has been seen. They would have to be a new, labelled round, and they are not planned.
 
 ## 3. Post hoc: the honest account
 
@@ -89,7 +98,6 @@ A rerun is post hoc if the decision to run it, or what it changes, responded to 
    - The 0.7438 vs 0.4871 log-loss gap between LightGBM configurations is measured on validation.
    - Ties, the grid cut-off and CUDA variance are train and validation facts.
 4. No document says a round was started because of a test score.
-5. Nothing in round 2 or 3 has been scored on test.
 
 **Evidence against, disclosed here rather than hidden:**
 
@@ -97,7 +105,7 @@ A rerun is post hoc if the decision to run it, or what it changes, responded to 
 2. **The round-2 README's self-description changed.** Its generator script first labelled it "post hoc". On 28 Nov the README was edited, at the user's request, to read "a re-run, not a post-hoc analysis". No result changed. The original wording is still in `Runs/2026-11-27_catalogue_rerun_shared_v1/scripts/07_make_readme.py`.
 3. **Test-region information reached the round-2 design inputs.** Policy v1's evidence table includes test-region pixel statistics, without labels. The image dataset build extracted and numerically checked test images. The re-run printed manifest totals that include test parents.
 4. **The audit that triggered round 3 quotes test numbers:** a held-out SPIRE shift of −1.39σ, a test log loss of 0.8141 and test base rates. The fix prompt forbids reading test data, but the motivation for some fixes (especially background subtraction) was framed partly with test-partition statistics.
-5. **The test partition has been scored for at least four model families** (trees, neural, hand-written, TabPFN). Reusing one test set repeatedly weakens it, freezes or not.
+5. **The test partition has been scored repeatedly:** round 1 for four model families (trees, neural, hand-written, TabPFN), then rounds 2 and 3 once on 1 Dec 2026. Reusing one test set repeatedly weakens it, freezes or not. Every analysis after 1 Dec is designed by people and agents who know the round-2 and round-3 test results (§5b).
 6. **Validation is reused across all rounds** for selection: round-1 selection, round-2 exploratory penalties, round-3 log-loss-optimal choices. Validation scores in later rounds are therefore optimistic.
 
 **What we claim:** no model setting in any round was chosen using test data. Round 2 holds every setting fixed. Round 3 changes settings only to fix documented bugs. **What we do not claim:** that rounds 2 and 3 were designed without knowledge of the test partition.
@@ -120,7 +128,7 @@ A rerun is post hoc if the decision to run it, or what it changes, responded to 
 
 ## 5. Protocol for test-scoring rounds 2 and 3
 
-Rounds 2 and 3 have to be test-scored eventually: published comparisons use test numbers, and validation scores can't be compared with earlier work. To keep that from feeding back into the models:
+Rounds 2 and 3 had to be test-scored: published comparisons use test numbers, and validation scores can't be compared with earlier work. This protocol was followed in the single run of 1 Dec 2026 (§5b). It was written to keep the test scores from feeding back into the models:
 
 1. **Save, then freeze.** Train with the settings already fixed on validation. Write every model to `Models/roundN_*/`, record the SHA-256 hashes in `registry.csv` and a `FROZEN.json`, and commit, all before any test file is copied to the scoring machine.
    - **Round 2:** a new save-run refits the 18 catalogue models and the image probes with the frozen settings. The original run folder is not edited, because its script hashes are recorded.
@@ -134,6 +142,26 @@ Rounds 2 and 3 have to be test-scored eventually: published comparisons use test
 - **Issue 3 (ResNet-18 standardisation).** A numerical flaw was found on validation: near-zero training sd in some post-ReLU columns blows up validation z-scores. A winsorising patch was chosen after seeing the affected configuration, so it is post hoc. Decision (user, 2026-11-30): the frozen, unpatched round-3 `allsub` ResNet-18 probes are the test versions, and the patch is reported only as a disclosed sensitivity. On the `allsub` ResNet-18 probes it moves validation log loss by at most 0.004. ConvNeXt-Tiny is unaffected. Details: `Reviews/2026-11-29_claude_round2_round3_validation_diagnosis.md` §8 and §9; `Runs/2026-11-29_issue3_gray_imagenet_fix_v1/`.
 - **Shared-train refit (A2) and paired bootstrap (A1)** are a comparability check and an analysis. They changed no model setting.
 
+## 5b. The test run and work after it (recorded 2026-12-09)
+
+**The run.** The user approved the plan `Policies/round2_round3_test_plan_v1.json` (SHA-256 `079ebd02…5e5f5`, commit `e0c223a7`) and authorised the run on 1 Dec 2026. Before approval, the user had an independent audit of the scoring scripts done and its four findings fixed.
+- `Runs/2026-11-30_test_scoring_v1/run_test.sh test` ran once, 19:26–19:30 (+0800).
+- All freeze records were verified before scoring, with 0 problems, and score-once locks were in place.
+- The outputs are hashed in `outputs/test_run/FROZEN_TEST_SHA256.txt` (206 files), and the folder is read-only.
+- No model or setting changed after scoring. Results: `Reviews/2026-12-01_claude_round2_round3_test_results.md`.
+
+**Work after the test run.** None of it edits rounds 1–3, and none of it is a test result. Each piece is validation-only unless a later, separately approved test plan says otherwise:
+
+- **Week 11 last-block fine-tuning and fusion** (`Runs/2026-12-06_last_block_colab/`, `Runs/2026-12-06_fusion_colab/`, weights in `Models/week11_colab/`). These fine-tune the round-3 `allsub` ConvNeXt (sample B, v3.2 presence) and fuse it with catalogue inputs. Train and validation only.
+  - The first attempt (6 Dec) left out the saved head's L2 penalty and applied AdamW decay to the head (`Reviews/2026-12-07_codex_week11_fine_tuning_and_fusion_review.md`). It was corrected and rerun on 7 Dec.
+  - That notebook's internal "round 1 / round 2" labels refer to these two fine-tuning attempts, not to the model rounds in this file.
+  - They were designed after the round-2 and round-3 test results were known. If any of them is test-scored, it is a new, labelled round, reported as a post-test model.
+- **Catalogue feature ablation** (`Runs/2026-12-09_catalogue_ablation_colab/`, pre-registered `PLAN.md`). The round-3 catalogue models are refitted on feature subsets at fixed round-3 settings, using the frozen round-3 train/validation split only. Tasks are presence and binary class. It explains the round-3 catalogue models; it adds no new model to compare.
+
+**Deferred (user decision, 2026-12-09).**
+- The mean-class ablation.
+- A comparison of random (non-region-aware) k-fold CV against the region-aware split, if time remains. It will be kept separate and labelled, grouped by `component`, and will never use the test region (l = 47–60).
+
 ## 6. Not established
 
 - Exact times of the round-1 tree and neural test scoring.
@@ -146,3 +174,4 @@ Rounds 2 and 3 have to be test-scored eventually: published comparisons use test
 - 2026-11-29: first version (this author).
 - 2026-11-29 (later), same author: recorded the user's decisions: round 3 uses presence labels v3.2 (policy signed off), round 2 stays on v3.1, `allsub` is the primary image variant with `v1` and `nosub` as comparisons; added the debugging-progression framing to section 1.
 - 2026-11-30, same author: added §5a (issue-3 post-hoc fix and the user's test-version decision).
+- 2026-12-09, Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified; session ID unknown), at the user's request: recorded that rounds 2 and 3 were test-scored once on 1 Dec 2026 (§1 table and summary, §3, §5, new §5b); removed the item "Nothing in round 2 or 3 has been scored on test" from §3's evidence list, since it is no longer true; added the absence of round-3 catalogue mean-class models and why round 2 stands in for them (§2); recorded the post-test Week 11 and ablation work and the deferred items (§5b). Evidence: the files cited in those sections. Earlier text is otherwise unchanged.

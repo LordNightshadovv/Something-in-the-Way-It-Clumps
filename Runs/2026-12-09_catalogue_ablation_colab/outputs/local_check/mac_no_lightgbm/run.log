@@ -1,0 +1,183 @@
+--- cell 3: 0.1s
+python 3.9.18 | macOS-26.6-x86_64-i386-64bit
+CPU count (usable): 10
+  numpy          1.26.3
+  pandas         2.1.4
+  scikit-learn   1.3.0
+  scipy          1.11.4
+  lightgbm       None
+  matplotlib     3.8.0
+  joblib         1.2.0
+  threadpoolctl  2.2.0
+round-3 versions: scikit-learn 1.3.0, numpy 1.26.3, pandas 2.1.4, scipy 1.11.4, LightGBM 4.6.0 (different versions are expected on Colab; the reproduction gate below decides)
+work directory: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work
+
+--- cell 5: 0.0s
+input zip: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/catalogue_ablation_inputs.zip 1561633 bytes, sha256 ee661f89f7aa69c688f29923d80ec967dc7285b81e5a02a7b1cf3fb56881babb
+
+--- cell 6: 2.2s
+pinned hashes match: receipt.json cc06c5edb0bc786a | plan.json 763c927df47b8ce6
+layer 1 passed: 16 members match receipt.json
+layer 2 passed. plan.json sha256 763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8
+receipt.json sha256 cc06c5edb0bc786aa31cb9a38d2f05a7fce876331acd6b9e21263bcb22909d07 | partitions present: ['train', 'validation'] (train and validation rows only)
+  binary_class/train         rows   2199  positives   917  components  2158  positions found 2199/2199
+  binary_class/validation    rows    436  positives   139  components   428  positions found 436/436
+  presence/train             rows  10302  positives  2227  components  9969  positions found 10302/10302
+  presence/validation        rows   1809  positives   439  components  1753  positions found 1809/1809
+
+--- cell 8: 1.5s
+n_jobs = 10 (usable CPUs); LightGBM MISSING: verdict will be not_evaluated; models ('linear_l2_missing_ind', 'rf_logloss_optimal')
+25 feature sets, tasks ('presence', 'binary_class'), seeds (42, 17, 103), 2000 bootstrap replicates, 20 permutation repeats | as pre-registered
+LightGBM parameters (CPU only): {'learning_rate': 0.03, 'n_estimators': 100, 'num_leaves': 7, 'min_child_samples': 50, 'objective': 'binary', 'device_type': 'cpu', 'random_state': 42, 'n_jobs': 10, 'verbosity': -1, 'deterministic': True, 'force_col_wise': True}
+15:50:05 compatibility check passed for linear_l2_missing_ind, rf_logloss_optimal
+cache: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/cache/763c927df47b_cc06c5edb0bc
+
+--- cell 10: 6.0s
+15:50:09 [full-set fits 1/8] presence__full__linear_l2_missing_ind__NA    3.1s C=10 eta  0.4 min
+15:50:09 [full-set fits 2/8] presence__full__rf_logloss_optimal__42    0.4s eta  0.2 min
+15:50:09 [full-set fits 3/8] presence__full__rf_logloss_optimal__17    0.3s eta  0.1 min
+15:50:10 [full-set fits 4/8] presence__full__rf_logloss_optimal__103    0.3s eta  0.1 min
+15:50:11 [full-set fits 5/8] binary_class__full__linear_l2_missing_ind__NA    1.2s C=0.1 eta  0.1 min
+15:50:11 [full-set fits 6/8] binary_class__full__rf_logloss_optimal__42    0.2s eta  0.0 min
+15:50:11 [full-set fits 7/8] binary_class__full__rf_logloss_optimal__17    0.2s eta  0.0 min
+15:50:11 [full-set fits 8/8] binary_class__full__rf_logloss_optimal__103    0.2s eta  0.0 min
+15:50:11 full-set fits: 8 fits (8 new, 0 from cache) in 0.1 min
+        task                 model  log_loss_mean3  round3_mean3     abs_diff  tolerance  matched_environment  max_abs_prob_diff_seed42  selected_C  round3_selected_C  passed     status
+    presence linear_l2_missing_ind        0.490365      0.490365 4.159517e-11   0.000100                 True              0.000000e+00        10.0               10.0    True reproduced
+    presence    rf_logloss_optimal        0.490329      0.490329 1.417733e-11   0.000001                 True              1.665335e-16         NaN                NaN    True reproduced
+binary_class linear_l2_missing_ind        0.562823      0.562823 4.017153e-11   0.000100                 True              0.000000e+00         0.1                0.1    True reproduced
+binary_class    rf_logloss_optimal        0.565642      0.565642 7.222334e-12   0.000001                 True              2.220446e-16         NaN                NaN    True reproduced
+
+REPRODUCTION GATE PASSED for the decision models: linear_l2_missing_ind (full feature set, both tasks)
+
+--- cell 12: 116.2s
+15:50:14 [ablation fits 1/192] presence__drop_group_G1_sed_bulk__linear_l2_missing_ind__NA    2.4s C=3.16228 eta  7.7 min
+15:50:14 [ablation fits 2/192] presence__drop_group_G1_sed_bulk__rf_logloss_optimal__42    0.4s eta  4.4 min
+15:50:15 [ablation fits 3/192] presence__drop_group_G1_sed_bulk__rf_logloss_optimal__17    0.4s eta  3.3 min
+15:50:15 [ablation fits 4/192] presence__drop_group_G1_sed_bulk__rf_logloss_optimal__103    0.4s eta  2.8 min
+15:50:17 [ablation fits 5/192] presence__drop_group_G2_luminosity__linear_l2_missing_ind__NA    2.2s C=3.16228 eta  3.5 min
+15:50:17 [ablation fits 6/192] presence__drop_group_G2_luminosity__rf_logloss_optimal__42    0.4s eta  3.1 min
+15:50:18 [ablation fits 7/192] presence__drop_group_G2_luminosity__rf_logloss_optimal__17    0.3s eta  2.8 min
+15:50:18 [ablation fits 8/192] presence__drop_group_G2_luminosity__rf_logloss_optimal__103    0.3s eta  2.6 min
+15:50:21 [ablation fits 9/192] presence__drop_group_G3_70um__linear_l2_missing_ind__NA    2.7s C=10 eta  3.2 min
+15:50:21 [ablation fits 10/192] presence__drop_group_G3_70um__rf_logloss_optimal__42    0.4s eta  3.0 min
+15:50:22 [ablation fits 11/192] presence__drop_group_G3_70um__rf_logloss_optimal__17    0.4s eta  2.8 min
+15:50:22 [ablation fits 12/192] presence__drop_group_G3_70um__rf_logloss_optimal__103    0.4s eta  2.6 min
+15:50:24 [ablation fits 13/192] presence__drop_group_G4_cold_dust__linear_l2_missing_ind__NA    1.8s C=1 eta  2.8 min
+15:50:24 [ablation fits 14/192] presence__drop_group_G4_cold_dust__rf_logloss_optimal__42    0.3s eta  2.7 min
+15:50:24 [ablation fits 15/192] presence__drop_group_G4_cold_dust__rf_logloss_optimal__17    0.3s eta  2.6 min
+15:50:25 [ablation fits 16/192] presence__drop_group_G4_cold_dust__rf_logloss_optimal__103    0.3s eta  2.4 min
+15:50:25 [ablation fits 17/192] presence__only_group_G1_sed_bulk__linear_l2_missing_ind__NA    0.8s C=0.1 eta  2.4 min
+15:50:26 [ablation fits 18/192] presence__only_group_G1_sed_bulk__rf_logloss_optimal__42 
+[...]
+6228 eta  0.1 min
+15:52:05 [ablation fits 186/192] binary_class__det70_only__rf_logloss_optimal__42    0.2s eta  0.1 min
+15:52:05 [ablation fits 187/192] binary_class__det70_only__rf_logloss_optimal__17    0.1s eta  0.1 min
+15:52:05 [ablation fits 188/192] binary_class__det70_only__rf_logloss_optimal__103    0.2s eta  0.0 min
+15:52:06 [ablation fits 189/192] binary_class__full_minus_G3_plus_det70__linear_l2_missing_ind__NA    1.2s C=0.1 eta  0.0 min
+15:52:06 [ablation fits 190/192] binary_class__full_minus_G3_plus_det70__rf_logloss_optimal__42    0.2s eta  0.0 min
+15:52:06 [ablation fits 191/192] binary_class__full_minus_G3_plus_det70__rf_logloss_optimal__17    0.2s eta  0.0 min
+15:52:07 [ablation fits 192/192] binary_class__full_minus_G3_plus_det70__rf_logloss_optimal__103    0.2s eta  0.0 min
+15:52:07 ablation fits: 192 fits (192 new, 0 from cache) in 1.9 min
+        task                 model  n_feature_sets  n_seeds  n_statistic_comparisons  max_abs_prob_diff_across_seeds  max_abs_stat_diff_seed42_vs_mean3    tolerance  coincide
+    presence linear_l2_missing_ind              25        1                       75                             0.0                                0.0 1.000000e-12      True
+binary_class linear_l2_missing_ind              25        1                       75                             0.0                                0.0 1.000000e-12      True
+        task                 model  log_loss  average_precision  roc_auc  accuracy
+    presence linear_l2_missing_ind  0.490365           0.478486 0.729495  0.776119
+    presence    rf_logloss_optimal  0.490329           0.469672 0.736285  0.769486
+binary_class linear_l2_missing_ind  0.562823           0.576250 0.725868  0.733945
+binary_class    rf_logloss_optimal  0.565642           0.584529 0.704325  0.737003
+        task  train_base_rate  validation_base_rate  log_loss
+    presence         0.216172              0.242676  0.556160
+binary_class         0.417008              0.318807  0.646404
+
+--- cell 14: 46.3s
+15:52:26 bootstrap presence/block: 49 groups, 2000 replicates, 100 distinct prediction vectors, 19s
+15:52:45 bootstrap presence/component: 1753 groups, 2000 replicates, 100 distinct prediction vectors, 18s
+15:52:49 bootstrap binary_class/block: 44 groups, 2000 replicates, 100 distinct prediction vectors, 4s
+15:52:54 bootstrap binary_class/component: 428 groups, 2000 replicates, 100 distinct prediction vectors, 4s
+1152 difference rows; 2000 replicates
+
+--- cell 16: 24.3s
+15:53:00 permutation presence/linear_l2_missing_ind: 18 units x 20 repeats (baseline 0.4904, refit vs cache max |dp| 0.0e+00)
+15:53:08 permutation presence/rf_logloss_optimal: 18 units x 20 repeats (baseline 0.4911, refit vs cache max |dp| 2.2e-16)
+15:53:12 permutation binary_class/linear_l2_missing_ind: 18 units x 20 repeats (baseline 0.5628, refit vs cache max |dp| 0.0e+00)
+15:53:18 permutation binary_class/rf_logloss_optimal: 18 units x 20 repeats (baseline 0.5677, refit vs cache max |dp| 2.2e-16)
+
+--- cell 18: 0.1s
+# Catalogue feature ablation: results (validation only)
+
+**INCOMPLETE RUN: not run: lgbm_logloss_optimal. The pre-registered verdict needs both decision models and is `not_evaluated`.**
+
+Sample B, cell D, buffer 0, label version v3.2; fit on the train rows, scored on the validation rows. Plan: `plan.json` sha256 `763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8`; inputs receipt sha256 `cc06c5edb0bc786aa31cb9a38d2f05a7fce876331acd6b9e21263bcb22909d07`.
+Run: 2026-12-09 15:50:05 +08; CPU only, 10 CPUs, n_jobs 10; scikit-learn 1.3.0, LightGBM None, numpy 1.26.3, pandas 2.1.4.
+
+LightGBM version record: round 3 used 4.6.0; installed before this run: None; action: none; installed after: None; in use: None.
+
+## Reproduction gate (full set vs round 3)
+
+The run stops only if a decision model (lgbm_logloss_optimal, linear_l2_missing_ind) fails the gate; a random-forest failure is a warning (plan revision 3).
+
+| task | model | log loss (3-seed mean) | round 3 | |diff| | tolerance | same library versions | status |
+|---|---|---|---|---|---|---|---|
+| presence | linear_l2_missing_ind | 0.490365 | 0.490365 | 0.000000 | 0.000100 | True | pass |
+| presence | rf_logloss_optimal | 0.490329 | 0.490329 | 0.000000 | 0.000001 | True | pass |
+| binary_class | linear_l2_missing_ind | 0.562823 | 0.562823 | 0.000000 | 0.000100 | True | pass |
+| binary_class | rf_logloss_optimal | 0.565642 | 0.565642 | 0.000000 | 0.000001 | True | pass |
+
+## Seed statistics check (measured)
+
+- `linear_l2_missing_ind` (presence): over 25 feature sets and 75 comparisons, the seed-42 and 3-seed-mean statistics (log loss, average precision, ROC AUC) differ by at most 0.00e+00; the probability vectors of the 1 seed(s) differ by at most 0.00e+00. Coincide: **True**.
+- `linear_l2_missing_ind` (binary_class): over 25 feature sets and 75 comparisons, the seed-42 and 3-seed-mean statistics (log loss, average precision, ROC AUC) differ by at most 0.00e+00; the probability vectors of the 1 seed(s) differ b
+[...]
+loss_optimal |
+|---|---|---|---|
+| drop_group_G1_sed_bulk | n/a | 0.0296 [0.0042, 0.0516] | 0.0347 [0.0156, 0.0529] |
+| drop_group_G2_luminosity | n/a | 0.0054 [-0.0029, 0.0130] | 0.0046 [-0.0063, 0.0162] |
+| drop_group_G3_70um | n/a | -0.0033 [-0.0068, 0.0002] | -0.0011 [-0.0067, 0.0048] |
+| drop_group_G4_cold_dust | n/a | 0.0006 [-0.0069, 0.0079] | -0.0080 [-0.0139, -0.0018] |
+
+| feature_set | lgbm_logloss_optimal | linear_l2_missing_ind | rf_logloss_optimal |
+|---|---|---|---|
+| only_group_G1_sed_bulk | n/a | 0.0235 [-0.0008, 0.0476] | 0.0071 [-0.0130, 0.0281] |
+| only_group_G2_luminosity | n/a | 0.0424 [0.0105, 0.0721] | 0.0480 [0.0196, 0.0770] |
+| only_group_G3_70um | n/a | 0.0479 [0.0192, 0.0734] | 0.0492 [0.0289, 0.0714] |
+| only_group_G4_cold_dust | n/a | 0.0686 [0.0359, 0.0991] | 0.0798 [0.0517, 0.1058] |
+| det70_only | n/a | 0.0435 [0.0146, 0.0681] | 0.0406 [0.0199, 0.0606] |
+| full_minus_G3_plus_det70 | n/a | -0.0022 [-0.0046, -0.0001] | -0.0028 [-0.0062, 0.0003] |
+
+## Notes
+
+- The intervals reflect the finite validation sample (resampling sky blocks or components); they do not include the variability of the training set, nor the choice of the three fixed hyper-parameter settings.
+- Hyper-parameters are the round-3 values and were not re-tuned per feature set; a set with fewer columns may be disadvantaged by that.
+- Whether the seed-42 and 3-seed-mean statistics coincide for the two decision models is measured above (section 'Seed statistics check').
+- Leave-one-feature-out, permutation importance, group-only sets, controls, the random forest and every binary-class number are descriptive only.
+- Permuting a single flux column breaks its strong correlation with the neighbouring bands (and with the colours built from them); a linear model that relies on those correlations can therefore show a very large permutation increase for one band although the information is shared. Read the permutation tables together with the group-level and leave-one-out tables.
+
+
+
+--- cell 20: 1.5s
+fig1_leave_one_group_out_presence.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig1_leave_one_group_out_presence.png]
+fig2_leave_one_feature_out_presence.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig2_leave_one_feature_out_presence.png]
+fig3_group_only_and_70um_controls_presence.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig3_group_only_and_70um_controls_presence.png]
+fig3b_groups_and_70um_controls_binary_class.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig3b_groups_and_70um_controls_binary_class.png]
+fig4_permutation_importance_presence.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig4_permutation_importance_presence.png]
+fig4_permutation_importance_binary_class.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig4_permutation_importance_binary_class.png]
+fig5_log_loss_levels_presence.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig5_log_loss_levels_presence.png]
+fig5_log_loss_levels_binary_class.png
+[image /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/outputs/fig5_log_loss_levels_binary_class.png]
+
+--- cell 22: 0.2s
+outputs: ['aggregated_metrics.csv', 'constant_baseline.csv', 'fig1_leave_one_group_out_presence.png', 'fig2_leave_one_feature_out_presence.png', 'fig3_group_only_and_70um_controls_presence.png', 'fig3b_groups_and_70um_controls_binary_class.png', 'fig4_permutation_importance_binary_class.png', 'fig4_permutation_importance_presence.png', 'fig5_log_loss_levels_binary_class.png', 'fig5_log_loss_levels_presence.png', 'fit_metadata.csv', 'linear_selected_C.csv', 'paired_differences.csv', 'per_seed_metrics.csv', 'permutation_importance.csv', 'plan.json', 'receipt.json', 'reproduction_gate.csv', 'results.md', 'run_record.json', 'seed_statistics_check.csv', 'validation_predictions_binary_class.csv', 'validation_predictions_presence.csv', 'verdict_presence.csv']
+zip: /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/catalogue_ablation_outputs.zip 1740325 bytes, sha256 32d1be983e8af752bc2e16b626c8cf7a5383dce942c4fb7171afbe94ed7da85f
+plan.json sha256 recorded in run_record.json: 763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8
+
+executed notebook written to /Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/Catalogue_Ablation_executed.ipynb; total 198s; status ok
+exit=0

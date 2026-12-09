@@ -1,0 +1,207 @@
+{
+ "started": "2026-12-09 15:50:05 +08",
+ "environment": {
+  "python": "3.9.18",
+  "platform": "macOS-26.6-x86_64-i386-64bit",
+  "machine": "x86_64",
+  "cpu_count": 10,
+  "os_cpu_count": 10,
+  "n_jobs": 10,
+  "versions": {
+   "python": "3.9.18",
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "scikit-learn": "1.3.0",
+   "scipy": "1.11.4",
+   "lightgbm": null,
+   "matplotlib": "3.8.0",
+   "joblib": "1.2.0",
+   "threadpoolctl": "2.2.0"
+  },
+  "gpu": "no NVIDIA GPU visible (nvidia-smi not found)",
+  "lightgbm_device_type": "cpu"
+ },
+ "input_zip_sha256": "ee661f89f7aa69c688f29923d80ec967dc7285b81e5a02a7b1cf3fb56881babb",
+ "plan_sha256": "763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8",
+ "plan_md_sha256": "8338900493650c8971f37e87b0d67b0be784f3e6ba7870e10ae991945c3c8251",
+ "receipt_sha256": "cc06c5edb0bc786aa31cb9a38d2f05a7fce876331acd6b9e21263bcb22909d07",
+ "code_sha256": {
+  "code/maruccia_model_frozen.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "code/tfc_features.py": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+  "code/tfc_linear.py": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070",
+  "code/tfc_metrics.py": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669",
+  "code/tfc_preprocess.py": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913"
+ },
+ "expected_receipt_sha256": "cc06c5edb0bc786aa31cb9a38d2f05a7fce876331acd6b9e21263bcb22909d07",
+ "expected_plan_json_sha256": "763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8",
+ "code_modules": {
+  "_abl_frozen_model": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/maruccia_model_frozen.py",
+  "abl_boot": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/abl_boot.py",
+  "abl_features": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/abl_features.py",
+  "abl_models": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/abl_models.py",
+  "abl_pipeline": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/abl_pipeline.py",
+  "tfc_features": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/tfc_features.py",
+  "tfc_linear": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/tfc_linear.py",
+  "tfc_metrics": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/tfc_metrics.py",
+  "tfc_preprocess": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/inputs/code/tfc_preprocess.py"
+ },
+ "lightgbm": {
+  "pin": "4.6.0",
+  "installed_before": null,
+  "action": "none",
+  "installed_after": null,
+  "in_use": null
+ },
+ "models_run": [
+  "linear_l2_missing_ind",
+  "rf_logloss_optimal"
+ ],
+ "lightgbm_missing": true,
+ "smoke": false,
+ "n_boot": 2000,
+ "repeats": 20,
+ "cache_dir": "/Users/vold/Documents/Learning/Learning Center/Out of School/Academic Research & Brainstormed Topics/Astro x AI/Runs/2026-12-09_catalogue_ablation_colab/outputs/local_check/mac_no_lightgbm/work/cache/763c927df47b_cc06c5edb0bc",
+ "timings_s": {
+  "gate_fits": 6.0,
+  "fits": 115.3,
+  "bootstrap": 46.3,
+  "permutation": 24.3,
+  "total": 192.8
+ },
+ "gate": [
+  {
+   "task": "presence",
+   "model": "linear_l2_missing_ind",
+   "log_loss_mean3": 0.49036506084159515,
+   "round3_mean3": 0.4903650608,
+   "diff": 4.1595171751396265e-11,
+   "abs_diff": 4.1595171751396265e-11,
+   "tolerance": 0.0001,
+   "matched_environment": true,
+   "log_loss_seed42": 0.49036506084159515,
+   "round3_seed42": 0.4903650608,
+   "diff_seed42": 4.1595171751396265e-11,
+   "max_abs_prob_diff_seed42": 0.0,
+   "average_precision": 0.4784860803984908,
+   "roc_auc": 0.7294947042881132,
+   "selected_C": 10.0,
+   "round3_selected_C": 10.0,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "presence",
+   "model": "rf_logloss_optimal",
+   "log_loss_mean3": 0.4903293304141773,
+   "round3_mean3": 0.4903293304,
+   "diff": 1.4177325979858324e-11,
+   "abs_diff": 1.4177325979858324e-11,
+   "tolerance": 1e-06,
+   "matched_environment": true,
+   "log_loss_seed42": 0.4911468454166806,
+   "round3_seed42": 0.4911468454,
+   "diff_seed42": 1.6680601344631896e-11,
+   "max_abs_prob_diff_seed42": 1.6653345369377348e-16,
+   "average_precision": 0.4696721312456195,
+   "roc_auc": 0.7362846327364226,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": false,
+   "status": "reproduced"
+  },
+  {
+   "task": "binary_class",
+   "model": "linear_l2_missing_ind",
+   "log_loss_mean3": 0.5628225434598285,
+   "round3_mean3": 0.5628225435,
+   "diff": -4.0171532766919427e-11,
+   "abs_diff": 4.0171532766919427e-11,
+   "tolerance": 0.0001,
+   "matched_environment": true,
+   "log_loss_seed42": 0.5628225434598285,
+   "round3_seed42": 0.5628225435,
+   "diff_seed42": -4.0171532766919427e-11,
+   "max_abs_prob_diff_seed42": 0.0,
+   "average_precision": 0.5762498352861734,
+   "roc_auc": 0.7258677906159922,
+   "selected_C": 0.1,
+   "round3_selected_C": 0.1,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "task": "binary_class",
+   "model": "rf_logloss_optimal",
+   "log_loss_mean3": 0.5656422846072223,
+   "round3_mean3": 0.5656422846,
+   "diff": 7.222333842094031e-12,
+   "abs_diff": 7.222333842094031e-12,
+   "tolerance": 1e-06,
+   "matched_environment": true,
+   "log_loss_seed42": 0.5677332705564457,
+   "round3_seed42": 0.5677332706,
+   "diff_seed42": -4.3554271300649816e-11,
+   "max_abs_prob_diff_seed42": 2.220446049250313e-16,
+   "average_precision": 0.584529093651762,
+   "roc_auc": 0.704325428546052,
+   "selected_C": NaN,
+   "round3_selected_C": NaN,
+   "passed": true,
+   "hard_stop": false,
+   "status": "reproduced"
+  }
+ ],
+ "gate_warning": null,
+ "cache_hits": 0,
+ "cache_misses": 200,
+ "seed_statistic_check": [
+  {
+   "task": "presence",
+   "model": "linear_l2_missing_ind",
+   "n_feature_sets": 25,
+   "n_seeds": 1,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 0.0,
+   "tolerance": 1e-12,
+   "coincide": true
+  },
+  {
+   "task": "binary_class",
+   "model": "linear_l2_missing_ind",
+   "n_feature_sets": 25,
+   "n_seeds": 1,
+   "n_statistic_comparisons": 75,
+   "max_abs_prob_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 0.0,
+   "tolerance": 1e-12,
+   "coincide": true
+  }
+ ],
+ "verdict": [
+  {
+   "group": "G1_sed_bulk",
+   "verdict": "not_evaluated",
+   "reason": "not run: lgbm_logloss_optimal"
+  },
+  {
+   "group": "G2_luminosity",
+   "verdict": "not_evaluated",
+   "reason": "not run: lgbm_logloss_optimal"
+  },
+  {
+   "group": "G3_70um",
+   "verdict": "not_evaluated",
+   "reason": "not run: lgbm_logloss_optimal"
+  },
+  {
+   "group": "G4_cold_dust",
+   "verdict": "not_evaluated",
+   "reason": "not run: lgbm_logloss_optimal"
+  }
+ ],
+ "finished": "2026-12-09 15:53:18 +08"
+}

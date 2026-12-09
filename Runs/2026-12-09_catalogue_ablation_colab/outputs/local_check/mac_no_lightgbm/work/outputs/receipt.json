@@ -1,0 +1,347 @@
+{
+ "buffer_arcmin": 0,
+ "build_environment": {
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "python": "3.9.18"
+ },
+ "cell": "D",
+ "cohort": {
+  "binary_class/train": {
+   "components": 2158,
+   "glat_range_deg": [
+    -0.995475,
+    0.993909
+   ],
+   "glon_range_deg": [
+    17.029918,
+    46.954046
+   ],
+   "positions_found": 2199,
+   "positives": 917,
+   "rows": 2199
+  },
+  "binary_class/validation": {
+   "components": 428,
+   "glat_range_deg": [
+    -0.770204,
+    0.851785
+   ],
+   "glon_range_deg": [
+    10.039805,
+    16.97009
+   ],
+   "positions_found": 436,
+   "positives": 139,
+   "rows": 436
+  },
+  "presence/train": {
+   "components": 9969,
+   "glat_range_deg": [
+    -1.00091,
+    1.002131
+   ],
+   "glon_range_deg": [
+    17.029918,
+    46.965748
+   ],
+   "positions_found": 10302,
+   "positives": 2227,
+   "rows": 10302
+  },
+  "presence/validation": {
+   "components": 1753,
+   "glat_range_deg": [
+    -0.990782,
+    0.957772
+   ],
+   "glon_range_deg": [
+    10.031254,
+    16.97009
+   ],
+   "positions_found": 1809,
+   "positives": 439,
+   "rows": 1809
+  }
+ },
+ "files": {
+  "code/abl_boot.py": {
+   "bytes": 7737,
+   "sha256": "570f505cc057358759731461225a39b7820ef16b5c77ab6f3aa092a1089b5692"
+  },
+  "code/abl_features.py": {
+   "bytes": 6325,
+   "sha256": "336d0fe8609a8428ad022fcaae1c17e5372649f0a9a017935e55d32534831e0e"
+  },
+  "code/abl_models.py": {
+   "bytes": 8844,
+   "sha256": "9cd1ff1fcbed40a51a9fecd046852227daec1a319c753a3bbd8652a5f17f447d"
+  },
+  "code/abl_pipeline.py": {
+   "bytes": 65210,
+   "sha256": "83592a275ea5ba9c9ec6a318c16b6dddd35c433780de003295b0a68c0a0d7a53"
+  },
+  "code/maruccia_model_frozen.py": {
+   "bytes": 9270,
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+  },
+  "code/tfc_features.py": {
+   "bytes": 5274,
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097"
+  },
+  "code/tfc_linear.py": {
+   "bytes": 2862,
+   "sha256": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070"
+  },
+  "code/tfc_metrics.py": {
+   "bytes": 6828,
+   "sha256": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669"
+  },
+  "code/tfc_preprocess.py": {
+   "bytes": 5548,
+   "sha256": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913"
+  },
+  "data/binary_class_train.csv": {
+   "bytes": 605975,
+   "sha256": "e01256a1b6c2eee06b888fdd48d53203ab6fb784d26ef165a1142d3e0c7f7d6d"
+  },
+  "data/binary_class_validation.csv": {
+   "bytes": 121758,
+   "sha256": "629c9344cde900f00089db59545ba367a7d89c8152c60f1bffd24b14756522a6"
+  },
+  "data/presence_train.csv": {
+   "bytes": 2745995,
+   "sha256": "8f7b11995f3124e07820460d33bbe058faedae19ab7705f44db0aa576efd4f0a"
+  },
+  "data/presence_validation.csv": {
+   "bytes": 488501,
+   "sha256": "09c31657cccccb78658c834908dd6a4ff9fca1dd962c337b232e987fce680496"
+  },
+  "plan.json": {
+   "bytes": 18673,
+   "sha256": "763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8"
+  },
+  "reference/round3_full_validation_predictions.csv": {
+   "bytes": 351911,
+   "sha256": "3b321113aef36853840d3fb7c79f7506071aaf66d55ccc7f2016d6f56ffdebf0"
+  },
+  "reference/round3_reference.json": {
+   "bytes": 3106,
+   "sha256": "f47074f22d74a07eccd0c79469de78ca680fed144d39b960fd880ee5fe6b371f"
+  }
+ },
+ "label_version": "v3.2",
+ "partitions_present": [
+  "train",
+  "validation"
+ ],
+ "plan_json_sha256": "763c927df47b8ce60c38fffe5b2a1b1a7dde39721ee04001c2bc4201b0e888c8",
+ "plan_md_sha256": "8338900493650c8971f37e87b0d67b0be784f3e6ba7870e10ae991945c3c8251",
+ "purpose": "inputs of Catalogue_Ablation.ipynb (catalogue feature ablation, sample B, v3.2 labels; train and validation rows only)",
+ "receipt_version": 1,
+ "sample": "B",
+ "upstream_sources": {
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": {
+   "role": "positions (pmw_glon_deg, pmw_glat_deg), component cross-check; verified against the bundle manifest",
+   "sha256": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+  },
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": {
+   "role": "positions (pmw_glon_deg, pmw_glat_deg), component cross-check; verified against the bundle manifest",
+   "sha256": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+  },
+  "Runs/2026-11-21_week9_maruccia/scripts/model.py": {
+   "role": "vendored byte-identically as code/maruccia_model_frozen.py",
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/aggregate_v2.py": {
+   "role": "source of copied function(s): group_meta (position columns)",
+   "sha256": "af34be3f17e7b6ae9d2666bcd2a9a236d864eba8329b212f455585bff20966d5"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_gate.py": {
+   "role": "source of copied function(s): sky_blocks",
+   "sha256": "0618b8b29fa8e836952da0a104a88976e4813a421f8d41e299837c81e830e5e1"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_lib.py": {
+   "role": "source of copied function(s): group_bootstrap_counts, interval",
+   "sha256": "3cb557b601efc144f3833e88edb70a0d2fea6b87be677538642d065ba28e5332"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/bundle_manifest.json": {
+   "role": "bundle manifest",
+   "sha256": "26e749435eefedd686761ebf9aa7dd92e389b682829f03227a18b04495164f79"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_train.csv": {
+   "role": "round-3 bundle file (verified against bundle_manifest.json)",
+   "sha256": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_validation.csv": {
+   "role": "round-3 bundle file (verified against bundle_manifest.json)",
+   "sha256": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_presence_train.csv": {
+   "role": "round-3 bundle file (verified against bundle_manifest.json)",
+   "sha256": "6a359e0dfb811acda083c44b1e82a268b9f910981712f728b1e4b7daab3530fe"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_presence_validation.csv": {
+   "role": "round-3 bundle file (verified against bundle_manifest.json)",
+   "sha256": "f262fc6baa7f74d8f3445d53d559edd866e7b3fc86b622acdcd7e87908132c73"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/membership.csv": {
+   "role": "round-3 bundle file (verified against bundle_manifest.json)",
+   "sha256": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s103.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s103.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "627d8dc964f720d41240816a79b10ab7ceddab9940e29ac9ed8a930111c82084"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s17.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s17.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "19368d26d427b0e841da88e2909284c094f2a542e93be030e71ad258579feeb6"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s42.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s42.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "ea640abc94c1010618ab46c37c6ac9ac67b68ef3e65873a722b12e97c4128a54"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "b6ec6e81cb5c2f747b7c305e50ed024a433f68b1bcb6fd8190f3a04307916de6"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "9f8f02d18ad08cd0affa24d98b3f974f65fb99222da88a7b58f4c8916551f4c5"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s103.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "0db85fb9ad3a914fb74a8f6ea040cdd5519e4e9536d34fea809fa8ffc8a8bd4d"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s103.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "74350cf4eebe3960cad29299db09a58cbd32270fb19e41a9e442450084353589"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s17.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "bffd9ebeacde5ccbe46b1481c7d63fd493427144a0921fca1701ed8fd3caf577"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s17.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "92f2f8cab2234258110369b2b9f4197682359448ce6b91490efce10b0433611a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s42.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "30de271151dd71b97128cd3241dabd4e5ddbef3a5b5d84a6e4350ebaaae91395"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__rf_frozen__native__s42.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "6fb6c08c8018bc93f9172753b2654a72f14f7e34965e3642523bbd331990bb59"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s103.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "73c82a116c0c505e4ac3a1f0b50b48e49a18d7f8906b4c3aaeefc3dbf7049c4a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s103.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "d4fade673778fb1aba7a88fb87a5bce848a82d87938a1a631d9b9c96edfb5fd8"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s17.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "73c82a116c0c505e4ac3a1f0b50b48e49a18d7f8906b4c3aaeefc3dbf7049c4a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s17.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "56db3388b6c2dd14da7a04489d8ca9af301eecc514e5d2c8a47170493902f564"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s42.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "73c82a116c0c505e4ac3a1f0b50b48e49a18d7f8906b4c3aaeefc3dbf7049c4a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s42.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "7a8a7d95c2e8e1907186847626c513c1bb5a5ff4f251edd7e81610ac76e2c65a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "f099e4643e847dfc72ab6d19a6f39d327b29a9d11e5df14d7321e9bd826c702a"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__linear_l2_missing_ind__log_indicator_median_standardise__sNA.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "8d16e44be8d070ed4a16b1341ba56c31bfa90cc7e83d139ae2c1de59655c3467"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s103.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "c5cf0a97ee5cec3c62fc88fea37d06d5d0a09277b561300e90dfb0afc7c45ee8"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s103.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "e3b794670a7ec33c80b892206c74d34b6f683b560a46db00503850a52ec11d8d"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s17.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "2c253acc31924544dd786843d53025d97a29d8a1d1be18bc088fb146600f4faf"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s17.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "fb5313e99f3c9b9ca63605d04255addd0e64d5802a511e452ae291a2664c9795"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s42.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "42f3a0ea1a585df15b3dcde42043907639526f64aea2f089b9de9a2212311eaf"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__rf_logloss_optimal__native__s42.json": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "6567156ea326a2afc3b268e8cd433c34bdf0b93783628cc28407b1a608b3d763"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/results_v3_2/aggregated_metrics.csv": {
+   "role": "round-3 reference result / saved full-set validation prediction",
+   "sha256": "3f09b0bc29c45bc37a67ae2c38323c8de6b46222ae833dde50060ffd2a2fa0d2"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_features.py": {
+   "role": "vendored byte-identically as code/tfc_features.py",
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_linear.py": {
+   "role": "vendored byte-identically as code/tfc_linear.py",
+   "sha256": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_metrics.py": {
+   "role": "vendored byte-identically as code/tfc_metrics.py",
+   "sha256": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_preprocess.py": {
+   "role": "vendored byte-identically as code/tfc_preprocess.py",
+   "sha256": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913"
+  }
+ },
+ "vendored_code": {
+  "code/maruccia_model_frozen.py": {
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+   "upstream": "Runs/2026-11-21_week9_maruccia/scripts/model.py"
+  },
+  "code/tfc_features.py": {
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+   "upstream": "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_features.py"
+  },
+  "code/tfc_linear.py": {
+   "sha256": "0c5d05f775585c7958307dfd380dc3ac88b0db1d3a945129f23d3d0286c9a070",
+   "upstream": "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_linear.py"
+  },
+  "code/tfc_metrics.py": {
+   "sha256": "6982fb920aa67a20739beb4ab0333aa8c53b1bec3c8944378c9d087189b5a669",
+   "upstream": "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_metrics.py"
+  },
+  "code/tfc_preprocess.py": {
+   "sha256": "830cd7aacc1a902574d326535bec994c4481929376d06f05e1afc6d968e4e913",
+   "upstream": "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_preprocess.py"
+  }
+ }
+}
