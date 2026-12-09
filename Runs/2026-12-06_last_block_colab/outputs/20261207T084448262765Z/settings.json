@@ -1,0 +1,23 @@
+{
+  "bundle": "0225dea573ec8cd8eaee66a1ecb7ee19ac0efc1358dfcb573b4f8aa637fbcd5f",
+  "backbone": "983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "gpu": "NVIDIA L4",
+  "seed": 42,
+  "head_rate": 1e-05,
+  "block_rates": {
+    "head_only": 0.0,
+    "fine_tune_A": 1e-05,
+    "fine_tune_B": 3e-05
+  },
+  "selected_penalty": 1.0,
+  "objective": "mean BCE + selected_penalty * 0.5 * sum(linear.weight ** 2)",
+  "block_weight_decay": 0.01,
+  "head_weight_decay": 0.0,
+  "block_no_decay": "biases, normalization parameters, and layer_scale",
+  "batch_size": 16,
+  "max_epochs": 5,
+  "patience": 2,
+  "baseline_log_loss": 0.4828425996717174
+}

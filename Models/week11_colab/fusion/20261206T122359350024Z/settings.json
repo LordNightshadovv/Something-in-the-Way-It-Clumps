@@ -1,0 +1,70 @@
+{
+  "embedding_sha256": "639e03fe565b950f380444f9fdd8eab734a6432b5d9126fcb85c101d97486296",
+  "bundle_sha256": "3c8329912196797f8ff6297a1c984b390b02a6c5877095baa43fbe5d3e449f6c",
+  "label_version": "v3.2",
+  "branch": "frozen",
+  "n_train": 10302,
+  "n_validation": 1809,
+  "lambda": 1.0,
+  "linear_C": 9.706853038245001e-05,
+  "seeds": [
+    42,
+    17,
+    103
+  ],
+  "best_epochs": {
+    "image_s42": 2,
+    "image_s17": 2,
+    "image_s103": 1,
+    "image_catalogue_s42": 2,
+    "image_catalogue_s17": 2,
+    "image_catalogue_s103": 1
+  },
+  "mlp": {
+    "hidden": 16,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "patience": 6,
+    "max_epochs": 50
+  },
+  "bootstrap": {
+    "clusters": 1753,
+    "draws": 2000,
+    "seed": 42
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "scipy": "1.16.3",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "provenance": {
+    "source_sha256": {
+      "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_presence_train.csv": "6a359e0dfb811acda083c44b1e82a268b9f910981712f728b1e4b7daab3530fe",
+      "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_presence_validation.csv": "f262fc6baa7f74d8f3445d53d559edd866e7b3fc86b622acdcd7e87908132c73",
+      "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/membership.csv": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+      "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__presence__full__p1-none__lgbm_logloss_optimal__native__s42.csv": "73c82a116c0c505e4ac3a1f0b50b48e49a18d7f8906b4c3aaeefc3dbf7049c4a",
+      "Runs/2026-12-06_last_block_colab/week11_inputs.zip": "0225dea573ec8cd8eaee66a1ecb7ee19ac0efc1358dfcb573b4f8aa637fbcd5f"
+    },
+    "features": [
+      "mass",
+      "temp",
+      "l_bol",
+      "t_bol",
+      "lratio",
+      "surf_dens",
+      "l_bol_over_mass",
+      "f70_1kpc",
+      "f160_1kpc",
+      "f250_1kpc",
+      "f350_1kpc",
+      "f500_1kpc",
+      "color_70_250",
+      "color_250_350"
+    ],
+    "description": "Sample B shared train/validation; presence v3.2; LightGBM log-loss-selected seed 42. No test rows."
+  }
+}
