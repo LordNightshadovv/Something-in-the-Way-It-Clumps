@@ -152,7 +152,7 @@ Rounds 2 and 3 had to be test-scored: published comparisons use test numbers, an
 
 **Work after the test run.** None of it edits rounds 1–3, and none of it is a test result. Each piece is validation-only unless a later, separately approved test plan says otherwise:
 
-- **Week 11 last-block fine-tuning and fusion** (`Runs/2026-12-06_last_block_colab/`, `Runs/2026-12-06_fusion_colab/`, weights in `Models/week11_colab/`). These fine-tune the round-3 `allsub` ConvNeXt (sample B, v3.2 presence) and fuse it with catalogue inputs. Train and validation only.
+- **Week 11 last-block fine-tuning and fusion** (`Runs/2026-12-06_last_block_colab/`, `Runs/2026-12-06_fusion_colab/`, weights in `Models/post_test_week11_finetune_fusion_presence_2026-12-06/`). These fine-tune the round-3 `allsub` ConvNeXt (sample B, v3.2 presence) and fuse it with catalogue inputs. Train and validation only.
   - The first attempt (6 Dec) left out the saved head's L2 penalty and applied AdamW decay to the head (`Reviews/2026-12-07_codex_week11_fine_tuning_and_fusion_review.md`). It was corrected and rerun on 7 Dec.
   - That notebook's internal "round 1 / round 2" labels refer to these two fine-tuning attempts, not to the model rounds in this file.
   - They were designed after the round-2 and round-3 test results were known. If any of them is test-scored, it is a new, labelled round, reported as a post-test model.
