@@ -1,0 +1,183 @@
+{
+ "started": "2026-12-09 12:45:44 UTC",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_count": 2,
+  "os_cpu_count": 2,
+  "n_jobs": 2,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "scikit-learn": "1.6.1",
+   "scipy": "1.16.3",
+   "lightgbm": "4.6.0",
+   "matplotlib": "3.10.0",
+   "joblib": "1.6.0",
+   "threadpoolctl": "3.8.0"
+  },
+  "gpu": "no NVIDIA GPU visible (nvidia-smi not found)",
+  "lightgbm_device_type": "cpu"
+ },
+ "input_zip_sha256": "8418bb0fb3446d567c5ddd32b2c4905b3a1106b4d1ccc3c691ec1653d20da984",
+ "plan_sha256": "d882361850f149a82b40805e0ce335fb3e53bbb40663fd7d0602d4928f9ae8fe",
+ "plan_md_sha256": "c65e66eebc0248a6020e2cb941b665560a7b96ac5b6f51f1288abc346556db1e",
+ "receipt_sha256": "20f329937c1b0a5a169c45a7fb0669b492b9fdcc7e12b7f92fcb69345517e216",
+ "code_sha256": {
+  "code/abl_boot.py": "570f505cc057358759731461225a39b7820ef16b5c77ab6f3aa092a1089b5692",
+  "code/abl_features.py": "336d0fe8609a8428ad022fcaae1c17e5372649f0a9a017935e55d32534831e0e",
+  "code/maruccia_model_frozen.py": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+  "code/tfc_features.py": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097"
+ },
+ "expected_receipt_sha256": "20f329937c1b0a5a169c45a7fb0669b492b9fdcc7e12b7f92fcb69345517e216",
+ "expected_plan_json_sha256": "d882361850f149a82b40805e0ce335fb3e53bbb40663fd7d0602d4928f9ae8fe",
+ "code_modules": {
+  "_abl_frozen_model": "/content/work/inputs/code/maruccia_model_frozen.py",
+  "abl_boot": "/content/work/inputs/code/abl_boot.py",
+  "abl_features": "/content/work/inputs/code/abl_features.py",
+  "abl_metrics_mc": "/content/work/inputs/code/abl_metrics_mc.py",
+  "abl_models_mc": "/content/work/inputs/code/abl_models_mc.py",
+  "abl_pipeline_mc": "/content/work/inputs/code/abl_pipeline_mc.py",
+  "tfc_features": "/content/work/inputs/code/tfc_features.py"
+ },
+ "lightgbm": {
+  "round2": "4.6.0 (CUDA build; this run is CPU only)",
+  "pin": "4.6.0",
+  "installed_before": "4.6.0",
+  "action": "none",
+  "installed_after": "4.6.0",
+  "in_use": "4.6.0"
+ },
+ "models_run": [
+  "lgbm_regressor",
+  "rf_regressor"
+ ],
+ "lightgbm_missing": false,
+ "smoke": false,
+ "n_boot": 2000,
+ "repeats": 20,
+ "groups": {
+  "n_train": 2199,
+  "n_validation": 436,
+  "n_blocks": 44,
+  "n_components": 428
+ },
+ "cache_dir": "/content/work/cache/d882361850f1_20f329937c1b",
+ "timings_s": {
+  "gate_fits": 4.7,
+  "fits": 101.7,
+  "bootstrap": 1.5,
+  "permutation": 19.6,
+  "total": 128.3
+ },
+ "gate": [
+  {
+   "model": "lgbm_regressor",
+   "rmse_seed42": 0.4186692726150913,
+   "round2_rmse": 0.4186219009061971,
+   "diff": 4.737170889418385e-05,
+   "abs_diff": 4.737170889418385e-05,
+   "tolerance": 0.003,
+   "matched_environment": true,
+   "rmse_mean3": 0.4186692726150913,
+   "mae_seed42": 0.3801627457751768,
+   "round2_mae": 0.38013519076919483,
+   "max_abs_pred_diff": 0.012013989315523332,
+   "mean_abs_pred_diff": 5.177932953466562e-05,
+   "pred_correlation": 0.9999890921075593,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  },
+  {
+   "model": "rf_regressor",
+   "rmse_seed42": 0.42085445123027243,
+   "round2_rmse": 0.42089696598713516,
+   "diff": -4.251475686273265e-05,
+   "abs_diff": 4.251475686273265e-05,
+   "tolerance": 0.004,
+   "matched_environment": false,
+   "rmse_mean3": 0.41920850363991624,
+   "mae_seed42": 0.3782900153814464,
+   "round2_mae": 0.3783672049530677,
+   "max_abs_pred_diff": 0.008543956043955747,
+   "mean_abs_pred_diff": 0.0007589495210931086,
+   "pred_correlation": 0.9999428486478135,
+   "passed": true,
+   "hard_stop": true,
+   "status": "reproduced"
+  }
+ ],
+ "determinism": {
+  "n_jobs": 2,
+  "repeat_bit_identical": true,
+  "repeat_max_abs_diff": 0.0,
+  "parameters": {
+   "learning_rate": 0.03,
+   "n_estimators": 100,
+   "num_leaves": 7,
+   "min_child_samples": 50,
+   "deterministic": true,
+   "force_col_wise": true,
+   "objective": "regression",
+   "device_type": "cpu",
+   "random_state": 42,
+   "n_jobs": 2,
+   "verbosity": -1
+  },
+  "vs_4_threads_bit_identical": true,
+  "vs_4_threads_max_abs_diff": 0.0
+ },
+ "gate_warning": null,
+ "cache_hits": 0,
+ "cache_misses": 150,
+ "seed_statistic_check": [
+  {
+   "model": "lgbm_regressor",
+   "n_feature_sets": 25,
+   "n_seeds": 3,
+   "n_statistic_comparisons": 75,
+   "max_abs_pred_diff_across_seeds": 0.0,
+   "max_abs_stat_diff_seed42_vs_mean3": 5.551115123125783e-17,
+   "tolerance": 1e-12,
+   "expected_to_coincide": true,
+   "coincide": true
+  },
+  {
+   "model": "rf_regressor",
+   "n_feature_sets": 25,
+   "n_seeds": 3,
+   "n_statistic_comparisons": 75,
+   "max_abs_pred_diff_across_seeds": 0.13897924891915747,
+   "max_abs_stat_diff_seed42_vs_mean3": 0.008838299610152742,
+   "tolerance": 1e-12,
+   "expected_to_coincide": false,
+   "coincide": false
+  }
+ ],
+ "verdict": [
+  {
+   "group": "G1_sed_bulk",
+   "verdict": "important",
+   "reason": "block interval above 0 for both models"
+  },
+  {
+   "group": "G2_luminosity",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  },
+  {
+   "group": "G3_70um",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  },
+  {
+   "group": "G4_cold_dust",
+   "verdict": "not_important",
+   "reason": "block interval contains 0 for at least one model, or the signs differ"
+  }
+ ],
+ "finished": "2026-12-09 12:47:53 UTC"
+}

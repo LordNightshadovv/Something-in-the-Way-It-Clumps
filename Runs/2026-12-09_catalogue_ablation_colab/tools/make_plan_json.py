@@ -1,3 +1,7 @@
+# Writes plan.json (the machine-readable pre-registered plan; it carries the SHA-256 of PLAN.md).
+# Revision 4 (2026-12-09, Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+# Claude Code primary assistant, claude-opus-5-5): adds the `cv_folds` section and the revision-4 entry, and the `--force` flag (a pre-registered plan.json
+# is never overwritten silently: the old and the new hash are printed).
 import sys, json, hashlib
 from pathlib import Path
 import pandas as pd
@@ -42,7 +46,14 @@ plan = {
                            "the CPU determinism check covers both tasks (it was written for presence only)"],
                 "reason": "environment robustness (the forest is descriptive only and its reproduction depends on library details that differ between Colab runtimes) and verification requests from an independent verifier; independent of any ablation result",
                 "results_seen_before_revision": "the Mac local check (no LightGBM installed) had already produced complete linear and random-forest ablation, bootstrap and permutation results (200 fits, 2000 replicates) and this subagent had seen their leave-one-group-out numbers and reported them to the supervisor; LightGBM results have never been computed; the forest passed the gate on the Mac (matching library versions), so the gate-scope change was not motivated by any observed result",
-                "unchanged": "decision rule, feature sets, models, seeds, bootstrap settings, permutation settings, gate tolerances"}],
+                "unchanged": "decision rule, feature sets, models, seeds, bootstrap settings, permutation settings, gate tolerances"},
+               {"revision": 4, "date": "2026-12-09",
+                "change": ["the inner 5-fold GroupKFold cross-validation by which the linear model chooses C is no longer re-derived at run time: its folds are computed once in the matched round-3 environment (scikit-learn 1.3.0, numpy 1.26.3) on the Mac, shipped in the input zip as data/{presence,binary_class}_train_cv_folds.csv (clump_id, cv_fold), listed and hashed in receipt.json, validated by load_inputs and looked up by clump_id (a train row without a fold is an error; no fallback to GroupKFold)",
+                           "the linear fit (code/abl_linear.py) reproduces tfc_linear.fit_linear (same preprocessing, C_GRID, LogisticRegression settings, selection rule, final refit; the vendored tfc_*.py are not edited) and iterates over the pinned folds; bit-identical to fit_linear given the folds GroupKFold produces (tested on synthetic data); it serves all 25 feature sets, the permutation-importance refit and the compatibility check (a 900-row subset: folds of those rows by clump_id, all five folds must occur)",
+                           "a linear gate failure message names the selected C and the round-3 C"],
+                "reason": "the first Colab run stopped at the reproduction gate: binary_class/linear_l2_missing_ind full-set validation log loss 0.563914 vs round 3 0.562823 (|diff| 1.09e-03 > tolerance 5e-04); LightGBM and the presence linear model passed. On the binary-class full set C = 0.1 (round 3) and C = 0.0316 are nearly tied in the inner CV (about 4e-4 apart) and GroupKFold's assignment of equal-sized groups depends on the tie-break of np.unique / np.argsort (label order, numpy / scikit-learn version, plausibly the CPU). On the Mac, component read as str gives C = 0.1 and 0.562823, read as int gives other folds, C = 0.0316 and 0.563909 (about the Colab value)",
+                "results_seen_before_revision": "only the Colab gate failure message above (the run stopped at the gate; no Colab ablation fit ran); the earlier Mac local check (revision 3 disclosure) is unaffected: it used the folds GroupKFold gives on the Mac, which are the pinned folds",
+                "unchanged": "every gate tolerance, gate scope, decision rule, feature sets, models, hyper-parameters, C grid, seeds, bootstrap settings, permutation settings"}],
  "scope": {
    "sample": "B", "cell": "D", "buffer_arcmin": 0, "label_version": "v3.2",
    "tasks": ["presence", "binary_class"], "primary_task": "presence", "descriptive_only_tasks": ["binary_class"],
@@ -61,8 +72,18 @@ plan = {
    "lgbm_logloss_optimal": {**M.LGBM_BASE, **M.LGBM_SHALLOW, "objective": "binary", "device_type": "cpu", "deterministic": True,
                             "force_col_wise": True, "verbosity": -1, "n_jobs": "os cpu count of the runtime, recorded", "random_state": "seed"},
    "rf_logloss_optimal": {"n_estimators": M.RF_N_ESTIMATORS, **M.RF_LEAF15, "imputation": "train median (frozen fit_model)", "random_state": "seed"},
-   "linear_l2_missing_ind": {"penalty": "l2", "solver": "lbfgs", "max_iter": 5000, "C_grid": "logspace(-3, 2, 11)", "C_selection": "5-fold GroupKFold on train rows, groups = component, minimising log loss",
+   "linear_l2_missing_ind": {"penalty": "l2", "solver": "lbfgs", "max_iter": 5000, "C_grid": "logspace(-3, 2, 11)", "C_selection": "5-fold group cross-validation on train rows (groups = component) with the folds pinned to the round-3 GroupKFold split (cv_folds), minimising log loss; ties by smaller C",
                              "preprocessing": "inf to NaN, was-missing indicators, signed log1p of the positive columns, train median, train standardise"},
+ },
+ "cv_folds": {
+   "revision": 4, "pinned": True, "n_splits": 5, "files": ["data/presence_train_cv_folds.csv", "data/binary_class_train_cv_folds.csv"],
+   "columns": ["clump_id", "cv_fold"],
+   "method": ("sklearn.model_selection.GroupKFold(n_splits=5).split(X, y, groups) exactly as tfc_linear.fit_linear calls it: X = the 14-column frame of the "
+              "TRAIN rows in file order, y = int labels, groups = `component` read as str (as abl_pipeline.load_inputs reads it); fold f = the test set of "
+              "the f-th split; computed once in the matched round-3 library environment"),
+   "computed_in": {"scikit-learn": "1.3.0", "numpy": "1.26.3", "pandas": "2.1.4", "scipy": "1.11.4"},
+   "lookup": "by clump_id; a train row without a fold is an error; no fallback to GroupKFold; row subsets (compatibility check) use the folds of their own rows",
+   "fold_depends_on": "the groups only (not X, not y, not the row order)",
  },
  "seeds": list(M.SEEDS), "main_seed": M.MAIN_SEED,
  "no_retuning_per_feature_set": True,
@@ -122,7 +143,9 @@ plan = {
 }
 out = RUN / "plan.json"
 if out.exists():
-    sys.exit("plan.json exists; refusing to overwrite (pre-registered)")
+    if "--force" not in sys.argv:
+        sys.exit("plan.json exists; refusing to overwrite (pre-registered); a declared revision may be written with --force")
+    print("overwriting plan.json (declared revision); previous sha256", hashlib.sha256(out.read_bytes()).hexdigest())
 out.write_text(json.dumps(plan, indent=1, sort_keys=True, allow_nan=False) + "\n")
 print(hashlib.sha256(out.read_bytes()).hexdigest(), plan["n_feature_sets"])
 print(json.dumps(reference, indent=1))

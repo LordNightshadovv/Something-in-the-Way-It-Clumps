@@ -1,0 +1,299 @@
+{
+ "buffer_arcmin": 0,
+ "build_environment": {
+  "numpy": "1.26.3",
+  "pandas": "2.1.4",
+  "python": "3.9.18"
+ },
+ "cell": "D",
+ "cohort": {
+  "mean_class/train": {
+   "components": 2158,
+   "glat_range_deg": [
+    -0.995475,
+    0.993909
+   ],
+   "glon_range_deg": [
+    17.029918,
+    46.954046
+   ],
+   "missing_by_feature": {
+    "color_250_350": 0,
+    "color_70_250": 958,
+    "f160_1kpc": 236,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 221,
+    "f70_1kpc": 958,
+    "l_bol": 0,
+    "l_bol_over_mass": 0,
+    "lratio": 0,
+    "mass": 0,
+    "surf_dens": 0,
+    "t_bol": 0,
+    "temp": 0
+   },
+   "positions_found": 2199,
+   "rows": 2199,
+   "y_max": 2.0,
+   "y_mean": 1.4515916325602547,
+   "y_min": 1.0
+  },
+  "mean_class/validation": {
+   "components": 428,
+   "glat_range_deg": [
+    -0.770204,
+    0.851785
+   ],
+   "glon_range_deg": [
+    10.039805,
+    16.97009
+   ],
+   "missing_by_feature": {
+    "color_250_350": 0,
+    "color_70_250": 151,
+    "f160_1kpc": 28,
+    "f250_1kpc": 0,
+    "f350_1kpc": 0,
+    "f500_1kpc": 61,
+    "f70_1kpc": 151,
+    "l_bol": 0,
+    "l_bol_over_mass": 0,
+    "lratio": 0,
+    "mass": 0,
+    "surf_dens": 0,
+    "t_bol": 0,
+    "temp": 0
+   },
+   "positions_found": 436,
+   "rows": 436,
+   "sky_blocks_0p5deg": 44,
+   "y_max": 2.0,
+   "y_mean": 1.3712538226299695,
+   "y_min": 1.0
+  }
+ },
+ "cross_checks": {
+  "assembly_labels": {
+   "v3.1/train": {
+    "file": "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv",
+    "labels_equal": true,
+    "rows": 2199
+   },
+   "v3.1/validation": {
+    "file": "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv",
+    "labels_equal": true,
+    "rows": 436
+   },
+   "v3.2/train": {
+    "file": "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_train_buffer_0arcmin.csv",
+    "labels_equal": true,
+    "rows": 2199
+   },
+   "v3.2/validation": {
+    "file": "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_validation_buffer_0arcmin.csv",
+    "labels_equal": true,
+    "rows": 436
+   }
+  },
+  "round3_bundle": {
+   "train": {
+    "binary_label_equals_y_gt_1p5": true,
+    "components_equal": true,
+    "features_equal": true,
+    "rows": 2199,
+    "rows_with_y_exactly_1p5": 147
+   },
+   "validation": {
+    "binary_label_equals_y_gt_1p5": true,
+    "components_equal": true,
+    "features_equal": true,
+    "rows": 436,
+    "rows_with_y_exactly_1p5": 40
+   }
+  }
+ },
+ "files": {
+  "code/abl_boot.py": {
+   "bytes": 7737,
+   "sha256": "570f505cc057358759731461225a39b7820ef16b5c77ab6f3aa092a1089b5692"
+  },
+  "code/abl_features.py": {
+   "bytes": 6325,
+   "sha256": "336d0fe8609a8428ad022fcaae1c17e5372649f0a9a017935e55d32534831e0e"
+  },
+  "code/abl_metrics_mc.py": {
+   "bytes": 4047,
+   "sha256": "f737dc8606a9504113d3deedebbc9d5642b9786fa998fd9add4834d71d0cd34b"
+  },
+  "code/abl_models_mc.py": {
+   "bytes": 7543,
+   "sha256": "489b4b61c1e48c52469dc9356328c4a3a53c383ed81df3197b2458f3cd3cdd6c"
+  },
+  "code/abl_pipeline_mc.py": {
+   "bytes": 58214,
+   "sha256": "3505a936b5c0438c9f0f5033a273ff1030ce7507ed8e4ea8acbfaeabd4b3ab03"
+  },
+  "code/maruccia_model_frozen.py": {
+   "bytes": 9270,
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+  },
+  "code/tfc_features.py": {
+   "bytes": 5274,
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097"
+  },
+  "data/mean_class_train.csv": {
+   "bytes": 607023,
+   "sha256": "b5943ef357589ca5a4efbf8690da7b91c671984be806da2ddf3e65da36dc34b7"
+  },
+  "data/mean_class_validation.csv": {
+   "bytes": 122209,
+   "sha256": "393f9b161dedcfef3c3b474aa9a6da925e3cdff09142a1d097c2e18ef6fb8f00"
+  },
+  "plan.json": {
+   "bytes": 16263,
+   "sha256": "d882361850f149a82b40805e0ce335fb3e53bbb40663fd7d0602d4928f9ae8fe"
+  },
+  "reference/round2_full_validation_predictions.csv": {
+   "bytes": 20024,
+   "sha256": "ea5b78893a145d5b90df6281a1aa4aad7299e97f691f1f59d09d626fab5628df"
+  },
+  "reference/round2_reference.json": {
+   "bytes": 1628,
+   "sha256": "73e749a4ef2c91b968f8a4ae1ad65a2c3724fb7f2e4db1caec8d643710d5a473"
+  }
+ },
+ "label_version": "v3.1 in the round-2 files; mean-class labels identical in v3.2 (checked by build_inputs.py)",
+ "partitions_present": [
+  "train",
+  "validation"
+ ],
+ "plan_json_sha256": "d882361850f149a82b40805e0ce335fb3e53bbb40663fd7d0602d4928f9ae8fe",
+ "plan_md_sha256": "c65e66eebc0248a6020e2cb941b665560a7b96ac5b6f51f1288abc346556db1e",
+ "purpose": "inputs of Catalogue_MeanClass_Ablation.ipynb (round-2 catalogue mean-class feature ablation, sample B; train and validation rows only)",
+ "receipt_version": 1,
+ "sample": "B",
+ "task": "mean_class",
+ "upstream_sources": {
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/train_buffer_0arcmin.csv": {
+   "role": "positions (pmw_glon_deg, pmw_glat_deg), component cross-check; verified against round 2's input_hashes.json",
+   "sha256": "3035834c496004de690caf9a95137b2363c24135b77c163ddb9e0d85952dfa28"
+  },
+  "Runs/2026-11-15_spatial_datasets_v1/outputs/validation_buffer_0arcmin.csv": {
+   "role": "positions (pmw_glon_deg, pmw_glat_deg), component cross-check; verified against round 2's input_hashes.json",
+   "sha256": "6d45d8ac360074e518327416d0acf2afaffcb7ddca7cfb5857d621fca710141f"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_train_buffer_0arcmin.csv": {
+   "role": "label cross-check (y file of the assembly; train / validation only)",
+   "sha256": "0fcd4dd4c16905a9dac1b3ffece9cf57de255976c7644de3d83474579281cf7c"
+  },
+  "Runs/2026-11-21_model_ready_assembly_v2/outputs/y_validation_buffer_0arcmin.csv": {
+   "role": "label cross-check (y file of the assembly; train / validation only)",
+   "sha256": "ef79a5cbcab83b8c72d333354ae442ffdb31d2fdb572d6723ffd89781b0af22b"
+  },
+  "Runs/2026-11-21_week9_maruccia/scripts/model.py": {
+   "role": "vendored byte-identically as code/maruccia_model_frozen.py",
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__lightgbm.csv": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "2d384a96a9d524052c28be269d82c496d626203b346e137d4de8989a77db371d"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__lightgbm.json": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "dcf8d728c18da151ae5b59236c53d8595e37931ce1d3c81c38b1954f49a5908d"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__random_forest.csv": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "dbf46d90fdce39bfa8c3ded81bb3a822d22b4a369ba68383b58aa0b984e1ca1b"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__random_forest.json": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "70ed7f01515461a5b0522fe799667b848030d88ba20069e707e00c7b5047bd5e"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/env_catalogue.json": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "d8a7bd19fe76d12c2bb3a987ae2a6e78d8cc6c331b56b305e2c0a38c5fab1f85"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/provenance.json": {
+   "role": "round-2 provenance (source of the input hashes)",
+   "sha256": "868390505ed4f3188b7a6a6666ccf2a707628a94d40681f2c95b7c93454a97d2"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/catalogue_mean_class_train.csv": {
+   "role": "round-2 mean-class input (verified against round 2's provenance.json)",
+   "sha256": "6751bab49a88faeb3ded9ecf3d14976957178873c2619efb2814b4ec26a09a15"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/catalogue_mean_class_validation.csv": {
+   "role": "round-2 mean-class input (verified against round 2's provenance.json)",
+   "sha256": "0129911ebd7b64fb9fe361831bcc8dfb0654471c2a7c4c2c174316e81a9aca3d"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/pt10_inputs/membership.csv": {
+   "role": "round-2 mean-class input (verified against round 2's provenance.json)",
+   "sha256": "d265a7c4c769051d801ac28e38deb3fe7ec419ae7c4d69f5d5cbb2237759624b"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/results_metrics.csv": {
+   "role": "round-2 reference result / saved validation prediction",
+   "sha256": "172ff27d469ca30c9a9ed321547c3d4140f0d6cfd0d592934897030861d5767b"
+  },
+  "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/verification/input_hashes.json": {
+   "role": "round-2 recorded input hashes",
+   "sha256": "ce6be0d505ada87a5670bdd300a2e5c845d60a3e26368a8b879fbda30201ff3b"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/aggregate_v2.py": {
+   "role": "source of copied function(s): group_meta (position columns)",
+   "sha256": "af34be3f17e7b6ae9d2666bcd2a9a236d864eba8329b212f455585bff20966d5"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_gate.py": {
+   "role": "source of copied function(s): sky_blocks",
+   "sha256": "0618b8b29fa8e836952da0a104a88976e4813a421f8d41e299837c81e830e5e1"
+  },
+  "Runs/2026-11-28_image_probe_v2/scripts/v2_lib.py": {
+   "role": "source of copied function(s): group_bootstrap_counts, interval",
+   "sha256": "3cb557b601efc144f3833e88edb70a0d2fea6b87be677538642d065ba28e5332"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/bundle_manifest.json": {
+   "role": "round-3 v3.2 bundle file (cross-check; verified against bundle_manifest.json)",
+   "sha256": "26e749435eefedd686761ebf9aa7dd92e389b682829f03227a18b04495164f79"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_train.csv": {
+   "role": "round-3 v3.2 bundle file (cross-check; verified against bundle_manifest.json)",
+   "sha256": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_validation.csv": {
+   "role": "round-3 v3.2 bundle file (cross-check; verified against bundle_manifest.json)",
+   "sha256": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65"
+  },
+  "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_features.py": {
+   "role": "vendored byte-identically as code/tfc_features.py",
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097"
+  },
+  "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_train_buffer_0arcmin.csv": {
+   "role": "label cross-check (y file of the assembly; train / validation only)",
+   "sha256": "a2d476271df2fcbaef2e27435625720a2619e9bb8db5c0d6a9f1b1efba721f38"
+  },
+  "Runs/2026-11-29_model_ready_assembly_v3/outputs/y_validation_buffer_0arcmin.csv": {
+   "role": "label cross-check (y file of the assembly; train / validation only)",
+   "sha256": "c61f8ed7bf1ddeee45006c49ffa27257fc40861a541b91aa936cc87345b163f2"
+  }
+ },
+ "vendored_code": {
+  "code/abl_boot.py": {
+   "sha256": "570f505cc057358759731461225a39b7820ef16b5c77ab6f3aa092a1089b5692",
+   "sibling_unchanged_at_build": true,
+   "upstream": "Runs/2026-12-09_catalogue_ablation_colab/code/abl_boot.py"
+  },
+  "code/abl_features.py": {
+   "sha256": "336d0fe8609a8428ad022fcaae1c17e5372649f0a9a017935e55d32534831e0e",
+   "sibling_unchanged_at_build": true,
+   "upstream": "Runs/2026-12-09_catalogue_ablation_colab/code/abl_features.py"
+  },
+  "code/maruccia_model_frozen.py": {
+   "sha256": "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f",
+   "upstream": "Runs/2026-11-21_week9_maruccia/scripts/model.py"
+  },
+  "code/tfc_features.py": {
+   "sha256": "0a86f17e010396fabe15641ac6b1aabbe32674c00a4a7dcb968f23b95dadf097",
+   "upstream": "Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_features.py"
+  }
+ }
+}

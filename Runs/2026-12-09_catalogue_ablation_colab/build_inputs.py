@@ -2,12 +2,19 @@
 """Build `catalogue_ablation_inputs.zip` (run locally on the Mac) for the catalogue feature ablation notebook.
 
 Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 4 (2026-12-09): ships the pinned inner-CV folds of the linear model (`data/{task}_train_cv_folds.csv`) and lists them in the receipt (Claude Sonnet
+subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
+claude-opus-5-5).
 
 What goes into the zip (train and validation rows of the sample B shared cohort only; no held-out file is read):
     receipt.json                          SHA-256 of every file below and of every upstream source, cohort counts, library versions
     plan.json                             the pre-registered plan (copy; its SHA-256 is in the receipt)
     data/{presence,binary_class}_{train,validation}.csv
                                           clump_id, partition, y, component, the 14 BASE_FEATURES, pmw_glon_deg, pmw_glat_deg
+    data/{presence,binary_class}_train_cv_folds.csv
+                                          clump_id, cv_fold: the inner 5-fold GroupKFold split of the TRAIN rows that `tfc_linear.fit_linear` uses to
+                                          choose C (groups = component), computed here in the matched round-3 library environment and pinned
+                                          (plan revision 4); the notebook looks the folds up by clump_id and never recomputes them
     reference/round3_reference.json       round-3 validation log loss of the full set (from aggregated_metrics.csv) and the selected C
     reference/round3_full_validation_predictions.csv
                                           round-3 full-set validation probabilities (diagnostic, not gating)
@@ -44,6 +51,8 @@ HERE = Path(__file__).resolve().parent
 ROOT_DEFAULT = HERE.parents[1]
 sys.path.insert(0, str(HERE / "code"))
 
+import abl_features as F   # noqa: E402
+import abl_linear as AL    # noqa: E402
 from tfc_features import BASE_FEATURES, assert_no_forbidden   # noqa: E402  (vendored, byte-identical to the harness)
 
 SAMPLE = "B"
@@ -69,6 +78,11 @@ COPIED_FROM = {                                   # functions copied (not byte-c
     "group_meta (position columns)": "Runs/2026-11-28_image_probe_v2/scripts/aggregate_v2.py",
 }
 ZIP_DATE = (2026, 12, 9, 0, 0, 0)
+FOLD_FILE = "data/{task}_train_cv_folds.csv"
+FOLD_FILES = tuple(FOLD_FILE.format(task=t) for t in TASKS)
+FOLD_METHOD = ("sklearn.model_selection.GroupKFold(n_splits=5).split(X, y, groups) exactly as tfc_linear.fit_linear calls it: X = the 14-column frame of the "
+               "TRAIN rows in file order, y = int labels, groups = `component` read as str (as abl_pipeline.load_inputs reads it); fold f = the test set of "
+               "the f-th split; computed once in the matched round-3 library environment")
 DATA_COLUMNS = ("clump_id", "partition", "y", "component") + tuple(BASE_FEATURES) + ("pmw_glon_deg", "pmw_glat_deg")
 # round-3 aggregated_metrics.csv names of the comparators (binary class: `*_logloss_optimal` is an alias of `*_frozen` there)
 ROUND3_ROWS = {"presence": {"lgbm_logloss_optimal": "lgbm_logloss_optimal", "linear_l2_missing_ind": "linear_l2_missing_ind",
@@ -166,6 +180,12 @@ def plan_vs_code_problems(plan: dict) -> list:
     same("permutation repeats", plan["permutation_importance"]["repeats"], c0.repeats)
     same("permutation models", plan["permutation_importance"]["models"], list(M.MODEL_NAMES))
     same("scope tasks", plan["scope"]["tasks"], list(P.TASKS))
+    cvp = plan.get("cv_folds", {})
+    same("pinned CV folds: n_splits", cvp.get("n_splits"), AL.N_SPLITS)
+    same("pinned CV folds: n_splits of the pipeline", cvp.get("n_splits"), P.CV_FOLD_N_SPLITS)
+    same("pinned CV folds: files", cvp.get("files"), list(FOLD_FILES))
+    same("pinned CV folds: method", cvp.get("method"), FOLD_METHOD)
+    same("pinned CV folds: computed in the matched environment", cvp.get("computed_in"), plan["reproduction_gate"]["matched_environment"]["linear_l2_missing_ind"])
     same("LightGBM device", plan["compute"]["lightgbm_device_type"], code_lgbm["device_type"])
     try:
         cfg = P.config_from_plan(plan, 1)
@@ -213,6 +233,8 @@ def plan_vs_markdown_problems(plan: dict, md: str) -> list:
             need(f"the {task} {part} row count", f"{n:,}")
     for r in plan["revisions"]:
         need(f"revision {r['revision']}", f"({r['revision']}) 2026-12-09")
+    for f in plan.get("cv_folds", {}).get("files", []):
+        need("the pinned CV fold file", f"`{f}`")
     return out
 
 
@@ -220,6 +242,48 @@ def check_plan_consistency(plan: dict, md_text: str) -> None:
     problems = plan_vs_code_problems(plan) + plan_vs_markdown_problems(plan, md_text)
     if problems:
         raise SystemExit("plan.json, PLAN.md and the code disagree; nothing was built:\n  " + "\n  ".join(problems))
+
+
+def versions_for_folds() -> dict:
+    import scipy
+    import sklearn
+    return {"python": platform.python_version(), "scikit-learn": sklearn.__version__, "numpy": np.__version__, "pandas": pd.__version__,
+            "scipy": scipy.__version__}
+
+
+def check_matched_environment(plan: dict) -> dict:
+    """The folds must be computed in the round-3 library environment (the plan's matched environment of the linear model); refuse otherwise."""
+    want = plan["reproduction_gate"]["matched_environment"]["linear_l2_missing_ind"]
+    have = versions_for_folds()
+    bad = {k: (have.get(k), v) for k, v in want.items() if have.get(k) != v}
+    if bad:
+        raise SystemExit("the pinned CV folds must be computed in the matched round-3 environment (plan revision 4); this environment differs: "
+                         + ", ".join(f"{k} {h} (need {w})" for k, (h, w) in bad.items()))
+    return have
+
+
+def build_cv_folds(tables: dict, plan: dict) -> tuple:
+    """({member name: csv bytes}, receipt section) of the pinned inner-CV folds of the linear model, one file per task (TRAIN rows only).
+
+    The folds are `GroupKFold(n_splits=5).split(X, y, groups)` called exactly as `tfc_linear.fit_linear` calls it (same row order, y as int, groups =
+    `component` as str); they depend only on the groups (the splitter ignores X's values and y; see tests/test_pinned_cv_folds.py)."""
+    env = check_matched_environment(plan)
+    members, section = {}, {"purpose": "inner-CV folds of the linear model, pinned to the round-3 split (plan revision 4)", "n_splits": AL.N_SPLITS,
+                            "method": FOLD_METHOD, "computed_with": env, "lookup": "by clump_id; a train row without a fold is an error (no fallback to GroupKFold)",
+                            "tasks": {}}
+    for task in TASKS:
+        tr = tables[(task, "train")]
+        X = F.build_frame(tr, "full")
+        groups = tr["component"].to_numpy()
+        fold = AL.groupkfold_fold_ids(X, tr["y"].to_numpy().astype(int), groups, AL.N_SPLITS)
+        AL.validate_fold_ids(fold, AL.N_SPLITS, groups=groups)
+        df = pd.DataFrame({"clump_id": tr["clump_id"].to_numpy(), "cv_fold": fold})
+        name = FOLD_FILE.format(task=task)
+        members[name] = csv_bytes(df)
+        section["tasks"][task] = {"file": name, "sha256": sha256_bytes(members[name]), "rows": int(len(df)),
+                                  "fold_rows": [int((fold == f).sum()) for f in range(AL.N_SPLITS)],
+                                  "components_per_fold": [int(pd.Series(groups[fold == f]).nunique()) for f in range(AL.N_SPLITS)]}
+    return members, section
 
 
 def read_bundle(root: Path) -> tuple:
@@ -382,6 +446,8 @@ def build(root: Path, run_dir: Path, out_zip: Path, force: bool = False) -> dict
     members = {}
     for (task, part), df in tables.items():
         members[f"data/{task}_{part}.csv"] = csv_bytes(df)
+    fold_members, fold_section = build_cv_folds(tables, plan)
+    members.update(fold_members)
     members["reference/round3_reference.json"] = _json_bytes(ref)
     members["reference/round3_full_validation_predictions.csv"] = csv_bytes(pred_all)
     members["plan.json"] = (run_dir / "plan.json").read_bytes()
@@ -414,6 +480,7 @@ def build(root: Path, run_dir: Path, out_zip: Path, force: bool = False) -> dict
         "partitions_present": list(PARTITIONS),
         "plan_json_sha256": sha256_bytes(members["plan.json"]), "plan_md_sha256": plan["plan_md_sha256"],
         "cohort": cohort,
+        "cv_folds": fold_section,
         "files": {name: {"sha256": sha256_bytes(b), "bytes": len(b)} for name, b in sorted(members.items())},
         "vendored_code": vendored,
         "upstream_sources": dict(sorted(upstream.items())),
@@ -444,6 +511,9 @@ def main():
     print(f"wrote {a.out} ({receipt['zip_bytes']} bytes, sha256 {receipt['zip_sha256']})")
     for k, v in receipt["cohort"].items():
         print(f"  {k}: {v['rows']} rows, {v['positives']} positives, {v['components']} components, positions {v['positions_found']}/{v['rows']}")
+    for k, v in receipt["cv_folds"]["tasks"].items():
+        print(f"  pinned CV folds {k}: {v['rows']} train rows, fold sizes {v['fold_rows']}, computed with scikit-learn {receipt['cv_folds']['computed_with']['scikit-learn']}, "
+              f"numpy {receipt['cv_folds']['computed_with']['numpy']}")
     print(f"  plan.json sha256 {receipt['plan_json_sha256']}")
 
 

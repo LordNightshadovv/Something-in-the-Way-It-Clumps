@@ -2,6 +2,9 @@
 """The three catalogue models of the ablation at their round-3 settings, CPU only.
 
 Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 4 (2026-12-09): the linear model's inner cross-validation folds are PINNED to the round-3 split (`abl_linear.fit_linear_pinned`; Claude Sonnet
+subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
+claude-opus-5-5); `fit_model` takes the folds as an argument.
 
 Round-3 harness (`Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_models.py`, `tfc_linear.py`) settings, reproduced here without
 importing `tfc_models` (it imports `tfc_common` / `tfc_labels`, which need the repository).  `tests/test_models_equivalence.py`
@@ -11,8 +14,9 @@ proves the equivalence against the harness on the Mac:
                            z-score transform; CPU, deterministic=True, force_col_wise=True, fixed n_jobs; seeds 42, 17, 103
     rf_logloss_optimal     the frozen week-9 random forest (`maruccia_model_frozen.fit_model`, a byte-identical copy of
                            `Runs/2026-11-21_week9_maruccia/scripts/model.py`), setting `leaf15` (min_samples_leaf 15, 100 trees)
-    linear_l2_missing_ind  `tfc_linear.fit_linear(add_indicators=True)` (vendored byte-identically): L2 logistic regression, log1p +
-                           missingness indicators + median + standardise, C by 5-fold group CV (groups = component) on train rows only
+    linear_l2_missing_ind  `tfc_linear.fit_linear(add_indicators=True)` (vendored byte-identically) with its inner folds pinned (`abl_linear`, plan
+                           revision 4): L2 logistic regression, log1p + missingness indicators + median + standardise, C by 5-fold group CV
+                           (groups = component) on train rows only, the folds being the round-3 `GroupKFold` split shipped in the input zip
 
 Binary class uses the same settings (`shallow`, `leaf15`) as round 3 (there `*_logloss_optimal` is an alias of the frozen setting).
 No hyper-parameter is re-tuned per feature set.  A GPU is never used: `lightgbm_params` refuses any device but 'cpu' (round 3
@@ -31,8 +35,8 @@ sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
 
+from abl_linear import fit_linear_pinned
 from tfc_features import assert_no_forbidden
-from tfc_linear import fit_linear
 
 # SHA-256 of the frozen week-9 model.py (equal to the hash pinned by the round-3 harness, tfc_common.FROZEN_SHA256["model.py"])
 FROZEN_MODEL_SHA256 = "0ecb592471936ffcaa816d88e7520089f054cedff1fa44489ab679d07a3cfb4f"
@@ -163,23 +167,33 @@ class PinnedLinear:
             return self.inner.predict_proba(X)
 
 
-def fit_linear_model(X: pd.DataFrame, y, groups):
+def fit_linear_model(X: pd.DataFrame, y, groups, folds):
+    """`tfc_linear.fit_linear(add_indicators=True)` with the inner-CV folds PINNED (plan revision 4): `folds` is one integer fold id per row of `X`
+    (looked up by `clump_id` from the input zip's `data/{task}_train_cv_folds.csv`).  There is no fallback: `folds=None` is an error."""
+    assert_no_forbidden(X.columns, "linear training frame")          # as `fit_linear`: the forbidden-column assertion comes first
+    if folds is None:
+        raise ValueError("linear_l2_missing_ind needs the pinned inner-CV folds (`folds`, looked up by clump_id from the input zip); "
+                         "it never recomputes GroupKFold at run time")
+    folds = np.asarray(folds)
     with _blas_limit():
-        model = fit_linear(X, np.asarray(y).astype(int), np.asarray(groups), add_indicators=True)
+        model = fit_linear_pinned(X, np.asarray(y).astype(int), folds, add_indicators=True, groups=np.asarray(groups))
     return PinnedLinear(model), {"estimator": "logistic_l2", "selected_C": float(model.c),
                                  "indicator_columns": list(model.pre.indicator_cols_), "seed": None,
-                                 "blas_threads": BLAS_THREADS_LINEAR}
+                                 "blas_threads": BLAS_THREADS_LINEAR, "cv_folds": "pinned",
+                                 "cv_fold_rows": [int((folds == f).sum()) for f in range(int(folds.max()) + 1)] if len(folds) else [],
+                                 "cv_log_loss_by_C": {f"{c:.6g}": float(v) for c, v in zip(model.cv_table["C"], model.cv_table["cv_log_loss"])}}
 
 
-def fit_model(model_name: str, X: pd.DataFrame, y, groups, seed, n_jobs: int):
-    """Fit one comparator on the (train) frame `X`; returns (fitted model with `predict_proba`, metadata)."""
+def fit_model(model_name: str, X: pd.DataFrame, y, groups, seed, n_jobs: int, folds=None):
+    """Fit one comparator on the (train) frame `X`; returns (fitted model with `predict_proba`, metadata).  `folds` (one pinned inner-CV fold id per
+    row of `X`) is used by the linear model only and is required for it; the tree models ignore it."""
     fam = MODELS[model_name]["family"]
     if fam == "lightgbm":
         return fit_lightgbm(X, y, groups, seed, n_jobs)
     if fam == "random_forest":
         return fit_random_forest(X, y, groups, seed, n_jobs)
     if fam == "logistic_l2":
-        return fit_linear_model(X, y, groups)
+        return fit_linear_model(X, y, groups, folds)
     raise KeyError(model_name)
 
 

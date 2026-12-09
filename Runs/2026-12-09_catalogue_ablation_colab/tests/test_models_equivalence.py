@@ -75,7 +75,8 @@ def test_linear_model_equals_the_harness_linear_fit(inputs):
     import tfc_linear
     tr, va = inputs.split("binary_class")
     Xtr, Xva = F.build_frame(tr, "full"), F.build_frame(va, "full")
-    ours, meta = M.fit_model("linear_l2_missing_ind", Xtr, tr.y.to_numpy().astype(int), tr.component.to_numpy(), None, 2)
+    ours, meta = M.fit_model("linear_l2_missing_ind", Xtr, tr.y.to_numpy().astype(int), tr.component.to_numpy(), None, 2,
+                             folds=inputs.folds_for("binary_class", tr))          # the pinned folds (plan revision 4); equal to GroupKFold's in the Mac environment
     ref = tfc_linear.fit_linear(Xtr, tr.y.to_numpy().astype(int), tr.component.to_numpy(), add_indicators=True)
     assert meta["selected_C"] == ref.c and meta["blas_threads"] == 2
     assert np.max(np.abs(M.predict_pos(ours, Xva) - ref.predict_proba(Xva)[:, 1])) < 1e-3     # the pinned fit differs from an unpinned one by BLAS noise only

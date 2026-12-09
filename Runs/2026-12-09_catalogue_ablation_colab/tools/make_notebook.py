@@ -22,7 +22,7 @@ Source chat/session: unknown (the parent session identifier was not given to the
 Contributors and roles: Claude Sonnet subagent wrote this notebook, the code it runs, the tests, `PLAN.md`, `plan.json` and `README.md`. Supervisor: Claude Code primary assistant (claude-opus-5-5), who wrote the task brief and relayed the user's later scope change. The user fixed the scope (sample B, cell D, buffer 0, label version v3.2, the models, the feature sets, the decision rule).
 Independence: NOT independent. Plan, code, tests and notebook come from one agent; the supervisor has not yet reviewed them.
 Attribution evidence: current session and spawn brief; write records of this session.
-Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version. (2) 2026-12-09, Claude Sonnet subagent, revision after an independent verification, matching plan revision 3 in `PLAN.md` (gate scope, LightGBM pin, pinned hashes, stale-module purge, seed-statistics assertion).
+Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version. (2) 2026-12-09, Claude Sonnet subagent, revision after an independent verification, matching plan revision 3 in `PLAN.md` (gate scope, LightGBM pin, pinned hashes, stale-module purge, seed-statistics assertion). (3) 2026-12-09, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision after the first Colab run stopped at the reproduction gate, matching plan revision 4 in `PLAN.md` (the linear model's inner-CV folds are pinned to the round-3 split: `data/{presence,binary_class}_train_cv_folds.csv` in the input zip, allowed by the member list below; a linear gate failure names the selected and the round-3 C).
 
 Validation-only ablation of the 14 catalogue features at the fixed round-3 hyper-parameters: 25 feature sets, three models (`lgbm_logloss_optimal`, `linear_l2_missing_ind`, `rf_logloss_optimal`), presence (primary) and binary class (descriptive). Fit on the frozen train rows, score the frozen validation rows. The decision rule was pre-registered in `PLAN.md` / `plan.json` before any fit; this notebook verifies `plan.json` against the input receipt and records its SHA-256 in the outputs.
 
@@ -133,9 +133,10 @@ ZIP_SHA256 = h.hexdigest()
 print("input zip:", ZIP_PATH, ZIP_PATH.stat().st_size, "bytes, sha256", ZIP_SHA256)
 ''')
 code('''
-# Layer 1, before anything is extracted or imported: only the allowed member names (train / validation data, plan, reference, code),
+# Layer 1, before anything is extracted or imported: only the allowed member names (train / validation data, the pinned inner-CV fold files, plan, reference, code),
 # and every member must match receipt.json.
 ALLOWED = re.compile(r"^(receipt\\.json|plan\\.json|data/(presence|binary_class)_(train|validation)\\.csv|"
+                     r"data/(presence|binary_class)_train_cv_folds\\.csv|"
                      r"reference/round3_reference\\.json|reference/round3_full_validation_predictions\\.csv|code/[A-Za-z0-9_]+\\.py)$")
 INPUT_DIR = WORK_DIR / "inputs"
 with zipfile.ZipFile(ZIP_PATH) as z:
@@ -181,6 +182,8 @@ P.verify_zip_members(ZIP_PATH)
 inputs = P.load_inputs(INPUT_DIR)
 assert inputs.receipt_sha256 == EXPECTED_RECEIPT_SHA256 and inputs.plan_sha256 == EXPECTED_PLAN_JSON_SHA256, "pinned hashes differ after extraction"
 print("layer 2 passed. plan.json sha256", inputs.plan_sha256)
+print("pinned inner-CV folds of the linear model (plan revision 4):", {t: f"{len(v)} train rows, folds {sorted(v['cv_fold'].unique())}" for t, v in inputs.cv_folds.items()},
+      "| made with", inputs.receipt["cv_folds"]["computed_with"])
 print("receipt.json sha256", inputs.receipt_sha256, "| partitions present:", inputs.receipt["partitions_present"], "(train and validation rows only)")
 for k, v in inputs.receipt["cohort"].items():
     print(f"  {k:26s} rows {v['rows']:6d}  positives {v['positives']:5d}  components {v['components']:5d}  positions found {v['positions_found']}/{v['rows']}")
@@ -202,6 +205,8 @@ print(f"n_jobs = {N_JOBS} (usable CPUs); LightGBM {'available' if LGBM_OK else '
 print(f"{len(cfg.feature_sets)} feature sets, tasks {cfg.tasks}, seeds {cfg.seeds}, {cfg.n_boot} bootstrap replicates, {cfg.repeats} permutation repeats", "| SMOKE RUN" if IS_SMOKE else "| as pre-registered")
 print("LightGBM parameters (CPU only):", M.lightgbm_params(M.MAIN_SEED, N_JOBS))
 P.compat_smoke(inputs, cfg)
+CV_FOLDS_RECORD = P.cv_folds_record(inputs)            # diagnostic only: does this runtime's GroupKFold equal the pinned folds? (the fits use the pinned folds either way)
+print("GroupKFold(5) of this runtime vs the pinned folds:", {t: {k: v for k, v in r.items() if k != "pinned_fold_rows"} for t, r in CV_FOLDS_RECORD["this_environment_groupkfold_vs_pinned"].items()})
 
 CACHE_ROOT = (DRIVE_WORK_DIR if KEEP_CACHE_ON_DRIVE else WORK_DIR) / "cache"
 if KEEP_CACHE_ON_DRIVE and not Path("/content/drive").exists():
@@ -214,7 +219,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 RUN = {"started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "environment": P.environment_record(N_JOBS), "input_zip_sha256": ZIP_SHA256,
        "plan_sha256": inputs.plan_sha256, "plan_md_sha256": inputs.receipt["plan_md_sha256"], "receipt_sha256": inputs.receipt_sha256,
        "code_sha256": inputs.code_sha256, "expected_receipt_sha256": EXPECTED_RECEIPT_SHA256, "expected_plan_json_sha256": EXPECTED_PLAN_JSON_SHA256,
-       "code_modules": CODE_MODULES, "lightgbm": {**LGBM_RECORD, "in_use": P.versions()["lightgbm"]}, "models_run": list(cfg.models), "lightgbm_missing": not LGBM_OK, "smoke": IS_SMOKE,
+       "code_modules": CODE_MODULES, "cv_folds": CV_FOLDS_RECORD, "lightgbm": {**LGBM_RECORD, "in_use": P.versions()["lightgbm"]}, "models_run": list(cfg.models), "lightgbm_missing": not LGBM_OK, "smoke": IS_SMOKE,
        "n_boot": cfg.n_boot, "repeats": cfg.repeats, "cache_dir": str(cache_dir), "timings_s": {}}
 T0 = time.time()
 print("cache:", cache_dir)
@@ -331,6 +336,8 @@ if IN_COLAB:
 ''')
 
 nb["cells"] = C
+for _i, _c in enumerate(C):
+    _c["id"] = f"cell-{_i:02d}"            # nbformat draws random cell ids; fixed ids make the notebook byte-reproducible (revision 4)
 nb["metadata"] = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                   "language_info": {"name": "python"}, "colab": {"name": "Catalogue_Ablation.ipynb", "provenance": []}}
 out = RUN / "Catalogue_Ablation.ipynb"

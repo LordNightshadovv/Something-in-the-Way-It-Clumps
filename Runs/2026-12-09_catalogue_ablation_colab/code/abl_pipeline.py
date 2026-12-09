@@ -3,6 +3,10 @@
 paired bootstrap, grouped permutation importance, the pre-registered verdict, tables and plots.
 
 Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 4 (2026-12-09): the linear model's inner-CV folds are pinned to the round-3 split: `load_inputs` loads and validates
+`data/{task}_train_cv_folds.csv`, every linear fit looks its folds up by `clump_id`, a linear gate failure names the selected and the round-3 C (Claude
+Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
+claude-opus-5-5).
 
 Everything is validation-only (fit on the train rows of the zip, score the validation rows) and CPU-only.  The notebook
 `Catalogue_Ablation.ipynb` calls these functions stage by stage; `tests/` exercise them on the real inputs (round-3 reproduction) and on
@@ -29,6 +33,7 @@ import pandas as pd
 
 import abl_boot as B
 import abl_features as F
+import abl_linear as AL
 import abl_models as M
 from tfc_features import BASE_FEATURES, assert_no_forbidden
 from tfc_metrics import log_loss, score_binary
@@ -40,7 +45,9 @@ DATA_COLUMNS = ("clump_id", "partition", "y", "component") + tuple(BASE_FEATURES
 _HELD = "te" + "st"
 HELD_OUT_NAME = re.compile(rf"(^|[_\-./])({_HELD}|frozen_{_HELD})([_\-./]|$)", re.IGNORECASE)
 ALLOWED_ZIP_NAMES = re.compile(r"^(receipt\.json|plan\.json|data/(presence|binary_class)_(train|validation)\.csv|"
+                               r"data/(presence|binary_class)_train_cv_folds\.csv|"
                                r"reference/round3_reference\.json|reference/round3_full_validation_predictions\.csv|code/[A-Za-z0-9_]+\.py)$")
+CV_FOLD_N_SPLITS = AL.N_SPLITS
 PACKAGES = ("numpy", "pandas", "scikit-learn", "scipy", "lightgbm", "matplotlib", "joblib", "threadpoolctl")
 
 
@@ -124,9 +131,17 @@ class Inputs:
     plan_sha256: str
     receipt_sha256: str
     code_sha256: Dict[str, str] = field(default_factory=dict)
+    cv_folds: Dict[str, pd.DataFrame] = field(default_factory=dict)       # task -> table (clump_id, cv_fold) of the pinned inner-CV folds of the train rows
 
     def split(self, task: str):
         return self.frames[(task, "train")], self.frames[(task, "validation")]
+
+    def folds_for(self, task: str, rows: pd.DataFrame) -> np.ndarray:
+        """Pinned inner-CV fold id of each train row in `rows` (a train frame or a subset of it), looked up by `clump_id`.  Raises if a row has no
+        pinned fold or if the task has none; GroupKFold is never recomputed."""
+        if task not in self.cv_folds:
+            raise InputError(f"no pinned CV folds were loaded for {task}")
+        return AL.folds_by_clump(self.cv_folds[task], rows["clump_id"].to_numpy())
 
 
 def verify_zip_members(zip_path) -> dict:
@@ -149,6 +164,62 @@ def verify_zip_members(zip_path) -> dict:
             if sha256_bytes(b) != receipt["files"][n]["sha256"] or len(b) != receipt["files"][n]["bytes"]:
                 raise InputError(f"{n}: SHA-256 / size differs from receipt.json")
     return receipt
+
+
+def load_cv_folds(d: Path, receipt: dict, frames: dict) -> Dict[str, pd.DataFrame]:
+    """Load and validate the pinned inner-CV folds of the linear model (plan revision 4): `data/{task}_train_cv_folds.csv` (columns `clump_id`,
+    `cv_fold`).  Each file must list every train clump of its task exactly once and nothing else, use exactly the folds 0 .. 4, keep every `component`
+    entirely inside one fold, and agree with the receipt's `cv_folds` section (SHA-256, rows).  Whether `GroupKFold` of THIS environment would give the same
+    folds is not a condition (it is the thing that differs between environments); `cv_folds_record` reports it."""
+    out = {}
+    sect = receipt.get("cv_folds")
+    if not isinstance(sect, dict) or set(sect.get("tasks", {})) != set(TASKS):
+        raise InputError("receipt.json has no `cv_folds` section for both tasks")
+    for task in TASKS:
+        name = f"data/{task}_train_cv_folds.csv"
+        path = d / name
+        if not path.exists() or name not in receipt["files"]:
+            raise InputError(f"{name} is missing from the inputs (it pins the linear model's inner-CV folds, plan revision 4)")
+        try:
+            df = pd.read_csv(path, dtype={"clump_id": str, "cv_fold": np.int64})
+        except ValueError as e:
+            raise InputError(f"{name}: cannot read clump_id / integer cv_fold: {e}") from e
+        if tuple(df.columns) != AL.FOLD_FILE_COLUMNS:
+            raise InputError(f"{name}: columns {list(df.columns)} differ from the expected {list(AL.FOLD_FILE_COLUMNS)}")
+        tr = frames[(task, "train")]
+        if df["clump_id"].duplicated().any():
+            raise InputError(f"{name}: duplicate clump_id")
+        if len(df) != len(tr) or set(df["clump_id"]) != set(tr["clump_id"]):
+            raise InputError(f"{name}: {len(df)} rows; it must list each of the {len(tr)} train clumps of {task} exactly once and no other clump")
+        if sorted(set(df["cv_fold"])) != list(range(CV_FOLD_N_SPLITS)):
+            raise InputError(f"{name}: fold ids {sorted(set(df['cv_fold']))}, expected exactly {list(range(CV_FOLD_N_SPLITS))}")
+        try:
+            AL.validate_fold_ids(AL.folds_by_clump(df, tr["clump_id"].to_numpy()), CV_FOLD_N_SPLITS, groups=tr["component"].to_numpy())
+        except ValueError as e:
+            raise InputError(f"{name}: {e}") from e
+        rec = sect["tasks"][task]
+        if rec.get("sha256") != receipt["files"][name]["sha256"] or rec.get("rows") != len(df):
+            raise InputError(f"{name}: the receipt's cv_folds section disagrees with the file")
+        out[task] = df
+    return out
+
+
+def cv_folds_record(inputs: "Inputs") -> dict:
+    """Diagnostic for the run record (never a gate): does `GroupKFold(5)` of THIS environment, called as `tfc_linear.fit_linear` calls it on the train rows,
+    reproduce the pinned folds?  The linear fits use the pinned folds either way.  Also records how the folds were made (receipt)."""
+    rec = {"pinned": True, "n_splits": CV_FOLD_N_SPLITS, "made_with": inputs.receipt["cv_folds"].get("computed_with"),
+           "this_environment_groupkfold_vs_pinned": {}}
+    for task in TASKS:
+        tr = inputs.frames[(task, "train")]
+        pinned = inputs.folds_for(task, tr)
+        here = AL.groupkfold_fold_ids(F.build_frame(tr, "full"), tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), CV_FOLD_N_SPLITS)
+        same_ids = bool(np.array_equal(pinned, here))
+        pairs = pd.crosstab(pinned, here)
+        same_partition = bool(((pairs > 0).sum(axis=0) == 1).all() and ((pairs > 0).sum(axis=1) == 1).all())     # the same folds up to relabelling
+        rec["this_environment_groupkfold_vs_pinned"][task] = {
+            "identical_fold_ids": same_ids, "same_partition_up_to_relabelling": same_partition,
+            "rows_in_a_different_fold": int((pinned != here).sum()), "pinned_fold_rows": [int((pinned == f).sum()) for f in range(CV_FOLD_N_SPLITS)]}
+    return rec
 
 
 def load_inputs(inputs_dir) -> Inputs:
@@ -201,10 +272,11 @@ def load_inputs(inputs_dir) -> Inputs:
         tr, va = frames[(task, "train")], frames[(task, "validation")]
         if set(tr["clump_id"]) & set(va["clump_id"]) or set(tr["component"]) & set(va["component"]):
             raise InputError(f"{task}: train and validation share a clump or a component")
+    cv_folds = load_cv_folds(d, receipt, frames)
     reference = json.loads((d / "reference" / "round3_reference.json").read_text())
     ref_preds = pd.read_csv(d / "reference" / "round3_full_validation_predictions.csv", dtype={"clump_id": str}, float_precision="round_trip")
     return Inputs(root=d, plan=plan, receipt=receipt, reference=reference, ref_preds=ref_preds, frames=frames,
-                  plan_sha256=plan_sha, receipt_sha256=sha256_file(d / "receipt.json"), code_sha256=code_sha)
+                  plan_sha256=plan_sha, receipt_sha256=sha256_file(d / "receipt.json"), code_sha256=code_sha, cv_folds=cv_folds)
 
 
 # =================================================================================================================================
@@ -297,7 +369,8 @@ def fit_predict(inputs: Inputs, task: str, fs: str, model: str, seed, n_jobs: in
     tr, va = inputs.split(task)
     Xtr, Xva = F.build_frame(tr, fs), F.build_frame(va, fs)
     t0 = time.time()
-    fitted, meta = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, n_jobs)
+    folds = inputs.folds_for(task, tr) if M.MODELS[model]["family"] == "logistic_l2" else None      # pinned inner-CV folds (plan revision 4)
+    fitted, meta = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, n_jobs, folds=folds)
     p = M.predict_pos(fitted, Xva)
     meta = {**meta, "task": task, "feature_set": fs, "model": model, "n_train": int(len(tr)), "n_val": int(len(va)),
             "columns": list(Xtr.columns), "seconds": round(time.time() - t0, 3), "n_jobs": int(n_jobs)}
@@ -399,6 +472,16 @@ def gate_table(inputs: Inputs, preds: dict, cfg: Config, vers: Optional[dict] = 
     return out
 
 
+def _gate_line(r) -> str:
+    """One line of a gate failure message; for the linear model it also names the selected C and round 3's C (plan revision 4)."""
+    line = (f"  {r.task}/{r.model}: full-set validation log loss {r.log_loss_mean3:.6f} vs round 3 {r.round3_mean3:.6f} "
+            f"(|diff| {r.abs_diff:.2e} > tolerance {r.tolerance:.0e}{', matched environment' if r.matched_environment else ''})")
+    sel, ref = getattr(r, "selected_C", None), getattr(r, "round3_selected_C", None)
+    if sel is not None and pd.notna(sel):
+        line += f"; selected C {float(sel):g} vs round-3 C {float(ref):g}" if ref is not None and pd.notna(ref) else f"; selected C {float(sel):g}"
+    return line
+
+
 def raise_if_gate_failed(table: pd.DataFrame) -> str:
     """Plan revision 3.  A gate failure of a decision model (`lgbm_logloss_optimal`, `linear_l2_missing_ind`; either task) stops the run.  A
     failure of the random forest does not: it returns (and prints) a loud warning text, and the forest's rows are flagged
@@ -406,18 +489,14 @@ def raise_if_gate_failed(table: pd.DataFrame) -> str:
     hard_mask = table["model"].isin(HARD_GATE_MODELS)
     bad = table[(~table["passed"]) & hard_mask]
     if len(bad):
-        lines = [f"  {r.task}/{r.model}: full-set validation log loss {r.log_loss_mean3:.6f} vs round 3 {r.round3_mean3:.6f} "
-                 f"(|diff| {r.abs_diff:.2e} > tolerance {r.tolerance:.0e}{', matched environment' if r.matched_environment else ''})"
-                 for r in bad.itertuples()]
+        lines = [_gate_line(r) for r in bad.itertuples()]
         raise GateFailure("REPRODUCTION GATE FAILED: the full feature set does not reproduce the round-3 validation log loss of a decision model.\n"
                           + "\n".join(lines) + "\nNo ablation result is produced. Check library versions (see the version record), "
                           "the input zip and the notebook; do not interpret anything below this cell.")
     soft = table[(~table["passed"]) & ~hard_mask]
     if not len(soft):
         return ""
-    lines = [f"  {r.task}/{r.model}: full-set validation log loss {r.log_loss_mean3:.6f} vs round 3 {r.round3_mean3:.6f} "
-             f"(|diff| {r.abs_diff:.2e} > tolerance {r.tolerance:.0e}{', matched environment' if r.matched_environment else ''})"
-             for r in soft.itertuples()]
+    lines = [_gate_line(r) for r in soft.itertuples()]
     text = ("!" * 100 + "\nWARNING: THE REPRODUCTION GATE IS NOT MET FOR THE RANDOM FOREST (descriptive model; the run continues).\n"
             + "\n".join(lines) + f"\nEvery random-forest row of every table, figure and results.md is flagged '{STATUS_NOT}'.\n"
             "The pre-registered verdict uses only lgbm_logloss_optimal and linear_l2_missing_ind, which did reproduce.\n" + "!" * 100)
@@ -645,7 +724,8 @@ def permutation_importance(inputs: Inputs, cfg: Config, preds: dict, progress=lo
         Xtr, Xva = F.build_frame(tr, "full"), F.build_frame(va, "full")
         for mi, model in enumerate(cfg.models):
             seed = M.MAIN_SEED if M.MODELS[model]["seeded"] else None
-            fitted, _ = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, cfg.n_jobs)
+            folds = inputs.folds_for(task, tr) if M.MODELS[model]["family"] == "logistic_l2" else None     # all train rows: the pinned folds as in the fits
+            fitted, _ = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, cfg.n_jobs, folds=folds)
             p0 = M.predict_pos(fitted, Xva)
             base = log_loss(y, p0)
             cached = preds.get((task, "full", model, seed))
@@ -809,7 +889,8 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
             L += ["## Linear model: selected C per feature set", "",
                   "C chosen by the inner 5-fold group cross-validation on the train rows of each fit (round 3, full set: "
                   + ", ".join(f"{t} {inputs.reference['tasks'][t]['linear_l2_missing_ind'].get('selected_C')}" for t in cfg.tasks) + "). "
-                  "A different scikit-learn version can form the folds differently and so select a different C for some sets (also in `fit_metadata.csv`).", ""]
+                  "The folds are the round-3 `GroupKFold` split, pinned in the input zip and looked up by clump_id (plan revision 4), so a different "
+                  "scikit-learn / numpy version or CPU cannot change them (also in `fit_metadata.csv`).", ""]
             L += md_table(sc, list(sc.columns), d=6) + [""]
     L += ["## Pre-registered verdict (presence, validation)", "",
           "Rule: a group is *important* only if the 0.5 degree sky-block paired-bootstrap 95% interval of Delta log loss (leave-that-group-out minus full) "
@@ -1024,7 +1105,9 @@ def compat_smoke(inputs: Inputs, cfg: Config, progress=log) -> None:
     for model in cfg.models:
         try:
             Xs, Xv = F.build_frame(sub, "full"), F.build_frame(va, "full")
-            fitted, _ = M.fit_model(model, Xs, sub["y"].to_numpy().astype(int), sub["component"].to_numpy(), M.MAIN_SEED, cfg.n_jobs)
+            # a row subset: the linear model gets the pinned folds of THESE rows, looked up by clump_id (no GroupKFold; all 5 folds must occur in the subset)
+            folds = inputs.folds_for("presence", sub) if M.MODELS[model]["family"] == "logistic_l2" else None
+            fitted, _ = M.fit_model(model, Xs, sub["y"].to_numpy().astype(int), sub["component"].to_numpy(), M.MAIN_SEED, cfg.n_jobs, folds=folds)
             p = M.predict_pos(fitted, Xv)
             if p.shape != (len(va),) or not np.isfinite(p).all() or p.min() < 0 or p.max() > 1:
                 raise RuntimeError("probabilities are not finite numbers in [0, 1]")

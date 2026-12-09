@@ -68,6 +68,7 @@ def test_scripts_only_name_the_two_allowed_partitions():
 
 def test_zip_holds_only_train_and_validation_rows(built_zip):
     allowed = re.compile(r"^(receipt\.json|plan\.json|data/(presence|binary_class)_(train|validation)\.csv|"
+                         r"data/(presence|binary_class)_train_cv_folds\.csv|"
                          r"reference/round3_reference\.json|reference/round3_full_validation_predictions\.csv|code/[A-Za-z0-9_]+\.py)$")
     with zipfile.ZipFile(built_zip) as z:
         names = z.namelist()
@@ -76,7 +77,13 @@ def test_zip_holds_only_train_and_validation_rows(built_zip):
         receipt = json.loads(z.read("receipt.json"))
         assert receipt["partitions_present"] == ["train", "validation"]
         for n in names:
-            if n.startswith("data/"):
+            if n.startswith("data/") and n.endswith("_train_cv_folds.csv"):           # the pinned CV folds list TRAIN clumps of their task and nothing else
+                task = n.split("/")[1].replace("_train_cv_folds.csv", "")
+                df = pd.read_csv(z.open(n), dtype=str)
+                train_ids = set(pd.read_csv(z.open(f"data/{task}_train.csv"), dtype={"clump_id": str}).clump_id)
+                val_ids = set(pd.read_csv(z.open(f"data/{task}_validation.csv"), dtype={"clump_id": str}).clump_id)
+                assert list(df.columns) == ["clump_id", "cv_fold"] and set(df["clump_id"]) == train_ids and not set(df["clump_id"]) & val_ids
+            elif n.startswith("data/"):
                 part = n.split("_")[-1].replace(".csv", "")
                 df = pd.read_csv(z.open(n), dtype=str)
                 assert set(df["partition"]) == {part} and part in ("train", "validation")

@@ -38,6 +38,28 @@
   "n_jobs": "usable CPU count of the runtime (affinity-aware), recorded in run_record.json; round 3 used 4",
   "reason": "round 3 found CUDA LightGBM not bit-reproducible (up to 0.124 in a probability across identical seed-42 fits)"
  },
+ "cv_folds": {
+  "columns": [
+   "clump_id",
+   "cv_fold"
+  ],
+  "computed_in": {
+   "numpy": "1.26.3",
+   "pandas": "2.1.4",
+   "scikit-learn": "1.3.0",
+   "scipy": "1.11.4"
+  },
+  "files": [
+   "data/presence_train_cv_folds.csv",
+   "data/binary_class_train_cv_folds.csv"
+  ],
+  "fold_depends_on": "the groups only (not X, not y, not the row order)",
+  "lookup": "by clump_id; a train row without a fold is an error; no fallback to GroupKFold; row subsets (compatibility check) use the folds of their own rows",
+  "method": "sklearn.model_selection.GroupKFold(n_splits=5).split(X, y, groups) exactly as tfc_linear.fit_linear calls it: X = the 14-column frame of the TRAIN rows in file order, y = int labels, groups = `component` read as str (as abl_pipeline.load_inputs reads it); fold f = the test set of the f-th split; computed once in the matched round-3 library environment",
+  "n_splits": 5,
+  "pinned": true,
+  "revision": 4
+ },
  "date": "2026-12-09",
  "decision_rule": {
   "block_deg": 0.5,
@@ -514,7 +536,7 @@
   },
   "linear_l2_missing_ind": {
    "C_grid": "logspace(-3, 2, 11)",
-   "C_selection": "5-fold GroupKFold on train rows, groups = component, minimising log loss",
+   "C_selection": "5-fold group cross-validation on train rows (groups = component) with the folds pinned to the round-3 GroupKFold split (cv_folds), minimising log loss; ties by smaller C",
    "max_iter": 5000,
    "penalty": "l2",
    "preprocessing": "inf to NaN, was-missing indicators, signed log1p of the positive columns, train median, train standardise",
@@ -564,7 +586,7 @@
    "each of the 14 single features"
   ]
  },
- "plan_md_sha256": "8338900493650c8971f37e87b0d67b0be784f3e6ba7870e10ae991945c3c8251",
+ "plan_md_sha256": "8bd82be5a348741b4b59584331108916c103272b5734756c67cb25e2ffeb5cf4",
  "plan_version": "1.0",
  "reproduction_gate": {
   "determinism_check": "two identical full-set LightGBM fits (seed 42, both tasks) must give bit-identical probabilities",
@@ -670,6 +692,18 @@
    "results_seen_before_revision": "the Mac local check (no LightGBM installed) had already produced complete linear and random-forest ablation, bootstrap and permutation results (200 fits, 2000 replicates) and this subagent had seen their leave-one-group-out numbers and reported them to the supervisor; LightGBM results have never been computed; the forest passed the gate on the Mac (matching library versions), so the gate-scope change was not motivated by any observed result",
    "revision": 3,
    "unchanged": "decision rule, feature sets, models, seeds, bootstrap settings, permutation settings, gate tolerances"
+  },
+  {
+   "change": [
+    "the inner 5-fold GroupKFold cross-validation by which the linear model chooses C is no longer re-derived at run time: its folds are computed once in the matched round-3 environment (scikit-learn 1.3.0, numpy 1.26.3) on the Mac, shipped in the input zip as data/{presence,binary_class}_train_cv_folds.csv (clump_id, cv_fold), listed and hashed in receipt.json, validated by load_inputs and looked up by clump_id (a train row without a fold is an error; no fallback to GroupKFold)",
+    "the linear fit (code/abl_linear.py) reproduces tfc_linear.fit_linear (same preprocessing, C_GRID, LogisticRegression settings, selection rule, final refit; the vendored tfc_*.py are not edited) and iterates over the pinned folds; bit-identical to fit_linear given the folds GroupKFold produces (tested on synthetic data); it serves all 25 feature sets, the permutation-importance refit and the compatibility check (a 900-row subset: folds of those rows by clump_id, all five folds must occur)",
+    "a linear gate failure message names the selected C and the round-3 C"
+   ],
+   "date": "2026-12-09",
+   "reason": "the first Colab run stopped at the reproduction gate: binary_class/linear_l2_missing_ind full-set validation log loss 0.563914 vs round 3 0.562823 (|diff| 1.09e-03 > tolerance 5e-04); LightGBM and the presence linear model passed. On the binary-class full set C = 0.1 (round 3) and C = 0.0316 are nearly tied in the inner CV (about 4e-4 apart) and GroupKFold's assignment of equal-sized groups depends on the tie-break of np.unique / np.argsort (label order, numpy / scikit-learn version, plausibly the CPU). On the Mac, component read as str gives C = 0.1 and 0.562823, read as int gives other folds, C = 0.0316 and 0.563909 (about the Colab value)",
+   "results_seen_before_revision": "only the Colab gate failure message above (the run stopped at the gate; no Colab ablation fit ran); the earlier Mac local check (revision 3 disclosure) is unaffected: it used the folds GroupKFold gives on the Mac, which are the pinned folds",
+   "revision": 4,
+   "unchanged": "every gate tolerance, gate scope, decision rule, feature sets, models, hyper-parameters, C grid, seeds, bootstrap settings, permutation settings"
   }
  ],
  "scope": {
