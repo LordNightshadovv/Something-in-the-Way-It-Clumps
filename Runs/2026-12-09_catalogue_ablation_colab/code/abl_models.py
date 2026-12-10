@@ -5,6 +5,8 @@ Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md
 Revision 4 (2026-12-09): the linear model's inner cross-validation folds are PINNED to the round-3 split (`abl_linear.fit_linear_pinned`; Claude Sonnet
 subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
 claude-opus-5-5); `fit_model` takes the folds as an argument.
+Revision 5 (2026-12-10; same author line, in response to the independent Codex audit of 2026-12-10): docstring wording only, no code change (the
+fixed-hyper-parameter statement below now separates the fixed tree settings from the linear model's fixed C-selection PROCEDURE).
 
 Round-3 harness (`Runs/2026-11-28_tabular_fair_comparison_v1/scripts/tfc_models.py`, `tfc_linear.py`) settings, reproduced here without
 importing `tfc_models` (it imports `tfc_common` / `tfc_labels`, which need the repository).  `tests/test_models_equivalence.py`
@@ -19,7 +21,9 @@ proves the equivalence against the harness on the Mac:
                            (groups = component) on train rows only, the folds being the round-3 `GroupKFold` split shipped in the input zip
 
 Binary class uses the same settings (`shallow`, `leaf15`) as round 3 (there `*_logloss_optimal` is an alias of the frozen setting).
-No hyper-parameter is re-tuned per feature set.  A GPU is never used: `lightgbm_params` refuses any device but 'cpu' (round 3
+The tree settings (LightGBM, random forest) are fixed for every feature set and are not re-tuned.  The linear model's PROCEDURE is fixed, not its C: C is
+re-selected for every feature set by the inner 5-fold group cross-validation on the train rows only (pinned folds, grid 1e-3 .. 1e2; the validation rows never
+select C), so its ablation contrast measures the cost of removing features when C can readjust.  A GPU is never used: `lightgbm_params` refuses any device but 'cpu' (round 3
 found that CUDA LightGBM is not bit-reproducible).
 """
 from __future__ import annotations

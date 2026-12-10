@@ -71,19 +71,20 @@ def test_scripts_only_name_the_two_allowed_partitions():
         text = p.read_text()
         for node in ast.walk(ast.parse(text)):
             if isinstance(node, ast.Attribute) and node.attr in ("rglob", "iterdir", "listdir", "scandir"):
-                # the only listing in the shipped code: `zip_outputs` packing the notebook's own outputs folder
+                # the only listings in the shipped code: `zip_outputs` packing, and `prepare_output_dir` checking, the notebook's own outputs folder (revision 2)
                 assert p.name == "abl_pipeline_mc.py" and ast.get_source_segment(text, node.value) == "out_dir", f"{p.name} lists a directory ({node.attr})"
     pipeline = (CODE / "abl_pipeline_mc.py").read_text()
     assert 'PARTITIONS = ("train", "validation")' in pipeline
 
 
 def test_the_pipeline_reads_only_the_input_directory():
-    """`load_inputs` opens named members of the extracted zip only; the pipeline lists one directory only: its own outputs folder when packing the results."""
+    """`load_inputs` opens named members of the extracted zip only; the pipeline lists one directory only: its own outputs folder, when packing the results
+    (`zip_outputs`) and when checking that it starts empty (`prepare_output_dir`, plan revision 2)."""
     text = (CODE / "abl_pipeline_mc.py").read_text()
     listed = [ast.get_source_segment(text, n.value) for n in ast.walk(ast.parse(text))
               if isinstance(n, ast.Attribute) and n.attr in ("glob", "rglob", "iterdir", "listdir", "scandir", "walk") and not
               (isinstance(n.value, ast.Name) and n.value.id in ("os", "ast"))]
-    assert listed == ["out_dir"], listed
+    assert listed == ["out_dir", "out_dir"], listed
     assert "os.listdir" not in text and "os.walk" not in text
 
 

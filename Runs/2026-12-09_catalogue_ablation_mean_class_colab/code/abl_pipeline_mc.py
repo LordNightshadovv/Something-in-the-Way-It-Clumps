@@ -2,7 +2,13 @@
 """Pipeline of the mean-class catalogue feature ablation: input verification, fits with a per-fit cache, reproduction gate, point metrics,
 paired bootstrap, grouped permutation importance, the pre-registered verdict, tables and plots.
 
-Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.  Structure and many functions follow `abl_pipeline.py` of the sibling
+Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 2 (2026-12-10; Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+Claude Code primary assistant, claude-opus-5-5), in response to the independent Codex audit `Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md`;
+no scientific setting changed: `prepare_output_dir` / `zip_outputs(not_before=...)` (own, fresh output directory; only this run's files are packed),
+`write_verdict` (smoke verdicts under a distinct name, `run_mode` and `n_boot` columns), `decide` returns `not_evaluated` for an undefined interval,
+`check_predictions` (finite predictions in [1, 2] at fit time and on cache read), the permutation seed uses the plan's fixed model index, and markdown
+tables escape vertical bars (the gate headers no longer contain `|`).  The seed check already required the per-clump predictions of the seeds to coincide.  Structure and many functions follow `abl_pipeline.py` of the sibling
 run `Runs/2026-12-09_catalogue_ablation_colab/` (presence / binary class); here there is one task (mean class, regression), two models (the round-2
 LightGBM and random-forest regressors) and the RMSE as primary metric.
 
@@ -53,6 +59,28 @@ class InputError(RuntimeError):
 
 class GateFailure(RuntimeError):
     """The full feature set does not reproduce the round-2 validation RMSE (or a determinism / seed check failed)."""
+
+
+class OutputDirError(RuntimeError):
+    """The output directory (or the archive made from it) holds something this run did not write (plan revision 2)."""
+
+
+class PredictionError(RuntimeError):
+    """A fit, or a fit read back from the cache, gave predictions that are not finite numbers in [1, 2] (plan revision 2)."""
+
+
+def check_predictions(p, what: str, n_expected: Optional[int] = None) -> np.ndarray:
+    """Plan revision 2.  Refuse predictions that are not a finite vector in [1, 2] (of the expected length): a NaN would silently turn a bootstrap
+    interval into NaN.  Called when a fit is made and when a fit is read back from the cache."""
+    arr = np.asarray(p, dtype=np.float64)
+    if arr.ndim != 1 or (n_expected is not None and arr.shape[0] != n_expected):
+        raise PredictionError(f"{what}: predictions have shape {arr.shape}, expected ({n_expected},)")
+    bad = ~np.isfinite(arr)
+    if bad.any():
+        raise PredictionError(f"{what}: {int(bad.sum())} of {arr.size} predictions are not finite")
+    if arr.min() < 1.0 or arr.max() > 2.0:
+        raise PredictionError(f"{what}: predictions outside [1, 2] (min {arr.min()!r}, max {arr.max()!r})")
+    return arr
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -311,6 +339,7 @@ def fit_predict(inputs: Inputs, fs: str, model: str, seed, n_jobs: int):
     t0 = time.time()
     fitted, meta = M.fit_model(model, Xtr, tr["y"].to_numpy(), tr["component"].to_numpy(), seed, n_jobs)
     p, n_clipped = M.predict(fitted, Xva)
+    check_predictions(p, fit_key(fs, model, seed), len(va))                          # plan revision 2: finite numbers in [1, 2], before anything is cached
     meta = {**meta, "feature_set": fs, "model": model, "n_train": int(len(tr)), "n_val": int(len(va)), "n_clipped": n_clipped,
             "columns": list(Xtr.columns), "seconds": round(time.time() - t0, 3), "n_jobs": int(n_jobs)}
     return p, meta
@@ -340,6 +369,7 @@ def run_fits(inputs: Inputs, cfg: Config, cache: FitCache, jobs: Optional[list] 
         t0 = time.time()
         if hit is not None:
             p, meta = hit
+            check_predictions(p, f"{key} (read from the cache)", len(inputs.frames["validation"]))
             tag = "cached"
         else:
             p, meta = fit_predict(inputs, fs, model, seed, cfg.n_jobs)
@@ -582,7 +612,11 @@ def permutation_importance(inputs: Inputs, cfg: Config, preds: dict, progress=lo
     tr, va = inputs.split()
     y = va["y"].to_numpy(dtype=np.float64)
     Xtr, Xva = F.build_frame(tr, "full"), F.build_frame(va, "full")
-    for mi, model in enumerate(cfg.models):
+    plan_models = list(inputs.plan["permutation_importance"]["models"])      # plan revision 2: the model index is the position in the plan's FULL model list
+    for model in cfg.models:
+        if model not in plan_models:
+            raise InputError(f"{model} is not in the plan's permutation-importance model list {plan_models}")
+        mi = plan_models.index(model)                                      # fixed: omitting a model does not shift the other's draws
         seed = M.MAIN_SEED
         fitted, _ = M.fit_model(model, Xtr, tr["y"].to_numpy(), tr["component"].to_numpy(), seed, cfg.n_jobs)
         p0, _ = M.predict(fitted, Xva)
@@ -612,14 +646,31 @@ def permutation_importance(inputs: Inputs, cfg: Config, preds: dict, progress=lo
 TAG = {"lgbm_regressor": "lgbm", "rf_regressor": "rf"}
 
 
+def interval_problem(row) -> str:
+    """Plan revision 2.  "" if the paired-bootstrap interval of a decision row is defined and usable; otherwise the reason it is not: non-finite or
+    reversed bounds, or fewer finite bootstrap draws than replicates (every RMSE replicate is finite unless a prediction is not)."""
+    for c in ("lo", "hi", "n_finite", "n_boot"):
+        if c not in row.index:
+            raise ValueError(f"decision rule: the difference table has no column {c!r}; the interval cannot be checked")
+    lo, hi, nf, nb = row["lo"], row["hi"], row["n_finite"], row["n_boot"]
+    if not (np.isfinite(lo) and np.isfinite(hi)):
+        return f"interval bounds not finite (lo {lo}, hi {hi}; {nf} finite draws of {nb})"
+    if lo > hi:
+        return f"interval bounds reversed (lo {lo} > hi {hi})"
+    if nf != nb:
+        return f"only {nf} finite bootstrap draws of {nb}"
+    return ""
+
+
 def decide(deltas: pd.DataFrame, plan: dict, models_run: Sequence[str]) -> pd.DataFrame:
-    """Verdict per feature group from the leave-one-group-out rows (3-seed-mean RMSE statistic, block scheme)."""
+    """Verdict per feature group from the leave-one-group-out rows (3-seed-mean RMSE statistic, block scheme).  Plan revision 2: a decision model
+    whose block interval is undefined (see `interval_problem`) gives `not_evaluated` with the reason, never a negative verdict."""
     rule = plan["decision_rule"]
     rows = []
     for fs in rule["candidates"]:
         group = fs.replace("drop_group_", "")
         row = {"group": group, "feature_set": fs, "features": ", ".join(F.GROUPS[group])}
-        flags_pos, flags_neg, missing = [], [], []
+        flags_pos, flags_neg, missing, undefined = [], [], [], []
         for model in rule["models"]:
             if model not in models_run:
                 missing.append(model)
@@ -638,8 +689,13 @@ def decide(deltas: pd.DataFrame, plan: dict, models_run: Sequence[str]) -> pd.Da
                         f"{tag}_component_lo": c["lo"], f"{tag}_component_hi": c["hi"]})
             flags_pos.append(bool(b["lo"] > 0))
             flags_neg.append(bool(b["hi"] < 0))
+            bad = interval_problem(b)
+            if bad:
+                undefined.append(f"{model} / {fs}: {bad}")
         if missing:
             verdict, why = "not_evaluated", f"not run: {', '.join(missing)}"
+        elif undefined:
+            verdict, why = "not_evaluated", f"undefined bootstrap interval: {'; '.join(undefined)}"
         elif all(flags_pos):
             verdict, why = "important", "block interval above 0 for both models"
         elif all(flags_neg):
@@ -660,13 +716,39 @@ def fmt(v, d=4):
     return f"{v:.{d}f}"
 
 
+def md_cell(x) -> str:
+    """A table cell with the vertical bar escaped (plan revision 2: an unescaped bar in a header split it into two cells)."""
+    return str(x).replace("|", "\\|").replace("\n", " ")
+
+
 def md_table(df: pd.DataFrame, cols: Sequence[str], headers: Optional[Sequence[str]] = None, d: int = 4) -> List[str]:
-    headers = headers or cols
-    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    headers = list(headers) if headers is not None else list(cols)
+    if len(headers) != len(cols):
+        raise ValueError(f"{len(headers)} headers for {len(cols)} columns")
+    lines = ["| " + " | ".join(md_cell(h) for h in headers) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     for r in df.itertuples(index=False):
         rd = r._asdict()
-        lines.append("| " + " | ".join(fmt(rd[c], d) if isinstance(rd[c], (float, np.floating)) else str(rd[c]) for c in cols) + " |")
+        lines.append("| " + " | ".join(md_cell(fmt(rd[c], d) if isinstance(rd[c], (float, np.floating)) else rd[c]) for c in cols) + " |")
     return lines
+
+
+def md_table_problems(text: str) -> List[str]:
+    """Markdown tables of `text` whose header, delimiter and body rows do not all have the same number of cells (unescaped vertical bars only)."""
+    problems, block = [], []
+
+    def close():
+        if block:
+            counts = [len(re.split(r"(?<!\\)\|", ln.strip())) - 2 for ln in block]
+            if len(set(counts)) != 1:
+                problems.append(f"table starting with {block[0][:60]!r}: cell counts per row {sorted(set(counts))}")
+        block.clear()
+    for ln in text.split("\n"):
+        if ln.lstrip().startswith("|"):
+            block.append(ln)
+        else:
+            close()
+    close()
+    return problems
 
 
 def ci(row, d=4) -> str:
@@ -725,7 +807,7 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     g = gate.copy()
     g["status"] = np.where(g["passed"], "pass", "FAIL (stops the run)")
     L += md_table(g, ["model", "rmse_seed42", "round2_rmse", "abs_diff", "tolerance", "matched_environment", "rmse_mean3", "max_abs_pred_diff", "pred_correlation", "status"],
-                  ["model", "RMSE seed 42", "round 2", "|diff|", "tolerance", "same library versions", "RMSE 3-seed mean", "max |pred diff|", "corr. with round-2 pred.", "status"], d=6) + [""]
+                  ["model", "RMSE seed 42", "round 2", "absolute difference", "tolerance", "same library versions", "RMSE 3-seed mean", "max absolute prediction difference", "corr. with round-2 pred.", "status"], d=6) + [""]
     if run.get("determinism"):
         det = run["determinism"]
         L += [f"CPU determinism (two identical full-set LightGBM fits, seed 42, n_jobs {det['n_jobs']}): bit-identical = {det['repeat_bit_identical']}."
@@ -753,6 +835,10 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     L += md_table(v, cols, [c.replace("_block", " delta [block 95%]").replace("_comp", " [component 95%]") for c in cols]) + [""]
     n_imp = int((verdict["verdict"] == "important").sum())
     L += [f"Groups called important: {n_imp} of {len(verdict)} ({', '.join(verdict[verdict.verdict == 'important'].group) or 'none'}).", ""]
+    for r in verdict[verdict["verdict"] == "not_evaluated"].itertuples():
+        L += [f"- {r.group}: not_evaluated ({r.reason})"]
+    if (verdict["verdict"] == "not_evaluated").any():
+        L += [""]
 
     def section(title, kinds, note=None, metric="rmse", scheme="block"):
         out = [f"## {title}", ""]
@@ -787,7 +873,7 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     L += md_table(pv, ["unit", "unit_kind"] + mcols) + [""]
     L += ["## Notes", "",
           "- The intervals reflect the finite validation sample (resampling sky blocks or components); they do not include the variability of the training set, nor the choice of the fixed hyper-parameters.",
-          "- Hyper-parameters are the frozen round-2 values and were not re-tuned per feature set; a set with fewer columns may be disadvantaged by that.",
+          "- Hyper-parameters are the frozen round-2 values and were not re-tuned per feature set; a set with fewer columns may be disadvantaged by that. Both models are tree ensembles: this run has no linear model and no inner selection of a regularisation constant (plan revision 2).",
           "- The round-2 LightGBM was fitted on CUDA; this run refits it on the CPU (deterministic), so the full-set reproduction is approximate within the plan's tolerance.",
           "- Leave-one-feature-out, permutation importance, group-only sets, the controls and the secondary metrics are descriptive only.",
           "- Permuting a single flux column breaks its strong correlation with the neighbouring bands (and with the colours built from them); read the permutation tables together with the group-level and leave-one-out tables.", ""]
@@ -917,15 +1003,43 @@ def group_record(inputs: Inputs) -> dict:
     return {"n_train": int(len(tr)), "n_validation": int(len(va)), "n_blocks": int(len(np.unique(g["block"]))), "n_components": int(len(np.unique(g["component"])))}
 
 
-def zip_outputs(out_dir, zip_path) -> str:
-    """Zip every file of `out_dir` (relative names, sorted) into `zip_path`, which must lie outside `out_dir`; returns its SHA-256."""
+def prepare_output_dir(out_dir, stamp: Optional[str] = None) -> dict:
+    """Plan revision 2.  Make `out_dir` a fresh, EMPTY directory that only this execution writes to.  A non-empty directory (left by an earlier execution
+    in the same runtime, e.g. one that stopped at the gate) is not packed and not deleted: it is renamed to `<name>.previous_<stamp>` next to it.
+    Returns a record for run_record.json (`started_epoch` is the time after which every packed file must have been written)."""
+    out_dir = Path(out_dir)
+    rec = {"dir": str(out_dir), "moved_aside_to": None}
+    if out_dir.exists() and not out_dir.is_dir():
+        raise OutputDirError(f"{out_dir} exists and is not a directory")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        stamp = stamp or time.strftime("%Y%m%dT%H%M%S")
+        aside, k = out_dir.with_name(f"{out_dir.name}.previous_{stamp}"), 1
+        while aside.exists():
+            aside = out_dir.with_name(f"{out_dir.name}.previous_{stamp}_{k}")
+            k += 1
+        out_dir.rename(aside)
+        rec["moved_aside_to"] = str(aside)
+        print(f"NOTE: {out_dir} was not empty (an earlier execution wrote there); it was moved to {aside} and is NOT part of this run's archive.", flush=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rec["started_epoch"] = time.time()
+    return rec
+
+
+def zip_outputs(out_dir, zip_path, not_before: Optional[float] = None) -> str:
+    """Zip every file of `out_dir` (relative names, sorted) into `zip_path`, which must lie outside `out_dir`; returns its SHA-256.  With `not_before`
+    (the `started_epoch` of `prepare_output_dir`) a file last modified earlier than that (minus 5 s for coarse file-system clocks) was not written by this
+    run and the archive is refused (plan revision 2)."""
     out_dir, zip_path = Path(out_dir).resolve(), Path(zip_path).resolve()
     if out_dir in zip_path.parents:
         raise ValueError("the zip must be written outside the directory it packs")
+    files = [p for p in sorted(out_dir.rglob("*")) if p.is_file()]
+    if not_before is not None:
+        stale = [p.relative_to(out_dir).as_posix() for p in files if p.stat().st_mtime < float(not_before) - 5.0]
+        if stale:
+            raise OutputDirError(f"{len(stale)} file(s) in {out_dir} were not written by this run (older than its start): {stale[:5]}; nothing was packed")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(out_dir.rglob("*")):
-            if p.is_file():
-                z.write(p, p.relative_to(out_dir).as_posix())
+        for p in files:
+            z.write(p, p.relative_to(out_dir).as_posix())
     return sha256_file(zip_path)
 
 
@@ -958,6 +1072,32 @@ def smoke_config(cfg: Config) -> Config:
     """A much smaller configuration for plumbing tests; every output of such a run says SMOKE."""
     return Config(feature_sets=tuple(f for f in SMOKE_FEATURE_SETS if f in F.FEATURE_SETS), models=cfg.models, seeds=cfg.seeds, n_boot=50, repeats=2,
                   base_seed=cfg.base_seed, n_jobs=cfg.n_jobs)
+
+
+def run_mode(cfg: Config, plan: dict) -> str:
+    """"smoke" if any setting differs from the plan (fewer feature sets / replicates / repeats / seeds), else "production"."""
+    return "smoke" if cfg.is_smoke(plan) else "production"
+
+
+def verdict_filename(cfg: Config, plan: dict) -> str:
+    """Plan revision 2: a smoke run's verdict never carries the production name."""
+    return f"{'SMOKE_' if run_mode(cfg, plan) == 'smoke' else ''}verdict_mean_class.csv"
+
+
+def verdict_export(verdict: pd.DataFrame, cfg: Config, plan: dict) -> pd.DataFrame:
+    """The decision table with the columns that identify the run: `run_mode` (production / smoke) and `n_boot` (bootstrap replicates actually used)."""
+    out = verdict.copy()
+    out["run_mode"] = run_mode(cfg, plan)
+    out["n_boot"] = int(cfg.n_boot)
+    return out
+
+
+def write_verdict(out_dir: Path, verdict: pd.DataFrame, cfg: Config, plan: dict) -> str:
+    """Write the verdict CSV (`verdict_mean_class.csv`, or `SMOKE_verdict_mean_class.csv` for a smoke run) with `run_mode` and `n_boot`; returns the file name."""
+    name = verdict_filename(cfg, plan)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    verdict_export(verdict, cfg, plan).to_csv(out_dir / name, index=False, float_format="%.10g")
+    return name
 
 
 def predictions_frame(inputs: Inputs, preds: dict) -> pd.DataFrame:

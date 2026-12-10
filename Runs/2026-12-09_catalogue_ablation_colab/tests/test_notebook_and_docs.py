@@ -236,7 +236,7 @@ def test_gate_scope_and_flags_in_the_notebook():
     assert s.index("P.set_gate_status(cfg, gate)") < s.index("P.raise_if_gate_failed(gate)") < s.index("P.job_list(cfg), preds")
     assert "warn = P.raise_if_gate_failed(gate)" in s and 'RUN["gate_warning"]' in s
     calls = re.findall(r"P\.write_tables\(OUT, (?:\{.*?\}), cfg\)", s, re.S)
-    assert s.count("P.write_tables(") == 5 and len(calls) == 4, (len(calls), s.count("P.write_tables("))       # every table is written with the gate status ...
+    assert s.count("P.write_tables(") == 4 and len(calls) == 3, (len(calls), s.count("P.write_tables("))       # every table is written with the gate status ... (the verdict via write_verdict, revision 5)
     assert "P.predictions_frame(inputs, preds, task, cfg)" in s                                                # ... the wide prediction tables through their column names
     md = "\n".join(src(c) for c in CELLS if c["cell_type"] == "markdown")
     assert "A random-forest failure is a loud warning" in md and "not reproduced in this environment" in md

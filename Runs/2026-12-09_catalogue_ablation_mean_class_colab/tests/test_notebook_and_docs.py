@@ -9,6 +9,7 @@ import subprocess
 import sys
 import zipfile
 
+import pandas as pd
 import pytest
 
 from conftest import RUN, CODE
@@ -225,7 +226,7 @@ def test_the_runner_refuses_to_fit_on_the_real_zip(tmp_path):
     for args in ([], ["--max-cell", str(first_fit_cell())], ["--max-cell", "40"]):
         r = _run(EXPECTED_ZIP, tmp_path / "w", args)
         assert r.returncode == 2 and "REFUSING" in r.stderr, (args, r.stdout[-300:], r.stderr[-300:])
-    assert not (tmp_path / "w" / "cache").exists() and not (tmp_path / "w" / "outputs").exists()
+    assert not (tmp_path / "w" / "cache").exists() and not (tmp_path / "w" / "catalogue_mean_class_ablation_outputs").exists()
 
 
 def test_a_different_zip_is_refused_and_both_hashes_are_printed(built_zip, tmp_path):
@@ -307,8 +308,14 @@ def synthetic_notebook_run(tmp_path_factory, plan_template):
     nbp = d / "nb.ipynb"
     nbp.write_text(nbformat.writes(nb))
     out = {}
-    for label, env in (("full", {}), ("smoke", {"ABL_SMOKE": "1"})):
+    for label, env in (("full", {}), ("smoke", {"ABL_SMOKE": "1"}), ("smoke_stale", {"ABL_SMOKE": "1"})):
         work = d / f"work_{label}"
+        if label == "smoke_stale":                                  # a runtime in which an earlier execution (e.g. the other notebook's) left files in the output directory
+            stale = work / "catalogue_mean_class_ablation_outputs"
+            stale.mkdir(parents=True)
+            (stale / "verdict_mean_class.csv").write_text("group,verdict\nG1_sed_bulk,important\n")
+            (stale / "reproduction_gate.csv").write_text("stale gate of an earlier execution\n")
+            os.utime(stale / "verdict_mean_class.csv", (1.0e9, 1.0e9))
         e = {**os.environ, "ABL_INPUT_ZIP": str(z), "ABL_WORKDIR": str(work), "PYTHONDONTWRITEBYTECODE": "1", **env}
         for k in ("ABL_SMOKE",):
             if k not in env:
@@ -327,22 +334,29 @@ def test_the_notebook_runs_end_to_end_on_a_synthetic_zip(synthetic_notebook_run)
                    "[ablation fits 144/144]", "bootstrap block", "bootstrap component", "permutation lgbm_regressor", "permutation rf_regressor"):
         assert needle in text, needle
     work = r["work"]
-    outs = sorted(p.name for p in (work / "outputs").iterdir())
+    outs = sorted(p.name for p in (work / "catalogue_mean_class_ablation_outputs").iterdir())
     for name in ("results.md", "run_record.json", "plan.json", "receipt.json", "per_seed_metrics.csv", "aggregated_metrics.csv", "paired_differences.csv",
                  "permutation_importance.csv", "reproduction_gate.csv", "verdict_mean_class.csv", "constant_baseline.csv", "fit_metadata.csv", "seed_statistics_check.csv",
                  "validation_predictions.csv", "fig1_leave_one_group_out_mean_class.png", "fig5_rmse_levels_mean_class.png"):
         assert name in outs, name
     with zipfile.ZipFile(work / "catalogue_mean_class_ablation_outputs.zip") as z:
         assert set(z.namelist()) == set(outs)
-    rec = json.loads((work / "outputs" / "run_record.json").read_text())
+    rec = json.loads((work / "catalogue_mean_class_ablation_outputs" / "run_record.json").read_text())
     with zipfile.ZipFile(r["zip"]) as z:
         want = hashlib.sha256(z.read("plan.json")).hexdigest()
     assert rec["plan_sha256"] == want and rec["smoke"] is False and rec["models_run"] == ["lgbm_regressor", "rf_regressor"] and rec["lightgbm_missing"] is False
     assert rec["n_boot"] == 2000 and rec["repeats"] == 20 and len(rec["gate"]) == 2 and all(g["passed"] for g in rec["gate"])
     assert rec["determinism"]["repeat_bit_identical"] is True and rec["environment"]["lightgbm_device_type"] == "cpu"
     assert [v["group"] for v in rec["verdict"]] == ["G1_sed_bulk", "G2_luminosity", "G3_70um", "G4_cold_dust"]
-    md = (work / "outputs" / "results.md").read_text()
+    md = (work / "catalogue_mean_class_ablation_outputs" / "results.md").read_text()
     assert "SMOKE RUN" not in md and "INCOMPLETE RUN" not in md and "Pre-registered verdict" in md
+    # plan revision 2: the production verdict identifies itself; the Markdown tables are well formed; the run's own directory is recorded
+    ver = pd.read_csv(work / "catalogue_mean_class_ablation_outputs" / "verdict_mean_class.csv")
+    assert set(ver["run_mode"]) == {"production"} and set(ver["n_boot"]) == {2000} and not (work / "outputs").exists()
+    assert rec["output_dir"]["moved_aside_to"] is None and rec["verdict_file"] == "verdict_mean_class.csv"
+    assert "|diff|" not in md and "absolute difference" in md and "WARNING: Markdown tables" not in text
+    import abl_pipeline_mc
+    assert abl_pipeline_mc.md_table_problems(md) == []
 
 
 def test_the_synthetic_notebook_run_caches_every_fit(synthetic_notebook_run):
@@ -356,11 +370,33 @@ def test_the_synthetic_smoke_run_is_flagged_everywhere(synthetic_notebook_run):
     r = synthetic_notebook_run["smoke"]
     assert r["returncode"] == 0, r["text"][-2500:]
     assert "SMOKE RUN" in r["text"]
-    md = (r["work"] / "outputs" / "results.md").read_text()
+    md = (r["work"] / "catalogue_mean_class_ablation_outputs" / "results.md").read_text()
     assert "SMOKE RUN" in md
-    rec = json.loads((r["work"] / "outputs" / "run_record.json").read_text())
+    rec = json.loads((r["work"] / "catalogue_mean_class_ablation_outputs" / "run_record.json").read_text())
     assert rec["smoke"] is True and rec["n_boot"] == 50
     assert "_smoke" in rec["cache_dir"]                                   # a smoke cache never mixes with the real one
+    # plan revision 2: a smoke verdict never carries the production name, and says what it is
+    outs = sorted(p.name for p in (r["work"] / "catalogue_mean_class_ablation_outputs").iterdir())
+    assert "SMOKE_verdict_mean_class.csv" in outs and "verdict_mean_class.csv" not in outs and rec["verdict_file"] == "SMOKE_verdict_mean_class.csv"
+    ver = pd.read_csv(r["work"] / "catalogue_mean_class_ablation_outputs" / "SMOKE_verdict_mean_class.csv")
+    assert set(ver["run_mode"]) == {"smoke"} and set(ver["n_boot"]) == {50}
+
+
+def test_a_stale_output_directory_is_moved_aside_and_never_packed(synthetic_notebook_run):
+    """Plan revision 2 (audit finding 1): files left in the output directory by an earlier execution in the same runtime are not in this run's archive."""
+    r = synthetic_notebook_run["smoke_stale"]
+    assert r["returncode"] == 0, r["text"][-2500:]
+    work = r["work"]
+    assert "was not empty" in r["text"] and "NOT part of this run's archive" in r["text"]
+    aside = sorted(p for p in work.iterdir() if p.name.startswith("catalogue_mean_class_ablation_outputs.previous_"))
+    assert len(aside) == 1 and (aside[0] / "reproduction_gate.csv").read_text().startswith("stale gate")      # kept, not deleted
+    outs = sorted(p.name for p in (work / "catalogue_mean_class_ablation_outputs").iterdir())
+    assert "SMOKE_verdict_mean_class.csv" in outs and "verdict_mean_class.csv" not in outs
+    with zipfile.ZipFile(work / "catalogue_mean_class_ablation_outputs.zip") as z:
+        assert set(z.namelist()) == set(outs)
+        assert b"stale gate" not in z.read("reproduction_gate.csv")
+    rec = json.loads((work / "catalogue_mean_class_ablation_outputs" / "run_record.json").read_text())
+    assert rec["output_dir"]["moved_aside_to"] == str(aside[0])
 
 
 def test_the_synthetic_run_never_touched_the_real_inputs(synthetic_notebook_run):
@@ -370,7 +406,7 @@ def test_the_synthetic_run_never_touched_the_real_inputs(synthetic_notebook_run)
     if not conftest.REAL_IDS:
         pytest.skip("real ids not available")
     r = synthetic_notebook_run["full"]
-    pf = pd.read_csv(r["work"] / "outputs" / "validation_predictions.csv", usecols=["clump_id"], dtype=str)
+    pf = pd.read_csv(r["work"] / "catalogue_mean_class_ablation_outputs" / "validation_predictions.csv", usecols=["clump_id"], dtype=str)
     assert not (set(pf.clump_id) & conftest.REAL_IDS)
 
 

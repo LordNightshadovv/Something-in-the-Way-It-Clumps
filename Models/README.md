@@ -5,7 +5,7 @@ Revision: 2026-11-29 (later), Claude Sonnet subagent (claude-sonnet-5-5 as state
 Revision: 2026-11-30, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by Claude Code primary assistant (claude-opus-5-5), session 0e292da3-fc25-47b4-8541-9c6bec4d61b9: refreshed after round 2 save-run, round 3 training and follow-ups (layout, registry counts of 939 rows, storage table, loading notes, test-eligibility statement, known gaps incl. issue 3).
 Revision: 2026-12-09, Claude Code primary assistant (claude-opus-5-5, reasoning effort not verified, session ID unknown), at the user's request: added "What each folder contains" (model families, tasks, cohorts, labels, test status per folder); renamed `week11_colab/` to `post_test_week11_finetune_fusion_presence_2026-12-06/` and updated its links; replaced the stale statement that rounds 2 and 3 were not test-scored (they were scored once on 2026-12-01, see `ROUNDS.md` §5b). Registry contents unchanged.
 
-Why there are three rounds, and what can and cannot be claimed about leakage and post hoc analysis, is in [`ROUNDS.md`](ROUNDS.md). Everything below is a statement of what is stored where and how to check it.
+Why there are three rounds, and what can and cannot be claimed about leakage and post hoc analysis, is in [`ROUNDS.md`](ROUNDS.md). Everything worth disclosing in a paper appendix (rounds, test reuse, validation reuse, tuning of C, differences between experiments, bugs) is summarised in [`DISCLOSURES.md`](DISCLOSURES.md). Everything below is a statement of what is stored where and how to check it.
 
 ## What each folder contains
 

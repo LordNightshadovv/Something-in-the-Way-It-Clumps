@@ -2,8 +2,12 @@
 """Write plan.json (the machine-readable pre-registration) of the mean-class catalogue ablation.
 
 Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 2 (2026-12-10; Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+Claude Code primary assistant, claude-opus-5-5; in response to the independent Codex audit of 2026-12-10): adds the `--force` flag (a pre-registered
+plan.json is never overwritten silently: the old and the new hash are printed), the revision-2 entry, the fixed permutation model index and the
+undefined-interval rule.  No scientific setting changed.
 
-Run ONCE, after PLAN.md is final and before anything is built or fitted; it refuses to overwrite an existing plan.json.  The reference values of the
+Run ONCE, after PLAN.md is final and before anything is built or fitted; it refuses to overwrite an existing plan.json (revision 2: unless `--force`).  The reference values of the
 reproduction gate are read from the saved round-2 validation predictions (the file named in the plan) and are cross-checked against round 2's
 `results_metrics.csv`; every other number is a constant of this run's code (`code/`) or of PLAN.md.  `build_inputs.py` later checks plan.json against
 the code's constants and against the numbers PLAN.md quotes.
@@ -59,7 +63,9 @@ def main():
     plan_md = HERE / "PLAN.md"
     out = HERE / "plan.json"
     if out.exists():
-        sys.exit("plan.json exists; refusing to overwrite (pre-registered)")
+        if "--force" not in sys.argv[1:]:
+            sys.exit("plan.json exists; refusing to overwrite (pre-registered); a declared revision may rewrite it with --force")
+        print("overwriting plan.json (declared revision); previous sha256", hashlib.sha256(out.read_bytes()).hexdigest())
     ref = reference()
     train_mean = 1.4515916325602547            # round-2 loader metadata: mean of y over the 2,199 train rows
     plan = {
@@ -68,7 +74,17 @@ def main():
         "plan_md_sha256": sha256_file(plan_md),
         "written_before_any_real_fit": True,
         "revisions": [{"revision": 1, "date": "2026-12-09", "change": "first version", "results_seen_before_revision": "none of the ablation; see PLAN.md section 12",
-                       "unchanged": "n/a"}],
+                       "unchanged": "n/a"},
+                      {"revision": 2, "date": "2026-12-10",
+                       "change": ["each notebook writes to its own output directory (/content/work/catalogue_mean_class_ablation_outputs here), created empty for every execution (a non-empty one left by an earlier execution is moved aside), and the output archive packs only files this run wrote (a file older than the run start refuses the archive)",
+                                  "smoke runs write SMOKE_verdict_mean_class.csv instead of verdict_mean_class.csv; every verdict CSV has the columns run_mode (production / smoke) and n_boot",
+                                  "a decision model whose block interval is undefined (non-finite or reversed bounds, or fewer finite bootstrap draws than replicates) gives the verdict not_evaluated with the reason, never a negative verdict; predictions are checked to be finite numbers in [1, 2] at fit time and when read from the cache",
+                                  "the permutation-importance seed uses the model's fixed position in the plan's model list, not its position among the models run",
+                                  "the Markdown tables of results.md escape vertical bars (the gate headers read 'absolute difference' and 'max absolute prediction difference')",
+                                  "no change to the hyper-parameter wording: both models are tree ensembles at fixed round-2 settings; this run has no linear model and no inner selection of a regularisation constant (the shared wording of the audit's finding 2 does not apply); the seed check already required the per-clump predictions of the seeds to coincide (finding 4 does not apply)"],
+                       "reason": "response to the independent Codex audit Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md (findings 1, 3, 5, 6 and 7 apply to this run; 2 and 4 do not), made after the Colab runs of 2026-12-09 had completed",
+                       "results_seen_before_revision": "the complete saved Colab results of 2026-12-09 (verdict, tables, results.md) and the audit; no change is motivated by, or can alter, a saved result: the saved Colab results are not re-run and remain valid",
+                       "unchanged": "decision rule, feature sets, models, hyper-parameters, seeds, bootstrap settings, permutation settings, every gate tolerance and the gate scope"}],
         "scope": {
             "sample": "B", "cell": "D", "buffer_arcmin": 0, "label_version": "v3.1 in the round-2 files; mean-class labels identical in v3.2 (checked by build_inputs.py)",
             "tasks": ["mean_class"], "primary_task": "mean_class", "partitions": ["train", "validation"], "fit_on": "train", "score_on": "validation",
@@ -127,7 +143,7 @@ def main():
             "models": list(M.MODEL_NAMES), "fit": "full feature set, seed 42, train rows", "scored_on": "validation", "repeats": 20,
             "units": ["the four groups", "each of the 14 single features"],
             "permutation": "rows permuted jointly within a unit (one row permutation applied to all columns of the unit)",
-            "seed": "numpy default_rng([20261209, 0, model_index, unit_index]); model_index in the order of `models`, unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order)",
+            "seed": "numpy default_rng([20261209, 0, model_index, unit_index]); model_index = the position of the model in `models` (the plan's full model list, fixed whether or not every model is run: omitting one does not shift the other; revision 2), unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order)",
             "statistic": "increase in validation RMSE over the unpermuted model (mean and sd over repeats)", "descriptive_only": True,
         },
         "decision_rule": {
@@ -137,7 +153,7 @@ def main():
             "primary_scheme": "block", "block_deg": 0.5, "level": 0.95, "secondary_scheme": "component (reported, not in the verdict)",
             "important": "the block-scheme interval lies above 0 (lo > 0) for BOTH models",
             "removal_improves": "the block-scheme interval lies below 0 (hi < 0) for BOTH models",
-            "not_important": "every other outcome", "not_evaluated": "a decision model was not run",
+            "not_important": "every other outcome", "not_evaluated": "a decision model was not run, or its block interval is undefined (non-finite or reversed bounds, or fewer finite bootstrap draws than replicates; revision 2)",
             "descriptive_only": ["leave-one-feature-out", "group-only sets", "70 micron controls", "permutation importance", "MAE and R^2"],
         },
         "compute": {

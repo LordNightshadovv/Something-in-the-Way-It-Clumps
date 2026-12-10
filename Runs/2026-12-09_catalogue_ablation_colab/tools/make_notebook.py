@@ -22,11 +22,11 @@ Source chat/session: unknown (the parent session identifier was not given to the
 Contributors and roles: Claude Sonnet subagent wrote this notebook, the code it runs, the tests, `PLAN.md`, `plan.json` and `README.md`. Supervisor: Claude Code primary assistant (claude-opus-5-5), who wrote the task brief and relayed the user's later scope change. The user fixed the scope (sample B, cell D, buffer 0, label version v3.2, the models, the feature sets, the decision rule).
 Independence: NOT independent. Plan, code, tests and notebook come from one agent; the supervisor has not yet reviewed them.
 Attribution evidence: current session and spawn brief; write records of this session.
-Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version. (2) 2026-12-09, Claude Sonnet subagent, revision after an independent verification, matching plan revision 3 in `PLAN.md` (gate scope, LightGBM pin, pinned hashes, stale-module purge, seed-statistics assertion). (3) 2026-12-09, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision after the first Colab run stopped at the reproduction gate, matching plan revision 4 in `PLAN.md` (the linear model's inner-CV folds are pinned to the round-3 split: `data/{presence,binary_class}_train_cv_folds.csv` in the input zip, allowed by the member list below; a linear gate failure names the selected and the round-3 C).
+Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version. (2) 2026-12-09, Claude Sonnet subagent, revision after an independent verification, matching plan revision 3 in `PLAN.md` (gate scope, LightGBM pin, pinned hashes, stale-module purge, seed-statistics assertion). (3) 2026-12-09, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision after the first Colab run stopped at the reproduction gate, matching plan revision 4 in `PLAN.md` (the linear model's inner-CV folds are pinned to the round-3 split: `data/{presence,binary_class}_train_cv_folds.csv` in the input zip, allowed by the member list below; a linear gate failure names the selected and the round-3 C). (4) 2026-12-10, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision made after both Colab runs of 2026-12-09 had completed, in response to the independent Codex audit of 2026-12-10 (`Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md`), matching plan revision 5 in `PLAN.md` section 12: own output directory with only this run's files packed, precise wording on the linear model's C, gate report with the selected C and the per-clump probability difference, smoke verdicts under another name, seed check on per-clump probabilities, undefined intervals give `not_evaluated`, fixed permutation model index, escaped Markdown tables. No scientific setting changed; the saved Colab results are not re-run and remain valid.
 
-Validation-only ablation of the 14 catalogue features at the fixed round-3 hyper-parameters: 25 feature sets, three models (`lgbm_logloss_optimal`, `linear_l2_missing_ind`, `rf_logloss_optimal`), presence (primary) and binary class (descriptive). Fit on the frozen train rows, score the frozen validation rows. The decision rule was pre-registered in `PLAN.md` / `plan.json` before any fit; this notebook verifies `plan.json` against the input receipt and records its SHA-256 in the outputs.
+Validation-only ablation of the 14 catalogue features: the tree models (LightGBM, random forest) use fixed round-3 settings; the linear model has a fixed PROCEDURE, its C being re-selected for every feature set by 5-fold group cross-validation on the train rows only (pinned round-3 folds; the validation rows never select C), so its differences measure the cost of removing features when C can readjust. 25 feature sets, three models (`lgbm_logloss_optimal`, `linear_l2_missing_ind`, `rf_logloss_optimal`), presence (primary) and binary class (descriptive). Fit on the frozen train rows, score the frozen validation rows. The decision rule was pre-registered in `PLAN.md` / `plan.json` before any fit; this notebook verifies `plan.json` against the input receipt and records its SHA-256 in the outputs.
 
-**How to run.** Upload `catalogue_ablation_inputs.zip` (built by `build_inputs.py`) when asked, or put it on Google Drive and set `ZIP_SOURCE = "drive"` in the first code cell. Then *Runtime > Run all*. A CPU runtime is enough. Fits are cached one by one (`work/cache`), so a stopped run resumes where it stopped (set `KEEP_CACHE_ON_DRIVE = True` to keep the cache across sessions). The only install is `lightgbm==4.6.0` (the round-3 version) on Colab when another version is present; the notebook pins the SHA-256 of the input zip's `receipt.json` and `plan.json` and refuses a different zip.
+**How to run.** Upload `catalogue_ablation_inputs.zip` (built by `build_inputs.py`) when asked, or put it on Google Drive and set `ZIP_SOURCE = "drive"` in the first code cell. Then *Runtime > Run all*. A CPU runtime is enough. Fits are cached one by one (`work/cache`), so a stopped run resumes where it stopped (set `KEEP_CACHE_ON_DRIVE = True` to keep the cache across sessions). Outputs are written to their own directory `work/catalogue_ablation_outputs`, created empty for every execution (a non-empty one from an earlier execution is moved aside, never packed). The only install is `lightgbm==4.6.0` (the round-3 version) on Colab when another version is present; the notebook pins the SHA-256 of the input zip's `receipt.json` and `plan.json` and refuses a different zip.
 ''')
 
 md('''
@@ -214,12 +214,12 @@ if KEEP_CACHE_ON_DRIVE and not Path("/content/drive").exists():
     drive.mount("/content/drive")
 cache_dir = CACHE_ROOT / f"{inputs.plan_sha256[:12]}_{inputs.receipt_sha256[:12]}{'_smoke' if IS_SMOKE else ''}"
 cache = P.FitCache(cache_dir, {"plan_sha256": inputs.plan_sha256, "receipt_sha256": inputs.receipt_sha256, "versions": P.versions()})
-OUT = WORK_DIR / "outputs"
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = WORK_DIR / "catalogue_ablation_outputs"                       # this notebook's own output directory (the mean-class notebook has another)
+OUT_RECORD = P.prepare_output_dir(OUT)                               # created empty for this execution; a non-empty one from an earlier execution is moved aside, never packed
 RUN = {"started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "environment": P.environment_record(N_JOBS), "input_zip_sha256": ZIP_SHA256,
        "plan_sha256": inputs.plan_sha256, "plan_md_sha256": inputs.receipt["plan_md_sha256"], "receipt_sha256": inputs.receipt_sha256,
        "code_sha256": inputs.code_sha256, "expected_receipt_sha256": EXPECTED_RECEIPT_SHA256, "expected_plan_json_sha256": EXPECTED_PLAN_JSON_SHA256,
-       "code_modules": CODE_MODULES, "cv_folds": CV_FOLDS_RECORD, "lightgbm": {**LGBM_RECORD, "in_use": P.versions()["lightgbm"]}, "models_run": list(cfg.models), "lightgbm_missing": not LGBM_OK, "smoke": IS_SMOKE,
+       "code_modules": CODE_MODULES, "cv_folds": CV_FOLDS_RECORD, "lightgbm": {**LGBM_RECORD, "in_use": P.versions()["lightgbm"]}, "models_run": list(cfg.models), "lightgbm_missing": not LGBM_OK, "smoke": IS_SMOKE, "output_dir": OUT_RECORD,
        "n_boot": cfg.n_boot, "repeats": cfg.repeats, "cache_dir": str(cache_dir), "timings_s": {}}
 T0 = time.time()
 print("cache:", cache_dir)
@@ -228,7 +228,7 @@ print("cache:", cache_dir)
 md('''
 ## 4. Reproduction gate
 
-The `full` set must reproduce the round-3 validation log loss of sample B before any ablation number is used (tolerances and their justification: `PLAN.md`, section 4). If a decision model (`lgbm_logloss_optimal`, `linear_l2_missing_ind`) does not, or the CPU determinism check fails, this cell stops the run with a message. A random-forest failure is a loud warning instead (plan revision 3): the forest's rows are then flagged "not reproduced in this environment" in every table and in `results.md`.
+The `full` set must reproduce the round-3 validation log loss of sample B before any ablation number is used (tolerances and their justification: `PLAN.md`, section 4). If a decision model (`lgbm_logloss_optimal`, `linear_l2_missing_ind`) does not, or the CPU determinism check fails, this cell stops the run with a message. A random-forest failure is a loud warning instead (plan revision 3): the forest's rows are then flagged "not reproduced in this environment" in every table and in `results.md`. The gate statistic is the aggregate validation log loss; the table also reports (not gated, plan revision 5) the C selected for the full set next to round 3's C and the largest per-clump probability difference from the saved round-3 prediction.
 ''')
 code('''
 preds, metas = {}, {}
@@ -242,6 +242,8 @@ gate.to_csv(OUT / "reproduction_gate.csv", index=False, float_format="%.10g")
 pd.set_option("display.width", 240); pd.set_option("display.max_columns", 40)
 print(gate[["task", "model", "log_loss_mean3", "round3_mean3", "abs_diff", "tolerance", "matched_environment", "max_abs_prob_diff_seed42", "selected_C", "round3_selected_C", "passed", "status"]].to_string(index=False))
 RUN["gate"] = gate.to_dict("records")
+for _note in P.gate_c_notes(gate):                                   # the selected full-set C next to round 3's C, and the per-clump probability difference (reported, not gated)
+    print(_note)
 if LGBM_OK:
     RUN["determinism"] = P.lightgbm_determinism_check(inputs, cfg)
 warn = P.raise_if_gate_failed(gate)                                  # stops the run only for a decision model; a forest failure returns a warning
@@ -255,7 +257,7 @@ if warn:
 md('''
 ## 5. Ablation fits (25 feature sets x 3 models x seeds, both tasks)
 
-Hyper-parameters are fixed at the round-3 values; nothing is re-tuned per feature set. Each fit is cached on disk, so a stopped run resumes here.
+Tree models (LightGBM, random forest): fixed round-3 settings, nothing re-tuned per feature set. Linear model: fixed procedure, but C is re-selected for every feature set by 5-fold group cross-validation on the train rows only (pinned round-3 folds, grid 1e-3 to 1e2; the validation rows never select C), so its Delta is the cost of removing features when C can readjust. Each fit is cached on disk, so a stopped run resumes here.
 ''')
 code('''
 t = time.time()
@@ -300,12 +302,16 @@ P.write_tables(OUT, {"permutation_importance": perm}, cfg)
 md('## 8. Pre-registered verdict and results summary')
 code('''
 verdict = P.decide(deltas, inputs.plan, cfg.models)
-P.write_tables(OUT, {"verdict_presence": verdict}, cfg)
+VERDICT_FILE = P.write_verdict(OUT, verdict, cfg, inputs.plan, task="presence")   # SMOKE_verdict_presence.csv for a smoke run; run_mode and n_boot columns
+RUN["verdict_file"] = VERDICT_FILE
 RUN["verdict"] = verdict[["group", "verdict", "reason"]].to_dict("records")
 RUN["timings_s"]["total"] = round(time.time() - T0, 1)
 RUN["finished"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
 md_text = P.build_results_md(inputs, cfg, RUN, per, agg, deltas, perm, verdict, gate, const, metas)
 (OUT / "results.md").write_text(md_text)
+_bad_tables = P.md_table_problems(md_text)
+if _bad_tables:
+    print("WARNING: Markdown tables of results.md with unequal cell counts:", _bad_tables)
 from IPython.display import Markdown, display, Image
 display(Markdown(md_text))
 ''')
@@ -326,7 +332,7 @@ code('''
 OUT_ZIP = WORK_DIR / "catalogue_ablation_outputs.zip"
 if OUT_ZIP.exists():
     OUT_ZIP.unlink()
-sha = P.zip_outputs(OUT, OUT_ZIP)
+sha = P.zip_outputs(OUT, OUT_ZIP, not_before=OUT_RECORD["started_epoch"])      # only files this run wrote; a stale file refuses the archive
 print("outputs:", sorted(p.name for p in OUT.iterdir()))
 print("zip:", OUT_ZIP, OUT_ZIP.stat().st_size, "bytes, sha256", sha)
 print("plan.json sha256 recorded in run_record.json:", RUN["plan_sha256"])

@@ -18,7 +18,8 @@ def table(spec, extra_rows=()):
     for (g, model), (bl, bh, cl, ch) in spec.items():
         for scheme, lo, hi in (("block", bl, bh), ("component", cl, ch)):
             rows.append({"model": model, "feature_set": f"drop_group_{g}", "metric": "rmse", "aggregation": "mean3",
-                         "scheme": scheme, "delta": (lo + hi) / 2, "lo": lo, "hi": hi, "kind": "leave_one_group_out"})
+                         "scheme": scheme, "delta": (lo + hi) / 2, "lo": lo, "hi": hi, "kind": "leave_one_group_out",
+                         "n_finite": 2000, "n_boot": 2000})
     rows += list(extra_rows)
     return pd.DataFrame(rows)
 

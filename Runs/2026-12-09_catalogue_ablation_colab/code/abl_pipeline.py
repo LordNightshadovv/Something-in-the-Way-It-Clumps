@@ -7,6 +7,14 @@ Revision 4 (2026-12-09): the linear model's inner-CV folds are pinned to the rou
 `data/{task}_train_cv_folds.csv`, every linear fit looks its folds up by `clump_id`, a linear gate failure names the selected and the round-3 C (Claude
 Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
 claude-opus-5-5).
+Revision 5 (2026-12-10; Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+Claude Code primary assistant, claude-opus-5-5), in response to the independent Codex audit `Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md`;
+no scientific setting changed: `prepare_output_dir` / `zip_outputs(not_before=...)` (own, fresh output directory; only this run's files are packed),
+the gate report shows the selected C next to round 3's and the largest per-clump probability difference, `write_verdict` (smoke verdicts under a distinct
+name, `run_mode` and `n_boot` columns), the seed check also requires the per-clump probabilities of the seeds to coincide, `decide` returns `not_evaluated`
+for an undefined interval, `check_probabilities` (finite probabilities at fit time and on cache read), the permutation seed uses the plan's fixed model
+index, markdown tables escape vertical bars, and the notes of `results.md` state precisely what is fixed (tree settings) and what is a fixed procedure
+(the linear model's C selection).
 
 Everything is validation-only (fit on the train rows of the zip, score the validation rows) and CPU-only.  The notebook
 `Catalogue_Ablation.ipynb` calls these functions stage by stage; `tests/` exercise them on the real inputs (round-3 reproduction) and on
@@ -57,6 +65,28 @@ class InputError(RuntimeError):
 
 class GateFailure(RuntimeError):
     """The full feature set does not reproduce the round-3 validation log loss."""
+
+
+class OutputDirError(RuntimeError):
+    """The output directory (or the archive made from it) holds something this run did not write (plan revision 5)."""
+
+
+class PredictionError(RuntimeError):
+    """A fit, or a fit read back from the cache, gave predictions that are not finite probabilities (plan revision 5)."""
+
+
+def check_probabilities(p, what: str, n_expected: Optional[int] = None) -> np.ndarray:
+    """Plan revision 5.  Refuse predictions that are not a finite vector of probabilities in [0, 1] (of the expected length): a NaN would silently
+    turn a bootstrap interval into NaN.  Called when a fit is made and when a fit is read back from the cache."""
+    arr = np.asarray(p, dtype=np.float64)
+    if arr.ndim != 1 or (n_expected is not None and arr.shape[0] != n_expected):
+        raise PredictionError(f"{what}: predictions have shape {arr.shape}, expected ({n_expected},)")
+    bad = ~np.isfinite(arr)
+    if bad.any():
+        raise PredictionError(f"{what}: {int(bad.sum())} of {arr.size} predicted probabilities are not finite")
+    if arr.min() < 0.0 or arr.max() > 1.0:
+        raise PredictionError(f"{what}: predicted probabilities outside [0, 1] (min {arr.min()!r}, max {arr.max()!r})")
+    return arr
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -372,6 +402,7 @@ def fit_predict(inputs: Inputs, task: str, fs: str, model: str, seed, n_jobs: in
     folds = inputs.folds_for(task, tr) if M.MODELS[model]["family"] == "logistic_l2" else None      # pinned inner-CV folds (plan revision 4)
     fitted, meta = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, n_jobs, folds=folds)
     p = M.predict_pos(fitted, Xva)
+    check_probabilities(p, fit_key(task, fs, model, seed), len(va))                 # plan revision 5: finite probabilities, before anything is cached
     meta = {**meta, "task": task, "feature_set": fs, "model": model, "n_train": int(len(tr)), "n_val": int(len(va)),
             "columns": list(Xtr.columns), "seconds": round(time.time() - t0, 3), "n_jobs": int(n_jobs)}
     return p, meta
@@ -402,6 +433,7 @@ def run_fits(inputs: Inputs, cfg: Config, cache: FitCache, jobs: Optional[list] 
         t0 = time.time()
         if hit is not None:
             p, meta = hit
+            check_probabilities(p, f"{key} (read from the cache)", len(inputs.frames[(task, "validation")]))
             tag = "cached"
         else:
             p, meta = fit_predict(inputs, task, fs, model, seed, cfg.n_jobs)
@@ -541,7 +573,9 @@ SEED_CHECK_METRICS = ("log_loss", "average_precision", "roc_auc")
 def seed_statistics_check(preds: dict, agg: pd.DataFrame, cfg: Config, tol: float = 1e-12) -> pd.DataFrame:
     """The plan's promise: for the two decision models the seed-42 and the 3-seed-mean statistics coincide (LightGBM has no bagging, the linear
     model has no seed).  Measured over every feature set and both tasks: the largest difference between the seed-42 and the 3-seed-mean value of
-    log loss, average precision and ROC AUC, and between the probability vectors of the seeds."""
+    log loss, average precision and ROC AUC, and between the probability vectors of the seeds.  Plan revision 5: `coincide` requires BOTH the aggregate
+    statistics and the per-clump probabilities of the seeds to agree within `tol` (equal aggregate statistics alone can hide probabilities exchanged between
+    clumps, which would change a block-resampled loss)."""
     rows = []
     for task in cfg.tasks:
         for model in M.DECISION_MODELS:
@@ -567,17 +601,18 @@ def seed_statistics_check(preds: dict, agg: pd.DataFrame, cfg: Config, tol: floa
                     sdiff = max(sdiff, float(np.abs(s42[common] - m3[common]).max()))
             rows.append({"task": task, "model": model, "n_feature_sets": nfs, "n_seeds": len(seeds), "n_statistic_comparisons": ncmp,
                          "max_abs_prob_diff_across_seeds": pdiff, "max_abs_stat_diff_seed42_vs_mean3": sdiff, "tolerance": tol,
-                         "coincide": bool(sdiff <= tol and ncmp > 0)})
+                         "coincide": bool(sdiff <= tol and pdiff <= tol and ncmp > 0)})
     return pd.DataFrame(rows)
 
 
 def assert_seed_statistics(check: pd.DataFrame) -> None:
     bad = check[~check["coincide"]]
     if len(bad):
-        lines = [f"  {r.task}/{r.model}: seed-42 and 3-seed-mean statistics differ by {r.max_abs_stat_diff_seed42_vs_mean3:.3e} "
-                 f"(probabilities across seeds differ by {r.max_abs_prob_diff_across_seeds:.3e})" for r in bad.itertuples()]
-        raise GateFailure("SEED CHECK FAILED: the plan states that the seed-42 and 3-seed-mean statistics coincide for the two decision models, "
-                          "but they do not in this environment.\n" + "\n".join(lines) + "\nA seed-dependent LightGBM would contradict round 3 "
+        lines = [f"  {r.task}/{r.model}: seed-42 and 3-seed-mean statistics differ by {r.max_abs_stat_diff_seed42_vs_mean3:.3e}; "
+                 f"per-clump probabilities across seeds differ by {r.max_abs_prob_diff_across_seeds:.3e} (tolerance {r.tolerance:.0e} for both)"
+                 for r in bad.itertuples()]
+        raise GateFailure("SEED CHECK FAILED: the plan states that the seeds coincide for the two decision models (same statistics and same per-clump "
+                          "probabilities), but they do not in this environment.\n" + "\n".join(lines) + "\nA seed-dependent LightGBM would contradict round 3 "
                           "(no bagging, deterministic CPU); look at the version record before interpreting anything.")
 
 
@@ -718,11 +753,15 @@ def permutation_importance(inputs: Inputs, cfg: Config, preds: dict, progress=lo
     """Grouped permutation importance of the full models (seed 42) on the validation rows; increase in log loss."""
     rows = []
     units = F.permutation_units()
+    plan_models = list(inputs.plan["permutation_importance"]["models"])      # plan revision 5: the model index is the position in the plan's FULL model list
     for task in cfg.tasks:
         tr, va = inputs.split(task)
         y = va["y"].to_numpy().astype(int)
         Xtr, Xva = F.build_frame(tr, "full"), F.build_frame(va, "full")
-        for mi, model in enumerate(cfg.models):
+        for model in cfg.models:
+            if model not in plan_models:
+                raise InputError(f"{model} is not in the plan's permutation-importance model list {plan_models}")
+            mi = plan_models.index(model)                              # fixed: omitting a model (e.g. LightGBM) does not shift the others' draws
             seed = M.MAIN_SEED if M.MODELS[model]["seeded"] else None
             folds = inputs.folds_for(task, tr) if M.MODELS[model]["family"] == "logistic_l2" else None     # all train rows: the pinned folds as in the fits
             fitted, _ = M.fit_model(model, Xtr, tr["y"].to_numpy().astype(int), tr["component"].to_numpy(), seed, cfg.n_jobs, folds=folds)
@@ -750,14 +789,31 @@ def permutation_importance(inputs: Inputs, cfg: Config, preds: dict, progress=lo
 # =================================================================================================================================
 # the pre-registered verdict
 # =================================================================================================================================
+def interval_problem(row) -> str:
+    """Plan revision 5.  "" if the paired-bootstrap interval of a decision row is defined and usable; otherwise the reason it is not: non-finite or
+    reversed bounds, or fewer finite bootstrap draws than replicates (for log loss every replicate is finite unless a prediction is not)."""
+    for c in ("lo", "hi", "n_finite", "n_boot"):
+        if c not in row.index:
+            raise ValueError(f"decision rule: the difference table has no column {c!r}; the interval cannot be checked")
+    lo, hi, nf, nb = row["lo"], row["hi"], row["n_finite"], row["n_boot"]
+    if not (np.isfinite(lo) and np.isfinite(hi)):
+        return f"interval bounds not finite (lo {lo}, hi {hi}; {nf} finite draws of {nb})"
+    if lo > hi:
+        return f"interval bounds reversed (lo {lo} > hi {hi})"
+    if nf != nb:
+        return f"only {nf} finite bootstrap draws of {nb}"
+    return ""
+
+
 def decide(deltas: pd.DataFrame, plan: dict, models_run: Sequence[str]) -> pd.DataFrame:
-    """Verdict per feature group from the leave-one-group-out rows of the presence task (3-seed-mean log-loss statistic, block scheme)."""
+    """Verdict per feature group from the leave-one-group-out rows of the presence task (3-seed-mean log-loss statistic, block scheme).  Plan revision 5:
+    a decision model whose block interval is undefined (see `interval_problem`) gives `not_evaluated` with the reason, never a negative verdict."""
     rule = plan["decision_rule"]
     rows = []
     for fs in rule["candidates"]:
         group = fs.replace("drop_group_", "")
         row = {"group": group, "feature_set": fs, "features": ", ".join(F.GROUPS[group])}
-        flags_pos, flags_neg, missing = [], [], []
+        flags_pos, flags_neg, missing, undefined = [], [], [], []
         for model in rule["models"]:
             if model not in models_run:
                 missing.append(model)
@@ -777,8 +833,13 @@ def decide(deltas: pd.DataFrame, plan: dict, models_run: Sequence[str]) -> pd.Da
                         f"{tag}_component_lo": c["lo"], f"{tag}_component_hi": c["hi"]})
             flags_pos.append(bool(b["lo"] > 0))
             flags_neg.append(bool(b["hi"] < 0))
+            bad = interval_problem(b)
+            if bad:
+                undefined.append(f"{model} / {fs}: {bad}")
         if missing:
             verdict, why = "not_evaluated", f"not run: {', '.join(missing)}"
+        elif undefined:
+            verdict, why = "not_evaluated", f"undefined bootstrap interval: {'; '.join(undefined)}"
         elif all(flags_pos):
             verdict, why = "important", "block interval above 0 for both models"
         elif all(flags_neg):
@@ -799,13 +860,69 @@ def fmt(v, d=4):
     return f"{v:.{d}f}"
 
 
+def md_cell(x) -> str:
+    """A table cell with the vertical bar escaped (plan revision 5: an unescaped bar in a header split it into two cells)."""
+    return str(x).replace("|", "\\|").replace("\n", " ")
+
+
 def md_table(df: pd.DataFrame, cols: Sequence[str], headers: Optional[Sequence[str]] = None, d: int = 4) -> List[str]:
-    headers = headers or cols
-    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
+    headers = list(headers) if headers is not None else list(cols)
+    if len(headers) != len(cols):
+        raise ValueError(f"{len(headers)} headers for {len(cols)} columns")
+    lines = ["| " + " | ".join(md_cell(h) for h in headers) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     for r in df.itertuples(index=False):
         rd = r._asdict()
-        lines.append("| " + " | ".join(fmt(rd[c], d) if isinstance(rd[c], (float, np.floating)) else str(rd[c]) for c in cols) + " |")
+        lines.append("| " + " | ".join(md_cell(fmt(rd[c], d) if isinstance(rd[c], (float, np.floating)) else rd[c]) for c in cols) + " |")
     return lines
+
+
+def md_table_problems(text: str) -> List[str]:
+    """Markdown tables of `text` whose header, delimiter and body rows do not all have the same number of cells (unescaped vertical bars only)."""
+    import re as _re
+    problems, block = [], []
+
+    def close():
+        if block:
+            counts = [len(_re.split(r"(?<!\\)\|", ln.strip())) - 2 for ln in block]
+            if len(set(counts)) != 1:
+                problems.append(f"table starting with {block[0][:60]!r}: cell counts per row {sorted(set(counts))}")
+        block.clear()
+    for ln in text.split("\n"):
+        if ln.lstrip().startswith("|"):
+            block.append(ln)
+        else:
+            close()
+    close()
+    return problems
+
+
+def fmt_c(v) -> str:
+    return "n/a" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"{float(v):g}"
+
+
+def gate_c_notes(gate: pd.DataFrame) -> List[str]:
+    """Plan revision 5: one sentence per task for the linear model: the C selected for the full set against round 3's C, and the largest per-clump
+    probability difference from the saved round-3 prediction.  A different C is called out even when the aggregate log-loss gate passed."""
+    out = []
+    if "model" not in gate.columns:
+        return out
+    for r in gate[gate["model"] == "linear_l2_missing_ind"].itertuples():
+        sel, ref = getattr(r, "selected_C", None), getattr(r, "round3_selected_C", None)
+        try:
+            sel, ref = float(sel), float(ref)
+        except (TypeError, ValueError):
+            continue
+        if not (np.isfinite(sel) and np.isfinite(ref)):
+            continue
+        pdiff = getattr(r, "max_abs_prob_diff_seed42", float("nan"))
+        if not np.isclose(sel, ref, rtol=1e-9, atol=0):
+            out.append(f"NOTE ({r.task}): the linear model's full-set fit selected C = {sel:g}, round 3 selected C = {ref:g}. The aggregate log-loss gate "
+                       f"{'passed' if r.passed else 'failed'} (absolute difference {r.abs_diff:.2e}, tolerance {r.tolerance:.0e}), but the largest per-clump probability "
+                       f"difference from round 3 is {fmt(pdiff, 4)}: this run's linear fit is not a bit-reproduction of round 3's, and the linear ablation contrasts use "
+                       "C re-selected for every feature set (see the Notes).")
+        else:
+            out.append(f"({r.task}): the linear model's full-set fit selected the same C as round 3 ({ref:g}); largest per-clump probability difference {fmt(pdiff, 4)}.")
+    return out
 
 
 def ci(row, d=4) -> str:
@@ -863,9 +980,21 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     L += ["## Reproduction gate (full set vs round 3)", ""]
     g = gate.copy()
     g["status"] = np.where(g["passed"], "pass", np.where(g["model"].isin(HARD_GATE_MODELS), "FAIL (stops the run)", "NOT REPRODUCED (warning; forest is descriptive)"))
-    L += ["The run stops only if a decision model (lgbm_logloss_optimal, linear_l2_missing_ind) fails the gate; a random-forest failure is a warning (plan revision 3).", ""]
-    L += md_table(g, ["task", "model", "log_loss_mean3", "round3_mean3", "abs_diff", "tolerance", "matched_environment", "status"],
-                  ["task", "model", "log loss (3-seed mean)", "round 3", "|diff|", "tolerance", "same library versions", "status"], d=6) + [""]
+    for col in ("selected_C", "round3_selected_C", "max_abs_prob_diff_seed42"):
+        if col not in g.columns:
+            g[col] = np.nan
+    g["selected_C"] = [fmt_c(v) for v in g["selected_C"]]
+    g["round3_selected_C"] = [fmt_c(v) for v in g["round3_selected_C"]]
+    L += ["The run stops only if a decision model (lgbm_logloss_optimal, linear_l2_missing_ind) fails the gate; a random-forest failure is a warning (plan revision 3). "
+          "The gate statistic is the aggregate validation log loss. Plan revision 5 adds two reported (not gated) columns: for the linear model the C selected for the full "
+          "set next to round 3's C, and for every model the largest per-clump probability difference from the saved round-3 prediction (seed 42).", ""]
+    L += md_table(g, ["task", "model", "log_loss_mean3", "round3_mean3", "abs_diff", "tolerance", "matched_environment", "selected_C", "round3_selected_C",
+                      "max_abs_prob_diff_seed42", "status"],
+                  ["task", "model", "log loss (3-seed mean)", "round 3", "absolute difference", "tolerance", "same library versions", "selected C (full set)",
+                   "round-3 C", "max per-clump probability difference (seed 42)", "status"], d=6) + [""]
+    notes = gate_c_notes(gate)
+    if notes:
+        L += [f"- {n}" for n in notes] + [""]
     if run.get("determinism"):
         det = run["determinism"]
         L += [f"CPU determinism (two identical full-set LightGBM fits, seed 42, tasks {', '.join(det.get('tasks', {}))}, n_jobs {det['n_jobs']}): bit-identical = {det['repeat_bit_identical']}."
@@ -875,8 +1004,9 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     if chk:
         for r in chk:
             L += [f"- `{r['model']}` ({r['task']}): over {r['n_feature_sets']} feature sets and {r['n_statistic_comparisons']} comparisons, the seed-42 and 3-seed-mean "
-                  f"statistics (log loss, average precision, ROC AUC) differ by at most {r['max_abs_stat_diff_seed42_vs_mean3']:.2e}; the probability vectors of the "
-                  f"{r['n_seeds']} seed(s) differ by at most {r['max_abs_prob_diff_across_seeds']:.2e}. Coincide: **{r['coincide']}**."]
+                  f"statistics (log loss, average precision, ROC AUC) differ by at most {r['max_abs_stat_diff_seed42_vs_mean3']:.2e}; the per-clump probability vectors of the "
+                  f"{r['n_seeds']} seed(s) differ by at most {r['max_abs_prob_diff_across_seeds']:.2e} (tolerance {r['tolerance']:.0e} for both). Coincide: **{r['coincide']}** "
+                  "(plan revision 5: both the statistics and the per-clump probabilities must agree)."]
         not_run = [m for m in M.DECISION_MODELS if m not in cfg.models]
         if not_run:
             L += [f"- {', '.join('`' + m + '`' for m in not_run)}: not run in this run, so not measured."]
@@ -890,7 +1020,9 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
                   "C chosen by the inner 5-fold group cross-validation on the train rows of each fit (round 3, full set: "
                   + ", ".join(f"{t} {inputs.reference['tasks'][t]['linear_l2_missing_ind'].get('selected_C')}" for t in cfg.tasks) + "). "
                   "The folds are the round-3 `GroupKFold` split, pinned in the input zip and looked up by clump_id (plan revision 4), so a different "
-                  "scikit-learn / numpy version or CPU cannot change them (also in `fit_metadata.csv`).", ""]
+                  "scikit-learn / numpy version or CPU cannot change them (also in `fit_metadata.csv`). The C of a feature set is chosen by this inner cross-validation on "
+                  "the train rows only; the validation rows never select C. Because C is re-selected for every feature set, the linear model's Delta measures the cost of "
+                  "removing the features when C can readjust, not the effect of removing them at a fixed C (plan revision 5).", ""]
             L += md_table(sc, list(sc.columns), d=6) + [""]
     L += ["## Pre-registered verdict (presence, validation)", "",
           "Rule: a group is *important* only if the 0.5 degree sky-block paired-bootstrap 95% interval of Delta log loss (leave-that-group-out minus full) "
@@ -905,6 +1037,10 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
     L += md_table(v, cols, [c.replace("_block", " delta [block 95%]").replace("_comp", " [component 95%]") for c in cols]) + [""]
     n_imp = int((verdict["verdict"] == "important").sum())
     L += [f"Groups called important: {n_imp} of {len(verdict)} ({', '.join(verdict[verdict.verdict == 'important'].group) or 'none'}).", ""]
+    for r in verdict[verdict["verdict"] == "not_evaluated"].itertuples():
+        L += [f"- {r.group}: not_evaluated ({r.reason})"]
+    if (verdict["verdict"] == "not_evaluated").any():
+        L += [""]
 
     def section(title, kinds, task="presence", note=None, metric="log_loss", scheme="block"):
         out = [f"## {title}", ""]
@@ -944,8 +1080,10 @@ def build_results_md(inputs: Inputs, cfg: Config, run: dict, per: pd.DataFrame, 
         L += section("Leave-one-group-out, binary class", ["leave_one_group_out"], task="binary_class")[2:]
         L += section("Group-only and 70 micron controls, binary class", ["group_only", "control_70um"], task="binary_class")[2:]
     L += ["## Notes", "",
-          "- The intervals reflect the finite validation sample (resampling sky blocks or components); they do not include the variability of the training set, nor the choice of the three fixed hyper-parameter settings.",
-          "- Hyper-parameters are the round-3 values and were not re-tuned per feature set; a set with fewer columns may be disadvantaged by that.",
+          "- The intervals reflect the finite validation sample (resampling sky blocks or components); they do not include the variability of the training set, nor the choice of the fixed tree settings or of the linear model's C-selection procedure.",
+          "- Tree models (LightGBM `shallow`, random forest `leaf15`) use the fixed round-3 settings for every feature set; nothing is re-tuned, and a set with fewer columns may be disadvantaged by that. "
+          "The linear model's PROCEDURE is fixed, not its C: for every feature set C is re-selected by 5-fold group cross-validation on the train rows only (pinned round-3 folds, grid 1e-3 to 1e2); "
+          "the validation rows never select C. Its Delta therefore measures the cost of removing the features when C can readjust. A contrast at a fixed C would be a separately specified comparison.",
           "- Whether the seed-42 and 3-seed-mean statistics coincide for the two decision models is measured above (section 'Seed statistics check').",
           "- Leave-one-feature-out, permutation importance, group-only sets, controls, the random forest and every binary-class number are descriptive only.",
           "- Permuting a single flux column breaks its strong correlation with the neighbouring bands (and with the colours built from them); a linear model that relies on those correlations can therefore show a very large permutation increase for one band although the information is shared. Read the permutation tables together with the group-level and leave-one-out tables.", ""]
@@ -1080,15 +1218,43 @@ def environment_record(n_jobs: int) -> dict:
             "gpu": gpu_note(), "lightgbm_device_type": "cpu"}
 
 
-def zip_outputs(out_dir, zip_path) -> str:
-    """Zip every file of `out_dir` (relative names, sorted) into `zip_path`, which must lie outside `out_dir`; returns its SHA-256."""
+def prepare_output_dir(out_dir, stamp: Optional[str] = None) -> dict:
+    """Plan revision 5.  Make `out_dir` a fresh, EMPTY directory that only this execution writes to.  A non-empty directory (left by an earlier execution
+    in the same runtime, e.g. one that stopped at the gate) is not packed and not deleted: it is renamed to `<name>.previous_<stamp>` next to it.
+    Returns a record for run_record.json (`started_epoch` is the time after which every packed file must have been written)."""
+    out_dir = Path(out_dir)
+    rec = {"dir": str(out_dir), "moved_aside_to": None}
+    if out_dir.exists() and not out_dir.is_dir():
+        raise OutputDirError(f"{out_dir} exists and is not a directory")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        stamp = stamp or time.strftime("%Y%m%dT%H%M%S")
+        aside, k = out_dir.with_name(f"{out_dir.name}.previous_{stamp}"), 1
+        while aside.exists():
+            aside = out_dir.with_name(f"{out_dir.name}.previous_{stamp}_{k}")
+            k += 1
+        out_dir.rename(aside)
+        rec["moved_aside_to"] = str(aside)
+        print(f"NOTE: {out_dir} was not empty (an earlier execution wrote there); it was moved to {aside} and is NOT part of this run's archive.", flush=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rec["started_epoch"] = time.time()
+    return rec
+
+
+def zip_outputs(out_dir, zip_path, not_before: Optional[float] = None) -> str:
+    """Zip every file of `out_dir` (relative names, sorted) into `zip_path`, which must lie outside `out_dir`; returns its SHA-256.  With `not_before`
+    (the `started_epoch` of `prepare_output_dir`) a file last modified earlier than that (minus 5 s for coarse file-system clocks) was not written by this
+    run and the archive is refused (plan revision 5)."""
     out_dir, zip_path = Path(out_dir).resolve(), Path(zip_path).resolve()
     if out_dir in zip_path.parents:
         raise ValueError("the zip must be written outside the directory it packs")
+    files = [p for p in sorted(out_dir.rglob("*")) if p.is_file()]
+    if not_before is not None:
+        stale = [p.relative_to(out_dir).as_posix() for p in files if p.stat().st_mtime < float(not_before) - 5.0]
+        if stale:
+            raise OutputDirError(f"{len(stale)} file(s) in {out_dir} were not written by this run (older than its start): {stale[:5]}; nothing was packed")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(out_dir.rglob("*")):
-            if p.is_file():
-                z.write(p, p.relative_to(out_dir).as_posix())
+        for p in files:
+            z.write(p, p.relative_to(out_dir).as_posix())
     return sha256_file(zip_path)
 
 
@@ -1134,6 +1300,32 @@ def predictions_frame(inputs: Inputs, preds: dict, task: str, cfg: Optional[Conf
         if t == task:
             cols[fit_key(t, fs, model, seed)[len(task) + 2:] + ("__NOT_REPRODUCED" if status_of(cfg, t, model) == STATUS_NOT else "")] = p
     return pd.DataFrame(cols)
+
+
+def run_mode(cfg: Config, plan: dict) -> str:
+    """"smoke" if any setting differs from the plan (fewer feature sets / replicates / repeats / tasks / seeds), else "production"."""
+    return "smoke" if cfg.is_smoke(plan) else "production"
+
+
+def verdict_filename(task: str, cfg: Config, plan: dict) -> str:
+    """Plan revision 5: a smoke run's verdict never carries the production name."""
+    return f"{'SMOKE_' if run_mode(cfg, plan) == 'smoke' else ''}verdict_{task}.csv"
+
+
+def verdict_export(verdict: pd.DataFrame, cfg: Config, plan: dict) -> pd.DataFrame:
+    """The decision table with the columns that identify the run: `run_mode` (production / smoke) and `n_boot` (bootstrap replicates actually used)."""
+    out = verdict.copy()
+    out["run_mode"] = run_mode(cfg, plan)
+    out["n_boot"] = int(cfg.n_boot)
+    return out
+
+
+def write_verdict(out_dir: Path, verdict: pd.DataFrame, cfg: Config, plan: dict, task: str = "presence") -> str:
+    """Write the verdict CSV (`verdict_<task>.csv`, or `SMOKE_verdict_<task>.csv` for a smoke run) with `run_mode` and `n_boot`; returns the file name."""
+    name = verdict_filename(task, cfg, plan)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    verdict_export(verdict, cfg, plan).to_csv(out_dir / name, index=False, float_format="%.10g")
+    return name
 
 
 def fit_metadata_table(metas: dict) -> pd.DataFrame:

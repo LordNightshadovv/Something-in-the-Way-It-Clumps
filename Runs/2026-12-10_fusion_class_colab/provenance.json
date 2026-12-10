@@ -1,0 +1,47 @@
+{
+  "catalogue_references": {
+    "binary_class": "round-3 preds_v3_2 lgbm_frozen native seed 42 (no lgbm_logloss_optimal exists for binary class; seeds 17 and 103 are identical)",
+    "mean_class": "round-2 LightGBM `shared_B__mean_class__lightgbm.csv`, column `predicted` (labels v3.1, identical to v3.2 for mean class)"
+  },
+  "description": "Sample B shared class cohort (2,199 train / 436 validation), binary class and mean class, label v3.2 (mean-class labels are identical in v3.1). Catalogue references: round-3 binary LightGBM (lgbm_frozen, seed 42) and round-2 mean-class LightGBM. Image references: the saved frozen ConvNeXt-Tiny allsub field+target heads refitted on the shared-train cohort. No test rows.",
+  "dropped": {
+    "binary_validation_clump_id": 9049,
+    "reason": "present in the round-3 binary validation file (437 rows) but not in sample B membership nor in the frozen embedding"
+  },
+  "embedding_sha256": "639e03fe565b950f380444f9fdd8eab734a6432b5d9126fcb85c101d97486296",
+  "features": [
+    "mass",
+    "temp",
+    "l_bol",
+    "t_bol",
+    "lratio",
+    "surf_dens",
+    "l_bol_over_mass",
+    "f70_1kpc",
+    "f160_1kpc",
+    "f250_1kpc",
+    "f350_1kpc",
+    "f500_1kpc",
+    "color_70_250",
+    "color_250_350"
+  ],
+  "source_sha256": {
+    "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2/B__b0__allsub__gray__convnext_tiny__none__field_target__none__binary_class.json": "871563e7efc727fe6d98d5474434e0ccd1f3b29d6b376214a05cd7d113f70456",
+    "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2/B__b0__allsub__gray__convnext_tiny__none__field_target__none__binary_class.npz": "a08ab9977f2ebb8a3752743c085561789a3f410abf0e7e6e86b496ea82f10878",
+    "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2/B__b0__allsub__gray__convnext_tiny__none__field_target__none__mean_class.json": "18f39ce25e6f534296c8c970c608753c0aa5793f6caa59a8baf995da0bea4623",
+    "Models/round3_post_antigravity/image_probe_v2_shared_train/2026-11-29_round3_shared_train_followup_v1__label_v3_2/B__b0__allsub__gray__convnext_tiny__none__field_target__none__mean_class.npz": "d8442ebf3417c4db6ff927cff185c5313ba711702056d63dd6a5c8fabb5a94fd",
+    "Runs/2026-11-27_catalogue_rerun_shared_v1/outputs/cat_preds/shared_B__mean_class__lightgbm.csv": "2d384a96a9d524052c28be269d82c496d626203b346e137d4de8989a77db371d",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_train.csv": "97780b9680cdf60154e0b698b1a88e573aa9f84132c82624526b37f02661b4e9",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/catalogue_binary_class_validation.csv": "b6770e2667f5c87fe30cd80b96d41a972c37f811bfae10440c61d039b6fa4a65",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/inputs_v3_2/membership.csv": "bd635f81203e5a465dbd6db8da6a4b1422085af2c96f08605997b99da51937bf",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s103.csv": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s17.csv": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d",
+    "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/preds_v3_2/B__binary_class__full__p1-none__lgbm_frozen__native__s42.csv": "531c6845e9b697fb78f4c9782855586685c33a650fc44a3aed3c8098185d2b2d",
+    "Runs/2026-11-29_round3_shared_train_followup_v1/outputs/external_hook_shared_train/image_probe_v2_shared_train__B_binary_class_validation.csv": "182494bbeff73a020ffd6e759a4d5b985fb4242fa28950389fb0e3dee0fb1968",
+    "Runs/2026-11-29_round3_shared_train_followup_v1/outputs/external_hook_shared_train/image_probe_v2_shared_train__B_mean_class_validation.csv": "5d8597c620ebeebedd3b846c737d173931ec0ccb5bdfb515aea2a4eb568b9181",
+    "Runs/2026-11-29_round3_shared_train_followup_v1/outputs/refit_results_shared_train.csv": "e53200e2c32127aecd71434b7162032a5b17742c3b69edb1defffff102649f47",
+    "Runs/2026-12-06_last_block_colab/outputs/20261206T100444685357Z/frozen_fusion.npz": "639e03fe565b950f380444f9fdd8eab734a6432b5d9126fcb85c101d97486296",
+    "Runs/2026-12-09_catalogue_ablation_mean_class_colab/catalogue_mean_class_ablation_inputs.zip": "8418bb0fb3446d567c5ddd32b2c4905b3a1106b4d1ccc3c691ec1653d20da984"
+  },
+  "synthetic": false
+}

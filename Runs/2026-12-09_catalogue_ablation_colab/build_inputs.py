@@ -5,6 +5,9 @@ Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md
 Revision 4 (2026-12-09): ships the pinned inner-CV folds of the linear model (`data/{task}_train_cv_folds.csv`) and lists them in the receipt (Claude Sonnet
 subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the Claude Code primary assistant,
 claude-opus-5-5).
+Revision 5 (2026-12-10; Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+Claude Code primary assistant, claude-opus-5-5): the PLAN.md check of the revision history uses each revision's own date (revision 5 is dated 2026-12-10);
+the shipped code changed (see PLAN.md section 12), so the zip, its receipt and `plan.json` have new hashes; data, pinned folds and references are unchanged.
 
 What goes into the zip (train and validation rows of the sample B shared cohort only; no held-out file is read):
     receipt.json                          SHA-256 of every file below and of every upstream source, cohort counts, library versions
@@ -232,7 +235,7 @@ def plan_vs_markdown_problems(plan: dict, md: str) -> list:
         for part, n in parts.items():
             need(f"the {task} {part} row count", f"{n:,}")
     for r in plan["revisions"]:
-        need(f"revision {r['revision']}", f"({r['revision']}) 2026-12-09")
+        need(f"revision {r['revision']}", f"({r['revision']}) {r['date']}")
     for f in plan.get("cv_folds", {}).get("files", []):
         need("the pinned CV fold file", f"`{f}`")
     return out

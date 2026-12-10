@@ -7,7 +7,7 @@ Source chat/session: unknown (the parent session identifier was not given to the
 Contributors and roles: Claude Sonnet subagent wrote this plan, `plan.json` and every other file in this directory. Supervisor: Claude Code primary assistant (claude-opus-5-5), who wrote the task brief (scope, models, feature sets, decision rule, the CPU-only and no-local-run rules). The design and most modules are reused from the finished sibling run `Runs/2026-12-09_catalogue_ablation_colab/` (same Claude Sonnet author line; copied, not edited).
 Independence: NOT independent. Plan, code, tests and notebook come from one agent; the supervisor has not yet reviewed them.
 Attribution evidence: current session and spawn brief; write records of this session. `Reviews/AUTHORSHIP.md` was NOT updated (this task may write only inside this directory); the supervisor should add the index entry.
-Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version, written before any ablation fit and before the input zip or the notebook existed; what had been looked at before it was written is listed in section 12.
+Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version, written before any ablation fit and before the input zip or the notebook existed; what had been looked at before it was written is listed in section 12. (2) 2026-12-10, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision made after both Colab runs of 2026-12-09 had completed, in response to the independent Codex audit of 2026-12-10 (`Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md`, section 13). The saved Colab results are not re-run and remain valid; no scientific setting changed.
 
 ## 1. Question and scope
 
@@ -98,7 +98,7 @@ Statistics per replicate: RMSE = `sqrt(sum(w_i e_i^2) / sum(w_i))` with `w_i` th
 
 ## 8. Permutation importance (descriptive)
 
-For each of the two `full` models (seed 42) on the validation rows: each group and each single feature is permuted (rows permuted jointly within a group, one row permutation for all columns of the group), 20 repeats, fixed seed; the statistic is the increase in validation RMSE.
+For each of the two `full` models (seed 42) on the validation rows: each group and each single feature is permuted (rows permuted jointly within a group, one row permutation for all columns of the group), 20 repeats, fixed seed `numpy default_rng([20261209, 0, model_index, unit_index])`, where `model_index` is the model's position in the plan's full model list (`plan.json`, `permutation_importance.models`: `lgbm_regressor`, `rf_regressor`), so that omitting a model does not change the draws of the other (revision 2; the first implementation numbered the models present in the run); the statistic is the increase in validation RMSE.
 
 ## 9. Pre-registered decision rule
 
@@ -109,7 +109,7 @@ Computed on the validation rows, with the `lgbm_regressor` and `rf_regressor` mo
 - If instead the interval lies entirely below 0 (hi < 0) for BOTH models, removing G improves both; G is **removal_improves**.
 - Every other outcome (an interval containing 0 for either model, or opposite signs) is **not_important**.
 - The component-cluster interval is reported next to it as a secondary scheme; it does not enter the verdict.
-- If a decision model was not run (for example LightGBM is not installed) the verdict is **not_evaluated**.
+- If a decision model was not run (for example LightGBM is not installed) the verdict is **not_evaluated**. Revision 2: the same holds, with the reason stated, if the block interval of a decision model is undefined (non-finite or reversed bounds, or fewer finite bootstrap draws than replicates); an undefined interval is never read as "not important".
 
 Descriptive only, no verdict: leave-one-feature-out, group-only sets, the 70 micron controls, permutation importance, and all secondary metrics (MAE, R^2).
 
@@ -121,7 +121,7 @@ Nothing is run locally: the notebook is first executed on Colab. Locally only un
 
 ## 11. Outputs
 
-Tables (CSV): per-seed and aggregated point metrics, constant baseline, paired differences with both bootstrap schemes, permutation importance, the gate comparison, the decision table, fit metadata, the seed check, the validation predictions; `results.md` with the verdict per group; plots; `run_record.json` (environment, hashes of the input zip receipt and of `plan.json`, timings); all zipped for download (`catalogue_mean_class_ablation_outputs.zip`).
+Tables (CSV): per-seed and aggregated point metrics, constant baseline, paired differences with both bootstrap schemes, permutation importance, the gate comparison, the decision table, fit metadata, the seed check, the validation predictions; `results.md` with the verdict per group; plots; `run_record.json` (environment, hashes of the input zip receipt and of `plan.json`, timings); all zipped for download (`catalogue_mean_class_ablation_outputs.zip`). Revision 2: the notebook writes to its own directory `/content/work/catalogue_mean_class_ablation_outputs`, created empty for every execution, and the archive packs only files written by the run; the verdict file is `verdict_mean_class.csv` (`SMOKE_verdict_mean_class.csv` for a smoke run) with the columns `run_mode` and `n_boot`.
 
 ## 12. Pre-registration protocol and what had been looked at
 
@@ -135,3 +135,19 @@ Written before any ablation fit, bootstrap or permutation; no feature set other 
 - the in-sample gain and split importances of the full LightGBM regressor and the mean-decrease-impurity importances of the full forest stored in the week-9 sweep receipt (`cell_D_sweep_v1/sweep.json`): for the LightGBM the surface density, `f70_1kpc`, `t_bol` and the 70-250 micron colour carry the largest gain, for the forest the surface density, `t_bol` and the 250-350 micron colour the largest impurity decrease; this describes the fitted full models, not an ablation;
 - the round-2 mean-class test RMSE as quoted in `Models/ROUNDS.md` section 2 (0.452 for LightGBM, 0.457 to 0.459 for the forest, 0.463 to 0.464 for the constant). The test results file itself and every test-partition file were not opened.
 - directory listings of the assembly output folders (`Runs/2026-11-21_model_ready_assembly_v2/outputs`, and possibly v3) showed the NAMES of held-out files that sit next to the train and validation files; no held-out file was opened, read or copied, and the build only names `y_{train,validation}_buffer_0arcmin.csv` and the spatial train and validation files.
+
+## 13. Revision 2 (2026-12-10): response to the independent Codex audit of the code and reports
+
+**Timing and disclosure.** Made after both Colab runs of 2026-12-09 (this one and the presence / binary-class run) had completed and their results had been seen, in response to the independent Codex code audit `Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md` (7 findings). **No scientific setting changed** (decision rule, feature sets, models, hyper-parameters, seeds, bootstrap and permutation settings, gate tolerances as in revision 1). **The saved Colab results are not re-run and remain valid**; the saved outputs are untouched, and `outputs/colab_run_2026-12-09/CORRECTION_2026-12-10.md` records which findings applied to the saved run (none changed a number or the verdict). The input zip, `receipt.json`, `plan.json` and the notebook have new hashes because the code and this file changed; the data files and the reference files inside the zip are byte-identical to those of revision 1.
+
+**Changes, by audit finding.**
+
+1. *Output-directory collision.* The notebook writes to `/content/work/catalogue_mean_class_ablation_outputs` (the presence notebook to `catalogue_ablation_outputs`), created empty for every execution; a non-empty directory left by an earlier execution is renamed `<name>.previous_<stamp>` and is neither packed nor deleted. The archive packs only files written by this run; a file older than the run start refuses the archive. Both notebooks previously wrote to `/content/work/outputs`, so running one after the other in the same Colab runtime could pack the other's files; the saved archives of both runs were checked and hold only their own files.
+2. *Wording on hyper-parameters: not applicable.* Both models are tree ensembles (LightGBM and random forest) at the frozen round-2 settings, re-tuned for no feature set. This run has no linear model and no inner selection of a regularisation constant, so the statements of this plan and of the saved report that the hyper-parameters are fixed are accurate. (The sibling presence run has a linear model whose C is re-selected per feature set; its wording was corrected in its revision 5.)
+3. *Smoke runs.* A smoke run writes `SMOKE_verdict_mean_class.csv`, never `verdict_mean_class.csv`; both carry the columns `run_mode` (`production` or `smoke`) and `n_boot`.
+4. *Seed check: not applicable.* `seed_statistics_check` already required the per-clump prediction vectors of the seeds, as well as the aggregate statistics, to coincide (tolerance 1e-12) for `coincide`; a test now pins this.
+5. *Undefined interval.* A decision model whose block interval has non-finite or reversed bounds, or fewer finite draws than replicates, gives `not_evaluated` with the reason, never `not_important` (the audit reproduced the defect: NaN bounds compared False with both signs and fell into `not_important`). Predictions are also checked to be finite numbers in [1, 2] when a fit is made and when it is read back from the cache. In the saved run every interval is defined (2000 of 2000 finite draws).
+6. *Permutation seeds.* The model index is the model's position in the plan's full model list.
+7. *Markdown headers.* The gate table headers read "absolute difference" and "max absolute prediction difference"; table cells are escaped, and the notebook prints a warning if a generated table has unequal cell counts.
+
+**Unchanged.** Every tolerance, the gate scope, the decision rule, the feature sets, models, hyper-parameters, seeds, bootstrap and permutation settings, the data.

@@ -2,6 +2,9 @@
 """Build `catalogue_mean_class_ablation_inputs.zip` (run locally on the Mac) for the mean-class catalogue feature ablation notebook.
 
 Authoring: Claude Sonnet subagent (claude-sonnet-5-5), 2026-12-09; see README.md.
+Revision 2 (2026-12-10; Claude Sonnet subagent, claude-sonnet-5-5 as stated in its environment, effort requested xhigh, not verified; supervised by the
+Claude Code primary assistant, claude-opus-5-5): the PLAN.md check of the revision history uses each revision's own date (revision 2 is dated 2026-12-10);
+the shipped code changed (see PLAN.md section 13), so the zip, its receipt and `plan.json` have new hashes; data and references are unchanged.
 
 What goes into the zip (train and validation rows of the sample B shared cohort only; no held-out file is named or read):
     receipt.json                          SHA-256 of every file below and of every upstream source, cohort counts, library versions
@@ -238,7 +241,7 @@ def plan_vs_markdown_problems(plan: dict, md: str) -> list:
     need("the number of validation components", f"{cc['validation_components']} components")
     need("the frozen model hash", plan["model_hyperparameters"]["frozen_function"].split()[-1])
     for r in plan["revisions"]:
-        need(f"revision {r['revision']}", f"({r['revision']}) 2026-12-09")
+        need(f"revision {r['revision']}", f"({r['revision']}) {r['date']}")
     return out
 
 

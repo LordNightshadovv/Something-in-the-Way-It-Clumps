@@ -3,9 +3,10 @@
 
 Writes, next to this file:
     results_overview.csv   one row per plotted or tabulated number, each with its source file and key
-    results_overview.pdf   all pages
-    results_overview.png   page 1 at 200 dpi
-    page{N}.png            every page at 200 dpi
+    results_overview.pdf   all pages: Part 1 (test results: charts, then their tables), then Part 2 (validation-only results)
+    results_overview.png   the cover: a copy of the first page ("test_headline_model_scores.png")
+    <split>_<content>.png  every page at 200 dpi, named by split and content (see PAGES and TABLE_SPECS below); the
+                           build deletes stale page*.png and stale <split>_*.png files it no longer writes
     cross_check_report.txt consistency checks between source files and the review tables
 
 Rules this script follows
@@ -21,7 +22,10 @@ Usage (from anywhere):
 
 Written 2026-12-09 by a Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested
 xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5). See README.md.
-Revised 2026-12-09 by the same subagent: added the presence / binary-class catalogue ablation (pages 5 and 6).
+Revised 2026-12-09 by the same subagent: added the presence / binary-class catalogue ablation (two chart pages).
+Revised 2026-12-10 by the same subagent (supervised by the Claude Code primary assistant): descriptive image names, TEST /
+VALIDATION ONLY badge on every page, test-first page order, cross-page references by page title. No number and no row of
+results_overview.csv changed.
 """
 from __future__ import annotations
 
@@ -31,6 +35,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import sys
 import textwrap
 from pathlib import Path
@@ -49,6 +54,7 @@ ROOT = HERE.parents[1]  # Models/results_overview/ -> repository root
 CSV_PATH = HERE / "results_overview.csv"
 PDF_PATH = HERE / "results_overview.pdf"
 CHECK_PATH = HERE / "cross_check_report.txt"
+IMAGE_NAME = re.compile(r"^(?:page\d+|(?:test|validation)_[a-z0-9_]+)\.png$")  # image names this build writes (now or in an earlier version)
 
 # --------------------------------------------------------------------------------------------------------------
 # Source files (repo-relative). Everything the script reads is listed here.
@@ -105,7 +111,7 @@ SRC = {
     "abl2_agg": f"{ABL2}/aggregated_metrics.csv",
     "abl2_run_record": f"{ABL2}/run_record.json",
     "abl2_plan_json": f"{ABL2}/plan.json",
-    "abl2_plan_md": f"{ABL2_DIR}/PLAN.md",  # only its SHA-256 is read, to confirm it is the plan the run recorded
+    "abl2_plan_md": f"{ABL2_DIR}/outputs/colab_run_2026-12-09/PLAN_as_run_revision4.md",  # as-run copy (revision 4, from commit b1dc02d4); only its SHA-256 is read
 }
 
 # Anything that looks like per-clump test data, held-out partition data or a prediction file is refused.
@@ -1034,9 +1040,108 @@ def footer(fig, date, page, total):
     fig.text(0.988, 0.012, f"page {page} of {total}", fontsize=7.5, color=MUTED, ha="right", va="bottom")
 
 
-def titles(fig, title, subtitle, sub2=None):
-    fig.text(0.012, 0.968, title, fontsize=15, fontweight="bold", color=INK, ha="left", va="center")
+# --------------------------------------------------------------------------------------------------------------
+# Page registry. Every page has a split (test / validation), a file name (the PNG, without .png), a title and a short
+# reference string. Pages are cross-referred to by title ("see the page ...") and never by number, so the references
+# stay correct when pages move. Part 1 (test) comes first in the PDF, then Part 2 (validation only).
+# --------------------------------------------------------------------------------------------------------------
+PAGES = {
+    "headline": dict(split="test", file="test_headline_model_scores",
+                     title="Test: Headline test results (three tasks, two sets of test clumps)",
+                     ref="Test: Headline test results"),
+    "paired": dict(split="test", file="test_paired_model_comparisons",
+                   title="Test: Key paired comparisons on the 1 December test run",
+                   ref="Test: Key paired comparisons"),
+    "week11": dict(split="validation", file="validation_week11_finetune_fusion",
+                   title="Validation: Week 11 ConvNeXt last-block fine-tuning and image + catalogue fusion",
+                   ref="Validation: Week 11 ConvNeXt last-block fine-tuning and image + catalogue fusion"),
+    "abl_mean": dict(split="validation", file="validation_ablation_mean_class",
+                     title="Validation: Catalogue feature ablation, mean class",
+                     ref="Validation: Catalogue feature ablation, mean class"),
+    "abl_pb": dict(split="validation", file="validation_ablation_presence_binary",
+                   title="Validation: Catalogue feature ablation, presence and binary class",
+                   ref="Validation: Catalogue feature ablation, presence and binary class"),
+    "abl_grp": dict(split="validation", file="validation_ablation_groups_70um",
+                    title="Validation: Catalogue feature ablation, group-only sets and 70 µm controls",
+                    ref="Validation: Catalogue feature ablation, group-only sets and 70 µm controls"),
+}
+TEST_CHARTS = ["headline", "paired"]
+VALIDATION_CHARTS = ["week11", "abl_mean", "abl_pb", "abl_grp"]
+
+PART_LINE = {"test": "Part 1: test results", "validation": "Part 2: validation-only results (post-test work)"}
+BADGE_TEXT = {"test": "TEST", "validation": "VALIDATION ONLY"}
+BADGE_SUB = {"test": None, "validation": "post-test; optimistic"}  # default second line; a page can override it
+BADGE_FILL = {"test": "#e4e4e4", "validation": "#ffffff"}  # neutral: light grey for test, white with a dark border for validation
+BADGE_EDGE = {"test": "#e4e4e4", "validation": INK}
+BADGE_LW = {"test": 0.8, "validation": 1.8}
+BADGE_RIGHT_IN = 0.988 * 14  # right edge of the badge, inches (figure is 14 x 9 inches)
+BADGE_TOP_IN = 8.94  # top edge of the badge, inches
+BADGE_PAD_IN = 0.17  # horizontal padding inside the badge
+
+
+def ref(key):
+    """Reference string of a page, used in notes of other pages ("see the page ...")."""
+    return f'"{PAGES[key]["ref"]}"'
+
+
+def badge(fig, split, note=None):
+    """Draw the split badge in the top right: a rounded box with bold TEST or VALIDATION ONLY and an optional second line.
+    Returns (left edge in inches, (x0, y0, x1, y1) of the box in inches)."""
+    from matplotlib.patches import FancyBboxPatch
+    W, H = fig.get_size_inches()
+    sub = BADGE_SUB[split] if note is None else note
+    renderer = fig.canvas.get_renderer()
+    t1 = fig.text(0.5, 0.5, BADGE_TEXT[split], fontsize=12.5, fontweight="bold", color=INK, ha="center", va="center", zorder=6)
+    t2 = fig.text(0.5, 0.5, sub, fontsize=8, color=INK, ha="center", va="center", zorder=6) if sub else None
+    width = max(t.get_window_extent(renderer).width / fig.dpi for t in (t1, t2) if t is not None) + 2 * BADGE_PAD_IN
+    width = max(width, 1.0)
+    height = 0.40 if sub else 0.30
+    x1, y1 = BADGE_RIGHT_IN, BADGE_TOP_IN
+    x0, y0 = x1 - width, y1 - height
+    box = FancyBboxPatch((x0, y0), width, height, boxstyle="round,pad=0,rounding_size=0.07", transform=fig.dpi_scale_trans,
+                         fc=BADGE_FILL[split], ec=BADGE_EDGE[split], lw=BADGE_LW[split], zorder=5)
+    fig.add_artist(box)
+    fig._badge_texts = [t for t in (t1, t2) if t is not None]
+    cx = (x0 + x1) / 2 / W
+    if sub:
+        t1.set_position((cx, (y1 - 0.13) / H))
+        t2.set_position((cx, (y1 - 0.30) / H))
+    else:
+        t1.set_position((cx, (y1 - height / 2) / H))
+    return x0, (x0, y0, x1, y1)
+
+
+def titles(fig, split, title, subtitle, badge_note=None):
+    """Part line (top left), split badge (top right), title (shrunk to stay clear of the badge) and subtitle."""
+    W, H = fig.get_size_inches()
+    renderer = fig.canvas.get_renderer()
+    fig.text(0.012, 0.9885, PART_LINE[split], fontsize=7.5, color=MUTED, ha="left", va="center")
+    bx0, box = badge(fig, split, badge_note)
+    fig._badge_box = box
+    t = fig.text(0.012, 0.968, title, fontsize=15, fontweight="bold", color=INK, ha="left", va="center")
+    size = 15.0
+    while t.get_window_extent(renderer).x1 / fig.dpi > bx0 - 0.3 and size > 11.0:
+        size -= 0.5
+        t.set_fontsize(size)
+    assert t.get_window_extent(renderer).x1 / fig.dpi <= bx0 - 0.3, f"title too long next to the badge: {title}"
     fig.text(0.012, 0.936, subtitle, fontsize=9.5, color=MUTED, ha="left", va="center")
+
+
+def assert_badge_clear(fig, name):
+    """No other text on the page may overlap the badge box (checked on the drawn page)."""
+    from matplotlib.text import Text
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    x0, y0, x1, y1 = fig._badge_box
+    own = set(fig._badge_texts)
+    m = 0.04
+    for t in fig.findobj(Text):
+        if t in own or not t.get_visible() or not t.get_text().strip():
+            continue
+        bb = t.get_window_extent(renderer)
+        tx0, ty0, tx1, ty1 = bb.x0 / fig.dpi, bb.y0 / fig.dpi, bb.x1 / fig.dpi, bb.y1 / fig.dpi
+        overlap = tx0 < x1 + m and tx1 > x0 - m and ty0 < y1 + m and ty1 > y0 - m
+        assert not overlap, f"{name}: text overlaps the split badge: {t.get_text()[:60]!r}"
 
 
 def xlims(vals, pad=0.06, lo_bound=None):
@@ -1082,12 +1187,9 @@ def dot_panel(ax, items, models, const, xlabel, title):
     ax.set_title(title, loc="left")
 
 
-FIG_PAGES = 6  # figure pages before the tables
-
-
-def page1(df, date, total):
+def fig_headline(df):
     fig = plt.figure(figsize=(14, 9))
-    titles(fig, "Headline test results: three tasks, two sets of test clumps",
+    titles(fig, PAGES["headline"]["split"], PAGES["headline"]["title"],
            "Test split (l = 47-60 deg). Round 1: cell D, buffer 0, labels v3.1. Rounds 2+3: shared clumps, sample B, labels v3.2 "
            "(mean class: round-2 regressors). Lower is better.")
     d = df[df["section"] == "1_headline_test"]
@@ -1139,19 +1241,19 @@ def page1(df, date, total):
     fig.text(0.012, 0.034, "Round-1 trees use the frozen week-9 settings chosen by macro-F1 (presence: original LightGBM and fully grown forest, hence LightGBM's high log loss); rounds 2+3 use the log-loss-optimal settings.",
              fontsize=7.8, color=MUTED, ha="left", va="center")
     fig.text(0.012, 0.050, "The two rows are different clumps with different base rates: compare models within a row, never across rows. "
-                           f"Sample A (almost the same clumps as B) is in the tables on pages {FIG_PAGES + 1} onward.",
+                           f"Sample A (almost the same clumps as B) is in the table pages \"{TABLE_TITLE['test_headline']}\".",
              fontsize=7.8, color=MUTED, ha="left", va="center")
-    footer(fig, date, 1, total)
     return fig
 
 
-def page2(df, date, total):
+def fig_paired(df):
     fig = plt.figure(figsize=(14, 9))
     pt = df[df["section"] == "2_paired_test"].copy()
     n_boot = int(re.search(r"(\d+) replicates", pt.iloc[0]["note"]).group(1))
-    titles(fig, "Key paired comparisons on the 1 December test run",
+    titles(fig, PAGES["paired"]["split"], PAGES["paired"]["title"],
            f"Test split, shared clumps (samples A, B), labels v3.2. Paired cluster bootstrap ({n_boot:,} replicates), 95% intervals. "
-           "Difference = first − second; negative favours the first.")
+           "Difference = first − second; negative favours the first.",
+           badge_note="C3 panel also shows validation (hollow)")
     pt["comparison"] = pt["model"].str.split(":").str[0]
     pv = df[df["section"] == "2_paired_c3_validation"].copy()
     pv["comparison"] = pv["model"].str.split(":").str[0]
@@ -1240,14 +1342,13 @@ def page2(df, date, total):
     if flips:
         fig.text(0.012, 0.046, "C3: in all 8 rows the unsubtracted-brightness difference is negative on validation and positive on test. C1 and C2 are test only.",
                  fontsize=7.8, color=MUTED, ha="left", va="center")
-    footer(fig, date, 2, total)
     return fig
 
 
-def page3(df, date, total):
+def fig_week11(df):
     fig = plt.figure(figsize=(14, 9))
     n_val = int(df[df["section"] == "3_week11_fusion"]["n_rows"].iloc[0])
-    titles(fig, "Week 11 (validation only, not test): ConvNeXt last-block fine-tuning and image + catalogue fusion",
+    titles(fig, PAGES["week11"]["split"], PAGES["week11"]["title"],
            f"Validation split, shared clumps, sample B ({n_val:,} clumps), presence, labels v3.2. Post-test work: optimistic, settings chosen on these same clumps.")
     vcol = fam_style("ConvNeXt-Tiny allsub probe")[0]
     bcol = fam_style("LightGBM")[0]
@@ -1364,16 +1465,15 @@ def page3(df, date, total):
     fig.text(0.012, 0.058, "(c), (d): linear = L2 logistic head; MLP = 16-unit network. LightGBM reference from the fusion notebook's saved prediction; the constant "
                            "(shared-train base rate) from the validation dry run of the 1 Dec scoring.", fontsize=7.8, color=MUTED, ha="left", va="center")
     fig.text(0.012, 0.041, "Level plots (a), (c) carry no interval: the sources give intervals for paired differences only.", fontsize=7.8, color=MUTED, ha="left", va="center")
-    footer(fig, date, 3, total)
     return fig
 
 
-def page4(df, date, total):
+def fig_ablation_mean_class(df):
     fig = plt.figure(figsize=(14, 9))
     ab = df[df["section"] == "4_ablation_mean_class"]
     n_clump = int(ab["n_rows"].dropna().iloc[0])
     n_blocks = int(re.search(r"\((\d+) blocks", ab.iloc[0]["note"]).group(1))
-    titles(fig, "Catalogue feature ablation, mean class (validation only, not test)",
+    titles(fig, PAGES["abl_mean"]["split"], PAGES["abl_mean"]["title"],
            f"Validation split, sample B ({n_clump} clumps in {n_blocks} sky blocks), buffer 0, round-2 mean-class inputs, labels v3.1. Post-test work; optimistic.")
     dl = ab[ab["metric"] == "delta_rmse"]
     vd = ab[ab["metric"] == "verdict"]
@@ -1442,11 +1542,13 @@ def page4(df, date, total):
         "(with few validation clumps this means not detected, not shown to be useless).",
         f"Reproduction gate against the round-2 models passed for both (|ΔRMSE| {gl.loc['LightGBM', 'value']:.1e} LightGBM, {gl.loc['Random forest', 'value']:.1e} random forest). "
         "Statistic: 3-seed mean of the validation RMSE of predictions clipped to [1, 2].",
-        "The presence and binary-class catalogue ablation (Runs/2026-12-09_catalogue_ablation_colab) is on pages 5 and 6.",
+        f"The presence and binary-class catalogue ablation (Runs/2026-12-09_catalogue_ablation_colab) is on the pages {ref('abl_pb')} and {ref('abl_grp')}.",
     ]
-    for i, t in enumerate(notes):
-        fig.text(0.012, 0.16 - 0.028 * i, t, fontsize=8, color=MUTED, ha="left", va="center")
-    footer(fig, date, 4, total)
+    y = 0.16
+    for t in notes:
+        for k, ln in enumerate(textwrap.wrap(t, 225)):  # wrapped so a long page reference cannot run off the page
+            fig.text(0.012 if k == 0 else 0.019, y, ln, fontsize=8, color=MUTED, ha="left", va="center")
+            y -= 0.026
     return fig
 
 
@@ -1519,11 +1621,11 @@ def write_notes(fig, notes, y0, dy):
     return y
 
 
-def page5(df, date, total):
+def fig_ablation_presence_binary(df):
     fig = plt.figure(figsize=(14, 9))
     d = abl2_frame(df, ABL2_SEC_LOGO)
     nn, nb, (S, cell, buf, labv) = abl2_scope(d)
-    titles(fig, "Catalogue feature ablation, presence and binary class (validation only, not test)",
+    titles(fig, PAGES["abl_pb"]["split"], PAGES["abl_pb"]["title"],
            f"Validation split, sample {S}, cell {cell} buffer {buf}, labels {labv}, round-3 models at fixed settings (LightGBM, L2 linear, random forest). "
            "Post-test work; optimistic.")
     fig.text(0.012, 0.913, f"Presence: {fmt_n(nn['presence'])} validation clumps in {nb['presence']} sky blocks (pre-registered verdict).  "
@@ -1590,18 +1692,17 @@ def page5(df, date, total):
         f"Full 14-feature log loss (LightGBM, linear, random forest): {lev}.",
         f"Reproduction gate (full set against round 3, |Δ log loss| of the 3-seed mean; tolerances {tol['LightGBM']}, {tol['Linear (logistic / L2)']}, {tol['Random forest']}) "
         f"for LightGBM, linear, random forest: {gtxt}; {'all six passed' if ok else 'NOT all passed'}.",
-        f"The 70 µm controls (det70 only, full minus G3 plus det70) and the group-only sets are on page 6; every plotted value is a row of results_overview.csv, in the tables from page {FIG_PAGES + 1}.",
+        f"The 70 µm controls (det70 only, full minus G3 plus det70) and the group-only sets are on the page {ref('abl_grp')}; every plotted value is a row of results_overview.csv, in the table pages \"{TABLE_TITLE['val_ablations']}\".",
     ]
     write_notes(fig, notes, 0.232, 0.0205)
-    footer(fig, date, 5, total)
     return fig
 
 
-def page6(df, date, total):
+def fig_ablation_groups_70um(df):
     fig = plt.figure(figsize=(14, 9))
     d = abl2_frame(df, ABL2_SEC_ONLY)
     nn, nb, (S, cell, buf, labv) = abl2_scope(d)
-    titles(fig, "Catalogue feature ablation: group-only sets and 70 µm controls (validation only, not test)",
+    titles(fig, PAGES["abl_grp"]["split"], PAGES["abl_grp"]["title"],
            f"Validation split, sample {S}, cell {cell} buffer {buf}, labels {labv}, round-3 models at fixed settings. Change in log loss against the full 14-feature model: "
            "positive = worse than the full model. Descriptive only.")
     fig.text(0.012, 0.913, f"Presence: {fmt_n(nn['presence'])} validation clumps in {nb['presence']} sky blocks.  "
@@ -1642,10 +1743,9 @@ def page6(df, date, total):
         "Group-only sets keep one group and remove the other three. det70 only: a single 0/1 column, 'f70_1kpc is not missing' (the 70 µm detection flag). "
         "Full − G3 + det70: the 14 features with the two G3 columns (f70_1kpc, color_70_250) replaced by that flag.",
         "Every row on this page is descriptive only: no verdict is derived from group-only sets, from the 70 µm controls, from the random forest or from binary class. "
-        "The full-model log-loss levels and the reproduction gate are on page 5.",
+        f"The full-model log-loss levels and the reproduction gate are on the page {ref('abl_pb')}.",
     ]
     write_notes(fig, notes, 0.232, 0.0205)
-    footer(fig, date, 6, total)
     return fig
 
 
@@ -1653,6 +1753,49 @@ def page6(df, date, total):
 # Table pages
 # --------------------------------------------------------------------------------------------------------------
 TABLE_ROWS_PER_PAGE = 44
+
+# One table family per page group. Every page holds one split only: test tables are in Part 1, validation tables in Part 2.
+# A numbered suffix (_1, _2, ...) is added to the file name only when one table spans several pages.
+TABLE_SPECS = [
+    dict(key="test_headline", split="test", file="test_table_headline_scores", title="Test: Table of headline model scores",
+         sections=["1_headline_test", "1_headline_test_auc_ap"],
+         sub=f'Every row of results_overview.csv behind the chart "{PAGES["headline"]["ref"]}" (samples A and B), plus ROC AUC and average precision '
+             "where the metric files carry them."),
+    dict(key="test_paired", split="test", file="test_table_paired_comparisons", title="Test: Table of paired comparisons",
+         sections=["2_paired_test"],
+         sub=f'Every test row of results_overview.csv behind the chart "{PAGES["paired"]["ref"]}" (the C1, C2 and C3 test differences).'),
+    dict(key="val_week11", split="validation", file="validation_table_week11", title="Validation: Table of Week 11 fine-tuning and fusion",
+         sections=["3_week11_last_block", "3_week11_last_block_paired", "3_week11_fusion", "3_week11_fusion_paired", "3_week11_reference"],
+         sub=f'Rows of results_overview.csv behind the chart "{PAGES["week11"]["ref"]}". Validation only, not test; optimistic (settings chosen on these clumps).'),
+    dict(key="val_ablations", split="validation", file="validation_table_ablations", title="Validation: Table of catalogue ablation results",
+         sections=["4_ablation_mean_class", "4_ablation_mean_class_rmse_levels", "4_ablation_mean_class_gate",
+                   ABL2_SEC_LOGO, ABL2_SEC_LEVELS, ABL2_SEC_GATE, ABL2_SEC_ONLY],
+         sub=f'Rows of results_overview.csv behind the three catalogue-ablation charts ("Validation: Catalogue feature ablation, ..."). Validation only, not test; optimistic.'),
+    dict(key="val_c3", split="validation", file="validation_table_c3_dry_run", title="Validation: Table of C3 validation-side comparisons (dry run)",
+         sections=["2_paired_c3_validation"], badge_note="validation dry run; optimistic",
+         sub=f'Validation-split rows of the dry run of the 1 December scoring, shown hollow in the C3 panel of the chart "{PAGES["paired"]["ref"]}". '
+             "Not test; optimistic (settings chosen on these clumps)."),
+]
+TABLE_TITLE = {t["key"]: t["title"] for t in TABLE_SPECS}
+
+SECTION_NAMES = {
+    "1_headline_test": "Headline scores",
+    "1_headline_test_auc_ap": "Headline models: ROC AUC and average precision (higher is better)",
+    "2_paired_test": "Paired differences, test (negative favours the first model)",
+    "2_paired_c3_validation": "C3 validation side (dry run)",
+    "3_week11_last_block": "Week 11 last-block fine-tuning, log loss",
+    "3_week11_last_block_paired": "Week 11 last-block paired differences",
+    "3_week11_fusion": "Week 11 fusion, log loss",
+    "3_week11_fusion_paired": "Week 11 fusion paired differences",
+    "3_week11_reference": "Week 11 references",
+    "4_ablation_mean_class": "Mean-class ablation, ΔRMSE and verdict",
+    "4_ablation_mean_class_rmse_levels": "Mean-class ablation, RMSE levels",
+    "4_ablation_mean_class_gate": "Mean-class ablation, reproduction gate",
+    ABL2_SEC_LOGO: "Presence/binary ablation, Δlog loss and verdict",
+    ABL2_SEC_LEVELS: "Presence/binary ablation, full-model log loss and constant",
+    ABL2_SEC_GATE: "Presence/binary ablation, reproduction gate",
+    ABL2_SEC_ONLY: "Group-only sets and 70 µm controls, Δlog loss vs full",
+}
 
 
 def fmt_val(x, signed=False):
@@ -1663,31 +1806,13 @@ def fmt_val(x, signed=False):
     return f"{x:+.4f}" if signed else f"{x:.4f}"
 
 
-def build_table_lines(df):
-    """Lines of the table: ('h', text) group header or ('r', cells...). Sections 1, 2 first (required), then 3, 4."""
+def build_table_lines(df, sections):
+    """Lines of one table family: ('h', text) group header or ('r', cells...), for the given sections in order."""
     lines = []
-    secnames = {
-        "1_headline_test": "Page 1 numbers",
-        "1_headline_test_auc_ap": "Page 1 models: ROC AUC and average precision (higher is better)",
-        "2_paired_test": "Page 2: paired differences, test (negative favours the first model)",
-        "2_paired_c3_validation": "Page 2: C3 validation side (dry run)",
-        "3_week11_last_block": "Page 3: last-block fine-tuning, log loss",
-        "3_week11_last_block_paired": "Page 3: last-block paired differences",
-        "3_week11_fusion": "Page 3: fusion, log loss",
-        "3_week11_fusion_paired": "Page 3: fusion paired differences",
-        "3_week11_reference": "Page 3: references",
-        "4_ablation_mean_class": "Page 4: ablation, ΔRMSE and verdict",
-        "4_ablation_mean_class_rmse_levels": "Page 4: ablation, RMSE levels",
-        "4_ablation_mean_class_gate": "Page 4: reproduction gate",
-        ABL2_SEC_LOGO: "Page 5: ablation, presence and binary class, Δlog loss and verdict",
-        ABL2_SEC_LEVELS: "Page 5: ablation, full-model log loss and constant",
-        ABL2_SEC_GATE: "Page 5: reproduction gate",
-        ABL2_SEC_ONLY: "Page 6: group-only sets and 70 µm controls, Δlog loss vs full",
-    }
-    for sec, sname in secnames.items():
+    for sec in sections:
+        sname = SECTION_NAMES[sec]
         d = df[df["section"] == sec]
-        if d.empty:
-            continue
+        assert not d.empty, f"no rows for section {sec}"
         for keys, g in d.groupby(["evaluation_set", "task", "metric"], sort=False):
             ev, task, metric = keys
             lines.append(("h", f"{sname}  |  {ev}  |  {task}  |  {metric}"))
@@ -1696,7 +1821,7 @@ def build_table_lines(df):
                 ci = f"[{fmt_val(r['ci_lo'], paired)}, {fmt_val(r['ci_hi'], paired)}]" if isnum(r["ci_lo"]) else ""
                 val = fmt_val(r["value"], paired)
                 if sec.startswith("5_") and r["role"] == "gate":
-                    val = f"{r['value']:+.1e}"  # gate differences are tiny: always scientific, as the page-4 gate rows are
+                    val = f"{r['value']:+.1e}"  # gate differences are tiny: always scientific, as the mean-class gate rows are
                 model = r["model"]
                 if r["metric"] == "verdict":
                     val, model = "", f"{r['cohort'].split(':')[0]}: {r['note']}"
@@ -1733,13 +1858,10 @@ def paginate(lines, per_page):
     return pages
 
 
-def table_page(lines, date, page, total, tpage, tpages, required_pages):
+def table_page(lines, spec, tpage, tpages):
     fig = plt.figure(figsize=(14, 9))
-    which = "pages 1 and 2" if tpage <= required_pages else f"pages 3 to {FIG_PAGES} (extra)"
-    sub = ("Every row of results_overview.csv behind the figures, plus ROC AUC and average precision where the metric files carry them. "
-           "Validation rows are optimistic." if tpage <= required_pages else
-           f"Rows of results_overview.csv behind pages 3 to {FIG_PAGES}. Validation only, not test; optimistic (settings chosen on these clumps).")
-    titles(fig, f"Tables for {which}  ({tpage} of {tpages})", sub)
+    title = spec["title"] + (f"  ({tpage} of {tpages})" if tpages > 1 else "")
+    titles(fig, spec["split"], title, spec["sub"], badge_note=spec.get("badge_note"))
     ax = fig.add_axes([0.012, 0.045, 0.976, 0.855])
     ax.set_axis_off()
     ax.set_xlim(0, 1)
@@ -1769,8 +1891,22 @@ def table_page(lines, date, page, total, tpage, tpages, required_pages):
                 ax.text(x, y, t, fontsize=7.4, color=INK, va="center", ha="left")
             y -= rh
             shade = not shade
-    footer(fig, date, page, total)
     return fig
+
+
+def table_pages(df, split):
+    """[(file name, split, figure without footer)] for all table families of one split, in TABLE_SPECS order."""
+    out = []
+    for spec in TABLE_SPECS:
+        if spec["split"] != split:
+            continue
+        assert all(df[df["section"] == sec]["split"].eq(split).all() for sec in spec["sections"]), \
+            f"table {spec['key']} mixes splits"
+        pages = paginate(build_table_lines(df, spec["sections"]), TABLE_ROWS_PER_PAGE)
+        for i, pg in enumerate(pages, start=1):
+            name = spec["file"] + (f"_{i}" if len(pages) > 1 else "")
+            out.append((name, split, table_page(pg, spec, i, len(pages))))
+    return out
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -1813,25 +1949,34 @@ def main():
 
     # ---------------- figures ----------------
     style()
-    table_lines = build_table_lines(df)
-    # split required (sections 1, 2) and extra (3, 4) so the two kinds never share a page
-    idx_split = next(i for i, ln in enumerate(table_lines) if ln[0] == "h" and ln[1].startswith("Page 3"))
-    pages_req = paginate(table_lines[:idx_split], TABLE_ROWS_PER_PAGE)
-    pages_extra = paginate(table_lines[idx_split:], TABLE_ROWS_PER_PAGE)
-    tpages = len(pages_req) + len(pages_extra)
-    total = FIG_PAGES + tpages
-    figs = [page1(df, args.date, total), page2(df, args.date, total), page3(df, args.date, total), page4(df, args.date, total),
-            page5(df, args.date, total), page6(df, args.date, total)]
-    assert len(figs) == FIG_PAGES
-    for i, pg in enumerate(pages_req + pages_extra, start=1):
-        figs.append(table_page(pg, args.date, FIG_PAGES + i, total, i, tpages, len(pages_req)))
+    # PDF order: Part 1 = test charts, then their tables; Part 2 = validation charts, then their tables.
+    chart_fns = {"headline": fig_headline, "paired": fig_paired, "week11": fig_week11, "abl_mean": fig_ablation_mean_class,
+                 "abl_pb": fig_ablation_presence_binary, "abl_grp": fig_ablation_groups_70um}
+    assert set(chart_fns) == set(PAGES) == set(TEST_CHARTS + VALIDATION_CHARTS)
+    pages = []  # (file name without .png, split, figure)
+    for split, chart_keys in (("test", TEST_CHARTS), ("validation", VALIDATION_CHARTS)):
+        for k in chart_keys:
+            assert PAGES[k]["split"] == split
+            pages.append((PAGES[k]["file"], split, chart_fns[k](df)))
+        pages.extend(table_pages(df, split))
+    names = [n for n, _, _ in pages]
+    assert len(set(names)) == len(names), "duplicate page file names"
+    total = len(pages)
+    assert [sp for _, sp, _ in pages] == sorted((sp for _, sp, _ in pages), key=lambda x: x != "test"), "test pages must come first"
+    for i, (name, split, fig) in enumerate(pages, start=1):
+        footer(fig, args.date, i, total)
+        assert_badge_clear(fig, name)
+    keep = {f"{n}.png" for n in names} | {"results_overview.png"}
     with PdfPages(PDF_PATH, metadata={"Title": "Astro x AI: results overview of the trained models", "Subject": "built by build_overview.py"}) as pdf:
-        for i, fig in enumerate(figs, start=1):
+        for name, split, fig in pages:
             pdf.savefig(fig)
-            fig.savefig(HERE / f"page{i}.png", dpi=200)
-            if i == 1:
-                fig.savefig(HERE / "results_overview.png", dpi=200)
+            fig.savefig(HERE / f"{name}.png", dpi=200)
             plt.close(fig)
+    shutil.copyfile(HERE / f"{names[0]}.png", HERE / "results_overview.png")  # cover = copy of the first (test headline) page
+    # delete stale page images this build no longer writes: page{N}.png and <split>_<content>.png only, nothing else
+    stale = sorted(f for f in HERE.glob("*.png") if f.name not in keep and IMAGE_NAME.match(f.name))
+    for f in stale:
+        f.unlink()
 
     # ---------------- report ----------------
     bad = [c for c in CHECKS if not c[0]]
@@ -1839,7 +1984,11 @@ def main():
     for ok, name, det in CHECKS:
         lines.append(f"{'ok      ' if ok else 'MISMATCH'}  {name}" + (f"  [{det}]" if det else ""))
     CHECK_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"wrote {CSV_PATH.name} ({len(df)} rows), {PDF_PATH.name} ({total} pages), page PNGs, {CHECK_PATH.name}")
+    print(f"wrote {CSV_PATH.name} ({len(df)} rows), {PDF_PATH.name} ({total} pages), {len(names)} page PNGs + results_overview.png, {CHECK_PATH.name}")
+    for i, (name, split, _) in enumerate(pages, start=1):
+        print(f"  page {i:>2}  {split:<10} {name}.png")
+    if stale:
+        print("deleted stale images: " + ", ".join(f.name for f in stale))
     print(f"cross-checks: {len(CHECKS)} run, {len(bad)} mismatches")
     for ok, name, det in bad:
         print(f"  MISMATCH: {name}  [{det}]")

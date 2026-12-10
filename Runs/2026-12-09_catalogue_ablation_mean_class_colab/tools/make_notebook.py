@@ -28,13 +28,13 @@ Source chat/session: unknown (the parent session identifier was not given to the
 Contributors and roles: Claude Sonnet subagent wrote this notebook, the code it runs, the tests, `PLAN.md`, `plan.json` and `README.md`. Supervisor: Claude Code primary assistant (claude-opus-5-5), who wrote the task brief (scope, models, feature sets, decision rule, CPU-only rule). The design and most modules are reused from the finished sibling run `Runs/2026-12-09_catalogue_ablation_colab/` (same author line; copied, not edited).
 Independence: NOT independent. Plan, code, tests and notebook come from one agent; the supervisor has not yet reviewed them.
 Attribution evidence: current session and spawn brief; write records of this session.
-Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version; written before any ablation fit was run (see `PLAN.md`, section 12).
+Revision history: (1) 2026-12-09, Claude Sonnet subagent, first version; written before any ablation fit was run (see `PLAN.md`, section 12). (2) 2026-12-10, Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort requested xhigh, not verified), supervised by the Claude Code primary assistant (claude-opus-5-5), revision made after both Colab runs of 2026-12-09 had completed, in response to the independent Codex audit of 2026-12-10 (`Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md`), matching plan revision 2 in `PLAN.md` section 13: own output directory with only this run's files packed, smoke verdicts under another name with `run_mode` and `n_boot` columns, undefined intervals give `not_evaluated`, fixed permutation model index, escaped Markdown tables. No scientific setting changed (both models are tree ensembles: this run has no linear model); the saved Colab results are not re-run and remain valid.
 
 Validation-only ablation of the 14 catalogue features at the FROZEN round-2 hyper-parameters, for the two round-2 catalogue mean-class models (`lgbm_regressor`, `rf_regressor`; sample B, cell D, buffer 0): 25 feature sets, target = mean YSO class in [1, 2], metric = RMSE of the clipped predictions. Fit on the frozen train rows (2,199), score the frozen validation rows (436). The decision rule was pre-registered in `PLAN.md` / `plan.json` before any fit; this notebook verifies `plan.json` against the input receipt and records its SHA-256 in the outputs.
 
 **Status of the evidence.** The round-2 and round-3 test partitions were scored on 1 December 2026 (the round-2 mean-class test RMSE is already known), so this is post-test, validation-only explanatory work on the round-2 models. No ablation result existed before this notebook runs on Colab.
 
-**How to run.** Upload `catalogue_mean_class_ablation_inputs.zip` (built by `build_inputs.py`) when asked, or put it on Google Drive and set `ZIP_SOURCE = "drive"` in the first code cell. Then *Runtime > Run all*. A CPU runtime is enough. Fits are cached one by one (`work/cache`), so a stopped run resumes where it stopped (set `KEEP_CACHE_ON_DRIVE = True` to keep the cache across sessions). The only install is `lightgbm==4.6.0` (the round-2 version) on Colab when another version is present; the notebook pins the SHA-256 of the input zip's `receipt.json` and `plan.json` and refuses a different zip.
+**How to run.** Upload `catalogue_mean_class_ablation_inputs.zip` (built by `build_inputs.py`) when asked, or put it on Google Drive and set `ZIP_SOURCE = "drive"` in the first code cell. Then *Runtime > Run all*. A CPU runtime is enough. Fits are cached one by one (`work/cache`), so a stopped run resumes where it stopped (set `KEEP_CACHE_ON_DRIVE = True` to keep the cache across sessions). Outputs are written to their own directory `work/catalogue_mean_class_ablation_outputs`, created empty for every execution (a non-empty one from an earlier execution is moved aside, never packed). The only install is `lightgbm==4.6.0` (the round-2 version) on Colab when another version is present; the notebook pins the SHA-256 of the input zip's `receipt.json` and `plan.json` and refuses a different zip.
 """
 
 CPU_ONLY = """\
@@ -218,13 +218,13 @@ if KEEP_CACHE_ON_DRIVE and not Path("/content/drive").exists():
     drive.mount("/content/drive")
 cache_dir = CACHE_ROOT / f"{inputs.plan_sha256[:12]}_{inputs.receipt_sha256[:12]}{'_smoke' if IS_SMOKE else ''}"
 cache = P.FitCache(cache_dir, {"plan_sha256": inputs.plan_sha256, "receipt_sha256": inputs.receipt_sha256, "versions": P.versions()})
-OUT = WORK_DIR / "outputs"
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = WORK_DIR / "catalogue_mean_class_ablation_outputs"            # this notebook's own output directory (the presence notebook has another)
+OUT_RECORD = P.prepare_output_dir(OUT)                               # created empty for this execution; a non-empty one from an earlier execution is moved aside, never packed
 RUN = {"started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "environment": P.environment_record(N_JOBS), "input_zip_sha256": ZIP_SHA256,
        "plan_sha256": inputs.plan_sha256, "plan_md_sha256": inputs.receipt["plan_md_sha256"], "receipt_sha256": inputs.receipt_sha256,
        "code_sha256": inputs.code_sha256, "expected_receipt_sha256": EXPECTED_RECEIPT_SHA256, "expected_plan_json_sha256": EXPECTED_PLAN_JSON_SHA256,
        "code_modules": CODE_MODULES, "lightgbm": {**LGBM_RECORD, "in_use": P.versions()["lightgbm"]}, "models_run": list(cfg.models), "lightgbm_missing": not LGBM_OK,
-       "smoke": IS_SMOKE, "n_boot": cfg.n_boot, "repeats": cfg.repeats, "groups": GROUPS_RECORD, "cache_dir": str(cache_dir), "timings_s": {}}
+       "smoke": IS_SMOKE, "output_dir": OUT_RECORD, "n_boot": cfg.n_boot, "repeats": cfg.repeats, "groups": GROUPS_RECORD, "cache_dir": str(cache_dir), "timings_s": {}}
 T0 = time.time()
 print("cache:", cache_dir)
 '''
@@ -281,12 +281,16 @@ P.write_tables(OUT, {"permutation_importance": perm})
 
 VERDICT = '''
 verdict = P.decide(deltas, inputs.plan, cfg.models)
-P.write_tables(OUT, {"verdict_mean_class": verdict})
+VERDICT_FILE = P.write_verdict(OUT, verdict, cfg, inputs.plan)       # SMOKE_verdict_mean_class.csv for a smoke run; run_mode and n_boot columns
+RUN["verdict_file"] = VERDICT_FILE
 RUN["verdict"] = verdict[["group", "verdict", "reason"]].to_dict("records")
 RUN["timings_s"]["total"] = round(time.time() - T0, 1)
 RUN["finished"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
 md_text = P.build_results_md(inputs, cfg, RUN, per, agg, deltas, perm, verdict, gate, const, metas)
 (OUT / "results.md").write_text(md_text)
+_bad_tables = P.md_table_problems(md_text)
+if _bad_tables:
+    print("WARNING: Markdown tables of results.md with unequal cell counts:", _bad_tables)
 from IPython.display import Markdown, display, Image
 display(Markdown(md_text))
 '''
@@ -305,7 +309,7 @@ PACK = '''
 OUT_ZIP = WORK_DIR / "catalogue_mean_class_ablation_outputs.zip"
 if OUT_ZIP.exists():
     OUT_ZIP.unlink()
-sha = P.zip_outputs(OUT, OUT_ZIP)
+sha = P.zip_outputs(OUT, OUT_ZIP, not_before=OUT_RECORD["started_epoch"])      # only files this run wrote; a stale file refuses the archive
 print("outputs:", sorted(p.name for p in OUT.iterdir()))
 print("zip:", OUT_ZIP, OUT_ZIP.stat().st_size, "bytes, sha256", sha)
 print("plan.json sha256 recorded in run_record.json:", RUN["plan_sha256"])

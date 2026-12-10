@@ -85,13 +85,13 @@
    "lgbm_logloss_optimal",
    "linear_l2_missing_ind"
   ],
-  "not_evaluated": "a decision model was not run",
+  "not_evaluated": "a decision model was not run, or its block interval is undefined (non-finite or reversed bounds, or fewer finite bootstrap draws than replicates; revision 5)",
   "not_important": "every other outcome",
   "partition": "validation",
   "primary_scheme": "block",
   "removal_improves": "the block-scheme interval lies below 0 (hi < 0) for BOTH models",
   "secondary_scheme": "component (reported, not in the verdict)",
-  "statistic": "mean3 (equals seed42 for the two seed-invariant decision models; asserted at run time for every feature set and both tasks, outcome recorded in run_record.json and reported in results.md)",
+  "statistic": "mean3 (equals seed42 for the two seed-invariant decision models; asserted at run time for every feature set and both tasks, as aggregate statistics AND per-clump probabilities across seeds (tolerance 1e-12; revision 5), outcome recorded in run_record.json and reported in results.md)",
   "task": "presence"
  },
  "det70_definition": "1.0 if f70_1kpc is observed (finite), else 0.0; built from the raw f70_1kpc column of each row",
@@ -513,6 +513,11 @@
    "color_250_350"
   ]
  },
+ "hyperparameter_policy": {
+  "consequence": "the linear Delta measures the cost of removing features when C can readjust; a fixed-C contrast is not part of this plan",
+  "linear_model": "linear_l2_missing_ind: the PROCEDURE is fixed (preprocessing, C grid, pinned folds, selection rule); C is re-selected for every feature set by 5-fold group cross-validation on train rows only; the validation rows never select C",
+  "tree_models": "lgbm_logloss_optimal and rf_logloss_optimal use the fixed round-3 settings for every feature set (not re-tuned)"
+ },
  "main_seed": 42,
  "metrics": {
   "average_precision": "scikit-learn",
@@ -536,6 +541,7 @@
   },
   "linear_l2_missing_ind": {
    "C_grid": "logspace(-3, 2, 11)",
+   "C_policy": "NOT fixed: the procedure is fixed, C is re-selected for every feature set on the train rows only (the validation rows never select C), so the linear Delta measures the cost of removing features when C can readjust (revision 5 wording)",
    "C_selection": "5-fold group cross-validation on train rows (groups = component) with the folds pinned to the round-3 GroupKFold split (cv_folds), minimising log loss; ties by smaller C",
    "max_iter": 5000,
    "penalty": "l2",
@@ -567,7 +573,6 @@
   }
  },
  "n_feature_sets": 25,
- "no_retuning_per_feature_set": true,
  "permutation_importance": {
   "descriptive_only": true,
   "fit": "full feature set, seed 42, train rows",
@@ -579,14 +584,14 @@
   "permutation": "rows permuted jointly within a unit (one row permutation applied to all columns of the unit)",
   "repeats": 20,
   "scored_on": "validation",
-  "seed": "numpy default_rng([20261209, task_index, model_index, unit_index]); model_index in the order of `models`, unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order); one generator per unit, its 20 row permutations drawn in sequence",
+  "seed": "numpy default_rng([20261209, task_index, model_index, unit_index]); model_index = the position of the model in `models` (the plan's full model list, fixed whether or not every model is run: omitting LightGBM does not shift the others; revision 5), unit_index in the order of the units (the four groups, then the 14 features in BASE_FEATURES order); one generator per unit, its 20 row permutations drawn in sequence",
   "statistic": "increase in validation log loss over the unpermuted model (mean and sd over repeats)",
   "units": [
    "the four groups",
    "each of the 14 single features"
   ]
  },
- "plan_md_sha256": "8bd82be5a348741b4b59584331108916c103272b5734756c67cb25e2ffeb5cf4",
+ "plan_md_sha256": "6eee4fad9b1a22585f52da72e274c4943cca44e84edbac56171e4361d9f5e88b",
  "plan_version": "1.0",
  "reproduction_gate": {
   "determinism_check": "two identical full-set LightGBM fits (seed 42, both tasks) must give bit-identical probabilities",
@@ -655,6 +660,10 @@
    }
   },
   "reference_file": "Runs/2026-11-28_tabular_fair_comparison_v1/outputs/results_v3_2/aggregated_metrics.csv",
+  "reported_not_gated": [
+   "selected full-set C of the linear model next to round 3's C",
+   "largest per-clump probability difference from the saved round-3 prediction (seed 42), every model"
+  ],
   "statistic": "validation log loss of the full feature set, sample B",
   "tolerance_abs": {
    "lgbm_logloss_optimal": 0.001,
@@ -704,6 +713,22 @@
    "results_seen_before_revision": "only the Colab gate failure message above (the run stopped at the gate; no Colab ablation fit ran); the earlier Mac local check (revision 3 disclosure) is unaffected: it used the folds GroupKFold gives on the Mac, which are the pinned folds",
    "revision": 4,
    "unchanged": "every gate tolerance, gate scope, decision rule, feature sets, models, hyper-parameters, C grid, seeds, bootstrap settings, permutation settings"
+  },
+  {
+   "change": [
+    "each notebook writes to its own output directory (/content/work/catalogue_ablation_outputs here), created empty for every execution (a non-empty one left by an earlier execution is moved aside), and the output archive packs only files this run wrote (a file older than the run start refuses the archive)",
+    "wording: the tree models (LightGBM, random forest) use fixed round-3 settings; the linear model's PROCEDURE is fixed (C re-selected for every feature set by 5-fold group cross-validation on the train rows only, pinned round-3 folds, grid 1e-3 to 1e2), so its Delta measures the cost of removing features when C can readjust; the validation rows never select C. The gate report shows the selected full-set C next to round 3's C and the largest per-clump probability difference (reported, not gated). In the saved Colab run the presence full linear fit selected C = 31.62 against round 3's C = 10 and its largest per-clump probability difference from round 3 was 0.0573 (aggregate log-loss gate passed: 0.490424 against 0.490365)",
+    "smoke runs write SMOKE_verdict_presence.csv instead of verdict_presence.csv; every verdict CSV has the columns run_mode (production / smoke) and n_boot",
+    "the seed check requires the per-clump probabilities of the seeds to coincide (tolerance 1e-12) in addition to the aggregate statistics",
+    "a decision model whose block interval is undefined (non-finite or reversed bounds, or fewer finite bootstrap draws than replicates) gives the verdict not_evaluated with the reason, never a negative verdict; predictions are checked to be finite probabilities at fit time and when read from the cache",
+    "the permutation-importance seed uses the model's fixed position in the plan's model list, not its position among the models run",
+    "the Markdown tables of results.md escape vertical bars (the gate headers read 'absolute difference')"
+   ],
+   "date": "2026-12-10",
+   "reason": "response to the independent Codex audit Reviews/2026-12-10_codex_catalogue_ablation_code_audit.md (findings 1 to 7), made after the Colab runs of 2026-12-09 had completed",
+   "results_seen_before_revision": "the complete saved Colab results of 2026-12-09 (verdict, tables, results.md) and the audit; no change is motivated by, or can alter, a saved result: the saved Colab results are not re-run and remain valid",
+   "revision": 5,
+   "unchanged": "decision rule, feature sets, models, hyper-parameters, C grid, pinned inner-CV folds, seeds, bootstrap settings, permutation settings, every gate tolerance and the gate scope"
   }
  ],
  "scope": {

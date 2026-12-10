@@ -23,7 +23,7 @@ def sha(path):
 
 def test_plan_json_records_the_hash_of_plan_md():
     assert PLAN["plan_md_sha256"] == sha(RUN / "PLAN.md")
-    assert PLAN["written_before_any_real_fit"] is True and [r["revision"] for r in PLAN["revisions"]] == [2, 3, 4]
+    assert PLAN["written_before_any_real_fit"] is True and [r["revision"] for r in PLAN["revisions"]] == [2, 3, 4, 5]
 
 
 def test_build_refuses_when_plan_md_was_changed_after_plan_json(tmp_path):
