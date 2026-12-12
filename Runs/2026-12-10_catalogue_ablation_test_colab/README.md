@@ -11,3 +11,17 @@ The package implements the original 25 feature sets and the Dec 9 classification
 `per_seed_metrics.csv` and `test_predictions.csv.gz` contain test values; `paired_differences.csv` reports each non-full set minus full on the same clumps, model and bootstrap replicate. Three-seed results average the three metrics, not predictions. The primary intervals use 2,000 paired resamples of 0.5-degree sky blocks, with component resamples secondary. The resampling seed is 20261210 + 10 times the task index (presence 0, binary class 1, mean class 2), plus 1 for component resamples; it is recorded as `bootstrap_seed` in `paired_differences.csv` and `group_verdicts.csv` and stated in `analysis.json`. The four-group verdict applies the Dec 9 two-model interval rule for presence log loss and mean-class RMSE; binary class and all other comparisons are descriptive. A non-finite bootstrap draw makes the corresponding group verdict unavailable. `validation_reproduction_gate.csv`, `reload_check.csv`, `fit_metadata.csv`, `analysis.json`, `receipt.json`, and worker `environment.json` document the execution. `COMPLETE.json` records completion, the analysis and receipt digests, bootstrap count and the largest reload difference; the download cell requires it. The notebook displays full-set test metrics, group verdicts and primary intervals before download.
 
 Rebuild locally with `python build.py` in an environment with NumPy and pandas, then regenerate the notebook with `python make_notebook.py`. `synthetic_check.py` uses invented data only; it tests numerical pipeline and serialization behavior. No real test predictions are computed by the packaging or synthetic-check scripts.
+
+## Colab run, 10 December 2026
+
+The notebook was run once on Colab (CPU, Python 3.13) with input zip SHA-256 `767b0015208bb594f1bc2864b46efc9058ccf5c9dbdbb68224498e83ea4a894e`. Outputs are in `outputs/colab_run_2026-12-10/`: the downloaded `catalogue_ablation_test_outputs.zip` (SHA-256 `0dd041dd…5f91`) and its contents in `unzipped/`.
+
+- **Validation gate.** All 500 fits passed. The largest difference from the Dec 9 archive was 5e-11.
+- **Reload check.** All 500 reloaded models matched their gated validation scores. The largest difference was 2.2e-16.
+- **Results.** The results and their interpretation are recorded in `Models/ROUNDS.md` §5b, in the bullet "Catalogue ablation on the test partition".
+- **Verdicts differ from validation.** On test:
+  - Presence G2 (luminosity) and G4 (cold dust) are important. G1 is not, because the linear model's interval includes zero.
+  - No mean-class group is important.
+  - On Dec 9 validation, G1 was the only important group for both tasks.
+
+This README section was added by the Claude Code primary assistant (claude-opus-5-5) at the user's request. The text above it is unchanged apart from the fixes listed in `Reviews/2026-12-10_claude_ablation_fusion_test_code_audit.md`.

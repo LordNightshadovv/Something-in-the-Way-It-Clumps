@@ -8,7 +8,7 @@ Source chat/session: c9070164-0389-4fd7-9537-340fddad8a3b (from this session's s
 Contributors and roles: Claude Code primary assistant audited the fusion test package (Runs/2026-12-10_fusion_test_colab) itself, spot-checked the ablation findings in run.py, and wrote this review. A read-only general-purpose subagent spawned by the primary (model not verified; by default it inherits the parent model) audited the catalogue ablation test package (Runs/2026-12-10_catalogue_ablation_test_colab): it diffed ported modules against Dec 9, rebuilt the zip and notebook in the scratchpad and ran synthetic_check.py with a LightGBM stand-in. The user requested the audit.
 Independence: Independent of the implementation. Both packages were written by Codex (and its delegated agents), not by Claude. Neither the primary nor the subagent read the Codex reviews of these packages before forming findings. The subagent was given the code and the audit brief, not the primary's conclusions. The fusion test package uses outputs of the Claude-authored class-fusion run (Runs/2026-12-10_fusion_class_colab) as inputs; that run itself was not audited here.
 Attribution evidence: current chat, spawn record, tool and write records of this session.
-Revision history: 2026-12-10, Claude Code primary assistant (claude-opus-5-5), initial version.
+Revision history: 2026-12-10, Claude Code primary assistant (claude-opus-5-5), initial version. 2026-12-10 (later), same author, appended "Fixes applied" section; findings above unchanged.
 ```
 
 **Verdict.** No bug that changes results and no way for a gate to pass silently was found in either package. Both can be run on Colab as they are. The minor items below are robustness, documentation or test-coverage points.
@@ -115,3 +115,40 @@ Audited by the primary assistant.
 - Real Colab execution of either notebook: the upload widget, the GPU path and LightGBM on Colab.
 - LightGBM's numbers and its pickle round-trip, since LightGBM is not installed locally.
 - The Claude-authored class-fusion training notebook (`Runs/2026-12-10_fusion_class_colab`), whose outputs the fusion test consumes.
+
+## Fixes applied (2026-12-10, at the user's request)
+
+The fixes were implemented by two Claude Sonnet subagents of this session (claude-sonnet-5-5 as stated in their environments; effort requested xhigh, not verified), one per package. The primary assistant reviewed the changed gate code, re-ran the tests and checked each hash pin. No test-partition prediction or metric was computed locally.
+
+**Catalogue ablation test**
+- **Rerun failure (minor issue 3).** The run cell now writes to a new `results_<UTC timestamp>` directory on each execution, so a re-run after a failure needs no re-upload.
+- **Reload check (minor issue 4).**
+  - After each `joblib.load`, `run.py` recomputes the gate's validation metric on the reloaded model. It stops (`RuntimeError`) if that differs from the gated value by more than 1e-12, before the model predicts any test row.
+  - The results go to `reload_check.csv` and to `COMPLETE.json`.
+  - The test loop now reads validation rows with round-trip precision, as the gate does.
+- **Bootstrap seed (minor issue 2).** `bootstrap_seed` is now recorded in `paired_differences.csv` and `group_verdicts.csv`, and the formula is in `analysis.json`.
+- **README (minor issues 1 and 5).** It now has the cohort note (dropped clumps verified: presence 24476, 24477, 24478, 29138; class tasks 24477), the LightGBM-seed note, the seed formula, the reload check and the timestamped directory.
+- **Rebuild.**
+  - New input zip SHA-256 `767b0015208bb594f1bc2864b46efc9058ccf5c9dbdbb68224498e83ea4a894e`, pinned in the notebook.
+  - `synthetic_check.py` passes, including the reload check with a negative case. A LightGBM stand-in was used.
+- **Note.** The Dec 9 `abl_models.py` later gained a docstring-only revision. The ported copy is code-identical (AST) but no longer byte-identical.
+
+**Fusion test**
+- **Pooling gate (minor issue 1).** The package's image heads are not the Dec 1 heads: they were trained on different training rows. The new gate therefore uses the Dec 1 heads directly:
+  - `image_replay_gate` applies the Dec 1 round-3 frozen image heads (ConvNeXt-Tiny field + target, allsub, gray) to the freshly extracted test embeddings.
+  - It requires them to reproduce Dec 1's stored predictions by `clump_id` on every clump Dec 1 scored (3,299 presence; 833 for each class task), with atol 1e-4.
+  - The gate runs before any fusion or catalogue scoring of test rows. Its reference predictions were revealed on 1 December, so it reveals nothing new.
+  - The same check on validation embeddings agreed to 3.3e-7 or better.
+- **Output folder (minor issue 2).** `report()` now takes an explicit output directory, and the notebook never reassigns the output root.
+- **Dead code (minor issue 3).** The unused variable is removed.
+- **Tests (minor issue 4).** New synthetic tests cover:
+  - the cohort joins and label checks;
+  - `export_position` indexing;
+  - paired sky-block draws;
+  - `report()` writing only into its output directory;
+  - the replay gate refusing noise, swapped or reversed rows, and wrong labels.
+- **Builder.** `build_inputs.py` now reads the class-run zip from its new location under `Runs/2026-12-10_fusion_class_colab/outputs/colab_run_2026-12-10/`.
+- **Rebuild.**
+  - New input zip SHA-256 `9facbaa6b3161017c94c4c1575ca959c1685eb20002bbb4fd5de9444b6c0469d`, pinned in the notebook.
+  - 34 tests pass.
+  - `outputs/validation_dry_run.zip` predates these changes.

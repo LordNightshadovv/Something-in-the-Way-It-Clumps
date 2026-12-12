@@ -14,25 +14,53 @@ This notebook applies already trained heads to the same sample-B clumps for pres
 
 The test partition was already scored in the 1 December round; these fusion heads were developed afterward. This is a post-test evaluation, not a fresh untouched final test.
 
-**Upload** this notebook and then `fusion_test_inputs.zip` from the same folder when prompted. The default `RUN_TEST = True` reveals test results after validation passes; set it to `False` for validation alone. The final cell downloads a ZIP of predictions, metrics, 2,000-draw paired sky-block intervals and run settings. Colab storage is temporary.
+Open this notebook in Colab and authorize access to Google Drive when prompted. The notebook looks in the top level of **My Drive** for `fusion_test_inputs.zip`. If that ZIP is absent, it assembles it from `fusion_test_inputs.zip.part01`, `fusion_test_inputs.zip.part02`, and `fusion_test_inputs.zip.part03` in the same folder. The default `RUN_TEST = True` reveals test results after validation passes; set it to `False` for validation alone. The final cell downloads a ZIP of predictions, metrics, 2,000-draw paired sky-block intervals and run settings. Colab storage is temporary.
 
 The matched comparison is fusion minus image-only, separately for linear and each MLP seed (42, 17, 103), plus the mean of the three seed-specific metric differences. Negative log-loss or RMSE differences favor fusion. Coordinates define 0.5° longitude × latitude sky blocks; percentile intervals represent sample uncertainty and are not a correction for earlier selection on validation. The catalogue references are presence: round-3 LightGBM log-loss-optimal seed 42; binary: round-3 LightGBM frozen seed 42; mean class: round-2 LightGBM shared B. The 14 catalogue quantities can include derived mid-infrared information."""
 )
 code(
     "RUN_TEST = True  # Set False for validation only; test always follows validation gates.\n"
 )
-md("## 1. Upload and verify the companion")
+md("## 1. Load and verify the companion from Google Drive")
 code(
     f"""from pathlib import Path
-import hashlib,zipfile,json
-from google.colab import files
+import hashlib, json, shutil, tempfile, zipfile
+from google.colab import drive, files
+
 expected_archive = '{sha}'
-archive=Path('/content/fusion_test_inputs.zip')
-if not archive.exists() or hashlib.sha256(archive.read_bytes()).hexdigest()!=expected_archive:
-    uploaded = files.upload()
-    assert len(uploaded)==1, 'Upload exactly fusion_test_inputs.zip'
-    archive.write_bytes(next(iter(uploaded.values()))); del uploaded
-assert hashlib.sha256(archive.read_bytes()).hexdigest()==expected_archive, 'Companion SHA-256 mismatch'
+archive = Path('/content/fusion_test_inputs.zip')
+
+def companion_sha256(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(4 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+if not archive.is_file() or companion_sha256(archive) != expected_archive:
+    drive.mount('/content/drive')
+    drive_archive = Path('/content/drive/MyDrive') / archive.name
+    if drive_archive.is_file():
+        sources = [drive_archive]
+    else:
+        sources = [drive_archive.with_name(f'{{archive.name}}.part{{number:02d}}') for number in range(1, 4)]
+        missing = [source.name for source in sources if not source.is_file()]
+        if missing:
+            raise FileNotFoundError(
+                f'Place {{archive.name}} or all three companion parts in {{drive_archive.parent}}. '
+                f'Missing parts: {{", ".join(missing)}}.'
+            )
+    with tempfile.TemporaryDirectory(dir=archive.parent) as staging_dir:
+        staged = Path(staging_dir) / archive.name
+        with staged.open('wb') as output:
+            for source in sources:
+                with source.open('rb') as stream:
+                    shutil.copyfileobj(stream, output, length=4 << 20)
+        if companion_sha256(staged) != expected_archive:
+            source_names = ', '.join(source.name for source in sources)
+            raise ValueError(f'Companion SHA-256 mismatch for {{source_names}} in {{drive_archive.parent}}')
+        staged.replace(archive)
+
 w=Path('/content/fusion_input');w.mkdir(exist_ok=True)
 with zipfile.ZipFile(archive) as z:
     assert all(not Path(i.filename).is_absolute() and '..' not in Path(i.filename).parts for i in z.infolist())

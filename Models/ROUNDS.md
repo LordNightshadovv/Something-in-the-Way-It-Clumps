@@ -163,6 +163,45 @@ Rounds 2 and 3 had to be test-scored: published comparisons use test numbers, an
 
 - **Class-task image + catalogue fusion** (`Runs/2026-12-10_fusion_class_colab/`). The presence fusion design applied to binary class and mean class on the sample B shared class cohort (2,199 train / 436 validation; frozen ConvNeXt-Tiny `allsub` field+target embedding; λ of each task's frozen image head; references: round-3 binary LightGBM, round-2 mean-class LightGBM). Not pre-registered; exploratory. Run on Colab (CPU) on 10 Dec; outputs in `outputs/colab_run_2026-12-10/`. All reproduction gates passed. Adding the 14 catalogue inputs to the linear head changed nothing detectable (binary Δ log loss −0.00014, 95% cluster interval −0.0013 to +0.0010; mean class Δ RMSE −0.00006, −0.0003 to +0.0002), unlike presence (−0.0011, interval below 0); the strong shared penalty leaves the catalogue coefficients near zero, so this is a limit of the matched fusion, not evidence that the catalogue is redundant. The linear fusion is ahead of the catalogue LightGBM on point estimate (−0.018 log loss; −0.005 RMSE), intervals include 0. The 16-unit networks overfit and are worse than linear in every case; for mean class they are worse than the constant. Details: the run's `README.md`.
 
+- **Catalogue ablation on the test partition** (`Runs/2026-12-10_catalogue_ablation_test_colab/`). The exception to "validation-only" above: the user chose to run it on the test partition. It is a post-test exploratory analysis. It is not pre-registered, it is not a confirmation of the Dec 9 verdicts, and it adds no new model.
+  - **Design.** The Dec 9 ablations were refitted with the same 25 feature sets, models, settings, seeds and train rows, then scored on the sample-B test cohort.
+    - Cohort: presence 2,473; binary and mean class 648. This is 4 and 1 clumps fewer than Dec 1, because those clumps are missing from the image export.
+    - Primary intervals: paired 0.5° sky-block bootstrap, 2,000 draws, set minus full.
+  - **Package.** Written by Codex. Independently audited, with minor fixes applied (`Reviews/2026-12-10_claude_ablation_fusion_test_code_audit.md`).
+  - **Run.** Colab, 10 Dec, input zip `767b0015…a894e`; outputs in `outputs/colab_run_2026-12-10/`.
+    - All 500 fits reproduced their Dec 9 validation metrics before any test row was read (largest difference 5e-11).
+    - Every reloaded model reproduced its gated validation score (largest difference 2.2e-16).
+  - **Full-set test scores** (three-seed means).
+
+    | Task | LightGBM | Linear | Forest |
+    |---|---|---|---|
+    | Presence log loss | 0.502 | 0.511 | 0.504 |
+    | Binary class log loss | 0.665 | 0.669 | 0.666 |
+    | Mean class RMSE | 0.452 | – | 0.458 |
+
+    For mean class, R² against the training-mean constant is 0.03 for LightGBM and 0.01 for the forest.
+  - **Group verdicts** (Dec 9 two-model rule; sky-block, mean of three seeds). They differ from validation.
+    - **Presence:** G2 (luminosity) and G4 (cold dust) come out important. Removing G2 raises test log loss by +0.0056 for LightGBM and +0.0054 for linear; removing G4 raises it by +0.0037 and +0.011. Both intervals are above 0 for both models.
+    - **Presence G1** (important on validation) is not important on test. LightGBM gives +0.009 (interval 0.002 to 0.016), but the linear interval spans 0 (+0.001, −0.003 to +0.006).
+    - **Mean class:** no group is important on test, including G1. The only interval above 0 is G3 for LightGBM (+0.003), and the forest does not support it.
+    - **Binary class** (descriptive): every interval includes 0, except G4 for the forest (barely above 0).
+  - **Interpretation.** The test region (l = 47–60°) has systematically lower masses and luminosities than training, so group importance may be region-dependent. The intervals cover test-sample uncertainty only. They are not adjusted for multiplicity, and they cannot establish causal importance.
+
+- **Fusion heads on the test partition** (`Runs/2026-12-10_fusion_test_colab/`). Post-test and exploratory, like the ablation above: the frozen Week 11 presence heads and the 10 Dec class-task heads (image-only and image + catalogue; linear head and 16-unit MLP, seeds 42/17/103) were applied unchanged to the sample-B test cohort. Inference only; no fitting or selection.
+  - **Run.** Colab (CPU), 12 Dec, input zip `9facbaa6…0469d`; outputs in `outputs/20261212T053131898179Z/`. Every head reproduced its saved validation predictions, and the held-out image embeddings reproduced the 1 Dec round-3 image heads within 1.3e-6 (limit 1e-4).
+  - **Cohort.** Presence 2,473; binary and mean class 648 (the same clumps as the test ablation). Paired 0.5° sky-block bootstrap, 2,000 draws; difference = first minus second, negative favours the first.
+  - **Scores** (log loss; RMSE for mean class; MLP = mean of the three seed metrics).
+
+    | Task | Image linear | Fusion linear | Image MLP | Fusion MLP | Catalogue LightGBM |
+    |---|---|---|---|---|---|
+    | Presence | 0.480 | 0.479 | 0.503 | 0.520 | 0.502 |
+    | Binary class | 0.662 | 0.661 | 0.665 | 0.687 | 0.665 |
+    | Mean class | 0.4487 | 0.4484 | 0.480 | 0.493 | 0.452 |
+
+  - **Linear heads.** Adding the catalogue lowers test loss by a tiny amount on all three tasks, with intervals below 0: presence −0.0012 (−0.0016 to −0.0007), binary −0.0017 (−0.0025 to −0.0008), mean class −0.0003 (−0.0005 to −0.0001). On validation only presence was detectable. Fusion linear beats the presence LightGBM reference by −0.023 (−0.034 to −0.012); against the class references the intervals include 0.
+  - **MLP heads.** Adding the catalogue makes the MLP worse on all three tasks (seed-mean differences +0.017, +0.022, +0.013, intervals above 0), with large seed-to-seed spread; the fusion MLP is also worse than LightGBM on presence and mean class. The MLP heads overfit; the linear head is the usable fusion.
+  - **Limits.** The three catalogue references are different models per task. Intervals cover test-sample variation for the fitted heads only and are not adjusted for multiplicity. The heads were designed after the 1 Dec test results were known.
+
 **Deferred (user decision, 2026-12-09).**
 - A comparison of random (non-region-aware) k-fold CV against the region-aware split, if time remains. It will be kept separate and labelled, grouped by `component`, and will never use the test region (l = 47–60).
 
@@ -182,3 +221,5 @@ Rounds 2 and 3 had to be test-scored: published comparisons use test numbers, an
 - 2026-12-09 (later), Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified; session ID unknown), at the user's request: §5b now records the mean-class ablation as run (no longer deferred), with its gate and verdict, and the presence/binary ablation's gate stop and plan revision 4. Evidence: `Runs/2026-12-09_catalogue_ablation_mean_class_colab/outputs/colab_run_2026-12-09/` and `Runs/2026-12-09_catalogue_ablation_colab/PLAN.md` §11.
 - 2026-12-09 (later still), same assistant, at the user's request: §5b records the corrected presence/binary ablation run, its gate and its verdict. Evidence: `Runs/2026-12-09_catalogue_ablation_colab/outputs/colab_run_2026-12-09/` (`reproduction_gate.csv`, `verdict_presence.csv`, `run_record.json`).
 - 2026-12-10, Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified; session ID unknown), at the user's request: §5b records the class-task image + catalogue fusion run and its results. Evidence: `Runs/2026-12-10_fusion_class_colab/outputs/colab_run_2026-12-10/`.
+- 2026-12-10 (later), Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified; session `c9070164-0389-4fd7-9537-340fddad8a3b`), at the user's request: §5b records the catalogue ablation run on the test partition (post-test, exploratory), its gates, full-set scores and group verdicts. Evidence: `Runs/2026-12-10_catalogue_ablation_test_colab/outputs/colab_run_2026-12-10/unzipped/` (`COMPLETE.json`, `validation_reproduction_gate.csv`, `reload_check.csv`, `aggregated_metrics.csv`, `group_verdicts.csv`, `paired_differences.csv`).
+- 2026-12-12, Claude Code primary assistant (claude-opus-5-5; reasoning effort not verified; session ID unknown), at the user's request: §5b records the held-out run of the fusion heads (post-test, exploratory), its gates and scores. Evidence: `Runs/2026-12-10_fusion_test_colab/outputs/20261212T053131898179Z/` (`settings.json`, `test/*_scores.csv`, `test/*_seed_summary.csv`, `test/*_paired_skyblock.csv`).

@@ -98,4 +98,52 @@ with tempfile.TemporaryDirectory() as t:
         set(a.task) == {"presence", "binary_class", "mean_class"}
         and d[["delta", "lo", "hi"]].notna().all().all()
     )
-    print("synthetic end-to-end passed", len(a), len(d), len(p))
+    # Reload check: every gated model was re-validated after the joblib reload, within 1e-12.
+    rc = pd.read_csv(root / "outputs/reload_check.csv")
+    assert len(rc) == len(a) and np.isfinite(rc.abs_diff).all() and rc.abs_diff.max() <= 1e-12
+    assert set(rc.validation_metric) == {"log_loss", "rmse"}
+    complete = json.loads((root / "outputs/COMPLETE.json").read_text())
+    assert complete["reload_checked_models"] == len(rc)
+    assert complete["max_reload_abs_diff"] == rc.abs_diff.max()
+    # Bootstrap seeds are recorded: 20261210 + 10 * task_index + (scheme == "component").
+    expected_seed = {
+        ("presence", "block"): 20261210,
+        ("presence", "component"): 20261211,
+        ("binary_class", "block"): 20261220,
+        ("binary_class", "component"): 20261221,
+        ("mean_class", "block"): 20261230,
+        ("mean_class", "component"): 20261231,
+    }
+    for (task, scheme), seed in expected_seed.items():
+        assert (d[(d.task == task) & (d.scheme == scheme)].bootstrap_seed == seed).all()
+    gv = pd.read_csv(root / "outputs/group_verdicts.csv")
+    assert (gv.bootstrap_seed == gv.task.map({"presence": 20261210, "mean_class": 20261230})).all()
+    # An existing output directory is never overwritten.
+    try:
+        run(root, root / "outputs", n_boot=20, jobs=1)
+        raise AssertionError("run() must refuse an existing output directory")
+    except FileExistsError:
+        pass
+    # A reloaded model that differs from its gated fit stops the run before it predicts test rows (reduced grid, random forest seed 17 loaded in place of 42).
+    import joblib
+    from unittest import mock
+
+    real_load = joblib.load
+
+    def swapped_load(path, *args, **kwargs):
+        path = str(path)
+        if "presence__rf_logloss_optimal__full__42" in path:
+            path = path.replace("__full__42", "__full__17")
+        return real_load(path, *args, **kwargs)
+
+    with mock.patch.object(F, "FEATURE_SET_NAMES", F.FEATURE_SET_NAMES[:2]), mock.patch.object(
+        joblib, "load", swapped_load
+    ):
+        try:
+            run(root, root / "outputs_corrupt_reload", n_boot=20, jobs=1)
+            raise AssertionError("a corrupted reload must stop the run")
+        except RuntimeError as e:
+            assert "Reloaded model differs from the gated fit" in str(e), e
+    assert not (root / "outputs_corrupt_reload/test_predictions.csv.gz").exists()
+    assert not (root / "outputs_corrupt_reload/COMPLETE.json").exists()
+    print("synthetic end-to-end passed", len(a), len(d), len(p), "max reload diff", rc.abs_diff.max())

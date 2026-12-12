@@ -26,6 +26,17 @@ Revised 2026-12-09 by the same subagent: added the presence / binary-class catal
 Revised 2026-12-10 by the same subagent (supervised by the Claude Code primary assistant): descriptive image names, TEST /
 VALIDATION ONLY badge on every page, test-first page order, cross-page references by page title. No number and no row of
 results_overview.csv changed.
+Revised 2026-12-10 (later) by the same subagent: added the catalogue ablation on the TEST partition (post-test, exploratory;
+Runs/2026-12-10_catalogue_ablation_test_colab): one chart page and two table pages at the end of Part 1, 66 new CSV rows,
+new cross-checks. No existing number and no existing row of results_overview.csv changed (existing pages only renumbered).
+Revised 2026-12-12 by a Claude Sonnet subagent (claude-sonnet-5-5 as stated in its environment; effort not verified), supervised by the
+Claude Code primary assistant (claude-opus-5-5): added the held-out evaluation of the frozen image + catalogue fusion heads
+(post-test, exploratory; Runs/2026-12-10_fusion_test_colab, run of 12 Dec): one chart page and two table pages after the test-ablation
+pages in Part 1, new CSV rows (sections `8_*`), new cross-checks. No existing number and no existing row of results_overview.csv changed.
+Revised 2026-12-12 (later) by the same subagent: added a DERIVED training-mean constant RMSE for the 648-clump mean-class test cohort
+(RMSE / sqrt(1 - R2 against the constant) of the test-ablation LightGBM, seed 42), drawn on the fusion chart and shown on the fusion and
+test-ablation table pages (one new CSV row in each of sections `7_test_ablation_levels` and `8_fusion_test_levels`, role `constant_derived`),
+with new cross-checks. No existing number and no existing row of results_overview.csv changed.
 """
 from __future__ import annotations
 
@@ -67,6 +78,11 @@ FUS = "Runs/2026-12-06_fusion_colab/outputs/20261206T122359350024Z"
 ABL = "Runs/2026-12-09_catalogue_ablation_mean_class_colab/outputs/colab_run_2026-12-09/unzipped"
 ABL2_DIR = "Runs/2026-12-09_catalogue_ablation_colab"
 ABL2 = f"{ABL2_DIR}/outputs/colab_run_2026-12-09/unzipped"
+ABT_DIR = "Runs/2026-12-10_catalogue_ablation_test_colab"
+ABT = f"{ABT_DIR}/outputs/colab_run_2026-12-10/unzipped"  # test-partition ablation outputs (never test_predictions.csv.gz)
+FUT_DIR = "Runs/2026-12-10_fusion_test_colab"
+FUT = f"{FUT_DIR}/outputs/20261212T053131898179Z"  # held-out run of the fusion heads, 12 Dec (never *_predictions.csv)
+FCL = "Runs/2026-12-10_fusion_class_colab/outputs/colab_run_2026-12-10/unzipped/20261210T102109270089Z"  # 10 Dec class-task fusion (validation scores only)
 
 SRC = {
     # round 1 (test)
@@ -112,6 +128,38 @@ SRC = {
     "abl2_run_record": f"{ABL2}/run_record.json",
     "abl2_plan_json": f"{ABL2}/plan.json",
     "abl2_plan_md": f"{ABL2_DIR}/outputs/colab_run_2026-12-09/PLAN_as_run_revision4.md",  # as-run copy (revision 4, from commit b1dc02d4); only its SHA-256 is read
+    # catalogue ablation on the TEST partition (post-test, exploratory; 10 Dec). test_predictions.csv.gz is never read (see DENY).
+    "abt_complete": f"{ABT}/COMPLETE.json",
+    "abt_analysis": f"{ABT}/analysis.json",  # read for the analysis settings and for its SHA-256
+    "abt_receipt": f"{ABT}/receipt.json",  # read for partition and for its SHA-256
+    "abt_agg": f"{ABT}/aggregated_metrics.csv",
+    "abt_paired": f"{ABT}/paired_differences.csv",
+    "abt_verdict": f"{ABT}/group_verdicts.csv",
+    "abt_gate": f"{ABT}/validation_reproduction_gate.csv",
+    "abt_reload": f"{ABT}/reload_check.csv",
+    "abt_fitmeta": f"{ABT}/fit_metadata.csv",  # feature lists of the fits (cross-check against plan.json)
+    "abt_readme": f"{ABT_DIR}/README.md",  # prose of the run package; read only for a cross-check of the cohort counts
+    "abt_metrics_code": f"{ABT_DIR}/code/abl_metrics_mc.py",  # mean-class metric definitions; read only to check the definition of r2_vs_constant the derived constant relies on
+    # image + catalogue fusion heads on the TEST partition (post-test, exploratory; 12 Dec). *_predictions.csv is never read (see DENY).
+    "fut_settings": f"{FUT}/settings.json",
+    "fut_presence_scores": f"{FUT}/test/presence_scores.csv",
+    "fut_presence_seeds": f"{FUT}/test/presence_seed_summary.csv",
+    "fut_presence_paired": f"{FUT}/test/presence_paired_skyblock.csv",
+    "fut_binary_class_scores": f"{FUT}/test/binary_class_scores.csv",
+    "fut_binary_class_seeds": f"{FUT}/test/binary_class_seed_summary.csv",
+    "fut_binary_class_paired": f"{FUT}/test/binary_class_paired_skyblock.csv",
+    "fut_mean_class_scores": f"{FUT}/test/mean_class_scores.csv",
+    "fut_mean_class_seeds": f"{FUT}/test/mean_class_seed_summary.csv",
+    "fut_mean_class_paired": f"{FUT}/test/mean_class_paired_skyblock.csv",
+    "fut_readme": f"{FUT_DIR}/README.md",  # prose of the run package; read only for cross-checks (cohort, seeds, draws, block size, replay limit)
+    # read only for cross-checks, never plotted: the validation scores of the same run, and the original validation scores of the same heads
+    "fut_presence_val": f"{FUT}/validation/presence_scores.csv",
+    "fut_binary_class_val": f"{FUT}/validation/binary_class_scores.csv",
+    "fut_mean_class_val": f"{FUT}/validation/mean_class_scores.csv",
+    "fcl_binary_scores": f"{FCL}/binary_class/validation_scores.csv",
+    "fcl_binary_mlp_mean": f"{FCL}/binary_class/mlp_mean_seed_scores.csv",
+    "fcl_mean_scores": f"{FCL}/mean_class/validation_scores.csv",
+    "fcl_mean_mlp_mean": f"{FCL}/mean_class/mlp_mean_seed_scores.csv",
 }
 
 # Anything that looks like per-clump test data, held-out partition data or a prediction file is refused.
@@ -164,11 +212,16 @@ COLUMNS = ["section", "evaluation_set", "split", "task", "metric", "model", "sam
 # Reading helpers (the only way the script touches the repository)
 # --------------------------------------------------------------------------------------------------------------
 CHECKS = []  # (ok, name, detail)
+INFO = []  # (name, detail): informational differences, listed in the report but not counted as checks or mismatches
 
 
 def check(ok, name, detail=""):
     CHECKS.append((bool(ok), name, detail))
     return bool(ok)
+
+
+def info(name, detail=""):
+    INFO.append((name, detail))
 
 
 def _path(key):
@@ -837,6 +890,563 @@ def collect_ablation2(rows):
 
 
 # --------------------------------------------------------------------------------------------------------------
+# Catalogue feature ablation on the TEST partition (post-test, exploratory; 10 Dec). Not pre-registered, not a
+# confirmation of the 9 Dec validation verdicts, no new model. Scored on the sample-B test cohort.
+# --------------------------------------------------------------------------------------------------------------
+ABT_EV_BASE = "catalogue ablation, test partition, post-test exploratory (10 Dec)"
+ABT_EV = {"presence": ABT_EV_BASE, "binary_class": ABT_EV_BASE + ", binary class descriptive", "mean_class": ABT_EV_BASE}
+ABT_TASKS = ["presence", "binary_class", "mean_class"]
+ABT_MODELS = {
+    "presence": [("LightGBM", "lgbm_logloss_optimal"), ("Linear (logistic / L2)", "linear_l2_missing_ind"), ("Random forest", "rf_logloss_optimal")],
+    "binary_class": [("LightGBM", "lgbm_logloss_optimal"), ("Linear (logistic / L2)", "linear_l2_missing_ind"), ("Random forest", "rf_logloss_optimal")],
+    "mean_class": [("LightGBM", "lgbm_regressor"), ("Random forest", "rf_regressor")],
+}
+ABT_DECISION = {"presence": {"lgbm_logloss_optimal", "linear_l2_missing_ind"}, "mean_class": {"lgbm_regressor", "rf_regressor"}}  # binary class: none
+ABT_METRIC = {"presence": "log_loss", "binary_class": "log_loss", "mean_class": "rmse"}
+ABT_TASK_INDEX = {"presence": 0, "binary_class": 1, "mean_class": 2}
+ABT_SEC_GROUPS = "7_test_ablation_groups"
+ABT_SEC_LEVELS = "7_test_ablation_levels"
+ABT_SEC_GATE = "7_test_ablation_gate"
+ABT_TABLE_TITLE = "Test: Table of catalogue ablation results (post-test, exploratory)"
+ABT_TABLE_FILE = "test_table_ablation_groups"
+ABT_RELOAD_LIMIT = 1e-12  # analysis.json: reloaded fit must equal the gated validation metric within absolute 1e-12
+
+
+def abt_model_label(task):
+    """The decision models of a task as text ('LightGBM + linear'), or None for binary class (descriptive only)."""
+    names = {"lgbm_logloss_optimal": "LightGBM", "linear_l2_missing_ind": "linear", "lgbm_regressor": "LightGBM", "rf_regressor": "random forest"}
+    ms = [m for _, m in ABT_MODELS[task] if m in ABT_DECISION.get(task, set())]
+    return " + ".join(names[m] for m in ms) if ms else None
+
+
+ABT_CONST_NAME = "Constant (training mean), derived"
+
+
+def derive_mc_constant(agg):
+    """Training-mean constant RMSE on the test mean-class cohort, DERIVED from the test-ablation `aggregated_metrics.csv` (it is not a scored number there).
+
+    r2_vs_constant = 1 - SSE(model) / SSE(constant), the constant being the training mean (abl_metrics_mc.py: r2_vs_constant), on the same clumps as the
+    model's rmse, so n cancels exactly: RMSE_constant = rmse / sqrt(1 - r2_vs_constant). The seed-42 rows (aggregation == seed42) are used: the mean3 rows
+    average rmse and R-squared separately over seeds, which breaks the identity. LightGBM gives the value; the forest's seed-42 row is a cross-check."""
+    def seed42(mid):
+        q = agg[(agg["task"] == "mean_class") & (agg["model"] == mid) & (agg["feature_set"] == "full") & (agg["aggregation"] == "seed42")]
+        assert len(q) == 1, f"aggregated_metrics.csv: expected one mean_class/{mid}/full/seed42 row, found {len(q)}"
+        return float(q.iloc[0]["rmse"]), float(q.iloc[0]["r2_vs_constant"])
+    out = {}
+    for tag, mid in (("lgbm", "lgbm_regressor"), ("rf", "rf_regressor")):
+        rmse_, r2_ = seed42(mid)
+        out[tag] = dict(model=mid, rmse=rmse_, r2=r2_, const=rmse_ / math.sqrt(1.0 - r2_))
+    out["value"] = out["lgbm"]["const"]
+    out["rf_diff"] = abs(out["rf"]["const"] - out["lgbm"]["const"])
+    return out
+
+
+def mc_constant_note(dc, extra):
+    """Note of the derived-constant rows (the same text on the test-ablation and the fusion row, plus a short task-specific ending)."""
+    return (f"DERIVED, not scored (the run's outputs carry no constant RMSE): training-mean constant RMSE on the same test clumps = rmse / sqrt(1 - r2_vs_constant) of the test-ablation "
+            f"LightGBM regressor, full 14-feature model, seed 42 (rmse {dc['lgbm']['rmse']:.6f}, R-squared {dc['lgbm']['r2']:.6f}); r2_vs_constant = 1 - SSE(model)/SSE(constant) with the "
+            f"constant = training mean (abl_metrics_mc.py), so the clump count cancels exactly; seed-42 rows, not the 3-seed mean (averaging R-squared over seeds breaks the identity); "
+            f"the forest's seed-42 row gives the same value (|difference| {dc['rf_diff']:.1e}); {extra}")
+
+
+def collect_test_ablation(rows):
+    comp = read_json("abt_complete")
+    ana = read_json("abt_analysis")
+    rec = read_json("abt_receipt")
+    vd = read_csv("abt_verdict")
+    ap = read_csv("abt_paired")
+    agg = read_csv("abt_agg")
+    gate = read_csv("abt_gate")
+    rel = read_csv("abt_reload")
+    fm = read_csv("abt_fitmeta")
+    plan = read_json("abl2_plan_json")
+    vap1 = read_csv("abl2_paired")  # Dec 9 validation: presence and binary class
+    vap2 = read_csv("abl_paired")  # Dec 9 validation: mean class
+    mbm = read_csv("t_metrics")
+    tag_all = "post-test exploratory; not pre-registered; not a confirmation of the 9 Dec validation verdicts"
+
+    # ---- the refusal of the prediction file (the file is never opened; the deny pattern must match its path)
+    check(bool(DENY.search(f"{ABT}/test_predictions.csv.gz")),
+          "ablation (test): the deny pattern refuses the test prediction file path (test_predictions.csv.gz is never read)", "")
+
+    # ---- completeness, reload check, gate, provenance
+    check(comp["reload_checked_models"] == 500 and comp["max_reload_abs_diff"] <= ABT_RELOAD_LIMIT,
+          "ablation (test): COMPLETE.json present, reload_checked_models == 500 and max_reload_abs_diff <= 1e-12",
+          f"{comp['reload_checked_models']} models, max {comp['max_reload_abs_diff']:.3e}")
+    check(len(rel) == 500 and close(rel["abs_diff"].max(), comp["max_reload_abs_diff"], 1e-15) and bool((rel["abs_diff"] <= ABT_RELOAD_LIMIT).all()),
+          "ablation (test): reload_check.csv has 500 rows, every difference <= 1e-12 and its maximum equals COMPLETE.json", f"max {rel['abs_diff'].max():.3e}")
+    check(comp["bootstrap_replicates"] == 2000 and set(ap["n_boot"]) == {2000} and set(ap["n_finite"]) == {2000},
+          "ablation (test): COMPLETE.json bootstrap_replicates == 2000 and every paired row has n_boot == n_finite == 2000", "")
+    check(len(gate) == 500 and bool(gate["passed"].all()) and bool(gate["selected_c_ok"].all()),
+          "ablation (test): every row of validation_reproduction_gate.csv passed (500 rows; selected C as expected on all)", f"{int(gate['passed'].sum())} of {len(gate)} passed")
+    gate = gate.assign(diff=(gate["observed"] - gate["reference"]).abs())
+    check(bool((gate["diff"] <= gate["tolerance"]).all()), "ablation (test): every gate row has |observed - reference| <= its tolerance (recomputed)",
+          f"largest {gate['diff'].max():.3e}")
+    check(sha256_of("abt_analysis") == comp["analysis_sha256"], "ablation (test): SHA-256 of analysis.json equals analysis_sha256 in COMPLETE.json", comp["analysis_sha256"][:16])
+    check(sha256_of("abt_receipt") == comp["receipt_sha256"], "ablation (test): SHA-256 of receipt.json equals receipt_sha256 in COMPLETE.json", comp["receipt_sha256"][:16])
+    check(rec["files_sha256"]["analysis.json"] == comp["analysis_sha256"] and rec["partition"] == "test" and rec["real_predictions_computed_locally"] is False,
+          "ablation (test): receipt.json lists the same analysis.json digest, partition == test, no predictions computed locally", "")
+    check(ana["sample"] == "B" and ana["cell"] == "D" and ana["buffer_arcmin"] == 0 and ana["seeds"] == [42, 17, 103] and ana["tasks"] == ABT_TASKS,
+          "ablation (test): analysis.json = sample B, cell D, buffer 0, seeds 42/17/103, tasks presence/binary_class/mean_class", "")
+    cell, buf = ana["cell"], ana["buffer_arcmin"]
+
+    def seed_of(task, scheme):
+        return 20261210 + 10 * ABT_TASK_INDEX[task] + (1 if scheme == "component" else 0)  # formula recorded in analysis.json
+    check(bool((ap["bootstrap_seed"] == [seed_of(t, s) for t, s in zip(ap["task"], ap["scheme"])]).all())
+          and bool((vd["bootstrap_seed"] == [seed_of(t, "block") for t in vd["task"]]).all()),
+          "ablation (test): bootstrap_seed in paired_differences.csv and group_verdicts.csv follows the formula recorded in analysis.json", "20261210 + 10 x task_index (+1 component)")
+    # same feature sets as 9 Dec: the fitted feature lists equal plan.json (tree and regressor fits; the linear fits record indicator columns only)
+    for t in ABT_TASKS:
+        sub = fm[fm["task"] == t]
+        ok, n_ok = True, 0
+        for _, r in sub.iterrows():
+            md = json.loads(r["metadata"])
+            if "selected_features" not in md:
+                continue
+            n_ok += 1
+            ok = ok and set(md["selected_features"]) == set(plan["feature_sets"][r["feature_set"]]["columns"])
+        check(ok and n_ok > 0, f"ablation (test) {t}: fitted feature lists of {n_ok} tree/regressor fits equal the 9 Dec plan.json feature sets",
+              "linear fits record no feature list and are not covered")
+
+    # ---- cohort sizes: not derivable from the ablation outputs (no n column; the per-clump file is not read). Taken from the Dec 1 shared cohort rows.
+    def dec1(rnd, cohort, task):  # n and n_clusters of a Dec 1 cohort (any model of the cohort carries the same n)
+        mid = "cat3:lgbm_logloss_optimal" if rnd == 3 else "cat2:lightgbm"
+        return one(mbm, round=rnd, cohort=cohort, sample="B", task=task, model=mid, metric="log_loss" if task != "mean_class" else "rmse")
+    sh = {"presence": dec1(3, "shared", "presence"), "binary_class": dec1(3, "shared", "binary_class"), "mean_class": dec1(2, "shared_B", "mean_class")}
+    own = {"presence": dec1(3, "own_cat_r3", "presence"), "binary_class": dec1(3, "own_cat_r3", "binary_class"), "mean_class": dec1(2, "own_cat_r2_shared_B", "mean_class")}
+    n_test = {t: int(sh[t]["n"]) for t in ABT_TASKS}
+    n_blocks = {}
+    for t in ABT_TASKS:
+        bl = ap[(ap["task"] == t) & (ap["scheme"] == "block")]["n_groups"].unique()
+        cp = ap[(ap["task"] == t) & (ap["scheme"] == "component")]["n_groups"].unique()
+        assert len(bl) == 1 and len(cp) == 1
+        n_blocks[t] = int(bl[0])
+        check(int(cp[0]) == int(sh[t]["n_clusters"]), f"ablation (test) {t}: number of component clusters equals n_clusters of the 1 Dec 'shared' cohort (same test clumps)",
+              f"{int(cp[0])} vs {int(sh[t]['n_clusters'])}")
+    readme = read_text("abt_readme")
+    m = re.search(r"Cohorts are presence ([\d,]+), binary class ([\d,]+), and mean class ([\d,]+)", readme)
+    m1 = re.search(r"\(([\d,]+), ([\d,]+) and ([\d,]+) clumps\)", readme)
+    assert m and m1, "the run README no longer states its cohort sizes in the expected sentence"
+    stated = [int(x.replace(",", "")) for x in m.groups()]
+    stated1 = [int(x.replace(",", "")) for x in m1.groups()]
+    check(stated == [n_test[t] for t in ABT_TASKS],
+          "ablation (test): cohort sizes stated in the run README (presence 2,473; binary 648; mean 648) equal the 1 Dec 'shared' cohort n (clump counts are not in the outputs)",
+          f"{stated} vs {[n_test[t] for t in ABT_TASKS]}")
+    check(stated1 == [int(own[t]["n"]) for t in ABT_TASKS],
+          "ablation (test): Dec 1 scorer input sizes stated in the run README equal the 1 Dec own-cohort n in metrics_by_model.csv",
+          f"{stated1} vs {[int(own[t]['n']) for t in ABT_TASKS]}")
+    labv = {"presence": plan["scope"]["label_version"], "binary_class": plan["scope"]["label_version"], "mean_class": "v3.1"}
+
+    def cohort_of(t):
+        return f"sample B test clumps, cell {cell} buffer {buf}, labels {labv[t]}"
+
+    # ---- helpers on the test files
+    def pair(task, mid, fs, scheme):
+        q = ap[(ap["scheme"] == scheme) & (ap["task"] == task) & (ap["model"] == mid) & (ap["feature_set"] == fs) & (ap["aggregation"] == "mean3") & (ap["metric"] == ABT_METRIC[task])]
+        assert len(q) == 1, f"paired_differences.csv: expected one {scheme}/mean3/{ABT_METRIC[task]} row for {task} {mid} {fs}, found {len(q)}"
+        return q.iloc[0]
+
+    def level(task, mid, fs, metric=None):
+        a = agg[(agg["task"] == task) & (agg["model"] == mid) & (agg["feature_set"] == fs) & (agg["aggregation"] == "mean3")]
+        assert len(a) == 1, (task, mid, fs)
+        return float(a.iloc[0][metric or ABT_METRIC[task]])
+
+    # aggregated_metrics set-minus-full equals the paired delta, every metric and feature set where both exist (mean3, block and component)
+    for t in ABT_TASKS:
+        for fam, mid in ABT_MODELS[t]:
+            n_cmp, worst = 0, 0.0
+            for _, r in ap[(ap["task"] == t) & (ap["model"] == mid) & (ap["aggregation"] == "mean3")].iterrows():
+                a = level(t, mid, r["feature_set"], r["metric"])
+                f_ = level(t, mid, "full", r["metric"])
+                if not (isnum(a) and isnum(f_)):
+                    continue
+                n_cmp += 1
+                worst = max(worst, abs((a - f_) - r["delta"]))
+            check(n_cmp > 0 and worst <= 1e-9, f"ablation (test) {t} {fam}: aggregated_metrics set-minus-full equals paired_differences delta for all {n_cmp} (feature set, metric, scheme) rows (mean3)",
+                  f"largest |difference| {worst:.2e}")
+
+    # ---- Dec 9 validation companions (read from the sources the validation ablation pages use) and their existing CSV rows
+    def val_pair(task, mid, grp):
+        fs = f"drop_group_{grp}"
+        if task == "mean_class":
+            q = vap2[(vap2["scheme"] == "block") & (vap2["model"] == mid) & (vap2["feature_set"] == fs) & (vap2["aggregation"] == "mean3")
+                     & (vap2["metric"] == "rmse") & (vap2["kind"] == "leave_one_group_out")]
+            assert len(q) == 1
+            return q.iloc[0]
+        return _abl2_pair(vap1, task, mid, fs, "leave_one_group_out")[0]
+
+    def existing_val_row(task, fam, grp):
+        if task == "mean_class":
+            q = [r for r in rows if r["section"] == "4_ablation_mean_class" and r["model"] == fam and r["metric"] == "delta_rmse" and f"group={grp} " in r["source_key"]]
+        else:
+            q = [r for r in rows if r["section"] == ABL2_SEC_LOGO and r["task"] == task and r["model"] == fam and r["metric"] == "delta_log_loss"
+                 and f"feature_set=drop_group_{grp}," in r["source_key"]]
+        assert len(q) == 1, (task, fam, grp, len(q))
+        return q[0]
+
+    def existing_val_verdict(task, grp):
+        sec = "4_ablation_mean_class" if task == "mean_class" else ABL2_SEC_LOGO
+        q = [r for r in rows if r["section"] == sec and r["task"] == task and r["metric"] == "verdict" and f"group={grp} " in r["source_key"]]
+        assert len(q) == 1, (task, grp, len(q))
+        return q[0]["note"]
+
+    groups = list(plan["groups"])
+    assert groups == list(vd[vd["task"] == "presence"]["group"]) == list(vd[vd["task"] == "mean_class"]["group"]) and set(vd["task"]) == {"presence", "mean_class"}, \
+        "group_verdicts.csv: expected the four groups for presence and mean class only"
+    for g in groups:
+        feats = ", ".join(plan["groups"][g])
+        for t in ("presence", "mean_class"):
+            exp_val_feats = [r for r in rows if r["metric"] == "verdict" and r["task"] == t and f"group={g} " in r["source_key"]]
+            check(len(exp_val_feats) == 1 and exp_val_feats[0]["cohort"] == f"{GROUP_LABEL[g]}: {feats}",
+                  f"ablation (test) {t} {g}: the feature list of the group in plan.json equals the group description used on the 9 Dec validation rows", feats)
+
+    # ---- plotted rows: deltas
+    for t in ABT_TASKS:
+        metric = ABT_METRIC[t]
+        mname = "log loss" if metric == "log_loss" else "RMSE of predictions clipped to [1, 2]"
+        for g in groups:
+            fs = f"drop_group_{g}"
+            feats = ", ".join(plan["groups"][g])
+            for fam, mid in ABT_MODELS[t]:
+                r, c = pair(t, mid, fs, "block"), pair(t, mid, fs, "component")
+                set_v, full_v = level(t, mid, fs), level(t, mid, "full")
+                check(close(set_v - full_v, r["delta"], 1e-9), f"ablation (test) {t} {fam} {fs}: aggregated_metrics {metric} (set minus full) equals paired_differences delta",
+                      f"{set_v - full_v:.8f} vs {r['delta']:.8f}")
+                vr = val_pair(t, mid, g)
+                ex = existing_val_row(t, fam, g)
+                check(close(vr["delta"], ex["value"], 1e-9) and close(vr["lo"], ex["ci_lo"], 1e-9) and close(vr["hi"], ex["ci_hi"], 1e-9),
+                      f"ablation (test) {t} {fam} {fs}: the 9 Dec validation delta and interval drawn hollow equal the existing validation CSV row (section {ex['section']})",
+                      f"{vr['delta']:+.6f} [{vr['lo']:+.6f}, {vr['hi']:+.6f}]")
+                if t == "binary_class":
+                    role_note = "descriptive only (binary class: no verdict is derived)"
+                else:
+                    role_note = ("decision model of the 9 Dec rule" if mid in ABT_DECISION[t] else "descriptive only (not a decision model of the 9 Dec rule)")
+                vv = existing_val_verdict(t, g) if t != "binary_class" else None
+                note = (f"remove {GROUP_LABEL[g]} ({feats}); test {mname} of the set {set_v:.4f} minus full 14-feature model {full_v:.4f} (3-seed mean, test); positive: worse without the group; "
+                        f"95% CI: 0.5 degree sky-block paired bootstrap ({int(r['n_groups'])} blocks, {int(r['n_boot'])} draws, seed {int(r['bootstrap_seed'])}); "
+                        f"component-cluster 95% [{c['lo']:.4f}, {c['hi']:.4f}] (secondary); {role_note}; "
+                        f"9 Dec validation: {vr['delta']:+.4f} [{vr['lo']:+.4f}, {vr['hi']:+.4f}] (existing rows of section {ex['section']})"
+                        + (f", validation verdict {vv}" if vv else "") + f"; {tag_all}")
+                add(rows, ABT_SEC_GROUPS, ABT_EV[t], "test", t, f"delta_{metric}", fam, "B", r["delta"], r["lo"], r["hi"], "abt_paired",
+                    f"scheme=block,task={t},model={mid},feature_set={fs},aggregation=mean3,metric={metric} -> delta,lo,hi", note=note, n=n_test[t], cohort=cohort_of(t))
+    # ---- verdicts: the 9 Dec rule re-applied to the paired intervals, compared with group_verdicts.csv
+    for t in ("presence", "mean_class"):
+        dm = [m for _, m in ABT_MODELS[t] if m in ABT_DECISION[t]]
+        for g in groups:
+            fs = f"drop_group_{g}"
+            ps = [pair(t, m, fs, "block") for m in dm]
+            lo_, hi_ = [p_["lo"] for p_ in ps], [p_["hi"] for p_ in ps]
+            rule = "important" if min(lo_) > 0 else ("removal_improves" if max(hi_) < 0 else "not_important")
+            v = one(vd, task=t, group=g)
+            check(rule == v["verdict"], f"ablation (test) {t} {g}: the 9 Dec rule (both decision models: interval above zero) applied to paired_differences gives group_verdicts.csv '{v['verdict']}'",
+                  f"rule gives {rule}; lower limits " + ", ".join(f"{x:+.4f}" for x in lo_))
+            add(rows, ABT_SEC_GROUPS, ABT_EV[t], "test", t, "verdict", f"both decision models ({abt_model_label(t)})", "B", np.nan, np.nan, np.nan, "abt_verdict",
+                f"task={t},group={g} -> verdict", note=v["verdict"], n=n_test[t], cohort=f"{GROUP_LABEL[g]}: {', '.join(plan['groups'][g])}", role="verdict")
+    # ---- full-model test levels (3-seed mean)
+    for t in ABT_TASKS:
+        for fam, mid in ABT_MODELS[t]:
+            metrics = [ABT_METRIC[t]] + (["r2_vs_constant"] if t == "mean_class" else [])
+            for met in metrics:
+                note = ("full 14-feature model (3-seed mean), test " + ("RMSE of predictions clipped to [1, 2]; reference of every delta" if met == "rmse" else "log loss; reference of every delta"))
+                if met == "r2_vs_constant":
+                    note = f"full 14-feature model (3-seed mean), test R-squared against the training-mean constant (higher is better); the constant's own test RMSE is not a number in the outputs, it is derived in the row \"{ABT_CONST_NAME}\" of this section"
+                note += f"; the 1 Dec scorer input had {int(own[t]['n'])} clumps ({int(own[t]['n']) - n_test[t]} absent from the sample B image export)"
+                add(rows, ABT_SEC_LEVELS, ABT_EV[t], "test", t, met, fam, "B", level(t, mid, "full", met), np.nan, np.nan, "abt_agg",
+                    f"task={t},feature_set=full,model={mid},aggregation=mean3 -> {met}", note=note + f"; {tag_all}", n=n_test[t], cohort=cohort_of(t), role="full_model")
+    # ---- derived training-mean constant RMSE of the mean-class test cohort (RMSE / sqrt(1 - R2 against the constant), seed 42; see derive_mc_constant)
+    dc = derive_mc_constant(agg)
+    code = read_text("abt_metrics_code")
+    check("def r2_vs_constant(y, p, c" in code and "1.0 - np.sum((p - y) ** 2) / np.sum((y - c) ** 2)" in code and "train mean" in code,
+          "ablation (test) mean class: abl_metrics_mc.py defines r2_vs_constant = 1 - SSE(model)/SSE(constant) with the constant the training mean (the premise of the derived constant RMSE)",
+          SRC["abt_metrics_code"])
+    check(dc["rf_diff"] <= 1e-9,
+          "ablation (test) mean class: the derived constant RMSE (rmse / sqrt(1 - r2_vs_constant), seed 42) from the random forest equals the one from LightGBM within 1e-9",
+          f"LightGBM {dc['lgbm']['const']:.10f}, random forest {dc['rf']['const']:.10f}, |difference| {dc['rf_diff']:.1e}")
+    check(0.0 < dc["lgbm"]["r2"] < 1.0 and 0.0 < dc["rf"]["r2"] < 1.0,
+          "ablation (test) mean class: the seed-42 r2_vs_constant of both regressors lies in (0, 1), so the square root is defined and the models beat the constant",
+          f"LightGBM {dc['lgbm']['r2']:.6f}, random forest {dc['rf']['r2']:.6f}")
+    add(rows, ABT_SEC_LEVELS, ABT_EV["mean_class"], "test", "mean_class", "rmse", ABT_CONST_NAME, "B", dc["value"], np.nan, np.nan, "abt_agg",
+        "task=mean_class,feature_set=full,model=lgbm_regressor,aggregation=seed42 -> rmse / sqrt(1 - r2_vs_constant)",
+        note=mc_constant_note(dc, "on the same clumps as the full-model levels above, so the levels row of R-squared and this constant belong together; " + tag_all),
+        n=n_test["mean_class"], cohort=cohort_of("mean_class"), role="constant_derived")
+    # ---- gate and reload per (task, model)
+    for t in ABT_TASKS:
+        for fam, mid in ABT_MODELS[t]:
+            g_ = gate[(gate["task"] == t) & (gate["model"] == mid)]
+            r_ = rel[(rel["task"] == t) & (rel["model"] == mid)]
+            assert len(g_) == len(r_) and len(g_) > 0
+            tol = sorted(set(g_["tolerance"]))
+            check(bool(g_["passed"].all()), f"ablation (test) {t} {fam}: all {len(g_)} gate fits passed", f"largest |observed - reference| {g_['diff'].max():.2e}, tolerance {tol[0]:g}")
+            add(rows, ABT_SEC_GATE, ABT_EV[t], "test", t, "reproduction_abs_diff", fam, "B", g_["diff"].max(), np.nan, np.nan, "abt_gate",
+                f"task={t},model={mid} -> max |observed - reference| over {len(g_)} fits", note=f"largest |difference| between the refit validation {ABT_METRIC[t]} and the 9 Dec value over {len(g_)} fits "
+                f"(feature sets x seeds), computed before any test row was read; tolerance {tol[0]:g}; all passed: {bool(g_['passed'].all())}",
+                n=None, cohort="validation gate frame (9 Dec reference)", role="gate")
+            add(rows, ABT_SEC_GATE, ABT_EV[t], "test", t, "reload_abs_diff", fam, "B", r_["abs_diff"].max(), np.nan, np.nan, "abt_reload",
+                f"task={t},model={mid} -> max abs_diff over {len(r_)} reloaded fits", note=f"largest |difference| between the joblib-reloaded fit's validation {ABT_METRIC[t]} and the gated in-memory value over {len(r_)} fits; "
+                f"limit {ABT_RELOAD_LIMIT:g} (analysis.json)", n=None, cohort="validation gate frame (9 Dec reference)", role="gate")
+    return n_test, n_blocks
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Image + catalogue fusion heads on the TEST partition (post-test, exploratory; held-out run of 12 Dec 2026).
+# Inference only: the heads were trained earlier on train rows and are applied unchanged. The test partition was already
+# scored on 1 Dec and the heads were designed afterwards, so this is not a fresh untouched test. Not pre-registered.
+# --------------------------------------------------------------------------------------------------------------
+FUT_EV = "fusion heads, test partition, post-test exploratory (12 Dec)"
+FUT_TASKS = ["presence", "binary_class", "mean_class"]
+FUT_METRIC = {"presence": "log_loss", "binary_class": "log_loss", "mean_class": "rmse"}
+FUT_SEC_LEVELS = "8_fusion_test_levels"
+FUT_SEC_SECOND = "8_fusion_test_secondary"
+FUT_SEC_PAIRED = "8_fusion_test_paired"
+FUT_SEC_GATE = "8_fusion_test_gate"
+FUT_SEEDS = [42, 17, 103]
+FUT_SECONDARY = {"presence": ["average_precision", "roc_auc", "brier", "accuracy"], "binary_class": ["average_precision", "roc_auc", "brier", "accuracy"],
+                 "mean_class": ["mae"]}
+FUT_SEC_HIGHER = {"average_precision": True, "roc_auc": True, "accuracy": True, "brier": False, "mae": False}
+FUT_SCORE_IDS = (["image_linear", "image_catalogue_linear"] + [f"image_mlp_s{s}" for s in FUT_SEEDS] + [f"image_catalogue_mlp_s{s}" for s in FUT_SEEDS]
+                 + ["catalogue_lgbm"])
+FUT_SUMMARY_IDS = ["image_mlp_mean_of_3_scores", "image_catalogue_mlp_mean_of_3_scores"]
+FUT_LEVEL_ORDER = (["image_linear", "image_catalogue_linear"] + [f"image_mlp_s{s}" for s in FUT_SEEDS] + ["image_mlp_mean_of_3_scores"]
+                   + [f"image_catalogue_mlp_s{s}" for s in FUT_SEEDS] + ["image_catalogue_mlp_mean_of_3_scores", "catalogue_lgbm"])
+FUT_PAIR_ALIAS = {"fusion_mlp_mean_of_3_scores": "image_catalogue_mlp_mean_of_3_scores"}  # the paired files name the fusion MLP summary differently
+FUT_PAIRS = ([("image_catalogue_linear", "image_linear", "Linear: image+cat − image only", "main"),
+              ("image_catalogue_linear", "catalogue_lgbm", "Linear: image+cat − LightGBM", "main"),
+              ("fusion_mlp_mean_of_3_scores", "image_mlp_mean_of_3_scores", "MLP mean of 3: image+cat − image only", "main")]
+             + [(f"image_catalogue_mlp_s{s}", f"image_mlp_s{s}", f"MLP s{s}: image+cat − image only", "seed") for s in FUT_SEEDS]
+             + [("fusion_mlp_mean_of_3_scores", "catalogue_lgbm", "MLP mean of 3: image+cat − LightGBM", "main")]
+             + [(f"image_catalogue_mlp_s{s}", "catalogue_lgbm", f"MLP s{s}: image+cat − LightGBM", "seed") for s in FUT_SEEDS])
+FUT_REF_1DEC = {"presence": (3, "shared", "cat3:lgbm_logloss_optimal"), "binary_class": (3, "shared", "cat3:lgbm_frozen"),
+                "mean_class": (2, "shared_B", "cat2:lightgbm")}  # (round, cohort, model id) of the saved reference prediction in the 1 Dec metrics file
+FUT_VAL_ORIG = {  # task -> (source key of the original validation scores, {column in this run's scores.csv: column in the original file}, mean-of-3 file key and column)
+    "presence": ("fus_scores", {"primary": "log_loss", "average_precision": "average_precision", "roc_auc": "roc_auc", "brier": "brier"}, ("fus_mlp_mean", "mean_log_loss")),
+    "binary_class": ("fcl_binary_scores", {"primary": "log_loss", "average_precision": "average_precision", "roc_auc": "roc_auc", "brier": "brier",
+                                          "accuracy": "accuracy_at_0_5"}, ("fcl_binary_mlp_mean", "mean_log_loss")),
+    "mean_class": ("fcl_mean_scores", {"primary": "rmse", "mae": "mae"}, ("fcl_mean_mlp_mean", "mean_rmse")),
+}
+FUT_COHORT = "sample B test clumps, shared image + catalogue cohort (the same clumps as the 1 Dec shared cohort)"
+FUT_TABLE_TITLE = "Test: Table of image + catalogue fusion results (post-test, exploratory)"
+FUT_TABLE_FILE = "test_table_fusion_heads"
+
+
+def fut_label(mid, ref=None):
+    """Display label of a model id of the fusion run (the Week 11 fusion labels where the same model exists there)."""
+    if mid == "catalogue_lgbm":
+        return "Catalogue LightGBM" + (f" ({ref})" if ref else "")
+    arm = "image + catalogue" if mid.startswith("image_catalogue") else "image only"
+    if mid.endswith("mean_of_3_scores"):
+        return f"MLP mean of seeds, {arm}"
+    m = re.search(r"mlp_s(\d+)$", mid)
+    if m:
+        return f"MLP seed {m.group(1)}, {arm}"
+    return f"Linear head, {arm}"
+
+
+def collect_fusion_test(rows):
+    st = read_json("fut_settings")
+    readme = read_text("fut_readme")
+    mbm = read_csv("t_metrics")
+    refs = st["catalogue_references"]
+
+    # ---- settings.json against the run README (the design the README states) and against its own gate
+    check(st["mode"] == "test", "fusion (test): settings.json mode == test", st["mode"])
+    m_seeds = re.search(r"seeds (\d+), (\d+) and (\d+)", readme)
+    m_boot = re.search(r"based on ([\d,]+) resamples of ([\d.]+)° × ([\d.]+)° sky blocks \(seed (\d+)\)", readme)
+    assert m_seeds and m_boot, "the fusion run README no longer states its seeds and bootstrap settings in the expected sentences"
+    check(st["seeds"] == [int(x) for x in m_seeds.groups()] == FUT_SEEDS, "fusion (test): settings.json seeds equal the seeds stated in the run README (42, 17, 103)", str(st["seeds"]))
+    check(st["bootstrap_draws"] == int(m_boot.group(1).replace(",", "")) and st["block_degrees"] == float(m_boot.group(2)) == float(m_boot.group(3))
+          and st["bootstrap_seed"] == int(m_boot.group(4)),
+          "fusion (test): settings.json bootstrap draws, block size and seed equal the run README (2,000 resamples of 0.5° x 0.5° sky blocks, seed 42)",
+          f"{st['bootstrap_draws']} draws, {st['block_degrees']} degree blocks, seed {st['bootstrap_seed']}")
+    m_sha = re.search(r"input archive SHA-256 `([0-9a-f]{8})…([0-9a-f]{5})`", readme)
+    assert m_sha, "the fusion run README no longer states the input archive digest in the expected form"
+    check(st["archive_sha256"].startswith(m_sha.group(1)) and st["archive_sha256"].endswith(m_sha.group(2)),
+          "fusion (test): settings.json archive_sha256 matches the abbreviated digest in the run README", st["archive_sha256"][:16])
+    check("lgbm_logloss_optimal" in refs["presence"] and "lgbm_frozen" in refs["binary_class"] and "round-2" in refs["mean_class"].lower() and "lightgbm" in refs["mean_class"].lower(),
+          "fusion (test): settings.json catalogue references are the three the run README names (round-3 lgbm_logloss_optimal; round-3 lgbm_frozen; round-2 shared-B LightGBM)", str(refs))
+    check("first minus second" in st["difference"] and "mean of the three" in st["mlp_summary"],
+          "fusion (test): settings.json states difference = first minus second and MLP summary = mean of the three per-seed metrics", f"{st['difference']}; {st['mlp_summary']}")
+    atol = st["image_replay_atol"]
+    for t in FUT_TASKS:
+        check(st["image_replay_max_abs_diff"][t] < atol, f"fusion (test) {t}: image replay max |difference| {st['image_replay_max_abs_diff'][t]:.2e} is below the gate tolerance {atol:g} (settings.json)",
+              f"{st['image_replay_max_abs_diff'][t]:.3e}")
+    m_rep = re.search(r"within ([0-9.]+e-\d+) on all three tasks \(limit ([0-9.]+e-\d+)\)", readme)
+    assert m_rep, "the fusion run README no longer states the image replay result in the expected sentence"
+    worst = max(st["image_replay_max_abs_diff"].values())
+    check(f"{worst:.1e}".replace("e-0", "e-") == m_rep.group(1) and close(atol, float(m_rep.group(2)), 1e-15),
+          "fusion (test): the image replay result stated in the run README (largest difference, limit) equals settings.json", f"README {m_rep.group(1)} / {m_rep.group(2)}; settings {worst:.2e} / {atol:g}")
+    # the prediction files of this run are refused by the deny pattern and never opened
+    pred_paths = [f"{FUT}/{sp}/{t}_predictions.csv" for sp in ("test", "validation") for t in FUT_TASKS]
+    check(all(DENY.search(p) for p in pred_paths), "fusion (test): the deny pattern refuses all six *_predictions.csv paths of the run (they are never read)", "")
+
+    # ---- cohort sizes: not in the outputs (no n column; the prediction files are not read). Taken from the sample-B test cohort rows already built for the
+    #      test-partition ablation (the 1 Dec shared cohort), then checked against the 1 Dec metrics file and the fusion run README sentence.
+    n_test = {}
+    for t in FUT_TASKS:
+        ns = {r["n_rows"] for r in rows if r["section"] == ABT_SEC_LEVELS and r["task"] == t}
+        assert len(ns) == 1, (t, ns)
+        n_test[t] = int(ns.pop())
+    m_n = re.search(r"have ([\d,]+) presence and ([\d,]+) binary/mean-class test clumps", readme)
+    assert m_n, "the fusion run README no longer states its cohort sizes in the expected sentence"
+    stated = [int(x.replace(",", "")) for x in m_n.groups()]
+    check(stated == [n_test["presence"], n_test["binary_class"]] and n_test["binary_class"] == n_test["mean_class"],
+          "fusion (test): cohort sizes stated in the fusion run README (presence 2,473; binary and mean class 648) equal those of the test ablation / 1 Dec shared cohort",
+          f"{stated} vs {[n_test[t] for t in FUT_TASKS]}")
+    ref_1dec = {}
+    for t in FUT_TASKS:
+        rnd, coh, mid = FUT_REF_1DEC[t]
+        r = one(mbm, round=rnd, cohort=coh, sample="B", task=t, model=mid, metric=FUT_METRIC[t])
+        ref_1dec[t] = (r, mid)
+        check(int(r["n"]) == n_test[t], f"fusion (test) {t}: n of the 1 Dec cohort of the catalogue reference ({mid}, {coh}) equals the fusion cohort n", f"{int(r['n'])} vs {n_test[t]}")
+
+    # the dashed constant on the chart: presence and binary class = the existing 1 Dec sample-B constant row, scored on the same clumps as the fusion heads;
+    # mean class = the derived constant of the test ablation (below), because the 1 Dec mean-class constant is scored on a different cohort (the 833 image clumps)
+    dc = derive_mc_constant(read_csv("abt_agg"))
+    n_const_1dec = {}  # clump count of the 1 Dec constant row of each task
+    for t in FUT_TASKS:
+        cs = [r for r in rows if r["section"] == "1_headline_test" and r["evaluation_set"] == EV_B and r["role"] == "constant_baseline" and r["task"] == t]
+        assert len(cs) == 1, (t, len(cs))
+        n_const_1dec[t] = int(cs[0]["n_rows"])
+        if int(cs[0]["n_rows"]) == n_test[t]:
+            check(True, f"fusion (test) {t}: the 1 Dec sample-B constant (dashed reference on the chart) was scored on the same {n_test[t]} clumps as the fusion heads",
+                  f"constant {cs[0]['value']:.4f}; {cs[0]['cohort']}")
+        else:
+            assert t == "mean_class", f"no derived constant exists for {t}, and the 1 Dec constant is on another cohort"
+
+    labels = {t: {mid: fut_label(mid, refs[t] if mid == "catalogue_lgbm" else None) for mid in FUT_SCORE_IDS + FUT_SUMMARY_IDS} for t in FUT_TASKS}
+    arm_note = {"image_linear": "linear head on the frozen ConvNeXt-Tiny image embedding only",
+                "image_catalogue_linear": "linear head on the frozen image embedding plus the 14 catalogue inputs"}
+    tag = "frozen head applied unchanged (inference only); post-test exploratory (the 1 Dec test results were known when the heads were designed); not pre-registered"
+    for t in FUT_TASKS:
+        metric = FUT_METRIC[t]
+        mname = "log loss" if metric == "log_loss" else "RMSE of predictions clipped to [1, 2]"
+        sc = read_csv(f"fut_{t}_scores")
+        sm = read_csv(f"fut_{t}_seeds")
+        pr = read_csv(f"fut_{t}_paired")
+        assert sorted(sc["model"]) == sorted(FUT_SCORE_IDS), f"{t}_scores.csv: unexpected model rows {list(sc['model'])}"
+        assert sorted(sm["model"]) == sorted(FUT_SUMMARY_IDS) and set(sm.columns) == {"model", "mean_primary", "seed_42", "seed_17", "seed_103"}
+        assert set(sc.columns) == {"model", "primary"} | set(FUT_SECONDARY[t]), (t, list(sc.columns))
+        assert set(zip(pr["first"], pr["second"])) == {(a, b) for a, b, _, _ in FUT_PAIRS} and len(pr) == len(FUT_PAIRS)
+        sc_i, sm_i = sc.set_index("model"), sm.set_index("model")
+
+        # ---- internal consistency of the files
+        for arm, sid, pre in (("image only", "image_mlp_mean_of_3_scores", "image_mlp_s"), ("image + catalogue", "image_catalogue_mlp_mean_of_3_scores", "image_catalogue_mlp_s")):
+            per = [float(sc_i.loc[f"{pre}{s}", "primary"]) for s in FUT_SEEDS]
+            sdc = [float(sm_i.loc[sid, f"seed_{s}"]) for s in FUT_SEEDS]
+            check(all(close(a, b, 1e-12) for a, b in zip(per, sdc)), f"fusion (test) {t} {arm}: seed columns of the seed summary equal the three seed rows of scores.csv",
+                  ", ".join(f"{x:.6f}" for x in per))
+            check(close(float(sm_i.loc[sid, "mean_primary"]), float(np.mean(per)), 1e-12), f"fusion (test) {t} {arm}: seed summary mean_primary equals the mean of the three seed rows of scores.csv",
+                  f"{float(sm_i.loc[sid, 'mean_primary']):.8f} vs {float(np.mean(per)):.8f}")
+        point = {mid: float(sc_i.loc[mid, "primary"]) for mid in FUT_SCORE_IDS}
+        point.update({mid: float(sm_i.loc[mid, "mean_primary"]) for mid in FUT_SUMMARY_IDS})
+        worst_d, inside = 0.0, True
+        for r in pr.itertuples():
+            a, b = FUT_PAIR_ALIAS.get(r.first, r.first), FUT_PAIR_ALIAS.get(r.second, r.second)
+            worst_d = max(worst_d, abs((point[a] - point[b]) - r.difference))
+            inside = inside and (r.lower_95 <= r.difference <= r.upper_95)
+        check(worst_d <= 1e-9 and inside, f"fusion (test) {t}: each of the {len(pr)} paired differences equals first minus second of the scores (scores.csv and seed summary) and lies inside its interval",
+              f"largest |difference| {worst_d:.2e}")
+        # ---- the catalogue reference against the 1 Dec metrics file (same clumps: the cohort n is equal, checked above)
+        r1, mid1 = ref_1dec[t]
+        v_f, v_1 = point["catalogue_lgbm"], float(r1["value"])
+        ok_ref = close(v_f, v_1, 1e-9)
+        for met in ("average_precision", "roc_auc"):
+            if met in sc_i.columns:
+                r_m = one(mbm, round=FUT_REF_1DEC[t][0], cohort=FUT_REF_1DEC[t][1], sample="B", task=t, model=mid1, metric=met)
+                ok_ref = ok_ref and close(float(sc_i.loc["catalogue_lgbm", met]), float(r_m["value"]), 1e-9)
+        if int(r1["n"]) == n_test[t]:
+            check(ok_ref, f"fusion (test) {t}: catalogue_lgbm {metric}{' and AP, ROC AUC' if t != 'mean_class' else ''} equal the same reference ({mid1}, 1 Dec test metrics, same {int(r1['n'])} clumps)",
+                  f"{v_f:.10f} vs {v_1:.10f}")
+        else:
+            info(f"fusion (test) {t}: catalogue_lgbm {metric} {v_f:.6f} vs {v_1:.6f} for {mid1} in the 1 Dec metrics; the cohorts differ ({n_test[t]} vs {int(r1['n'])} clumps), so a difference is expected", "")
+
+        # ---- mean class: the derived constant of the test ablation belongs to this cohort (same clumps, same model as the reference), and is the same number as on the ablation page
+        if t == "mean_class":
+            check(close(dc["lgbm"]["rmse"], v_f, 1e-9),
+                  "fusion (test) mean_class: the test-ablation LightGBM full-model seed-42 rmse (source of the derived constant) equals the fusion run's catalogue_lgbm primary within 1e-9, so the "
+                  "ablation cohort is the fusion cohort",
+                  f"{dc['lgbm']['rmse']:.10f} vs {v_f:.10f}")
+            check(n_test[t] == stated[1],
+                  "fusion (test) mean_class: n of the derived constant (the test-ablation / 1 Dec shared cohort) equals the mean-class test clumps stated in the fusion run README",
+                  f"{n_test[t]} vs {stated[1]}")
+            abl_row = [r for r in rows if r["section"] == ABT_SEC_LEVELS and r["role"] == "constant_derived"]
+            check(len(abl_row) == 1 and close(abl_row[0]["value"], dc["value"], 1e-12) and int(abl_row[0]["n_rows"]) == n_test[t],
+                  "fusion (test) mean_class: the derived constant on the fusion page equals the derived-constant row of the test-ablation section (same value, same clump count)",
+                  f"{dc['value']:.10f}")
+
+        # ---- the same checks against the validation scores of this run and the original validation scores of the same heads
+        vs = read_csv(f"fut_{t}_val").set_index("model")
+        okey, cmap, (mkey, mcol) = FUT_VAL_ORIG[t]
+        orig = read_csv(okey).set_index("model")
+        assert set(vs.index) == set(FUT_SCORE_IDS), (t, list(vs.index))
+        worst_v, n_v = 0.0, 0
+        for mid in FUT_SCORE_IDS:
+            for new_c, old_c in cmap.items():
+                worst_v = max(worst_v, abs(float(vs.loc[mid, new_c]) - float(orig.loc[mid, old_c])))
+                n_v += 1
+        om = read_csv(mkey).set_index("model")
+        for new_id, old_id, pre in (("image_mlp_mean_of_3_scores", "image_mlp_mean_per_seed", "image_mlp_s"), ("image_catalogue_mlp_mean_of_3_scores", "image_catalogue_mlp_mean_per_seed", "image_catalogue_mlp_s")):
+            mean_v = float(np.mean([float(vs.loc[f"{pre}{s}", "primary"]) for s in FUT_SEEDS]))
+            worst_v = max(worst_v, abs(mean_v - float(om.loc[old_id, mcol])))
+            n_v += 1
+        check(worst_v <= 1e-6, f"fusion (test) {t}: the validation scores of this run (scores.csv, validation) equal the original validation scores of the same heads ({n_v} values; read for this check only)",
+              f"largest |difference| {worst_v:.2e}; tolerance 1e-6; original: {SRC[okey]}")
+        if worst_v > 1e-9:
+            info(f"fusion (test) {t}: validation scores of this run vs the original run: largest |difference| {worst_v:.2e} over {n_v} values (different hardware; tolerance 1e-6)", "")
+
+        # ---- rows: levels (primary metric)
+        for mid in FUT_LEVEL_ORDER:
+            if mid in FUT_SUMMARY_IDS:
+                per = [float(sm_i.loc[mid, f"seed_{s}"]) for s in FUT_SEEDS]
+                arm = "image + catalogue" if "catalogue" in mid else "image only"
+                add(rows, FUT_SEC_LEVELS, FUT_EV, "test", t, metric, labels[t][mid], "B", sm_i.loc[mid, "mean_primary"], np.nan, np.nan, f"fut_{t}_seeds",
+                    f"model={mid} -> mean_primary",
+                    note=(f"16-unit MLP head, {arm}: mean of the three per-seed test {mname} values (seeds 42, 17, 103: " + ", ".join(f"{x:.4f}" for x in per)
+                          + f"), not an ensemble prediction; no interval for a level in the source (paired differences below); {tag}"),
+                    n=n_test[t], cohort=FUT_COHORT)
+                continue
+            if mid == "catalogue_lgbm":
+                what = (f"catalogue reference, not a fusion model: {refs[t]}; saved row-level prediction of the 1 Dec test run, joined by clump ID "
+                        "(a different catalogue model for each task)")
+            elif mid in arm_note:
+                what = arm_note[mid]
+            else:
+                s_ = re.search(r"s(\d+)$", mid).group(1)
+                what = f"16-unit MLP head, seed {s_}, " + ("image + 14 catalogue inputs" if "catalogue" in mid else "image only")
+            add(rows, FUT_SEC_LEVELS, FUT_EV, "test", t, metric, labels[t][mid], "B", sc_i.loc[mid, "primary"], np.nan, np.nan, f"fut_{t}_scores",
+                f"model={mid} -> primary", note=f"{what}; test {mname}; no interval for a level in the source (paired differences below)" + ("" if mid == "catalogue_lgbm" else f"; {tag}"),
+                n=n_test[t], cohort=FUT_COHORT, role="model")
+        if t == "mean_class":  # derived training-mean constant RMSE on this cohort (see derive_mc_constant); the fusion run itself has no constant
+            add(rows, FUT_SEC_LEVELS, FUT_EV, "test", t, metric, ABT_CONST_NAME, "B", dc["value"], np.nan, np.nan, "abt_agg",
+                "task=mean_class,feature_set=full,model=lgbm_regressor,aggregation=seed42 -> rmse / sqrt(1 - r2_vs_constant)",
+                note=mc_constant_note(dc, "same clumps as the fusion heads (the test-ablation LightGBM seed-42 rmse equals the fusion run's catalogue_lgbm primary, checked); "
+                                          f"the 1 Dec mean-class constant is not used here because it is scored on {n_const_1dec[t]:,} clumps, not these"),
+                n=n_test[t], cohort=FUT_COHORT, role="constant_derived")
+        # ---- rows: secondary metrics (one per model; the source gives no mean of 3 for them)
+        for met in FUT_SECONDARY[t]:
+            direction = "higher is better" if FUT_SEC_HIGHER[met] else "lower is better"
+            for mid in FUT_SCORE_IDS:
+                extra = "; accuracy as in the original validation files' accuracy_at_0_5 column" if met == "accuracy" else ""
+                add(rows, FUT_SEC_SECOND, FUT_EV, "test", t, met, labels[t][mid], "B", sc_i.loc[mid, met], np.nan, np.nan, f"fut_{t}_scores", f"model={mid} -> {met}",
+                    note=f"secondary metric, {direction}{extra}; no interval in the source; post-test exploratory", n=n_test[t], cohort=FUT_COHORT)
+        # ---- rows: paired differences
+        for a, b, lab, kind in FUT_PAIRS:
+            r = one(pr, first=a, second=b)
+            pa, pb = point[FUT_PAIR_ALIAS.get(a, a)], point[FUT_PAIR_ALIAS.get(b, b)]
+            note = (f"{'mean of 3 seeds' if 'mean_of_3' in a else 'single seed' if kind == 'seed' else 'linear heads'}; first {pa:.4f}, second {pb:.4f}; "
+                    f"excludes 0: {bool(r['upper_95'] < 0 or r['lower_95'] > 0)}; paired 95% percentile interval over {st['bootstrap_draws']:,} resamples of "
+                    f"{st['block_degrees']:g} x {st['block_degrees']:g} degree sky blocks (seed {st['bootstrap_seed']}, shared draws); negative favours the first model (image + catalogue); "
+                    f"test {mname}; the interval covers test-sample variation for the fitted heads only; post-test exploratory; not adjusted for multiplicity")
+            add(rows, FUT_SEC_PAIRED, FUT_EV, "test", t, metric, lab, "B", r["difference"], r["lower_95"], r["upper_95"], f"fut_{t}_paired",
+                f"first={a},second={b} -> difference,lower_95,upper_95", note=note, n=n_test[t], cohort=FUT_COHORT, role="paired_diff")
+        # ---- rows: image replay gate (settings.json)
+        add(rows, FUT_SEC_GATE, FUT_EV, "test", t, "image_replay_abs_diff", "Image replay vs 1 Dec heads", "B", st["image_replay_max_abs_diff"][t], np.nan, np.nan, "fut_settings",
+            f"image_replay_max_abs_diff.{t}", note=(f"largest |difference| between the 1 Dec round-3 image-only heads applied to the held-out embeddings of this run and that run's stored predictions, "
+                                                       f"on every clump the 1 Dec run scored; limit {atol:g}; passed: {st['image_replay_max_abs_diff'][t] < atol}; run before any fusion scoring"),
+            n=None, cohort="image replay frame (1 Dec round-3 image heads, every clump they scored)", role="gate")
+    return n_test
+
+
+# --------------------------------------------------------------------------------------------------------------
 # Cross-checks against the written review tables
 # --------------------------------------------------------------------------------------------------------------
 def _num(s):
@@ -1009,7 +1619,7 @@ def style():
         "xtick.color": MUTED, "ytick.color": INK, "xtick.labelsize": 8, "ytick.labelsize": 8.5,
         "xtick.major.size": 3, "ytick.major.size": 0, "xtick.major.width": 0.8,
         "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold", "axes.titlesize": 9.5,
-        "axes.titlecolor": INK, "legend.fontsize": 8, "pdf.fonttype": 42,
+        "axes.titlecolor": INK, "legend.fontsize": 8, "pdf.fonttype": 42, "figure.max_open_warning": 0,
     })
 
 
@@ -1052,6 +1662,12 @@ PAGES = {
     "paired": dict(split="test", file="test_paired_model_comparisons",
                    title="Test: Key paired comparisons on the 1 December test run",
                    ref="Test: Key paired comparisons"),
+    "abl_test": dict(split="test", file="test_ablation_groups",
+                     title="Test: Catalogue feature ablation (post-test, exploratory)",
+                     ref="Test: Catalogue feature ablation (post-test, exploratory)", badge_note="post-test; exploratory"),
+    "fus_test": dict(split="test", file="test_fusion_heads",
+                     title="Test: Image + catalogue fusion heads (post-test, exploratory)",
+                     ref="Test: Image + catalogue fusion heads (post-test, exploratory)", badge_note="post-test; exploratory"),
     "week11": dict(split="validation", file="validation_week11_finetune_fusion",
                    title="Validation: Week 11 ConvNeXt last-block fine-tuning and image + catalogue fusion",
                    ref="Validation: Week 11 ConvNeXt last-block fine-tuning and image + catalogue fusion"),
@@ -1066,6 +1682,7 @@ PAGES = {
                     ref="Validation: Catalogue feature ablation, group-only sets and 70 µm controls"),
 }
 TEST_CHARTS = ["headline", "paired"]
+TEST_POST_CHARTS = ["abl_test", "fus_test"]  # post-test exploratory analyses on the test partition: after the other test pages, still in Part 1 (each followed by its table pages)
 VALIDATION_CHARTS = ["week11", "abl_mean", "abl_pb", "abl_grp"]
 
 PART_LINE = {"test": "Part 1: test results", "validation": "Part 2: validation-only results (post-test work)"}
@@ -1750,6 +2367,567 @@ def fig_ablation_groups_70um(df):
 
 
 # --------------------------------------------------------------------------------------------------------------
+# Test-partition catalogue ablation (post-test, exploratory): chart page and table pages (end of Part 1)
+# --------------------------------------------------------------------------------------------------------------
+ABT_OFFS = {3: [0.26, 0.0, -0.26], 2: [0.19, -0.19]}  # vertical offset of each model inside a group band (top to bottom)
+ABT_SUB = 0.07  # test marker sits this far above, the validation marker this far below, the model's line
+ABT_PANELS = [("presence", "Presence: Δ log loss", "Δ log loss when the group is removed\n(positive: worse without it)"),
+              ("binary_class", "Binary class: Δ log loss", "Δ log loss when the group is removed\n(positive: worse without it)"),
+              ("mean_class", "Mean class: Δ RMSE", "Δ RMSE when the group is removed\n(positive: worse without it)")]
+
+
+def abt_vtxt(v):
+    return "important" if v == "important" else ("removal improves" if v == "removal_improves" else "not detected")
+
+
+def abt_val_row(df, task, fam, grp):
+    """The existing 9 Dec validation row (section 4 for mean class, section 5 for presence and binary class) of a task, model and group."""
+    if task == "mean_class":
+        q = df[(df["section"] == "4_ablation_mean_class") & (df["metric"] == "delta_rmse") & (df["model"] == fam) & df["source_key"].str.contains(f"group={grp} ", regex=False)]
+    else:
+        q = df[(df["section"] == ABL2_SEC_LOGO) & (df["task"] == task) & (df["metric"] == "delta_log_loss") & (df["model"] == fam)
+               & df["source_key"].str.contains(f"feature_set=drop_group_{grp},", regex=False)]
+    assert len(q) == 1, (task, fam, grp, len(q))
+    return q.iloc[0]
+
+
+def abt_val_verdict(df, task, grp):
+    """The 9 Dec validation verdict of a group, or None (binary class has no verdict)."""
+    if task == "binary_class":
+        return None
+    sec = "4_ablation_mean_class" if task == "mean_class" else ABL2_SEC_LOGO
+    q = df[(df["section"] == sec) & (df["task"] == task) & (df["metric"] == "verdict") & df["source_key"].str.contains(f"group={grp} ", regex=False)]
+    assert len(q) == 1, (task, grp, len(q))
+    return q.iloc[0]["note"]
+
+
+def abt_test_row(d, task, fam, grp):
+    q = d[(d["task"] == task) & (d["model"] == fam) & (d["metric"].str.startswith("delta")) & (d["source_key"].str.contains(f"feature_set=drop_group_{grp},", regex=False))]
+    assert len(q) == 1, (task, fam, grp, len(q))
+    return q.iloc[0]
+
+
+def abt_test_verdict(d, task, grp):
+    if task == "binary_class":
+        return None
+    q = d[(d["task"] == task) & (d["metric"] == "verdict") & d["source_key"].str.contains(f"group={grp} ", regex=False)]
+    assert len(q) == 1, (task, grp, len(q))
+    return q.iloc[0]["note"]
+
+
+def abt_groups(d):
+    vd = d[(d["metric"] == "verdict") & (d["task"] == "presence")]
+    groups = list(vd["source_key"].str.extract(r"group=([^ ]+)")[0])
+    feats = {g: vd[vd["source_key"].str.contains(f"group={g} ", regex=False)].iloc[0]["cohort"].split(": ", 1)[1] for g in groups}
+    return groups, feats
+
+
+def fig_ablation_test(df):
+    fig = plt.figure(figsize=(14, 9))
+    d = df[df["section"] == ABT_SEC_GROUPS]
+    lv = df[df["section"] == ABT_SEC_LEVELS]
+    gt = df[df["section"] == ABT_SEC_GATE]
+    dl = d[d["metric"].str.startswith("delta")]
+    groups, feats = abt_groups(d)
+    n_t = {t: int(dl[dl["task"] == t]["n_rows"].iloc[0]) for t in ("presence", "binary_class", "mean_class")}
+    n_b = {t: int(re.search(r"\((\d+) blocks", dl[dl["task"] == t].iloc[0]["note"]).group(1)) for t in n_t}
+    m = re.search(r"sample (\w) test clumps, cell (\w) buffer (\d+), labels (v[0-9.]+)", dl[dl["task"] == "presence"].iloc[0]["cohort"])
+    S, cell, buf, labv = m.groups()
+    titles(fig, PAGES["abl_test"]["split"], PAGES["abl_test"]["title"],
+           f"Test split (l = 47-60 deg), sample {S}, cell {cell} buffer {buf}. The 9 Dec models, feature sets, settings, seeds and training rows, refitted and scored on the test clumps. "
+           "Post-test, exploratory.", badge_note=PAGES["abl_test"]["badge_note"])
+    fig.text(0.012, 0.913, f"Presence: {fmt_n(n_t['presence'])} test clumps in {n_b['presence']} sky blocks.  Binary class: {fmt_n(n_t['binary_class'])} clumps in {n_b['binary_class']} blocks.  "
+                           f"Mean class: {fmt_n(n_t['mean_class'])} clumps in {n_b['mean_class']} blocks.  Hollow markers: the 9 Dec validation result.",
+             fontsize=9.5, color=MUTED, ha="left", va="center")
+    n = len(groups)
+    ypos = [n - 1 - i for i in range(n)]
+    gs = fig.add_gridspec(1, 3, left=0.2, right=0.985, top=0.835, bottom=0.385, wspace=0.12)
+    for pi, (task, title, xlabel) in enumerate(ABT_PANELS):
+        ax = fig.add_subplot(gs[0, pi])
+        models = [f for f, _ in ABT_MODELS[task]]
+        offs = ABT_OFFS[len(models)]
+        vals = [0.0]
+        for g in groups:
+            for fam in models:
+                for r in (abt_test_row(d, task, fam, g), abt_val_row(df, task, fam, g)):
+                    vals += [r["ci_lo"], r["ci_hi"], r["value"]]
+        lo, hi = xlims(vals, 0.04)
+        xr = hi - lo
+        ax.set_xlim(lo, hi + xr * 0.10)
+        ax.set_ylim(-0.5, n - 0.5)
+        clean_axes(ax)
+        ax.axvline(0, color=INK, lw=1.0, zorder=2)
+        for gi, g in enumerate(groups):
+            y = ypos[gi]
+            for fam, off in zip(models, offs):
+                tr, vr = abt_test_row(d, task, fam, g), abt_val_row(df, task, fam, g)
+                col, mk = fam_style(fam)
+                draw_interval(ax, y + off - ABT_SUB, vr["value"], vr["ci_lo"], vr["ci_hi"], col, "o", filled=False, ms=5.2, lw=1.0, z=3)
+                draw_interval(ax, y + off + ABT_SUB, tr["value"], tr["ci_lo"], tr["ci_hi"], col, "o", filled=True, ms=6.3, lw=2.0, z=4)
+                if not (tr["ci_lo"] < 0 < tr["ci_hi"]):
+                    ax.text(max(tr["ci_hi"], 0.0) + xr * 0.012, y + off + ABT_SUB, f"{tr['value']:+.4f}", fontsize=7.2, color=INK, va="center", ha="left", fontweight="bold")
+            tv, vv = abt_test_verdict(d, task, g), abt_val_verdict(df, task, g)
+            if tv is not None:
+                ax.text(0.99, y + 0.455, f"test: {abt_vtxt(tv)}   |   validation: {abt_vtxt(vv)}", transform=ax.get_yaxis_transform(), fontsize=7.6, color=INK, va="center", ha="right",
+                        fontweight="bold" if tv == "important" else "normal", bbox=dict(fc="white", ec="none", pad=1.5), zorder=6)
+            if gi < n - 1:
+                ax.axhline(y - 0.5, color=GRID, lw=0.8)
+        ax.set_yticks(ypos)
+        if pi == 0:
+            ax.set_yticklabels([f"{GROUP_LABEL[g]}\n" + "\n".join(textwrap.wrap(feats[g], 34)) for g in groups], fontsize=8.3)
+        else:
+            ax.set_yticklabels([g.split("_")[0] for g in groups], fontsize=8.3, color=MUTED)
+        ax.set_xlabel(xlabel)
+        ax.set_title(title + ("\n(verdict: LightGBM + linear)" if task == "presence" else "\n(descriptive only: no verdict)" if task == "binary_class" else "\n(verdict: LightGBM + random forest)"), loc="left", linespacing=1.3)
+    # legends
+    fam_h = [Line2D([0], [0], marker="o", color=fam_style(f)[0], lw=2, ms=7, label=f if f != "Linear (logistic / L2)" else "Linear (logistic / L2)") for f in ("LightGBM", "Linear (logistic / L2)", "Random forest")]
+    kind_h = [Line2D([0], [0], marker="o", color=INK, lw=2.0, ms=6.5, label="test Δ, thick line = 95% sky-block interval (post-test, exploratory)"),
+              Line2D([0], [0], marker="o", color=INK, lw=1.0, ms=5.2, mfc="white", mec=INK, mew=1.4, label="9 Dec validation Δ, thin line = 95% sky-block interval (hollow)"),
+              Line2D([0], [0], color=INK, lw=1.0, label="zero (no difference)")]
+    fig.legend(handles=kind_h, loc="lower left", bbox_to_anchor=(0.012, 0.293), ncol=3, frameon=False, fontsize=8.3, columnspacing=1.8)
+    fig.legend(handles=fam_h, loc="lower left", bbox_to_anchor=(0.012, 0.268), ncol=3, frameon=False, fontsize=8.3, columnspacing=1.8)
+    # notes
+    def lvl(task, fam, met):
+        return lv[(lv["task"] == task) & (lv["model"] == fam) & (lv["metric"] == met)].iloc[0]["value"]
+
+    gate_max = gt[gt["metric"] == "reproduction_abs_diff"]["value"].max()
+    reload_max = gt[gt["metric"] == "reload_abs_diff"]["value"].max()
+    tols = sorted({float(re.search(r"tolerance ([0-9.e+-]+);", r["note"]).group(1)) for _, r in gt[gt["metric"] == "reproduction_abs_diff"].iterrows()})
+    fams3 = ("LightGBM", "Linear (logistic / L2)", "Random forest")
+    lev = (f"presence log loss " + ", ".join(f"{lvl('presence', f, 'log_loss'):.4f}" for f in fams3)
+           + "; binary class log loss " + ", ".join(f"{lvl('binary_class', f, 'log_loss'):.4f}" for f in fams3)
+           + "; mean class RMSE " + ", ".join(f"{lvl('mean_class', f, 'rmse'):.4f}" for f in ("LightGBM", "Random forest"))
+           + " (R² against the constant " + ", ".join(f"{lvl('mean_class', f, 'r2_vs_constant'):.3f}" for f in ("LightGBM", "Random forest")) + ")")
+    dropped = {t: int(re.search(r"\((\d+) absent from the sample B image export", lv[lv["task"] == t].iloc[0]["note"]).group(1)) for t in ("presence", "binary_class", "mean_class")}
+    notes = [
+        "Δ = metric with the group removed minus the full 14-feature model (3-seed mean, same task, model and rows), test (filled) or 9 Dec validation (hollow): log loss, or RMSE of predictions "
+        "clipped to [1, 2] for mean class; positive = worse without the group. Interval: paired 0.5° sky-block bootstrap, 95%, 2,000 draws (sample variation, not training variation). "
+        "Bold number: test interval excludes zero. Separate x scale per panel.",
+        "Verdict rule (9 Dec, applied unchanged): presence uses LightGBM + linear, mean class LightGBM + random forest; 'important' only if the block interval of Δ (mean of 3 seeds) is above zero for both, "
+        "else 'not detected'. Random forest on presence and all binary-class results are descriptive only. Post-test and exploratory: not pre-registered, no multiplicity adjustment, not a confirmation or "
+        "refutation of the validation verdicts, not a statement about causal importance.",
+        f"Test cohort: {fmt_n(n_t['presence'])} presence clumps, {fmt_n(n_t['binary_class'])} class clumps ({dropped['presence']} and {dropped['binary_class']} fewer than the 1 Dec scoring: absent from the image export), so full-model "
+        f"scores differ slightly from the 1 Dec headline. Full 14-feature test levels (3-seed mean; LightGBM, linear, random forest): {lev}.",
+        f"Checks: all 500 refits reproduced their 9 Dec validation metrics before any test row was read (largest |difference| {gate_max:.1e}; tolerances {tols[0]:g} to {tols[-1]:g}); all 500 reloaded models matched "
+        f"their gated validation scores (largest difference {reload_max:.1e}, limit 1e-12); COMPLETE.json is present and the SHA-256 of analysis.json and receipt.json match it (cross_check_report.txt).",
+        f"Hollow markers: the 9 Dec validation rows on the pages {ref('abl_mean')} and {ref('abl_pb')}. Every plotted value is a row of results_overview.csv; table pages: \"{ABT_TABLE_TITLE}\".",
+    ]
+    write_notes(fig, notes, 0.2385, 0.0197)
+    return fig
+
+
+def abt_table_lines(df):
+    """Lines of the test-ablation table pages: page 1 = the plotted deltas with validation companions and verdicts, page 2 = levels and checks."""
+    d = df[df["section"] == ABT_SEC_GROUPS]
+    lv = df[df["section"] == ABT_SEC_LEVELS]
+    gt = df[df["section"] == ABT_SEC_GATE]
+    groups, _ = abt_groups(d)
+    page1 = []
+    for task, tname in (("presence", "Presence, log loss"), ("binary_class", "Binary class, log loss (descriptive only)"), ("mean_class", "Mean class, RMSE of clipped predictions")):
+        dl = d[(d["task"] == task) & d["metric"].str.startswith("delta")]
+        n = int(dl["n_rows"].iloc[0])
+        nb = int(re.search(r"\((\d+) blocks", dl.iloc[0]["note"]).group(1))
+        dm = abt_model_label(task)
+        page1.append(("h", f"{tname}: Δ = set without the group minus full 14-feature model, 3-seed mean  |  {fmt_n(n)} test clumps, {nb} sky blocks  |  "
+                           + (f"verdict rule models: {dm}" if dm else "no verdict")))
+        for g in groups:
+            for fam, mid in ABT_MODELS[task]:
+                tr, vr = abt_test_row(d, task, fam, g), abt_val_row(df, task, fam, g)
+                decision = mid in ABT_DECISION.get(task, set())
+                tv, vv = abt_test_verdict(d, task, g), abt_val_verdict(df, task, g)
+                vt = abt_vtxt(tv) if (tv is not None and decision) else ("no verdict" if tv is None else "n/a (descriptive)")
+                vvt = abt_vtxt(vv) if (vv is not None and decision) else ("no verdict" if vv is None else "n/a (descriptive)")
+                page1.append(("r", fam, "decision" if decision else "descriptive", f"without {GROUP_LABEL[g]}",
+                              fmt_val(tr["value"], True), f"[{fmt_val(tr['ci_lo'], True)}, {fmt_val(tr['ci_hi'], True)}]",
+                              fmt_val(vr["value"], True), f"[{fmt_val(vr['ci_lo'], True)}, {fmt_val(vr['ci_hi'], True)}]", vt, vvt))
+    page2 = [("h", "Full 14-feature model, test level (3-seed mean; reference of every delta)  |  post-test, exploratory"),
+             ("c", "Model", "Task", "Metric", "n (test clumps)", "Value", "Note")]
+    for task in ABT_TASKS:
+        for fam, mid in ABT_MODELS[task]:
+            for met in ([ABT_METRIC[task]] + (["r2_vs_constant"] if task == "mean_class" else [])):
+                r = lv[(lv["task"] == task) & (lv["model"] == fam) & (lv["metric"] == met)].iloc[0]
+                page2.append(("r2", fam, task, met, fmt_n(r["n_rows"]), f"{r['value']:.4f}"))
+    cr = lv[lv["role"] == "constant_derived"]
+    assert len(cr) == 1
+    cr = cr.iloc[0]  # the derived training-mean constant RMSE of the mean-class test cohort (not scored in the run's outputs)
+    page2.append(("r2", cr["model"], cr["task"], cr["metric"], fmt_n(cr["n_rows"]), f"{cr['value']:.4f}", "derived: RMSE / √(1 − R²), LightGBM, seed 42; not in the outputs"))
+    page2 += [("h", "Reproduction gate and reload check (validation gate frame; run before any test row was read)"),
+              ("c", "Model", "Task", "Fits (gate = reload)", "Largest gate |difference|", "Gate tolerance", "Largest reload difference")]
+    for task in ABT_TASKS:
+        for fam, mid in ABT_MODELS[task]:
+            g_ = gt[(gt["task"] == task) & (gt["model"] == fam) & (gt["metric"] == "reproduction_abs_diff")].iloc[0]
+            r_ = gt[(gt["task"] == task) & (gt["model"] == fam) & (gt["metric"] == "reload_abs_diff")].iloc[0]
+            nfit = int(re.search(r"over (\d+) fits", g_["note"]).group(1))
+            nrel = int(re.search(r"over (\d+) fits", r_["note"]).group(1))
+            assert nfit == nrel
+            tol = re.search(r"tolerance ([0-9.e+-]+);", g_["note"]).group(1)
+            page2.append(("r2", fam, task, str(nfit), f"{g_['value']:.1e}", tol, f"{r_['value']:.1e}"))
+    return page1, page2
+
+
+def abt_table_page(lines, tpage, tpages, sub):
+    fig = plt.figure(figsize=(14, 9))
+    titles(fig, "test", ABT_TABLE_TITLE + f"  ({tpage} of {tpages})", sub, badge_note=PAGES["abl_test"]["badge_note"])
+    ax = fig.add_axes([0.012, 0.045, 0.976, 0.855])
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    rh = 1.0 / (TABLE_ROWS_PER_PAGE + 1.5)
+    cols1 = [0.005, 0.125, 0.205, 0.335, 0.395, 0.52, 0.60, 0.755, 0.87]
+    heads1 = ["Model", "Role", "Group removed", "Test Δ", "Test 95% interval", "Val. Δ (9 Dec)", "Val. 95% interval (9 Dec)", "Verdict, test", "Verdict, validation"]
+    cols2 = [0.005, 0.20, 0.30, 0.42, 0.56, 0.70, 0.85]
+    y = 1.0 - rh * 0.6
+    if tpage == 1:
+        for x, t in zip(cols1, heads1):
+            ax.text(x, y, t, fontsize=8, fontweight="bold", color=INK, va="center", ha="left")
+        ax.plot([0, 1], [y - rh * 0.55, y - rh * 0.55], color=SPINE, lw=0.8)
+        y -= rh * 1.1
+    shade = False
+    for ln in lines:
+        if ln[0] == "h":
+            y -= rh * 0.15
+            ax.text(0.005, y, ln[1], fontsize=7.8, fontweight="bold", color=INK, va="center", ha="left")
+            y -= rh * 0.95
+            shade = False
+        elif ln[0] == "c":
+            for x, t in zip(cols2, ln[1:]):
+                ax.text(x, y, t, fontsize=7.6, fontweight="bold", color=MUTED, va="center", ha="left")
+            y -= rh
+            shade = False
+        else:
+            cols = cols1 if ln[0] == "r" else cols2
+            if shade:
+                ax.add_patch(plt.Rectangle((0, y - rh * 0.5), 1, rh, color="#f6f6f6", lw=0, zorder=0))
+            for x, t in zip(cols, ln[1:]):
+                ax.text(x, y, t, fontsize=7.4, color=INK, va="center", ha="left")
+            y -= rh
+            shade = not shade
+    return fig
+
+
+def abt_table_pages(df):
+    page1, page2 = abt_table_lines(df)
+    sub = f'Rows behind the chart "{PAGES["abl_test"]["ref"]}": test and 9 Dec validation deltas, intervals and verdicts. Post-test, exploratory.'
+    sub2 = (f'Rows of results_overview.csv behind the chart "{PAGES["abl_test"]["ref"]}": full-model test levels, reproduction gate and reload check. '
+            "Post-test, exploratory.")
+    assert all(df[df["section"] == s]["split"].eq("test").all() for s in (ABT_SEC_GROUPS, ABT_SEC_LEVELS, ABT_SEC_GATE))
+    assert len(page1) <= TABLE_ROWS_PER_PAGE and len(page2) <= TABLE_ROWS_PER_PAGE, (len(page1), len(page2))
+    return [(ABT_TABLE_FILE + "_1", "test", abt_table_page(page1, 1, 2, sub)),
+            (ABT_TABLE_FILE + "_2", "test", abt_table_page(page2, 2, 2, sub2))]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Image + catalogue fusion heads on the TEST partition (post-test, exploratory): chart page and table pages (end of Part 1)
+# --------------------------------------------------------------------------------------------------------------
+def tint(color, f):
+    """A colour blended with white (f = 0 keeps the colour, f = 1 is white)."""
+    from matplotlib.colors import to_rgb
+    c = np.array(to_rgb(color))
+    return tuple(c + (1.0 - c) * f)
+
+
+def fut_level(df, task, mid):
+    q = df[(df["section"] == FUT_SEC_LEVELS) & (df["task"] == task) & df["source_key"].str.startswith(f"model={mid} ->")]
+    assert len(q) == 1, (task, mid, len(q))
+    return q.iloc[0]
+
+
+def fut_pair(df, task, a, b):
+    q = df[(df["section"] == FUT_SEC_PAIRED) & (df["task"] == task) & df["source_key"].str.startswith(f"first={a},second={b} ->")]
+    assert len(q) == 1, (task, a, b, len(q))
+    return q.iloc[0]
+
+
+def fut_second(df, task, mid, met):
+    q = df[(df["section"] == FUT_SEC_SECOND) & (df["task"] == task) & (df["metric"] == met) & df["source_key"].str.startswith(f"model={mid} ->")]
+    assert len(q) == 1, (task, mid, met, len(q))
+    return q.iloc[0]
+
+
+def fut_constant(df, task, n):
+    """(row, derived): the constant drawn for a task on the same n clumps as the fusion heads (the fusion run's files carry no constant).
+    Mean class: the DERIVED training-mean constant row of the fusion levels section (the 1 Dec mean-class constant is scored on another cohort).
+    Presence and binary class: the existing 1 Dec sample-B constant row, scored on the same clumps (asserted)."""
+    q = df[(df["section"] == FUT_SEC_LEVELS) & (df["task"] == task) & (df["role"] == "constant_derived")]
+    if len(q) == 1:
+        assert int(q.iloc[0]["n_rows"]) == n, (task, q.iloc[0]["n_rows"], n)
+        return q.iloc[0], True
+    q = df[(df["section"] == "1_headline_test") & (df["evaluation_set"] == EV_B) & (df["role"] == "constant_baseline") & (df["task"] == task)]
+    assert len(q) == 1 and int(q.iloc[0]["n_rows"]) == n, (task, len(q))
+    return q.iloc[0], False
+
+
+def fut_const_1dec_n(df, task):
+    """Clump count of the 1 Dec sample-B constant row of a task (for mean class: not the fusion cohort)."""
+    q = df[(df["section"] == "1_headline_test") & (df["evaluation_set"] == EV_B) & (df["role"] == "constant_baseline") & (df["task"] == task)]
+    assert len(q) == 1, (task, len(q))
+    return int(q.iloc[0]["n_rows"])
+
+
+def fut_ref(df, task):
+    """The catalogue reference of a task as the fusion run's settings.json names it (read back from the CSV label)."""
+    return re.search(r"\((.*)\)$", fut_level(df, task, "catalogue_lgbm")["model"]).group(1)
+
+
+def fut_value_labels(fig, ax, items, cx, lo, hi, off=0.045, right_pad=0.22, margin=0.008):
+    """Place the value labels of the levels strip. Each label sits to the right of its row's markers, unless the dashed constant line (at cx) would run through it
+    or touch it; then it sits to the left of the markers and the left limit is widened until it fits. items: (y, v_min, v_max, text, bold). Returns (xlim, [(x, y, text, bold, ha)]).
+    The x limits are (lo, hi + right_pad * (hi - lo)); where no label is moved, the result is exactly the plain right-hand layout."""
+    rend = fig.canvas.get_renderer()
+    axw = ax.get_window_extent(rend).width
+    wpx = {}
+    for _, _, _, txt, bold in items:
+        t = ax.text(0, 0, txt, fontsize=7.8, fontweight="bold" if bold else "normal")
+        wpx[(txt, bold)] = t.get_window_extent(rend).width
+        t.remove()
+    for _ in range(12):
+        span = hi - lo
+        lim_w = span * (1 + right_pad)
+        need, out = lo, []
+        for y, vmin, vmax, txt, bold in items:
+            w = wpx[(txt, bold)] / axw * lim_w  # label width in data units
+            x0 = vmax + span * off
+            if cx > vmax and x0 - margin * span <= cx <= x0 + w + margin * span:  # the line is reached by the right-hand label: move it to the left of the markers
+                x1 = vmin - span * off
+                need = min(need, x1 - w - margin * span)
+                out.append((x1, y, txt, bold, "right"))
+            else:
+                out.append((x0, y, txt, bold, "left"))
+        if need > lo - 1e-4 * span:
+            break
+        lo = need
+    return (lo, hi + (hi - lo) * right_pad), out
+
+
+FUT_STRIP = [("Linear head, image only", "image_linear", "o"), ("Linear head, image + catalogue", "image_catalogue_linear", "s"),
+             ("MLP, mean of 3 seeds, image only", "image_mlp_mean_of_3_scores", "o"), ("MLP, mean of 3 seeds, image + catalogue", "image_catalogue_mlp_mean_of_3_scores", "s"),
+             ("Catalogue LightGBM (reference)", "catalogue_lgbm", "o")]
+FUT_PANEL_TITLE = {"presence": "Presence: log loss", "binary_class": "Binary class: log loss", "mean_class": "Mean class: RMSE"}
+
+
+def fig_fusion_test(df):
+    fig = plt.figure(figsize=(14, 9))
+    lv = df[df["section"] == FUT_SEC_LEVELS]
+    gt = df[df["section"] == FUT_SEC_GATE]
+    n_t = {t: int(lv[lv["task"] == t]["n_rows"].iloc[0]) for t in FUT_TASKS}
+    refs = {t: fut_ref(df, t) for t in FUT_TASKS}
+    pn = fut_pair(df, "presence", FUT_PAIRS[0][0], FUT_PAIRS[0][1])["note"]
+    mb = re.search(r"over ([\d,]+) resamples of ([\d.]+) x [\d.]+ degree sky blocks \(seed (\d+)", pn)
+    draws, block, bseed = mb.group(1), mb.group(2), mb.group(3)
+    titles(fig, PAGES["fus_test"]["split"], PAGES["fus_test"]["title"],
+           "Test split (l = 47-60 deg), sample B, shared image + catalogue clumps. Frozen heads (Week 11 presence, 10 Dec class tasks) applied unchanged: inference only. "
+           "Post-test, exploratory.", badge_note=PAGES["fus_test"]["badge_note"])
+    fig.text(0.012, 0.913, f"Presence: {fmt_n(n_t['presence'])} test clumps.  Binary class: {fmt_n(n_t['binary_class'])} clumps.  Mean class: {fmt_n(n_t['mean_class'])} clumps.  "
+                           "Linear head and 16-unit MLP (seeds 42, 17, 103); image only against image + catalogue (image+cat).  Lower is better.",
+             fontsize=9.5, color=MUTED, ha="left", va="center")
+    vcol = fam_style("ConvNeXt-Tiny allsub probe")[0]
+    bcol = fam_style("LightGBM")[0]
+    vlight = tint(vcol, 0.55)
+    # ---- row positions of the forest plot (top to bottom, a gap between the three groups)
+    ypos, y = [], 0.0
+    for i in range(len(FUT_PAIRS)):
+        if i in (2, 6):
+            y -= 0.55
+        ypos.append(y)
+        y -= 1.0
+    ylim = (min(ypos) - 0.65, max(ypos) + 0.65)
+    gs1 = fig.add_gridspec(1, 3, left=0.2, right=0.985, top=0.805, bottom=0.535, wspace=0.07)
+    gs2 = fig.add_gridspec(1, 3, left=0.2, right=0.985, top=0.435, bottom=0.325, wspace=0.07)
+    for ci, t in enumerate(FUT_TASKS):
+        metric = FUT_METRIC[t]
+        # ---------------- top row: paired differences (forest)
+        ax = fig.add_subplot(gs1[0, ci])
+        pr = [fut_pair(df, t, a, b) for a, b, _, _ in FUT_PAIRS]
+        lo, hi = xlims([r["ci_lo"] for r in pr] + [r["ci_hi"] for r in pr] + [0.0], 0.05)
+        xr = hi - lo
+        ax.set_xlim(lo, hi + xr * 1.15)
+        ax.set_ylim(*ylim)
+        clean_axes(ax)
+        ax.axvline(0, color=INK, lw=1.0, zorder=2)
+        for (a, b, lab, kind), r, yy in zip(FUT_PAIRS, pr, ypos):
+            main = kind == "main"
+            excl = not (r["ci_lo"] < 0 < r["ci_hi"])
+            draw_interval(ax, yy, r["value"], r["ci_lo"], r["ci_hi"], vcol if main else vlight, "s", ms=6.8 if main else 5.0, lw=2.0 if main else 1.3)
+            if main:
+                ax.text(0.995, yy, f"{r['value']:+.4f}  [{r['ci_lo']:+.4f}, {r['ci_hi']:+.4f}]", transform=ax.get_yaxis_transform(), fontsize=7.4, color=INK, va="center", ha="right",
+                        fontweight="bold" if excl else "normal")
+        for g_top in (1, 5):
+            ax.axhline((ypos[g_top] + ypos[g_top + 1]) / 2, color=GRID, lw=0.8)
+        ax.set_yticks(ypos)
+        if ci == 0:
+            tl = [lab if kind == "main" else f"      seed {lab.split(':')[0].split(' s')[1]}" for _, _, lab, kind in FUT_PAIRS]
+            ax.set_yticklabels(tl, fontsize=8.3)
+            for tk, (_, _, _, kind) in zip(ax.get_yticklabels(), FUT_PAIRS):
+                tk.set_color(INK if kind == "main" else MUTED)
+        else:
+            ax.set_yticklabels([])
+        what = "Δ log loss" if metric == "log_loss" else "Δ RMSE"
+        ax.set_xlabel(f"{what}  (first − second)\n← image+cat better    |    other model better →")
+        ax.set_title(f"{FUT_PANEL_TITLE[t]}  (n = {fmt_n(n_t[t])})", loc="left", pad=15)
+        ax.text(0.0, 1.015, f"LightGBM reference: {refs[t]}", transform=ax.transAxes, fontsize=7.4, color=MUTED, va="bottom", ha="left")
+        # ---------------- bottom row: levels
+        ax2 = fig.add_subplot(gs2[0, ci])
+        cst, derived = fut_constant(df, t, n_t[t])
+        rows_s = []
+        for lab, mid, mk in FUT_STRIP:
+            r = fut_level(df, t, mid)
+            seeds = []
+            if mid.endswith("mean_of_3_scores"):
+                pre = "image_catalogue_mlp_s" if "catalogue" in mid else "image_mlp_s"
+                seeds = [fut_level(df, t, f"{pre}{s}")["value"] for s in FUT_SEEDS]
+            rows_s.append((lab, mid, mk, r["value"], seeds))
+        allv = [v for _, _, _, v, sd in rows_s for v in [v] + sd] + [cst["value"]]
+        lo2, hi2 = xlims(allv, 0.06)
+        n_s = len(rows_s)
+        ax2.set_ylim(-0.6, n_s - 0.4)
+        clean_axes(ax2)
+        best = min(v for _, _, _, v, _ in rows_s)
+        cx = cst["value"]
+        items = []
+        for i, (lab, mid, mk, v, sd) in enumerate(rows_s):
+            yy = n_s - 1 - i
+            col = bcol if mid == "catalogue_lgbm" else vcol
+            for sv in sd:
+                ax2.plot([sv], [yy], marker="|", ms=9, color=col, mew=1.3, ls="none", zorder=3)
+            draw_interval(ax2, yy, v, np.nan, np.nan, col, mk, ms=7.2)
+            items.append((yy, min([v] + sd), max([v] + sd), f"{v:.4f}", v == best))
+        (xl0, xl1), placed = fut_value_labels(fig, ax2, items, cx, lo2, hi2)  # value labels keep clear of the dashed constant line
+        ax2.set_xlim(xl0, xl1)
+        for x_, y_, txt, bold, ha in placed:
+            ax2.text(x_, y_, txt, fontsize=7.8, color=INK, va="center", ha=ha, fontweight="bold" if bold else "normal")
+        ax2.axvline(cx, color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=2)
+        ax2.text(cx + (hi2 - lo2) * 0.012, n_s - 0.5, f"constant {cx:.3f}" + (" (derived)" if derived else ""), color=MUTED, fontsize=7.8, ha="left", va="center")
+        ax2.set_yticks(range(n_s))
+        if ci == 0:
+            ax2.set_yticklabels([r_[0] for r_ in rows_s][::-1], fontsize=8.0)
+        else:
+            ax2.set_yticklabels([])
+        ax2.set_xlabel(f"test {'log loss' if metric == 'log_loss' else 'RMSE'}  (lower is better)")
+        if ci == 0:
+            ax2.set_title("Test levels (no interval in the source)", loc="left", fontsize=8.6)
+    # ---- legends
+    sq = Line2D([0], [0], marker="s", color=vcol, lw=2, ms=6.8)
+    h1 = [Line2D([0], [0], marker="s", color=vcol, lw=2, ms=6.8, label="image+cat head minus the other model (mean of 3 for the MLP rows)"),
+          Line2D([0], [0], marker="s", color=vlight, lw=1.3, ms=5.0, label="single MLP seed (lighter)"),
+          Line2D([0], [0], color=INK, lw=1.0, label="zero (no difference)")]
+    h2 = [Line2D([0], [0], marker="o", color=vcol, lw=0, ms=7, label="image only"),
+          Line2D([0], [0], marker="s", color=vcol, lw=0, ms=7, label="image + catalogue"),
+          Line2D([0], [0], marker="|", color=vcol, lw=0, ms=9, mew=1.3, label="single MLP seed"),
+          Line2D([0], [0], marker="o", color=bcol, lw=0, ms=7, label="catalogue LightGBM reference"),
+          Line2D([0], [0], color=MUTED, lw=1.2, ls=(0, (5, 3)), label="constant prediction (presence, binary class: 1 Dec test metrics; mean class: derived)")]
+    fig.legend(handles=h1, loc="lower left", bbox_to_anchor=(0.012, 0.248), ncol=3, frameon=False, fontsize=8.2, columnspacing=1.8)
+    fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.012, 0.225), ncol=5, frameon=False, fontsize=8.2, columnspacing=1.8)
+    # ---- notes (every number read back from the CSV)
+    worst_rep = gt["value"].max()
+    lim = re.search(r"limit ([0-9.e-]+);", gt.iloc[0]["note"]).group(1)
+    cm, _ = fut_constant(df, "mean_class", n_t["mean_class"])
+    n_1dec_mc = fut_const_1dec_n(df, "mean_class")
+    notes = [
+        f"Top: Δ = first − second test metric on the same clumps (log loss; mean class: RMSE of predictions clipped to [1, 2]); negative favours the image+cat head. Interval: paired 95% percentile bootstrap "
+        f"over {block}° × {block}° sky blocks, {draws} resamples (seed {bseed}), shared draws. Bold: interval excludes zero. MLP: mean of the 3 per-seed metrics, not an ensemble; lighter rows are single seeds. "
+        "x scales differ by panel.",
+        f"Bottom: levels, no interval in the source. Dashed line: the training-mean / base-rate constant on the same clumps; the fusion run has no constant of its own. Presence ({fmt_n(n_t['presence'])}) and binary class "
+        f"({fmt_n(n_t['binary_class'])}): the 1 Dec sample-B test constant. Mean class ({fmt_n(n_t['mean_class'])}): DERIVED, {cm['value']:.3f} = RMSE / √(1 − R²) of the test-ablation LightGBM, seed 42, R² against the "
+        f"training-mean constant (exact, n cancels); the 1 Dec mean-class constant covers {fmt_n(n_1dec_mc)} clumps, so it is not used.",
+        f"The catalogue LightGBM is a different saved reference per task (presence: {refs['presence']}; binary class: {refs['binary_class']}; mean class: {refs['mean_class']}): "
+        "do not compare its levels, or the fusion gains against it, across tasks.",
+        "Post-test, exploratory: the test partition was scored on 1 Dec and these heads were designed afterwards (inference only), so this is not a fresh, untouched test; not pre-registered, no multiplicity "
+        "adjustment. Intervals cover test-sample variation for these fitted heads only.",
+        f"Checks: the held-out image embeddings reproduce the 1 Dec round-3 image heads within {worst_rep:.1e} (limit {lim}); the validation scores of this run equal the original ones "
+        f"(cross_check_report.txt). Every plotted value is a row of results_overview.csv; table pages: \"{FUT_TABLE_TITLE}\".",
+    ]
+    write_notes(fig, notes, 0.2, 0.0178)
+    return fig
+
+
+def fut_table_lines(df):
+    """Lines of the two fusion table pages: page 1 = test levels with the secondary metrics, page 2 = paired differences and the image replay gate."""
+    lv = df[df["section"] == FUT_SEC_LEVELS]
+    gt = df[df["section"] == FUT_SEC_GATE]
+    n_t = {t: int(lv[lv["task"] == t]["n_rows"].iloc[0]) for t in FUT_TASKS}
+    tname = {"presence": "Presence", "binary_class": "Binary class", "mean_class": "Mean class"}
+    mlabel = {"log_loss": "log loss", "rmse": "RMSE of predictions clipped to [1, 2]"}
+    page1, page2 = [], []
+    for t in FUT_TASKS:
+        metric = FUT_METRIC[t]
+        sec = FUT_SECONDARY[t]
+        heads = ["Log loss" if metric == "log_loss" else "RMSE"] + [{"average_precision": "Avg precision", "roc_auc": "ROC AUC", "brier": "Brier", "accuracy": "Accuracy", "mae": "MAE"}[m] for m in sec]
+        xs = [0.005, 0.36] + [0.36 + 0.11 * (k + 1) for k in range(len(sec))]
+        page1.append(("h", f"{tname[t]}: test {mlabel[metric]}, {fmt_n(n_t[t])} test clumps  |  catalogue reference: {fut_ref(df, t)}"))
+        page1.append(("c", xs, ["Model"] + heads))
+        for mid in FUT_LEVEL_ORDER:
+            r = fut_level(df, t, mid)
+            cells = [r["model"], f"{r['value']:.4f}"]
+            for m in sec:
+                cells.append("–" if mid in FUT_SUMMARY_IDS else f"{fut_second(df, t, mid, m)['value']:.4f}")
+            page1.append(("r", xs, cells))
+        cst, derived = fut_constant(df, t, n_t[t])
+        if derived:  # mean class: derived from the test ablation, not a scored number; the text sits in the (otherwise empty) secondary-metric column and runs to the right
+            page1.append(("r", xs, [cst["model"], f"{cst['value']:.4f}", "derived, not scored: RMSE / √(1 − R²), test-ablation LightGBM, seed 42, same clumps"] + ["" for _ in sec[1:]]))
+        else:
+            page1.append(("r", xs, ["Constant (base rate), 1 Dec test metrics, same clumps", f"{cst['value']:.4f}"] + ["" for _ in sec]))
+        # paired
+        pr = [(lab, fut_pair(df, t, a, b)) for a, b, lab, _ in FUT_PAIRS]
+        page2.append(("h", f"{tname[t]}: paired difference of test {mlabel[metric]}, first − second (negative favours the first, the image + catalogue head)  |  {fmt_n(n_t[t])} test clumps"))
+        xs2 = [0.005, 0.40, 0.50, 0.68]
+        page2.append(("c", xs2, ["Comparison", "Difference", "95% interval", "Interval excludes zero"]))
+        for lab, r in pr:
+            excl = not (r["ci_lo"] < 0 < r["ci_hi"])
+            page2.append(("r", xs2, [lab, fmt_val(r["value"], True), f"[{fmt_val(r['ci_lo'], True)}, {fmt_val(r['ci_hi'], True)}]", "yes" if excl else "no"]))
+    page2.append(("h", "Image replay gate (run before any fusion scoring): 1 Dec round-3 image-only heads on this run's held-out embeddings against that run's stored predictions"))
+    xs3 = [0.005, 0.40, 0.50, 0.68]
+    page2.append(("c", xs3, ["Task", "Largest |difference|", "Limit", "Passed"]))
+    for t in FUT_TASKS:
+        g = gt[gt["task"] == t].iloc[0]
+        lim = re.search(r"limit ([0-9.e-]+);", g["note"]).group(1)
+        ok = re.search(r"passed: (True|False)", g["note"]).group(1)
+        page2.append(("r", xs3, [tname[t], f"{g['value']:.1e}", lim, "yes" if ok == "True" else "NO"]))
+    return page1, page2
+
+
+def fut_table_page(lines, tpage, tpages, sub):
+    fig = plt.figure(figsize=(14, 9))
+    titles(fig, "test", FUT_TABLE_TITLE + f"  ({tpage} of {tpages})", sub, badge_note=PAGES["fus_test"]["badge_note"])
+    ax = fig.add_axes([0.012, 0.045, 0.976, 0.855])
+    ax.set_axis_off()
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    rh = 1.0 / (TABLE_ROWS_PER_PAGE + 1.5)
+    y = 1.0 - rh * 0.6
+    shade = False
+    for ln in lines:
+        if ln[0] == "h":
+            y -= rh * 0.15
+            ax.text(0.005, y, ln[1], fontsize=7.8, fontweight="bold", color=INK, va="center", ha="left")
+            y -= rh * 0.95
+            shade = False
+        elif ln[0] == "c":
+            for x, t in zip(ln[1], ln[2]):
+                ax.text(x, y, t, fontsize=7.6, fontweight="bold", color=MUTED, va="center", ha="left")
+            y -= rh
+            shade = False
+        else:
+            if shade:
+                ax.add_patch(plt.Rectangle((0, y - rh * 0.5), 1, rh, color="#f6f6f6", lw=0, zorder=0))
+            for x, t in zip(ln[1], ln[2]):
+                ax.text(x, y, t, fontsize=7.4, color=INK, va="center", ha="left")
+            y -= rh
+            shade = not shade
+    return fig
+
+
+def fut_table_pages(df):
+    page1, page2 = fut_table_lines(df)
+    ref = PAGES["fus_test"]["ref"]
+    sub1 = f'Rows behind the chart "{ref}": test levels and secondary metrics (–: no mean in the source); mean-class constant derived. Post-test.'
+    sub2 = f'Rows behind the chart "{ref}": paired differences with 95% sky-block intervals, and the image replay gate. Post-test.'
+    assert all(df[df["section"] == s]["split"].eq("test").all() for s in (FUT_SEC_LEVELS, FUT_SEC_SECOND, FUT_SEC_PAIRED, FUT_SEC_GATE))
+    assert len(page1) <= TABLE_ROWS_PER_PAGE and len(page2) <= TABLE_ROWS_PER_PAGE, (len(page1), len(page2))
+    return [(FUT_TABLE_FILE + "_1", "test", fut_table_page(page1, 1, 2, sub1)),
+            (FUT_TABLE_FILE + "_2", "test", fut_table_page(page2, 2, 2, sub2))]
+
+
+# --------------------------------------------------------------------------------------------------------------
 # Table pages
 # --------------------------------------------------------------------------------------------------------------
 TABLE_ROWS_PER_PAGE = 44
@@ -1925,6 +3103,11 @@ def main():
     collect_week11(rows)
     collect_ablation(rows)
     collect_ablation2(rows)
+    collect_test_ablation(rows)  # it cross-checks its validation companions against the rows above
+    n_chk = len(CHECKS)
+    collect_fusion_test(rows)  # last: it reads the cohort sizes and the 1 Dec constants from the rows above
+    fusion_checks = CHECKS[n_chk:]  # its cross-checks are appended to the report after the review and RESULTS.md checks below, so the earlier checks keep their order
+    del CHECKS[n_chk:]
 
     df0 = pd.DataFrame(rows, columns=COLUMNS)
     df0.to_csv(CSV_PATH, index=False, float_format="%.10g")
@@ -1934,6 +3117,7 @@ def main():
 
     crosscheck_review(df)
     crosscheck_handwritten_results(df)
+    CHECKS.extend(fusion_checks)
 
     # expected row counts (each expected row must have been found)
     n_r1 = len(df[(df["section"] == "1_headline_test") & (df["evaluation_set"] == EV_R1)])
@@ -1946,19 +3130,37 @@ def main():
     assert (df["section"] == ABL2_SEC_LOGO).sum() == 2 * 4 * 3 + 4  # 2 tasks x 4 groups x 3 models + 4 presence verdicts
     assert (df["section"] == ABL2_SEC_LEVELS).sum() == 2 * (3 + 1) and (df["section"] == ABL2_SEC_GATE).sum() == 2 * 3
     assert (df["section"] == ABL2_SEC_ONLY).sum() == 2 * (4 + 2) * 3  # 2 tasks x (4 group-only + 2 controls) x 3 models
+    assert (df["section"] == ABT_SEC_GROUPS).sum() == 4 * (3 + 3 + 2) + 2 * 4  # test ablation: 4 groups x (3 + 3 + 2) models + 4 presence and 4 mean-class verdicts
+    assert (df["section"] == ABT_SEC_LEVELS).sum() == 3 + 3 + 2 + 2 + 1 and (df["section"] == ABT_SEC_GATE).sum() == 2 * (3 + 3 + 2)  # levels (+ R-squared of mean class, + the derived mean-class constant); gate + reload per task and model
+    assert (df[df["section"].str.startswith("7_")]["split"] == "test").all()
+    assert (df["section"] == FUT_SEC_LEVELS).sum() == 3 * (len(FUT_SCORE_IDS) + len(FUT_SUMMARY_IDS)) + 1  # 9 models + 2 MLP means, 3 tasks, + the derived mean-class constant
+    assert (df["role"] == "constant_derived").sum() == 2 and set(df[df["role"] == "constant_derived"]["section"]) == {ABT_SEC_LEVELS, FUT_SEC_LEVELS}
+    assert (df["section"] == FUT_SEC_SECOND).sum() == len(FUT_SCORE_IDS) * sum(len(v) for v in FUT_SECONDARY.values())  # 9 models x (4 + 4 + 1) secondary metrics
+    assert (df["section"] == FUT_SEC_PAIRED).sum() == 3 * len(FUT_PAIRS) and (df["section"] == FUT_SEC_GATE).sum() == 3
+    assert (df[df["section"].str.startswith("8_")]["split"] == "test").all()
 
     # ---------------- figures ----------------
     style()
     # PDF order: Part 1 = test charts, then their tables; Part 2 = validation charts, then their tables.
     chart_fns = {"headline": fig_headline, "paired": fig_paired, "week11": fig_week11, "abl_mean": fig_ablation_mean_class,
-                 "abl_pb": fig_ablation_presence_binary, "abl_grp": fig_ablation_groups_70um}
-    assert set(chart_fns) == set(PAGES) == set(TEST_CHARTS + VALIDATION_CHARTS)
+                 "abl_pb": fig_ablation_presence_binary, "abl_grp": fig_ablation_groups_70um,
+                 "abl_test": fig_ablation_test, "fus_test": fig_fusion_test}
+    post_tables = {"abl_test": abt_table_pages, "fus_test": fut_table_pages}  # the table pages that follow each post-test chart
+    assert set(chart_fns) == set(PAGES) == set(TEST_CHARTS + TEST_POST_CHARTS + VALIDATION_CHARTS)
     pages = []  # (file name without .png, split, figure)
-    for split, chart_keys in (("test", TEST_CHARTS), ("validation", VALIDATION_CHARTS)):
-        for k in chart_keys:
-            assert PAGES[k]["split"] == split
-            pages.append((PAGES[k]["file"], split, chart_fns[k](df)))
-        pages.extend(table_pages(df, split))
+    for k in TEST_CHARTS:
+        assert PAGES[k]["split"] == "test"
+        pages.append((PAGES[k]["file"], "test", chart_fns[k](df)))
+    pages.extend(table_pages(df, "test"))
+    assert set(post_tables) == set(TEST_POST_CHARTS)
+    for k in TEST_POST_CHARTS:  # post-test analyses on the test partition: each chart, then its table pages, after the other test pages and before Part 2
+        assert PAGES[k]["split"] == "test"
+        pages.append((PAGES[k]["file"], "test", chart_fns[k](df)))
+        pages.extend(post_tables[k](df))
+    for k in VALIDATION_CHARTS:
+        assert PAGES[k]["split"] == "validation"
+        pages.append((PAGES[k]["file"], "validation", chart_fns[k](df)))
+    pages.extend(table_pages(df, "validation"))
     names = [n for n, _, _ in pages]
     assert len(set(names)) == len(names), "duplicate page file names"
     total = len(pages)
@@ -1983,13 +3185,18 @@ def main():
     lines = [f"Cross-check report, built {args.date} by build_overview.py", f"{len(CHECKS)} checks, {len(bad)} mismatches", ""]
     for ok, name, det in CHECKS:
         lines.append(f"{'ok      ' if ok else 'MISMATCH'}  {name}" + (f"  [{det}]" if det else ""))
+    if INFO:
+        lines += ["", f"{len(INFO)} informational notes (not checks, not mismatches)"]
+        lines += [f"info      {name}" + (f"  [{det}]" if det else "") for name, det in INFO]
     CHECK_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {CSV_PATH.name} ({len(df)} rows), {PDF_PATH.name} ({total} pages), {len(names)} page PNGs + results_overview.png, {CHECK_PATH.name}")
     for i, (name, split, _) in enumerate(pages, start=1):
         print(f"  page {i:>2}  {split:<10} {name}.png")
     if stale:
         print("deleted stale images: " + ", ".join(f.name for f in stale))
-    print(f"cross-checks: {len(CHECKS)} run, {len(bad)} mismatches")
+    print(f"cross-checks: {len(CHECKS)} run, {len(bad)} mismatches, {len(INFO)} informational notes")
+    for name, det in INFO:
+        print(f"  info: {name}" + (f"  [{det}]" if det else ""))
     for ok, name, det in bad:
         print(f"  MISMATCH: {name}  [{det}]")
     return 0
